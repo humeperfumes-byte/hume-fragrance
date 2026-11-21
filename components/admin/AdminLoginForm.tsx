@@ -1,34 +1,36 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { checkoutFetch } from "@/lib/checkout-fetch";
+import { requestAdminSession } from "@/lib/admin-session-request";
 import { toast } from "@/hooks/use-toast";
 
 export default function AdminLogin() {
   const [token, setToken] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const submitting = useRef(false);
+
+  useEffect(() => {
+    if (process.env.NODE_ENV !== "development") return;
+    // Start compiling the development route while the user enters their token.
+    const controller = new AbortController();
+    void fetch("/api/admin/session", { method: "HEAD", cache: "no-store", signal: controller.signal }).catch(() => undefined);
+    return () => controller.abort();
+  }, []);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (submitting.current) return;
+    submitting.current = true;
     setLoading(true);
 
     setError("");
     try {
-      const response = await checkoutFetch("/api/admin/session", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token }),
-      }, 15000, "Sign-in took too long. Please retry; your token has not been cleared.");
-      if (!response.headers.get("content-type")?.includes("application/json")) {
-        throw new Error("Admin sign-in is temporarily unavailable. Please reload and try again.");
-      }
-      const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.error || "Unable to sign in.");
+      await requestAdminSession(token);
       toast({ title: "Authenticated successfully" });
       // Load the authenticated document rather than a previously cached login route.
       window.location.replace("/admin/dashboard");
@@ -37,6 +39,7 @@ export default function AdminLogin() {
       setError(message);
       toast({ title: "Sign-in failed", description: message, variant: "destructive" });
     } finally {
+      submitting.current = false;
       setLoading(false);
     }
   }
@@ -55,6 +58,8 @@ export default function AdminLogin() {
               <Input
                 id="token"
                 type="password"
+                autoComplete="current-password"
+                disabled={loading}
                 value={token}
                 onChange={e => setToken(e.target.value)}
                 placeholder="Paste your secure token"

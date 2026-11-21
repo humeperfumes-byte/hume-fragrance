@@ -793,3 +793,12 @@ export const googleBackupRuns=pgTable('google_backup_runs',{
 },table=>[uniqueIndex('google_backup_one_running').on(sql`(true)`).where(sql`${table.status} = 'running'`),uniqueIndex('google_backup_occurrence').on(table.googleSub,table.scheduledFor).where(sql`${table.trigger} = 'scheduled'`),index('google_backup_runs_started').on(table.startedAt,table.id)]).enableRLS();
 
 export * from './growth-schema';
+
+// ImageKit gallery only; independent of the Cloudinary image library.
+export const motionMedia = pgTable("motion_media", {
+ id: varchar("id", {length:100}).primaryKey(), title: varchar("title", {length:180}).notNull(),
+ caption: text("caption").notNull().default(""), kind: varchar("kind", {length:10}).notNull(),
+ url: text("url").notNull(), poster: text("poster").notNull().default(""),
+ featured: boolean("featured").notNull().default(false), position: integer("position").notNull().default(0),
+ providerFileId: text("provider_file_id").notNull().unique(), createdAt: timestamp("created_at").defaultNow().notNull(),
+});

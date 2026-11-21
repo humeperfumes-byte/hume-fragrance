@@ -1,8 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
-import { loginAdmin } from "@/app/admin/actions";
+
+const headers = { "Cache-Control": "private, no-store, max-age=0" };
+
+// Allows development to compile this small route before the first submission.
+export function HEAD() {
+  return new NextResponse(null, { status: 204, headers });
+}
 
 export async function POST(request: NextRequest) {
-  const headers = { "Cache-Control": "private, no-store, max-age=0" };
   if (request.headers.get("origin") !== request.nextUrl.origin) {
     return NextResponse.json({ success: false, error: "Invalid sign-in origin" }, { status: 403, headers });
   }
@@ -16,8 +21,14 @@ export async function POST(request: NextRequest) {
     if (typeof body?.token !== "string" || !body.token || body.token.length > 1024) {
       return NextResponse.json({ success: false, error: "Enter your admin token" }, { status: 400, headers });
     }
-    const result = await loginAdmin(body.token);
-    return NextResponse.json(result, { status: result.success ? 200 : 401, headers });
+    if (body.token !== process.env.ADMIN_API_TOKEN) {
+      return NextResponse.json({ success: false, error: "Invalid API Token" }, { status: 401, headers });
+    }
+    const response = NextResponse.json({ success: true }, { headers });
+    const options = { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax" as const, maxAge: 60 * 60 * 24 * 30, path: "/" };
+    response.cookies.set("admin_token", body.token, options);
+    response.cookies.set("hume_admin_internal", "1", options);
+    return response;
   } catch {
     return NextResponse.json({ success: false, error: "Unable to complete sign-in. Please retry." }, { status: 400, headers });
   }

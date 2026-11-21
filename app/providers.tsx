@@ -1,6 +1,7 @@
 "use client";
 
 import { ThemeProvider } from "next-themes";
+import { Suspense } from "react";
 import { CartProvider } from "@/context/CartContext";
 import CartDrawer from "@/components/CartDrawer";
 import NavigationLoadingToast from "@/components/NavigationLoadingToast";
@@ -14,7 +15,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <TooltipProvider>
         <CartProvider>
           {children}
-          <NavigationLoadingToast />
+          <Suspense fallback={null}><NavigationLoadingToast /></Suspense>
           <Toaster />
           <Sonner />
           <CartDrawer />

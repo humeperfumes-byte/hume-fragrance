@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { NextRequest } from "next/server";
-import { POST } from "../app/api/admin/session/route";
+import { HEAD, POST } from "../app/api/admin/session/route";
 
 test("admin sign-in fails closed and returns JSON for rejected requests", async () => {
   const original = process.env.ADMIN_API_TOKEN;
@@ -20,6 +20,17 @@ test("admin sign-in fails closed and returns JSON for rejected requests", async 
     assert.equal(invalid.status, 401);
     assert.equal(invalid.headers.get("cache-control"), "private, no-store, max-age=0");
     assert.deepEqual(await invalid.json(), { success: false, error: "Invalid API Token" });
+    assert.equal(invalid.headers.get("set-cookie"), null);
+    const accepted = await POST(request(JSON.stringify({ token: process.env.ADMIN_API_TOKEN })));
+    assert.equal(accepted.status, 200);
+    assert.deepEqual(await accepted.json(), { success: true });
+    assert.equal(accepted.cookies.get("admin_token")?.value, "admin-session-test-only");
+    assert.equal(accepted.cookies.get("hume_admin_internal")?.value, "1");
+    assert.match(accepted.headers.get("set-cookie") || "", /HttpOnly/i);
+    assert.match(accepted.headers.get("set-cookie") || "", /SameSite=lax/i);
+    const warmup = HEAD();
+    assert.equal(warmup.status, 204);
+    assert.equal(warmup.headers.get("set-cookie"), null);
   } finally {
     if (original === undefined) delete process.env.ADMIN_API_TOKEN;
     else process.env.ADMIN_API_TOKEN = original;

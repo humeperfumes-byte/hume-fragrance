@@ -34,6 +34,7 @@ const navItems = [
   { title: "Categories", url: "/admin/categories", icon: Package },
   { title: "Content", url: "/admin/blogs", icon: FileText },
   { title: "Images", url: "/admin/images", icon: ImageIcon },
+  { title: "HUME in Motion", url: "/admin/motion", icon: ImageIcon },
   { title: "Partnerships", url: "/admin/partnerships", icon: Handshake },
 ];
 

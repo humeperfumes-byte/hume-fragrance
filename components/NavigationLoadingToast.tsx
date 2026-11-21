@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { toast } from "@/hooks/use-toast";
 import { NAVIGATION_LOADING_EVENT } from "@/lib/navigation-loading";
 
@@ -36,11 +36,17 @@ function getInternalHref(target: EventTarget | null) {
 
 export default function NavigationLoadingToast() {
   const pathname = usePathname();
+  const search = useSearchParams().toString();
   const activeToastRef = useRef<ToastHandle | null>(null);
   const fallbackTimerRef = useRef<number | null>(null);
+  const startTimerRef = useRef<number | null>(null);
   const lastDocumentLocationRef = useRef<string | null>(null);
 
   const dismissLoadingToast = useCallback(() => {
+    if (startTimerRef.current !== null) {
+      window.clearTimeout(startTimerRef.current);
+      startTimerRef.current = null;
+    }
     activeToastRef.current?.dismiss();
     activeToastRef.current = null;
 
@@ -66,16 +72,20 @@ export default function NavigationLoadingToast() {
   useEffect(() => {
     lastDocumentLocationRef.current = `${window.location.pathname}${window.location.search}`;
     dismissLoadingToast();
-  }, [dismissLoadingToast, pathname]);
+  }, [dismissLoadingToast, pathname, search]);
 
   useEffect(() => {
     lastDocumentLocationRef.current = `${window.location.pathname}${window.location.search}`;
 
     const handleClick = (event: MouseEvent) => {
       if (event.button !== 0 || isModifiedClick(event)) return;
-      if (!getInternalHref(event.target)) return;
-
-      window.setTimeout(() => {
+      const destination = getInternalHref(event.target);
+      if (!destination) return;
+      if (startTimerRef.current !== null) window.clearTimeout(startTimerRef.current);
+      startTimerRef.current = window.setTimeout(() => {
+        startTimerRef.current = null;
+        const target = new URL(destination);
+        if (window.location.pathname === target.pathname && window.location.search === target.search) return;
         showLoadingToast();
       }, 40);
     };

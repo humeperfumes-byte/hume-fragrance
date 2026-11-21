@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
@@ -49,6 +49,7 @@ const navItems = [
   { title: "Homepage Specials", url: "/admin/homepage-specials", icon: Sparkles },
   { title: "Content", url: "/admin/blogs", icon: FileText },
   { title: "Images", url: "/admin/images", icon: ImageIcon },
+  { title: "HUME in Motion", url: "/admin/motion", icon: ImageIcon },
   { title: "Reviews", url: "/admin/reviews", icon: MessageSquareText },
   { title: "Live Chat", url: "/admin/live-chat", icon: MessageCircle },
   { title: "Templates", url: "/admin/templates", icon: MessagesSquare },
@@ -61,7 +62,7 @@ const navItems = [
   { title: "Stock", url: "/admin/stock", icon: Warehouse },
   { title: "Checkouts", url: "/admin/checkouts", icon: ShoppingCart },
   { title: "Diagnostics", url: "/admin/diagnostics", icon: ShoppingCart },
-  { title: "Cart Leads", url: "/admin/cart", icon: ShoppingBasket },
+  { title: "Cart", url: "/admin/cart", icon: ShoppingBasket },
   { title: "Offers & Rewards", url: "/admin/growth", icon: Ticket },
   { title: "Customers", url: "/admin/customers", icon: Users },
   { title: "Login Activity", url: "/admin/login-activity", icon: LogIn },
@@ -69,49 +70,39 @@ const navItems = [
   { title: "Data Export", url: "/admin/data-export", icon: Download },
 ];
 
+// Explicit ordering keeps the most-used operations first in both mobile and desktop navigation.
+function orderedNavItems(titles: string[]) {
+  return titles.map((title) => {
+    const item = navItems.find((entry) => entry.title === title);
+    if (!item) throw new Error(`Unknown admin navigation item: ${title}`);
+    return item;
+  });
+}
+
 const navGroups = [
   {
-    label: "Workspace",
-    items: navItems.filter((item) =>
-      [
-        "Dashboard",
-        "Analytics",
-        "QR Codes",
-        "AI Visibility",
-        "Catalog",
-        "Categories",
-        "Homepage Specials",
-        "Content",
-        "Images",
-        "Reviews",
-        "Live Chat",
-        "Templates",
-        "Partnerships",
-      ].includes(item.title),
-    ),
+    label: "Daily operations",
+    items: orderedNavItems(["Dashboard", "Analytics", "Orders", "Cart", "Checkouts"]),
   },
   {
-    label: "Sales",
-    items: navItems.filter((item) =>
-      [
-        "Orders",
-        "Invoice Engine",
-        "Tracking",
-        "Checkouts",
-        "Cart Leads",
-        "Offers & Rewards",
-      ].includes(item.title),
-    ),
+    label: "Customers & fulfillment",
+    items: orderedNavItems(["Tracking", "Invoice Engine", "Customers", "Live Chat", "Reviews", "Feedback"]),
   },
   {
-    label: "Inventory",
-    items: navItems.filter((item) => ["Stock", "Stock Requests"].includes(item.title)),
+    label: "Products & stock",
+    items: orderedNavItems(["Catalog", "Stock", "Stock Requests", "Categories"]),
   },
   {
-    label: "People & system",
-    items: navItems.filter((item) =>
-      ["Customers", "Feedback", "Login Activity", "Settings", "Data Export", "Diagnostics"].includes(item.title),
-    ),
+    label: "Website & media",
+    items: orderedNavItems(["HUME in Motion", "Homepage Specials", "Images", "Content", "Templates"]),
+  },
+  {
+    label: "Growth & partnerships",
+    items: orderedNavItems(["Offers & Rewards", "QR Codes", "Partnerships", "AI Visibility"]),
+  },
+  {
+    label: "System",
+    items: orderedNavItems(["Settings", "Login Activity", "Data Export", "Diagnostics"]),
   },
 ];
 
@@ -195,7 +186,11 @@ function AdminNav({ onNavigate }: { onNavigate?: () => void }) {
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mainRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
+  useEffect(() => {
+    mainRef.current?.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
   const chatWorkspace = pathname === "/admin/live-chat";
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -212,9 +207,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className={`admin-shell dark bg-[#0e0e10] text-foreground ${chatWorkspace ? "h-dvh overflow-hidden" : "min-h-dvh overflow-x-hidden"}`}>
-      <div className={`flex min-w-0 ${chatWorkspace ? "h-full" : "min-h-dvh"}`}>
-        <aside className="hidden w-[17rem] shrink-0 border-r border-white/[0.08] bg-[#111113] md:block">
+    <div className="admin-shell dark h-dvh overflow-hidden bg-[#0e0e10] text-foreground">
+      <div className="flex h-full min-w-0">
+        <aside className="hidden h-full min-h-0 w-[17rem] shrink-0 border-r border-white/[0.08] bg-[#111113] md:block">
           <AdminNav />
         </aside>
 
@@ -270,7 +265,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             </div>
           </header>
 
-          <main className={`custom-scrollbar min-h-0 min-w-0 max-w-full flex-1 bg-[#0e0e10] ${chatWorkspace ? "overflow-hidden" : "overflow-x-hidden overflow-y-auto p-3 sm:p-4 md:p-5 xl:p-6"}`}>
+          <main ref={mainRef} className={`custom-scrollbar min-h-0 min-w-0 max-w-full flex-1 bg-[#0e0e10] ${chatWorkspace ? "overflow-hidden" : "overflow-x-hidden overflow-y-auto p-3 sm:p-4 md:p-5 xl:p-6"}`}>
             <div className={chatWorkspace ? "h-full min-h-0" : "admin-page-frame"}>{children}</div>
           </main>
         </div>

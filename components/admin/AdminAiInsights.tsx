@@ -96,7 +96,7 @@ function formatDate(value: string | null | undefined) {
   }).format(new Date(value));
 }
 
-function useAiReport(history = 0) {
+function useAiReport(history = 0, enabled = true) {
   const [state, setState] = useState<ReportState | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -117,8 +117,8 @@ function useAiReport(history = 0) {
   }, [history]);
 
   useEffect(() => {
-    void reload();
-  }, [reload]);
+    if (enabled) void reload();
+  }, [enabled, reload]);
 
   return { state, loading, error, reload };
 }
@@ -137,14 +137,15 @@ function StatusPill({ state }: { state: ReportState }) {
 }
 
 export function AdminAiInsightDock() {
+  const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const sectionKey = sectionForPath(pathname);
-  const { state, loading, error, reload } = useAiReport();
+  const { state, loading, error, reload } = useAiReport(0, open);
   const section = state?.latest?.report?.sections?.[sectionKey];
   const usedFallback = state?.latest?.attempts?.some((attempt) => Boolean(attempt.error));
 
   return (
-    <Sheet>
+    <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
         <button
           type="button"
@@ -153,7 +154,7 @@ export function AdminAiInsightDock() {
         >
           <Sparkles className="h-4 w-4" />
           <span className="hidden text-xs font-semibold xl:inline">AI brief</span>
-          {state?.stale || !state?.ai.ready ? <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-[#111113] bg-amber-300" /> : null}
+          {state && (state.stale || !state.ai.ready) ? <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-[#111113] bg-amber-300" /> : null}
         </button>
       </SheetTrigger>
       <SheetContent side="right" className="custom-scrollbar w-full overflow-y-auto border-white/10 bg-[#111113] p-0 text-white sm:max-w-[470px]">
