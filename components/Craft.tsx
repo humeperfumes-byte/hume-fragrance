@@ -6,9 +6,9 @@ import Image from "next/image";
 const Craft = () => {
   const features = [
     {
-      title: "Finest Ingredients",
+      title: "Extrait de Parfum",
       description:
-        "We source only the highest quality raw materials from renowned perfumeries across France and beyond.",
+        "Our perfumes contain 30–40% perfume oil, giving each HUME fragrance a rich, concentrated character.",
     },
     {
       title: "Master Craftsmanship",

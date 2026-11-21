@@ -117,7 +117,7 @@ export const JAZZ_CLUB_GUIDES: PerfumeGuide[] = [
   {
     "slug": "hume-jazz-club-vs-maison-margiela-replica-jazz-club",
     "title": "HUME Jazz Club vs Maison Margiela REPLICA Jazz Club",
-    "answer": "HUME Jazz Club is an independent inspired interpretation; Maison Margiela REPLICA Jazz Club is the original fragrance family. Compare brand, edition, live price and actual scent. HUME’s stated approximately 40% fragrance oil does not prove equal or better performance.",
+    "answer": "HUME Jazz Club is an independent inspired interpretation; Maison Margiela REPLICA Jazz Club is the original fragrance family. Compare brand, edition, live price and actual scent. HUME’s stated 30–40% perfume oil does not prove equal or better performance.",
     "cluster": "jazz-club",
     "sections": [
       {
@@ -149,7 +149,7 @@ export const JAZZ_CLUB_GUIDES: PerfumeGuide[] = [
   {
     "slug": "hume-jazz-club-longevity",
     "title": "HUME Jazz Club Longevity: How Long Does It Last?",
-    "answer": "A documented HUME Jazz Club wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s approximately 40% fragrance-oil statement is formulation context, not proof of a fixed duration.",
+    "answer": "A documented HUME Jazz Club wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s 30–40% perfume-oil statement is formulation context, not proof of a fixed duration.",
     "cluster": "jazz-club",
     "sections": [
       {

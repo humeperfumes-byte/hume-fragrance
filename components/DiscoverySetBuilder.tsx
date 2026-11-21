@@ -1,6 +1,8 @@
 "use client";
 
 import SiteLoading from "@/components/SiteLoading";
+import AnimatedProductImage from "@/components/AnimatedProductImage";
+import { HUME_PERFUME_TYPE, HUME_PERFUME_OIL_RANGE } from "@/lib/fragrance-concentration";
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -11,6 +13,7 @@ import { formatINR } from "@/lib/currency";
 import { withCloudinaryTransforms } from "@/lib/cloudinary";
 import {
   DISCOVERY_SET_IMAGES,
+  DISCOVERY_SET_ADDITIONAL_IMAGES,
   DISCOVERY_SET_ORIGINAL_PRICE,
   DISCOVERY_SET_PRICE,
   DISCOVERY_SET_SAMPLE_COUNT,
@@ -28,7 +31,7 @@ function isEligibleSamplePerfume(perfume: PerfumeData) {
 
 const DISCOVERY_SET_HERO_GALLERY = DISCOVERY_SET_IMAGES.map((src, index) => ({
   src,
-  alt: "HUME Discovery Set with 15 3ml perfume testers",
+  alt: ["HUME Discovery Set floral presentation box", "HUME perfume sample bottles", "Open HUME Discovery Set with 15 fragrance samples", "HUME Discovery Set presentation box and sample collection", "Why choose the HUME Discovery Set", "What is inside the HUME Discovery Set"][index] || "HUME Discovery Set",
   priority: index === 0,
 }));
 
@@ -134,7 +137,9 @@ export default function DiscoverySetBuilder({ customH1, initialPerfumes }: { cus
   ], [sampleCount]);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const interval = window.setInterval(() => {
+      if (document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       setActiveHeroIndex((current) => (current + 1) % DISCOVERY_SET_HERO_GALLERY.length);
     }, 3000);
 
@@ -251,7 +256,7 @@ export default function DiscoverySetBuilder({ customH1, initialPerfumes }: { cus
           payload: {
             source: "discovery_set_builder",
             productId: "hume-discovery-set",
-            productName: `Discovery Set (${sampleCount} Samples - Pre-Order)`,
+            productName: `Discovery Set (${sampleCount} Samples)`,
             price: activePrice,
             quantity: 1,
             sampleCount: sampleCount,
@@ -270,7 +275,7 @@ export default function DiscoverySetBuilder({ customH1, initialPerfumes }: { cus
 
     addItem({
       id: uniqueId,
-      name: `Discovery Set (${sampleCount} Samples - Pre-Order)`,
+      name: `Discovery Set (${sampleCount} Samples)`,
       inspiration: `Choose ${sampleCount} Samples`,
       category: "discovery-set",
       image: DISCOVERY_SET_IMAGES[0],
@@ -285,7 +290,7 @@ export default function DiscoverySetBuilder({ customH1, initialPerfumes }: { cus
 
     setIsCartOpen(true);
     toast({
-      title: "Pre-order added to bag",
+      title: "Discovery Set added to bag",
       description: "Your Discovery Set has been added to your shopping bag.",
     });
   };
@@ -294,7 +299,7 @@ export default function DiscoverySetBuilder({ customH1, initialPerfumes }: { cus
   const discoveryCtaLabel = isDiscoverySetSoldOut
     ? "Currently Sold Out"
     : isSelectionComplete
-    ? `Pre-Order Now - ${formatINR(activePrice)}`
+    ? `Add to bag · ${formatINR(activePrice)}`
     : `${selected.length}/${sampleCount} selected`;
 
   return (
@@ -309,7 +314,7 @@ export default function DiscoverySetBuilder({ customH1, initialPerfumes }: { cus
             transition={{ duration: 0.52 }}
             className="max-w-xl"
           >
-            {/* Nothing OS Style Pre-order Widget (Dark) */}
+            {/* Discovery Set size and selection */}
             {!isDiscoverySetSoldOut ? (
               <div className="w-full max-w-[26rem] bg-[#0c0c0d] border border-stone-850 p-3.5 rounded-[1.8rem] shadow-[0_12px_40px_rgba(0,0,0,0.15)] mb-6 text-white">
                 <div className="flex items-center justify-between">
@@ -318,7 +323,7 @@ export default function DiscoverySetBuilder({ customH1, initialPerfumes }: { cus
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
                       <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-white"></span>
                     </span>
-                    <span>pre order</span>
+                    <span>Build your kit</span>
                   </div>
                   <span className="text-xs font-semibold text-stone-350 font-sans tracking-tight">
                     {DISCOVERY_SET_SIZE}
@@ -337,35 +342,27 @@ export default function DiscoverySetBuilder({ customH1, initialPerfumes }: { cus
             <h1 className="mt-3 font-serif text-[2.65rem] font-light leading-[0.92] tracking-tight sm:mt-4 sm:text-[4.7rem] lg:text-[5.3rem]">
               {customH1 || "Build Your Own Perfume Discovery Set"}
             </h1>
+            <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.14em] text-[#8b7551]">{HUME_PERFUME_TYPE} · {HUME_PERFUME_OIL_RANGE} perfume oil</p>
 
             <div className="mt-4 lg:hidden">
               <motion.div
-                key={`mobile-${activeHeroImage.src}`}
                 initial={{ opacity: 0.55, scale: 0.985 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.42 }}
                 className="relative aspect-square overflow-hidden border border-border bg-secondary shadow-[0_22px_54px_rgba(12,14,18,0.08)]"
               >
-                <Image
-                  src={activeHeroImage.src}
-                  alt={activeHeroImage.alt}
-                  fill
-                  sizes="92vw"
-                  className="object-cover"
-                  priority={activeHeroImage.priority}
-                  loading={activeHeroImage.priority ? undefined : "lazy"}
-                />
+                <AnimatedProductImage images={DISCOVERY_SET_IMAGES} containImages={DISCOVERY_SET_ADDITIONAL_IMAGES} activeIndex={activeHeroIndex} alt={activeHeroImage.alt} sizes="(min-width: 1024px) 480px, 100vw" />
                 <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(255,255,255,0.08),transparent_46%)]" />
               </motion.div>
 
-              <div className="mt-2 grid grid-cols-5 gap-2">
+              <div className="mt-2 flex gap-2 overflow-x-auto pb-1 scrollbar-none">
                 {DISCOVERY_SET_HERO_GALLERY.map((image, index) => (
                   <button
                     key={`mobile-thumb-${image.src}`}
                     type="button"
                     aria-label={`Show ${image.alt}`}
                     onClick={() => setActiveHeroIndex(index)}
-                    className={`relative aspect-square overflow-hidden border bg-secondary transition duration-300 ${
+                    className={`relative h-12 w-12 shrink-0 overflow-hidden border bg-secondary transition duration-300 ${
                       activeHeroIndex === index
                         ? "border-foreground opacity-100 shadow-[0_10px_24px_rgba(12,14,18,0.1)]"
                         : "border-border opacity-60"
@@ -490,21 +487,12 @@ export default function DiscoverySetBuilder({ customH1, initialPerfumes }: { cus
           >
             <div className="flex w-full max-w-[30rem] flex-col gap-2.5 xl:max-w-[32rem]">
               <motion.div
-                key={activeHeroImage.src}
                 initial={{ opacity: 0.55, scale: 0.985 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.48 }}
                 className="relative aspect-square w-full overflow-hidden border border-border bg-secondary shadow-[0_28px_70px_rgba(12,14,18,0.1)]"
               >
-                <Image
-                  src={activeHeroImage.src}
-                  alt={activeHeroImage.alt}
-                  fill
-                  sizes="(max-width: 1280px) 32vw, 480px"
-                  className="object-cover"
-                  priority={activeHeroImage.priority}
-                  loading={activeHeroImage.priority ? undefined : "lazy"}
-                />
+                <AnimatedProductImage images={DISCOVERY_SET_IMAGES} containImages={DISCOVERY_SET_ADDITIONAL_IMAGES} activeIndex={activeHeroIndex} alt={activeHeroImage.alt} sizes="(min-width: 1024px) 480px, 100vw" />
                 <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(255,255,255,0.1),transparent_46%)]" />
               </motion.div>
 
@@ -548,7 +536,7 @@ export default function DiscoverySetBuilder({ customH1, initialPerfumes }: { cus
           >
             {/* Mobile Layout (lg:hidden) */}
             <div className="hidden">
-              {/* Nothing OS Style Pre-order Widget (Dark) */}
+              {/* Discovery Set size and selection */}
               {!isDiscoverySetSoldOut ? (
                 <div className="w-full bg-[#0c0c0d] border border-stone-850 p-3.5 rounded-[1.8rem] shadow-[0_12px_40px_rgba(0,0,0,0.15)] mb-4 text-white">
                   <div className="flex items-center justify-between">
@@ -557,7 +545,7 @@ export default function DiscoverySetBuilder({ customH1, initialPerfumes }: { cus
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
                         <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-white"></span>
                       </span>
-                      <span>pre order</span>
+                      <span>Build your kit</span>
                     </div>
                     <span className="text-xs font-semibold text-stone-355 font-sans tracking-tight">
                       {DISCOVERY_SET_SIZE}
@@ -586,21 +574,12 @@ export default function DiscoverySetBuilder({ customH1, initialPerfumes }: { cus
 
               {/* Main Product Image (mobile) */}
               <motion.div
-                key={`mobile-hero-${activeHeroImage.src}`}
                 initial={{ opacity: 0.55, scale: 0.985 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.42 }}
                 className="relative aspect-square w-full overflow-hidden border border-stone-200 bg-stone-50 mt-4 rounded-lg"
               >
-                <Image
-                  src={activeHeroImage.src}
-                  alt={activeHeroImage.alt}
-                  fill
-                  sizes="100vw"
-                  className="object-cover"
-                  priority={activeHeroImage.priority}
-                  loading={activeHeroImage.priority ? undefined : "lazy"}
-                />
+                <AnimatedProductImage images={DISCOVERY_SET_IMAGES} containImages={DISCOVERY_SET_ADDITIONAL_IMAGES} activeIndex={activeHeroIndex} alt={activeHeroImage.alt} sizes="(min-width: 1024px) 480px, 100vw" />
               </motion.div>
 
               {/* Apothecary Drawer Preview Grid */}
@@ -859,7 +838,7 @@ export default function DiscoverySetBuilder({ customH1, initialPerfumes }: { cus
               : "bg-stone-50 border border-stone-200/30 text-stone-300 cursor-not-allowed"
           }`}
         >
-          <span>{isDiscoverySetSoldOut ? "SOLD OUT" : "PRE-ORDER"}</span>
+          <span>{isDiscoverySetSoldOut ? "SOLD OUT" : "ADD TO BAG"}</span>
           <ShoppingBag className={`h-3.5 w-3.5 ${isDiscoverySetSoldOut || isSelectionComplete ? "text-white" : "text-stone-300"}`} />
         </button>
       </motion.div>

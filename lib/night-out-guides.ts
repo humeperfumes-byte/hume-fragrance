@@ -5,7 +5,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "afnan-9pm-night-out-alternatives-india",
     "Afnan 9 PM Night Out Alternatives in India",
-    "HUME Night Out is an independent inspired alternative for exploring Afnan 9 PM Night Out’s fruity, spicy amber direction. HUME states approximately 40% fragrance oil. Compare scent, live price and availability rather than assuming concentration proves better performance or an identical formula.",
+    "HUME Night Out is an independent inspired alternative for exploring Afnan 9 PM Night Out’s fruity, spicy amber direction. HUME states 30–40% perfume oil. Compare scent, live price and availability rather than assuming concentration proves better performance or an identical formula.",
     "Which HUME alternatives should you compare?",
     "Start with Night Out for the intended 9 PM Night Out inspiration. Most Wanted, Strong With You, Le Male Elixir and Angels Share reference different originals and offer contrasting warm evening styles. Compare actual scent and live stock; these are wardrobe alternatives rather than identical substitutes.",
     "How should you choose an everyday fragrance?",
@@ -41,7 +41,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "afnan-9pm-night-out-dupe-india",
     "Afnan 9 PM Night Out Dupe in India: HUME Buying Guide",
-    "If you search for a Afnan 9 PM Night Out dupe in India, HUME Night Out is an inspired alternative to consider. It aims at Afnan 9 PM Night Out’s fruity spicy amber direction, with approximately 40% fragrance oil stated by HUME. It is a HUME fragrance, not a Afnan bottle or a proven identical copy.",
+    "If you search for a Afnan 9 PM Night Out dupe in India, HUME Night Out is an inspired alternative to consider. It aims at Afnan 9 PM Night Out’s fruity spicy amber direction, with 30–40% perfume oil stated by HUME. It is a HUME fragrance, not a Afnan bottle or a proven identical copy.",
     "Is the reference original 9 PM, Night Out or Rebel?",
     "The reference is Afnan 9 PM Night Out, which Afnan identifies as an Extrait de Parfum. Original 9 PM and 9 PM Rebel are separate fragrances. HUME Night Out is an independent interpretation with no Afnan affiliation or endorsement.",
     "Can this guide establish the best dupe?",
@@ -50,7 +50,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "afnan-9pm-night-out-alternative-india",
     "Afnan 9 PM Night Out Alternative in India",
-    "HUME Night Out offers an accessible inspired option for shoppers interested in Afnan 9 PM Night Out’s fruit-spice-woods profile. HUME states approximately 40% fragrance oil and a goal of closely recreating the overall direction. Live pricing and your own experience should guide the value decision.",
+    "HUME Night Out offers an accessible inspired option for shoppers interested in Afnan 9 PM Night Out’s fruit-spice-woods profile. HUME states 30–40% perfume oil and a goal of closely recreating the overall direction. Live pricing and your own experience should guide the value decision.",
     "Why consider this inspired alternative?",
     "Consider HUME when the intended sweet-spicy direction and current price suit your wardrobe and budget. Performance-focused development is HUME positioning, not a published wear-test result. Check size, stock and Discovery Set eligibility through the links below.",
     "When might you prefer the original?",
@@ -59,7 +59,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "affordable-afnan-9pm-night-out-alternative",
     "Affordable Alternative to Afnan 9 PM Night Out",
-    "HUME Night Out combines accessible pricing with a stated approximately 40% fragrance-oil concentration and Afnan 9 PM Night Out-inspired direction. Its current price and size appear in the live product card. Check the original’s current authorised-retailer price before calculating savings.",
+    "HUME Night Out combines accessible pricing with a stated 30–40% perfume-oil concentration and Afnan 9 PM Night Out-inspired direction. Its current price and size appear in the live product card. Check the original’s current authorised-retailer price before calculating savings.",
     "How should bottle value be compared?",
     "Calculate price per millilitre for actual available sizes, including delivery and offers. Do not assume every size exists or a fixed discount applies. Sampling has its own cost and can help you decide whether this sweet-spicy style suits your routine.",
     "How does everyday use affect value?",
@@ -77,7 +77,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "how-is-hume-night-out",
     "How Is HUME Night Out? A Beginner’s Guide",
-    "HUME Night Out explores a fruity, spicy amber profile inspired by Afnan 9 PM Night Out: bright fruit impressions, a warm spiced heart and woody depth. HUME states approximately 40% fragrance oil. This does not establish matching ingredients, measured duration or identical development.",
+    "HUME Night Out explores a fruity, spicy amber profile inspired by Afnan 9 PM Night Out: bright fruit impressions, a warm spiced heart and woody depth. HUME states 30–40% perfume oil. This does not establish matching ingredients, measured duration or identical development.",
     "What do dragon fruit, cognac and suede describe?",
     "Dragon fruit suggests a fruity impression, cognac suggests boozy warmth and suede suggests a soft textured impression in the original reference. They are scent descriptors rather than proof of fruit, drinking cognac or leather in HUME’s formula. The reference note list is not a verified HUME ingredient declaration.",
     "Is it suitable for Indian weather and evening events?",
@@ -86,7 +86,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-night-out-review",
     "HUME Night Out Review: A Brand Buying Guide",
-    "This is HUME’s own Night Out buying guide, not an independent hands-on review. It explains the intended fruity spicy amber direction, stated approximately 40% fragrance oil and questions to assess before purchase. No documented HUME wear test is supplied here, so no invented longevity, projection or sillage score is assigned.",
+    "This is HUME’s own Night Out buying guide, not an independent hands-on review. It explains the intended fruity spicy amber direction, stated 30–40% perfume oil and questions to assess before purchase. No documented HUME wear test is supplied here, so no invented longevity, projection or sillage score is assigned.",
     "How should you assess opening and dry-down?",
     "Record ginger and spicy impressions first, then revisit tonka-style sweetness and later woody depth as the scent settles. These are observation prompts, not claimed findings. Try your usual Indian weather and a cooler indoor dinner setting before deciding on use.",
     "Who should buy it or compare alternatives?",
@@ -95,7 +95,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-night-out-vs-afnan-9pm-night-out",
     "HUME Night Out vs Afnan 9 PM Night Out",
-    "HUME Night Out is an independent inspired alternative; Afnan 9 PM Night Out is the original reference. HUME states approximately 40% fragrance oil and emphasises accessible pricing and sweet-spicy character. Compare specifications first, then test the actual perfumes without assuming equal development or performance.",
+    "HUME Night Out is an independent inspired alternative; Afnan 9 PM Night Out is the original reference. HUME states 30–40% perfume oil and emphasises accessible pricing and sweet-spicy character. Compare specifications first, then test the actual perfumes without assuming equal development or performance.",
     "What does a factual comparison establish?",
     "The table distinguishes positioning, concentration statements, intended character and price sources. Afnan’s Extrait de Parfum designation does not provide a verified numerical oil percentage here. Compare actual available sizes and current pricing before calculating savings.",
     "How should scent and performance be compared?",
@@ -113,7 +113,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-night-out-longevity",
     "HUME Night Out Longevity: How Long Does It Last?",
-    "A documented HUME Night Out wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s approximately 40% fragrance-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
+    "A documented HUME Night Out wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s 30–40% perfume-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
     "Which conditions should you record?",
     "Record skin condition, spray amount, Indian heat, humidity, airflow and indoor or outdoor activity. Clothing and skin can behave differently; follow directions and test fabric discreetly before applying to clothes. Store according to bottle care instructions away from heat and direct sunlight.",
     "How can you test longevity fairly?",
@@ -122,7 +122,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-night-out-projection-sillage",
     "HUME Night Out Projection & Sillage",
-    "This guide has no documented projection distance or sillage measurement for HUME Night Out. Its intended sweet-spicy style and stated approximately 40% fragrance oil do not prove a fixed scent radius. Projection describes noticeability around you; sillage describes the trail left as you move.",
+    "This guide has no documented projection distance or sillage measurement for HUME Night Out. Its intended sweet-spicy style and stated 30–40% perfume oil do not prove a fixed scent radius. Projection describes noticeability around you; sillage describes the trail left as you move.",
     "How many sprays should you use?",
     "Start restrained and assess comfort and noticeability before adjusting on another occasion. Atomiser output, venue and proximity to others vary, so a universal spray count would mislead. Offices, classrooms and close date-night tables call for attention to nearby people’s comfort.",
     "How should you assess the scent trail?",

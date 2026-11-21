@@ -16,7 +16,7 @@ export function invoiceCompletionIssues(document:InvoiceDocument):InvoiceIssue[]
  }
  if(parsed.success)for(const message of validateForIssue(parsed.data)){
   if(message.startsWith('Seller and buyer')||message.startsWith('Enter place of supply')||message.startsWith('Enter an HSN'))continue;
-  const path=message.includes('Target total')?'targetGrandTotal':message.includes('Amount received')?'amountReceived':message.includes('shipping')?'shippingGstPercent':message.toLowerCase().includes('buyer gstin')?'buyerGstin':message.includes('seller GSTIN')||message.includes('Seller GSTIN')?'sellerGstin':'placeOfSupplyCode';
+  const path=message.startsWith('Discount')?'discountValue':message.includes('Target total')?'targetGrandTotal':message.includes('Amount received')?'amountReceived':message.includes('shipping')?'shippingGstPercent':message.includes('packaging')?'packagingGstPercent':message.toLowerCase().includes('buyer gstin')?'buyerGstin':message.includes('seller GSTIN')||message.includes('Seller GSTIN')?'sellerGstin':'placeOfSupplyCode';
   issues.push({path,message});
  }
  return [...new Map(issues.map(issue=>[issue.path,issue])).values()];

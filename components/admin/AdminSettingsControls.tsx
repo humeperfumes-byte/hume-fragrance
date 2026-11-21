@@ -209,11 +209,8 @@ export function AdminSettingsControls() {
         <h2 className="text-lg font-semibold text-white">Operations And Cost</h2>
         <p className="mt-1 text-sm text-white/45">Admin defaults and database-cost controls.</p>
 
-        <SettingRow title="Behavioral Intelligence" description="Keep disabled unless you intentionally want heavy behavioral DB writes.">
-          <Switch
-            checked={settings.behavioralIntelligenceEnabled}
-            onCheckedChange={(value) => update("behavioralIntelligenceEnabled", value)}
-          />
+        <SettingRow title="Visitor analytics" description="Manage visitor collection and detailed history retention in Analytics.">
+          <a href="/admin/analytics" className="text-sm text-[#c9b3ff] underline">Open Analytics</a>
         </SettingRow>
         <SettingRow title="Analytics retention" description="Cart, coupon, behavioral, and intelligence analytics older than 30 days are deleted daily.">
           <Button

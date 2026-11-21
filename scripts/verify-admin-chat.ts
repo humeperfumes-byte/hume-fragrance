@@ -105,13 +105,19 @@ async function main() {
         await client.end();
       }
     }
-    const sent = await admin.POST(makeRequest(inbox, {
-      method: "POST", body: JSON.stringify({ sessionId: id, message: "Fixture team reply" }),
-    }));
+    const replyId = randomUUID();
+    const replyRequest = () => makeRequest(inbox, {
+      method: "POST", body: JSON.stringify({ sessionId: id, messageId: replyId, message: "Fixture team reply" }),
+    });
+    const sent = await admin.POST(replyRequest());
     assert.equal(sent.status, 200);
+    const retried = await admin.POST(replyRequest());
+    assert.equal(retried.status, 200);
+    assert.equal((await retried.json()).message.id, replyId);
     const reply = await (await customer.GET(makeRequest(chat + id))).json();
     assert.equal(reply.handlingMode, "manual");
     assert.equal(reply.messages.at(-1).message, "Fixture team reply");
+    assert.equal(reply.messages.filter((message: { id: string }) => message.id === replyId).length, 1);
     console.log("Passed: inbox search, retained history, timestamp ties, session isolation, retry deduplication, handoff controls and reply delivery" + (process.env.TEST_CHAT_PURGE === "1" ? ", plus physical cleanup." : "."));
   } finally {
     await db.delete(liveChatSessions).where(inArray(liveChatSessions.id, ids));

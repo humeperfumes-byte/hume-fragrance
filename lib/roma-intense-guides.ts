@@ -117,7 +117,7 @@ export const ROMA_INTENSE_GUIDES: PerfumeGuide[] = [
   {
     "slug": "hume-roma-intense-vs-valentino-born-in-roma-intense",
     "title": "HUME Roma Intense vs Valentino Born in Roma Intense",
-    "answer": "HUME Roma Intense is an independent inspired interpretation; Valentino Roma Intense is the original fragrance family. Compare brand, edition, live price and actual scent. HUME’s stated approximately 40% fragrance oil does not prove equal or better performance.",
+    "answer": "HUME Roma Intense is an independent inspired interpretation; Valentino Roma Intense is the original fragrance family. Compare brand, edition, live price and actual scent. HUME’s stated 30–40% perfume oil does not prove equal or better performance.",
     "cluster": "roma-intense",
     "sections": [
       {
@@ -149,7 +149,7 @@ export const ROMA_INTENSE_GUIDES: PerfumeGuide[] = [
   {
     "slug": "hume-roma-intense-longevity",
     "title": "HUME Roma Intense Longevity: How Long Does It Last?",
-    "answer": "A documented HUME Roma Intense wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s approximately 40% fragrance-oil statement is formulation context, not proof of a fixed duration.",
+    "answer": "A documented HUME Roma Intense wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s 30–40% perfume-oil statement is formulation context, not proof of a fixed duration.",
     "cluster": "roma-intense",
     "sections": [
       {

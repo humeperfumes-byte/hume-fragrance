@@ -34,7 +34,7 @@ export const BEGINNER_GUIDES_BATCH_ELEVEN: BeginnerGuide[] = [
     ["Plan a useful selection", "One known favorite may cover the activities you actually expect. Exploration can happen before the trip."],
     ["Respect shared spaces", "Flights, buses and accommodation can require little fragrance or none. Follow relevant rules."],
     ["Check carrying requirements", "Review current route restrictions and storage directions. Protect the container from prolonged heat."],
-  ], "Match one tested light favorite to your real itinerary before deciding what deserves luggage space.", "Try HUME samples before departure, allowing for current preorder timing and checking the listed format before packing."),
+  ], "Match one tested light favorite to your real itinerary before deciding what deserves luggage space.", "Try HUME samples before departure, allowing for current delivery timing and checking the listed format before packing."),
   g("Light perfumes for summer office days", "Light weather choices", "For summer office days, a light perfume should meet policy and remain considerate through travel and shared work. A soft description is a shortlist clue rather than evidence of measured low projection.", [
     ["Check permission first", "A fragrance-free office makes a work-fragrance purchase unnecessary, regardless of lightness."],
     ["Trial outside work", "Learn the exact candidate's later character and presence before introducing it during meetings."],
@@ -84,7 +84,7 @@ export const BEGINNER_GUIDES_BATCH_ELEVEN: BeginnerGuide[] = [
     ["Test before departure", "Use comparable ordinary activity where possible. Do not make the trip your first experience of the entire dry down."],
     ["Keep carrying optional", "Reapplication is not compulsory. Check current transport requirements before packing any container."],
     ["Protect the product", "Follow storage directions and avoid prolonged heat. A lasting-wear goal is not a reason to leave perfume in a hot vehicle."],
-  ], "Choose a tested holiday favorite using later enjoyment, shared-space fit and practical packing needs.", "HUME discovery trials can settle a travel preference before departure if current preorder timing leaves enough comparison days."),
+  ], "Choose a tested holiday favorite using later enjoyment, shared-space fit and practical packing needs.", "HUME discovery trials can settle a travel preference before departure if current delivery timing leaves enough comparison days."),
   g("Long lasting fragrances for summer office days", "Weather longevity", "A lasting summer-office fragrance should provide an enjoyable later scent without overriding workplace policy or colleagues' comfort. All-day loudness is not a necessary office goal.", [
     ["Set the policy filter", "Skip fragrance where required. A longevity rating cannot make an unwelcome scent appropriate."],
     ["Separate persistence and projection", "A close-range later trace can meet your needs without filling meeting rooms."],
@@ -134,7 +134,7 @@ export const BEGINNER_GUIDES_BATCH_ELEVEN: BeginnerGuide[] = [
     ["Keep the selection purposeful", "Choose a couple of contrasting directions that match known likes. Beach imagery is not a performance rating."],
     ["Allow trial time", "Observe the later scent and repeat the favorite before the departure date."],
     ["Review travel details", "Check current route restrictions, closure and storage guidance. Small samples are not automatically exempt from rules."],
-  ], "Set a pre-departure sampling schedule and choose a known favorite before deciding what to pack.", "HUME's selectable discovery kit can support pre-trip exploration when current preorder timing allows.", ["lv-imagination", "allure-sport"]),
+  ], "Set a pre-departure sampling schedule and choose a known favorite before deciding what to pack.", "HUME's selectable discovery kit can support pre-trip exploration when current delivery timing allows.", ["lv-imagination", "allure-sport"]),
   g("Perfume samples to try for summer office days", "Weather sample trials", "For summer office days, choose samples to assess restraint and later enjoyment before workplace use. No discovery selection can override a fragrance-free policy.", [
     ["Start with the office rule", "Decide whether fragrance belongs in the workplace at all before purchasing specifically for it."],
     ["Compare away from work", "Use suitable earlier days to assess exact products. A fresh notes list does not establish quiet presence."],
@@ -184,7 +184,7 @@ export const BEGINNER_GUIDES_BATCH_ELEVEN: BeginnerGuide[] = [
     ["List real activities", "Shared travel, indoor dining and outdoor plans require different restraint. Avoid packing for imagined occasions."],
     ["Settle the scent early", "Give unfamiliar candidates separate trials before the trip and repeat a promising favorite."],
     ["Check practical requirements", "Review current transport rules, secure closure and storage instructions. Avoid prolonged heat."],
-  ], "Choose a holiday favorite only after matching it to the real itinerary and checking current packing requirements.", "Plan HUME discovery trials before departure, allowing for preorder timing rather than relying on last-minute delivery."),
+  ], "Choose a holiday favorite only after matching it to the real itinerary and checking current packing requirements.", "Plan HUME discovery trials before departure, allowing for delivery timing rather than relying on last-minute delivery."),
   g("How to choose perfume for summer office days", "Weather selection", "Choose a summer-office fragrance by checking policy first, then assessing arrival comfort and later presence. The best personal choice may be a familiar restrained scent or no fragrance.", [
     ["Use policy as the first filter", "Do not begin with strength or note rankings if the workplace restricts fragrance."],
     ["Compare on suitable earlier days", "Learn the exact product's full character before introducing it to close meetings."],
@@ -234,7 +234,7 @@ export const BEGINNER_GUIDES_BATCH_ELEVEN: BeginnerGuide[] = [
     ["Choose from known preferences", "Try the complete composition before departure rather than buying solely from a vacation description."],
     ["Account for shared activities", "Transport, dining and accommodation can require restrained presence or no fragrance."],
     ["Check travel practicality", "Review current route requirements and storage directions. Avoid prolonged heat and secure the container."],
-  ], "Match a tested sweet favorite to the trip's real activities before choosing a travel format.", "Use HUME vanilla-containing sample comparisons before departure, allowing enough time for current preorder delivery and repeat trials."),
+  ], "Match a tested sweet favorite to the trip's real activities before choosing a travel format.", "Use HUME vanilla-containing sample comparisons before departure, allowing enough time for current delivery and repeat trials."),
   g("Sweet fragrances for summer office days", "Sweet weather choices", "Sweet perfume for summer office days should meet policy and remain considerate at close range. A softer sweetness may interest you, but no sweet note certifies quiet office presence.", [
     ["Check the workplace rule", "A fragrance-free policy takes priority even if the perfume feels gentle to you."],
     ["Trial the exact formula", "Evaluate later sweetness and presence outside work first. A pleasant opening cannot establish a whole workday fit."],

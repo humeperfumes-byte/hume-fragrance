@@ -49,3 +49,15 @@ test("shipping cannot be credited twice; duplicate lines and backdating are bloc
   assert.throws(()=>buildCorrection(document,[],input({date:"2026-09-01"})),/precede/);
   assert.throws(()=>buildCorrection(document,[],input({lines:[{itemId:"missing",quantity:1}]})),/does not exist/);
 });
+
+test("packaging can be credited independently and is included in cancellation", () => {
+  const source = { ...document, packagingFee: 42, packagingGstPercent: 5 };
+  const request = input({ lines: [], includePackaging: true });
+  const credit = recorded(buildCorrection(source, [], request));
+  assert.equal(credit.amountMinor, 4200);
+  assert.equal(credit.lines[0].taxableMinor, 4000);
+  assert.throws(() => buildCorrection(source, [credit], request), /Packaging has already/);
+  const unpaid = { ...source, amountReceived: 0, paymentStatus: "Unpaid" as const };
+  const cancellation = buildCorrection(unpaid, [], input({ kind: "cancel", lines: [] }));
+  assert.equal(cancellation.amountMinor, invoiceBalance(unpaid, []).totalMinor);
+});

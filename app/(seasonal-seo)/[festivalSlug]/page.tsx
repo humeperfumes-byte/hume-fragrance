@@ -817,7 +817,7 @@ export default async function FestivalSeoPage({ params }: Props) {
                     href={DISCOVERY_SET_PATH}
                     className="shrink-0 inline-flex h-10 items-center justify-center rounded-xl bg-foreground px-4 text-xs font-semibold uppercase tracking-wider text-background transition hover:bg-muted-foreground"
                   >
-                    Pre-order Discovery Set for {formatINR(DISCOVERY_SET_PRICE)}
+                    Build your Discovery Set for {formatINR(DISCOVERY_SET_PRICE)}
                   </Link>
                 </div>
               </div>

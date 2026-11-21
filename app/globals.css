@@ -119,6 +119,7 @@
   }
   html {
     scroll-behavior: smooth;
+    background-color: var(--background);
     scroll-padding-top: 88px;
     overflow-x: clip;
   }
@@ -140,9 +141,22 @@
     html {
       scroll-padding-top: 72px;
     }
+    html:focus-within,
+    html:focus-within * {
+      scroll-behavior: auto !important;
+    }
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]),
+    textarea,
+    select {
+      font-size: max(16px, 1em) !important;
+    }
     :where(section[id], [id]) {
       scroll-margin-top: 72px;
     }
+  }
+  html:has(.admin-shell),
+  body:has(.admin-shell) {
+    background-color: #0e0e10;
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -922,6 +936,16 @@ a, button, select, input[type="submit"], input[type="button"], [role="button"], 
 @keyframes hume-diwali-wick-dance { 0%, 100% { transform: rotate(-4deg) scaleY(.94); } 50% { transform: rotate(4deg) scaleY(1.08); } }
 @media (prefers-reduced-motion: reduce) {
   .hume-diwali-rangoli, .hume-diwali-lights > span, .hume-diwali-wick { animation: none; }
+}
+
+.home-review-viewport {
+  scrollbar-width: none;
+  scroll-behavior: auto;
+}
+.home-review-viewport::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .home-review-duplicates,
+  .home-review-animation-control { display: none; }
 }
 
 .hume-diwali-title {

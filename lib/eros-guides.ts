@@ -5,7 +5,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "versace-eros-edp-alternatives-india",
     "Versace Eros EDP Alternatives in India",
-    "HUME Eros is an independent Indian inspired alternative to explore Versace Eros Eau de Parfum’s fresh, woody amber direction. HUME describes citrus, mint, candied apple, aromatic character and vanilla, and states approximately 40% fragrance oil. Compare scent, current price and availability rather than assuming concentration proves better performance.",
+    "HUME Eros is an independent Indian inspired alternative to explore Versace Eros Eau de Parfum’s fresh, woody amber direction. HUME describes citrus, mint, candied apple, aromatic character and vanilla, and states 30–40% perfume oil. Compare scent, current price and availability rather than assuming concentration proves better performance.",
     "Which HUME alternatives should you compare?",
     "Start with Eros for the intended EDP inspiration. 1 Million, Le Male Elixir, Strong With You and Y EDP reference different originals and offer contrasting sweet, warm or aromatic styles. They are wardrobe alternatives rather than identical substitutes; compare their actual scent and live stock.",
     "How should you choose an everyday fragrance?",
@@ -41,7 +41,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "versace-eros-edp-dupe-india",
     "Versace Eros EDP Dupe in India: HUME Buying Guide",
-    "If you search for a Versace Eros EDP dupe in India, HUME Eros is an inspired alternative to consider. It aims at Versace Eros Eau de Parfum’s sweet-spicy woody direction, with approximately 40% fragrance oil stated by HUME. It is a HUME fragrance, not a Versace bottle or a proven identical copy.",
+    "If you search for a Versace Eros EDP dupe in India, HUME Eros is an inspired alternative to consider. It aims at Versace Eros Eau de Parfum’s sweet-spicy woody direction, with 30–40% perfume oil stated by HUME. It is a HUME fragrance, not a Versace bottle or a proven identical copy.",
     "Is the reference Eros EDP, EDT or Flame?",
     "The reference is Versace Eros Eau de Parfum. Eros EDT, Parfum and Eros Flame are separate versions. HUME Eros is an independent inspired fragrance with no Versace endorsement; the shared name does not establish an identical formula.",
     "Can this guide establish the best dupe?",
@@ -50,7 +50,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "versace-eros-edp-alternative-india",
     "Versace Eros EDP Alternative in India",
-    "HUME Eros offers an accessible inspired option for shoppers interested in Versace Eros Eau de Parfum’s citrus-spice-woods profile. HUME states approximately 40% fragrance oil and a goal of closely recreating the overall direction. Live pricing and your own experience should guide the value decision.",
+    "HUME Eros offers an accessible inspired option for shoppers interested in Versace Eros Eau de Parfum’s citrus-spice-woods profile. HUME states 30–40% perfume oil and a goal of closely recreating the overall direction. Live pricing and your own experience should guide the value decision.",
     "Why consider this inspired alternative?",
     "Consider HUME when the intended sweet-spicy direction and current price suit your wardrobe and budget. Performance-focused development is HUME positioning, not a published wear-test result. Check size, stock and Discovery Set eligibility through the links below.",
     "When might you prefer the original?",
@@ -59,7 +59,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "affordable-versace-eros-edp-alternative",
     "Affordable Alternative to Versace Eros EDP",
-    "HUME Eros combines accessible pricing with a stated approximately 40% fragrance-oil concentration and Versace Eros EDP-inspired direction. Its current price and size appear in the live product card. Check the original’s current authorised-retailer price before calculating savings.",
+    "HUME Eros combines accessible pricing with a stated 30–40% perfume-oil concentration and Versace Eros EDP-inspired direction. Its current price and size appear in the live product card. Check the original’s current authorised-retailer price before calculating savings.",
     "How should bottle value be compared?",
     "Calculate price per millilitre for actual available sizes, including delivery and offers. Do not assume every size exists or a fixed discount applies. Sampling has its own cost and can help you decide whether this sweet-spicy style suits your routine.",
     "How does everyday use affect value?",
@@ -77,7 +77,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "how-is-hume-eros",
     "How Is HUME Eros? A Beginner’s Guide",
-    "HUME Eros explores citrus, mint, candied apple, aromatic character and vanilla in a fresh woody amber direction, inspired by Versace Eros EDP. It combines intended freshness with sweet warmth rather than being a purely marine fragrance. HUME states approximately 40% fragrance oil, which does not establish measured strength or identical composition.",
+    "HUME Eros explores citrus, mint, candied apple, aromatic character and vanilla in a fresh woody amber direction, inspired by Versace Eros EDP. It combines intended freshness with sweet warmth rather than being a purely marine fragrance. HUME states 30–40% perfume oil, which does not establish measured strength or identical composition.",
     "What does candied apple describe?",
     "Candied apple suggests a sweet fruity impression alongside citrus and mint brightness. It does not mean edible apple or confectionery is in the bottle. Aromatic and woody descriptors provide scent context rather than a verified HUME ingredient list.",
     "Is it suitable for Indian weather and evening events?",
@@ -86,7 +86,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-eros-review",
     "HUME Eros Review: A Brand Buying Guide",
-    "This is HUME’s own Eros buying guide, not an independent hands-on review. It explains the intended sweet-spicy woody direction, stated approximately 40% fragrance oil and questions to assess before purchase. No documented HUME wear test is supplied here, so no invented longevity, projection or sillage score is assigned.",
+    "This is HUME’s own Eros buying guide, not an independent hands-on review. It explains the intended sweet-spicy woody direction, stated 30–40% perfume oil and questions to assess before purchase. No documented HUME wear test is supplied here, so no invented longevity, projection or sillage score is assigned.",
     "How should you assess opening and dry-down?",
     "Record fresh citrus impressions first, then revisit warm spice and later woody-vanilla or woody depth as the scent settles. These are observation prompts, not claimed findings. Try your usual Indian weather and a cooler indoor dinner setting before deciding on use.",
     "Who should buy it or compare alternatives?",
@@ -95,7 +95,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-eros-vs-versace-eros-edp",
     "HUME Eros vs Versace Eros EDP",
-    "HUME Eros is an independent inspired alternative; Versace Eros Eau de Parfum is the original reference. HUME states approximately 40% fragrance oil and emphasises accessible pricing and sweet-spicy character. Compare specifications first, then test the actual perfumes without assuming equal development or performance.",
+    "HUME Eros is an independent inspired alternative; Versace Eros Eau de Parfum is the original reference. HUME states 30–40% perfume oil and emphasises accessible pricing and sweet-spicy character. Compare specifications first, then test the actual perfumes without assuming equal development or performance.",
     "What does a factual comparison establish?",
     "The table below distinguishes positioning, concentration statements, intended character and price sources. Eau de Parfum does not supply a verified numerical oil percentage here. Compare current local prices for actual sizes before calculating savings or judging value.",
     "How should scent and performance be compared?",
@@ -113,7 +113,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-eros-longevity",
     "HUME Eros Longevity: How Long Does It Last?",
-    "A documented HUME Eros wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s approximately 40% fragrance-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
+    "A documented HUME Eros wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s 30–40% perfume-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
     "Which conditions should you record?",
     "Record skin condition, spray amount, Indian heat, humidity, airflow and indoor or outdoor activity. Clothing and skin can behave differently; follow directions and test fabric discreetly before applying to clothes. Store according to bottle care instructions away from heat and direct sunlight.",
     "How can you test longevity fairly?",
@@ -122,7 +122,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-eros-projection-sillage",
     "HUME Eros Projection & Sillage",
-    "This guide has no documented projection distance or sillage measurement for HUME Eros. Its intended sweet-spicy style and stated approximately 40% fragrance oil do not prove a fixed scent radius. Projection describes noticeability around you; sillage describes the trail left as you move.",
+    "This guide has no documented projection distance or sillage measurement for HUME Eros. Its intended sweet-spicy style and stated 30–40% perfume oil do not prove a fixed scent radius. Projection describes noticeability around you; sillage describes the trail left as you move.",
     "How many sprays should you use?",
     "Start restrained and assess comfort and noticeability before adjusting on another occasion. Atomiser output, venue and proximity to others vary, so a universal spray count would mislead. Offices, classrooms and close date-night tables call for attention to nearby people’s comfort.",
     "How should you assess the scent trail?",

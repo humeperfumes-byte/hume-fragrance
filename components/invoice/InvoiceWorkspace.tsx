@@ -160,7 +160,7 @@ export default function InvoicePage({suggestions=[]}:{suggestions?:InvoiceSugges
     if (dirty && !window.confirm("Replace the current form? Unsaved changes will be lost.")) return;
     const normalized = { ...invoice.document, ...invoiceOptions(invoice.document), ...(invoice.document.lifecycle!=="issued" && "customerId" in invoice ? {customerId:invoice.customerId||undefined}:{}), issuedAt:invoice.document.issuedAt, showPaymentStatus: invoice.document.showPaymentStatus ?? false };
     const data = asNew ? duplicateInvoice({...normalized,customerId:invoice.customerId||normalized.customerId}) : normalized;
-    setValidationErrors([]);setMobileView("edit");setEditorInitialSection(asNew?"Billing & shipping":"Items");
+    setValidationErrors([]);setMobileView("edit");setEditorInitialSection(asNew?"Customer details":"Items");
     setCancelled(!asNew && Boolean(invoice.ledger?.cancelled));
     applyInvoice(data); setSavedId(asNew ? null : invoice.id); setSavedAt(asNew ? null : invoice.updatedAt); setSaveTitle(asNew ? "" : invoice.title);
     setSavedSnapshot(asNew ? "" : invoiceSnapshotFingerprint({ document: data, title: invoice.title })); pendingSaveId.current = null; setLibraryOpen(false);
@@ -168,7 +168,7 @@ export default function InvoicePage({suggestions=[]}:{suggestions?:InvoiceSugges
   }
   function startNewInvoice() {
     if (saving || (dirty && !window.confirm("Start a new invoice? Unsaved changes will be lost."))) return;
-    applyInvoice({ ...invoiceData, ...rememberedDefaults.current, ...newInvoiceIdentity(), customerId:undefined, separateShipping:false, shippingName:"", shippingAddress:"", shippingPhone:"", buyerName: "", buyerAddress: "", buyerEmail: "", buyerPhone: "", buyerAlternativePhone:undefined, buyerGstin: "", paymentStatus: "Unpaid", lifecycle:"draft", issuedAt:undefined, amountReceived:0, showPaymentStatus:rememberedDefaults.current.showPaymentStatus??false, notes:"", items: [{ id: crypto.randomUUID(), name: "", category: "other", unit: "pcs", quantity: 1, price: 0, gstPercent: 18 }], shippingFee: 0, targetGrandTotal: "" });
+    applyInvoice({ ...invoiceData, ...rememberedDefaults.current, ...newInvoiceIdentity(), customerId:undefined, separateShipping:false, shippingName:"", shippingAddress:"", shippingPhone:"", buyerName: "", buyerAddress: "", buyerEmail: "", buyerPhone: "", buyerAlternativePhone:undefined, buyerGstin: "", paymentStatus: "Unpaid", lifecycle:"draft", issuedAt:undefined, amountReceived:0, showPaymentStatus:rememberedDefaults.current.showPaymentStatus??false, notes:"", items: [{ id: crypto.randomUUID(), name: "", category: "other", unit: "pcs", quantity: 1, price: 0, gstPercent: 18 }], shippingFee: 0, packagingFee: undefined, packagingGstPercent: undefined, discountMode: undefined, discountValue: undefined, targetGrandTotal: "" });
     setCancelled(false);setEditorInitialSection("Items");
     initialSnapshot.current = null;
     setValidationErrors([]);
@@ -320,7 +320,7 @@ export default function InvoicePage({suggestions=[]}:{suggestions?:InvoiceSugges
       {recordsId&&<InvoiceRecords key={recordsId} id={recordsId} onClose={()=>setRecordsId(null)} onChanged={invoice=>{setRegisterVersion(value=>value+1);if(invoice.id===savedId&&!dirty){applyInvoice(invoice.document);setSavedAt(invoice.updatedAt);setCancelled(Boolean(invoice.ledger?.cancelled));setSavedSnapshot(invoiceSnapshotFingerprint({document:{...invoice.document,...invoiceOptions(invoice.document)},title:saveTitle}));}}}/>}
       {recovery && <div role="status" className="invoice-controls flex flex-wrap items-center gap-3 border-b border-white/10 bg-[#191a21] px-6 py-4 print:hidden"><span className="text-sm">An unfinished invoice is available from this tab.</span><button className="invoice-small-button" onClick={()=>{applyInvoice(recovery.document);setSavedId(recovery.savedId);setSavedAt(recovery.savedAt);setSavedSnapshot(recovery.savedSnapshot);setSaveTitle(recovery.title);pendingSaveId.current=typeof recovery.pendingId==="string" && /^[0-9a-f-]{36}$/i.test(recovery.pendingId)?recovery.pendingId:null;setRecovery(null);}}>Restore draft</button><button className="invoice-small-button" onClick={()=>{sessionStorage.removeItem(recoveryKey);setRecovery(null);}}>Discard backup</button></div>}
       {recoveryStatus && <p role="status" className="invoice-controls invoice-backup-status px-6 py-2 text-xs text-white/45 print:hidden">{recoveryStatus}</p>}
-      {validationErrors.length > 0 && <div role="alert" className="invoice-controls px-6 py-3 text-sm text-amber-200 print:hidden"><p>Check these details before saving:</p>{validationErrors.map((error,index)=><button key={index} className="block py-2 text-left underline" onClick={()=>{setMobileView("edit");requestAnimationFrame(()=>{const field=document.querySelector<HTMLElement>(`[data-invoice-path="${error.path}"]`);const details=field?.closest("details");if(details)details.open=true;field?.focus();field?.scrollIntoView({block:"center",behavior:"smooth"});});}}>{error.path}: {error.message}</button>)}</div>}
+      {validationErrors.length > 0 && <div role="alert" className="invoice-controls px-6 py-3 text-sm text-amber-200 print:hidden"><p>Check these details before saving:</p>{validationErrors.map((error,index)=><button key={index} className="block py-2 text-left underline" onClick={()=>{setMobileView("edit");requestAnimationFrame(()=>{const field=document.querySelector<HTMLElement>(`[data-invoice-path="${error.path}"]`);const details=field?.closest("details");if(details)details.open=true;const mobile = window.matchMedia("(max-width: 767px)").matches;field?.focus({preventScroll:mobile});field?.scrollIntoView({block:mobile?"nearest":"center",behavior:mobile?"instant":"smooth"});});}}>{error.path}: {error.message}</button>)}</div>}
       <div className="invoice-controls invoice-view-switch flex gap-2 px-5 py-3 xl:hidden print:hidden" aria-label="Invoice workspace view">{["edit","preview"].map(view=><button key={view} type="button" aria-pressed={mobileView===view} className={`invoice-small-button ${mobileView===view?"text-[#c4aeec]":""}`} onClick={()=>setMobileView(view)}>{view==="edit"?"Edit invoice":"Preview invoice"}</button>)}{mobileView==="preview"&&<button type="button" className="invoice-small-button ml-auto" aria-pressed={zoomPreview} onClick={()=>setZoomPreview(!zoomPreview)}>{zoomPreview?"Fit to screen":"Full size"}</button>}</div>
       {/* Editor & Preview Workspace */}
       <div className="mx-auto max-w-[1900px] grid grid-cols-1 xl:grid-cols-[560px_1fr] print:block">
@@ -458,6 +458,12 @@ export default function InvoicePage({suggestions=[]}:{suggestions?:InvoiceSugges
                       <span className="font-semibold">+₹{totals.shippingTaxable.toFixed(2)}</span>
                     </div>
                   )}
+                  {(invoiceData.packagingFee ?? 0) > 0 && (
+                    <div className="flex justify-between text-black/60">
+                      <span>{noGst ? "Packaging" : "Packaging (excl. GST)"}</span>
+                      <span className="font-semibold">+₹{totals.packagingTaxable.toFixed(2)}</span>
+                    </div>
+                  )}
                   {totals.discountAmount > 0 && (
                     <div className="flex justify-between text-emerald-700 font-bold">
                       <span>Discount included ({totals.discountPercent.toFixed(2).replace(/\.00$/, "")}%)</span>
@@ -486,7 +492,7 @@ export default function InvoicePage({suggestions=[]}:{suggestions?:InvoiceSugges
         .invoice-editor { min-width: 0; }
         @media screen and (max-width: 1279px) {
           .invoice-editor[data-mobile-view="preview"] { display:none; }
-          .invoice-preview[data-mobile-view="edit"] { position:absolute; left:-10000px; width:850px; }
+          .invoice-preview[data-mobile-view="edit"] { position:fixed; top:0; left:-10000px; width:850px; min-height:0; pointer-events:none; }
           .invoice-preview[data-mobile-view="preview"] { padding:12px; min-height:0; justify-content:flex-start; }
           .invoice-preview[data-mobile-view="preview"] .print-container { zoom:var(--invoice-scale); margin-inline:auto; }
         }
@@ -556,8 +562,20 @@ export default function InvoicePage({suggestions=[]}:{suggestions?:InvoiceSugges
           .invoice-workspace .invoice-editor button[aria-label^="Remove"] { min-width:28px; min-height:28px; padding:5px; }
           .invoice-workspace .invoice-controls input[aria-label="Search saved invoices"] { padding-left:32px; }
         }
+        @media screen and (max-width: 767px) {
+          html:has(.invoice-workspace) { scroll-behavior:auto; }
+          .invoice-workspace .invoice-editor .invoice-section-toggle svg { transition:none; }
+        }
         @media screen and (max-width: 639px) {
+          html:has(.invoice-workspace), body:has(.invoice-workspace) { background-color:#0d0d0d; }
           .invoice-workspace .invoice-toolbar { position:static; }
+          .invoice-workspace .invoice-controls input:not([type="checkbox"]),
+          .invoice-workspace .invoice-controls select,
+          .invoice-workspace .invoice-controls textarea {
+            font-size:16px; min-height:44px; padding:9px 10px; scroll-margin-block:16px;
+          }
+          .invoice-workspace .invoice-controls .invoice-field { font-size:12px; }
+          .invoice-workspace .invoice-controls textarea { min-height:92px; }
           .invoice-workspace .invoice-toolbar > label { flex-basis:100%; order:-1; }
         }
         @media print {

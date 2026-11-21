@@ -11,7 +11,7 @@ import {
 import { usePathname } from "next/navigation";
 import type { GrowthQuote } from "@/lib/growth/rules";
 import { getStoredAccountLoginToken } from "@/lib/customer-account";
-import type { FragranceSelection } from "@/lib/discovery-set";
+import { isDiscoverySetCartItemId, type FragranceSelection } from "@/lib/discovery-set";
 import { useSiteControls } from "@/hooks/use-site-controls";
 import { CHECKOUT_FEATURES } from "@/lib/checkout-settings";
 import { subscribeCheckoutRewardChanges } from "@/lib/checkout-offers";
@@ -209,7 +209,9 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
               typeof item.price === "number" &&
               typeof item.quantity === "number" &&
               (item.isGift || item.price >= 100),
-          ),
+          ).map(item => isDiscoverySetCartItemId(item.id)
+            ? { ...item, name: item.name.replace(/\s*[-–—]\s*pre[- ]?order(?=\s*\)|\s*$)/i, "") }
+            : item),
         );
       }
     } catch (error) {

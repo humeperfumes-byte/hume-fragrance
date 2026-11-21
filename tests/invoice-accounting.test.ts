@@ -18,3 +18,15 @@ test('item subtotal excludes shipping and summary adds up with or without GST',(
   assert.equal(Math.round((value.itemSubtotal+value.shippingTaxable+value.totalGst)*100),Math.round(value.grandTotal*100));
  }
 });
+
+test('fixed and percentage discounts produce the same total with separately taxed charges', () => {
+  const source = { ...fixture, priceMode: 'exclusive' as const, items: [{ ...fixture.items[0], price: 1000 }],
+    shippingFee: 100, shippingGstPercent: 18, packagingFee: 40, packagingGstPercent: 5 };
+  const percent = calculateInvoice({ ...source, discountMode: 'percent', discountValue: 10 });
+  const fixed = calculateInvoice({ ...source, discountMode: 'amount', discountValue: 118 });
+  assert.equal(percent.grandTotal, 1222);
+  assert.equal(fixed.grandTotal, percent.grandTotal);
+  assert.equal(percent.packagingTax, 2);
+  assert.equal(percent.itemSubtotal + percent.shippingTaxable + percent.packagingTaxable + percent.totalGst, 1222);
+  assert.match(calculateInvoice({ ...source, discountMode: 'percent', discountValue: 101 }).errors[0], /100%/);
+});

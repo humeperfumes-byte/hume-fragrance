@@ -5,7 +5,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "burberry-her-edp-alternatives-india",
     "Burberry Her Alternatives in India",
-    "HUME Her is an independent inspired alternative for exploring original Burberry Her EDP’s fruity floral, fruity and woody amber direction. HUME states approximately 40% fragrance oil. Compare the intended scent, live price and availability rather than treating concentration as proof of better performance.",
+    "HUME Her is an independent inspired alternative for exploring original Burberry Her EDP’s fruity floral, fruity and woody amber direction. HUME states 30–40% perfume oil. Compare the intended scent, live price and availability rather than treating concentration as proof of better performance.",
     "Which HUME alternatives should you compare?",
     "Start with Her for the intended original EDP inspiration. Bright Crystal, Flora, J’adore and Good Girl reference different originals and offer contrasting fresh floral or warmer styles. Their live product links show availability; these are wardrobe alternatives rather than identical substitutes.",
     "How should you choose an everyday fragrance?",
@@ -41,7 +41,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "burberry-her-edp-dupe-india",
     "Burberry Her Dupe in India: HUME Buying Guide",
-    "If you search for a Burberry Her dupe in India, HUME Her is an independent inspired option to explore. It references original Her Eau de Parfum’s berry-floral direction, with approximately 40% fragrance oil stated by HUME. It is not a Burberry bottle or a proven identical copy.",
+    "If you search for a Burberry Her dupe in India, HUME Her is an independent inspired option to explore. It references original Her Eau de Parfum’s berry-floral direction, with 30–40% perfume oil stated by HUME. It is not a Burberry bottle or a proven identical copy.",
     "Is the reference original Her EDP or Her Elixir?",
     "The reference is original Burberry Her Eau de Parfum. Her Elixir, EDT and other versions are separate fragrances and should not be treated as identical compositions. HUME Her is an independent interpretation with no Burberry affiliation or endorsement.",
     "Can this guide establish the best dupe?",
@@ -50,7 +50,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "burberry-her-edp-alternative-india",
     "Burberry Her Alternative in India",
-    "HUME Her offers an accessible inspired option for shoppers exploring original Burberry Her EDP’s fruity floral, fruity and woody amber style. HUME states approximately 40% fragrance oil. The live price, current availability and your own scent preference should guide the value decision.",
+    "HUME Her offers an accessible inspired option for shoppers exploring original Burberry Her EDP’s fruity floral, fruity and woody amber style. HUME states 30–40% perfume oil. The live price, current availability and your own scent preference should guide the value decision.",
     "Why consider this inspired alternative?",
     "Consider HUME when the intended berry-floral direction and current price suit your wardrobe. Check bottle size, stock and Discovery Set eligibility using the links. Product visibility does not guarantee that a bottle or sample is available to buy.",
     "When might you prefer the original?",
@@ -59,7 +59,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "affordable-burberry-her-edp-alternative",
     "Affordable Alternative to Burberry Her",
-    "HUME Her combines accessible pricing with a stated approximately 40% fragrance-oil concentration and Burberry Her-inspired direction. Its current price and size appear in the live product card. Check the original’s current authorised-retailer price before calculating savings.",
+    "HUME Her combines accessible pricing with a stated 30–40% perfume-oil concentration and Burberry Her-inspired direction. Its current price and size appear in the live product card. Check the original’s current authorised-retailer price before calculating savings.",
     "How should bottle value be compared?",
     "Calculate price per millilitre for actual available sizes, including delivery and offers. No fixed saving against Burberry is assumed. Sampling has its own cost and can help assess whether this berry-floral direction suits you.",
     "How does everyday use affect value?",
@@ -77,7 +77,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "how-is-hume-her",
     "How Is HUME Her? A Beginner’s Guide",
-    "HUME Her explores a fruity floral gourmand direction with berries, violet, jasmine, woods and creamy amber, inspired by original Burberry Her EDP. HUME states approximately 40% fragrance oil. Scent descriptors do not establish an identical ingredient formula or measured performance.",
+    "HUME Her explores a fruity floral gourmand direction with berries, violet, jasmine, woods and creamy amber, inspired by original Burberry Her EDP. HUME states 30–40% perfume oil. Scent descriptors do not establish an identical ingredient formula or measured performance.",
     "Does a berry note mean the perfume contains fruit?",
     "Berries describe a fruity scent impression, not edible fruit in the bottle or a verified extract list. Violet and jasmine describe floral character, while creamy amber describes a rounded warm impression. These are scent descriptors rather than verified HUME ingredients.",
     "How could it fit Indian weather and everyday use?",
@@ -86,7 +86,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-her-review",
     "HUME Her Review: A Brand Buying Guide",
-    "This is HUME’s own Her buying guide, not an independent hands-on review. It explains the intended berry-floral woody amber direction, stated approximately 40% fragrance oil and questions to assess before buying. No documented HUME wear test is supplied, so no invented longevity or projection score is assigned.",
+    "This is HUME’s own Her buying guide, not an independent hands-on review. It explains the intended berry-floral woody amber direction, stated 30–40% perfume oil and questions to assess before buying. No documented HUME wear test is supplied, so no invented longevity or projection score is assigned.",
     "How should you assess opening and dry-down?",
     "Record berry and fruity impressions first, then observe floral texture and later woody amber or woody depth. These are observation prompts, not findings from a HUME test. Try the perfume in your actual daytime routine before choosing how to wear it.",
     "Who should buy it or compare alternatives?",
@@ -95,7 +95,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-her-vs-burberry-her-edp",
     "HUME Her vs Burberry Her",
-    "HUME Her is an independent inspired alternative; Burberry Her Eau de Parfum is the original reference. HUME states approximately 40% fragrance oil and accessible pricing. Compare specifications and actual scents without assuming equal development or performance.",
+    "HUME Her is an independent inspired alternative; Burberry Her Eau de Parfum is the original reference. HUME states 30–40% perfume oil and accessible pricing. Compare specifications and actual scents without assuming equal development or performance.",
     "What does a factual comparison establish?",
     "The table below distinguishes positioning, concentration statements, intended character and price sources. Eau de Parfum does not establish a verified numerical oil percentage here. Compare actual available sizes and current local pricing before calculating savings.",
     "How should scent and performance be compared?",
@@ -113,7 +113,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-her-longevity",
     "HUME Her Longevity: How Long Does It Last?",
-    "A documented HUME Her wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s approximately 40% fragrance-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
+    "A documented HUME Her wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s 30–40% perfume-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
     "Which conditions should you record?",
     "Record skin condition, spray amount, Indian heat, humidity, airflow and indoor or outdoor activity. Clothing and skin can behave differently; follow directions and test fabric discreetly before applying to clothes. Store according to bottle care instructions away from heat and direct sunlight.",
     "How can you test longevity fairly?",
@@ -122,7 +122,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-her-projection-sillage",
     "HUME Her Projection & Sillage",
-    "This guide has no documented projection distance or sillage measurement for HUME Her. Its intended fruity floral style and stated approximately 40% fragrance oil do not prove a fixed radius. Projection describes noticeability around you; sillage describes the trail as you move.",
+    "This guide has no documented projection distance or sillage measurement for HUME Her. Its intended fruity floral style and stated 30–40% perfume oil do not prove a fixed radius. Projection describes noticeability around you; sillage describes the trail as you move.",
     "How many sprays should you use?",
     "Start restrained and assess comfort and noticeability before adjusting on another occasion. Atomiser output, venue and proximity to others vary, so a universal spray count would mislead. Offices, classrooms and close date-night tables call for attention to nearby people’s comfort.",
     "How should you assess the scent trail?",

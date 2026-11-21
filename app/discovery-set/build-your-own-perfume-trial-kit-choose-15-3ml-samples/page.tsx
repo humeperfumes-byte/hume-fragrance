@@ -65,7 +65,7 @@ const discoverySetDescription = DISCOVERY_SET_DESCRIPTION;
 const discoverySetFaq = [
   {
     question: "Can I buy perfume samples online in India?",
-    answer: `You can pre-order the HUME perfume discovery set online for ${formatINR(DISCOVERY_SET_PRICE)}. Choose ${DISCOVERY_SET_SAMPLE_COUNT} available HUME fragrances in 3ml spray testers, then add your completed sample kit to your bag.`,
+    answer: `You can order the HUME perfume discovery set online for ${formatINR(DISCOVERY_SET_PRICE)}. Choose ${DISCOVERY_SET_SAMPLE_COUNT} available HUME fragrances in 3ml spray testers, then add your completed sample kit to your bag.`,
   },
   {
     question: "Are these luxury designer perfume testers or HUME fragrances?",
@@ -101,7 +101,7 @@ const discoverySetFaq = [
   {
     question: "Can I order the HUME Discovery Set right now?",
     answer:
-      `Yes. The ${DISCOVERY_SET_SIZE} Discovery Set is open for pre-order at ${formatINR(DISCOVERY_SET_PRICE)} (original price ${formatINR(DISCOVERY_SET_ORIGINAL_PRICE)}). Choose exactly ${DISCOVERY_SET_SAMPLE_COUNT} testers, add the set to your bag, and complete checkout online or through WhatsApp.`,
+      `Yes. The ${DISCOVERY_SET_SIZE} Discovery Set is available to order for ${formatINR(DISCOVERY_SET_PRICE)} (original price ${formatINR(DISCOVERY_SET_ORIGINAL_PRICE)}). Choose exactly ${DISCOVERY_SET_SAMPLE_COUNT} testers, add the set to your bag, and complete checkout online or through WhatsApp.`,
   },
   {
     question: "Who should buy a starter perfume kit?",
@@ -200,7 +200,7 @@ function DiscoverySetSeoContent() {
             </h2>
             <p className="mt-5 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
               The HUME Discovery Set is built for customers who want to test perfume
-              on skin before buying a full bottle. It is currently open for pre-order at{" "}
+              on skin before buying a full bottle. The set costs{" "}
               {formatINR(DISCOVERY_SET_PRICE)} (original price{" "}
               {formatINR(DISCOVERY_SET_ORIGINAL_PRICE)}). Build your own {DISCOVERY_SET_SIZE}{" "}
               fragrance sample set and compare performance through the day.
@@ -257,6 +257,7 @@ export default async function DiscoverySetCanonicalPage() {
   const canonicalUrl = siteUrlForBase(baseUrl, DISCOVERY_SET_PATH);
   const imageUrls = DISCOVERY_SET_IMAGES.map((image) => siteUrlForBase(baseUrl, image));
   const aggregateRating = getDiscoverySetReviewAggregate(discoverySetProduct?.reviews ?? []);
+  const available = Boolean(discoverySetProduct && !discoverySetProduct.badges?.soldOut && !discoverySetProduct.badges?.comingSoon);
   const jsonLd = [
     getOrganizationSchema(baseUrl),
     {
@@ -307,20 +308,22 @@ export default async function DiscoverySetCanonicalPage() {
         geographicArea: { "@type": "Country", name: "India" },
       },
       additionalProperty: [
+        { "@type": "PropertyValue", name: "Concentration", value: "Extrait de Parfum" },
+        { "@type": "PropertyValue", name: "Perfume oil concentration", value: "30–40%" },
         { "@type": "PropertyValue", name: "Tester count", value: `${DISCOVERY_SET_SAMPLE_COUNT} testers` },
         { "@type": "PropertyValue", name: "Tester size", value: "3ml each" },
         { "@type": "PropertyValue", name: "Selection", value: `Choose any ${DISCOVERY_SET_SAMPLE_COUNT} available HUME fragrances` },
         { "@type": "PropertyValue", name: "Best for", value: "First-time buyers, gifting, scent comparison, signature scent discovery, travel testing" },
         { "@type": "PropertyValue", name: "Market", value: "India" },
         { "@type": "PropertyValue", name: "Product type", value: "Build your own perfume sample kit" },
-        { "@type": "PropertyValue", name: "Availability", value: DISCOVERY_SET_STATUS },
+        { "@type": "PropertyValue", name: "Availability", value: available ? DISCOVERY_SET_STATUS : "Unavailable" },
         { "@type": "PropertyValue", name: "Original price", value: `INR ${DISCOVERY_SET_ORIGINAL_PRICE}` },
       ],
       offers: {
         "@type": "Offer",
         price: DISCOVERY_SET_PRICE.toFixed(2),
         priceCurrency: "INR",
-        availability: DISCOVERY_SET_SCHEMA_AVAILABILITY,
+        availability: available ? DISCOVERY_SET_SCHEMA_AVAILABILITY : "https://schema.org/OutOfStock",
         url: canonicalUrl,
         itemCondition: "https://schema.org/NewCondition",
         seller: { "@type": "Organization", name: "HUME Fragrance" },
@@ -356,7 +359,7 @@ export default async function DiscoverySetCanonicalPage() {
       step: [
         { "@type": "HowToStep", position: 1, name: "Open the builder", text: "Use the Discovery Set builder on the page." },
         { "@type": "HowToStep", position: 2, name: "Choose 15 perfumes", text: `Select any ${DISCOVERY_SET_SAMPLE_COUNT} available HUME fragrances as 3ml testers.` },
-        { "@type": "HowToStep", position: 3, name: "Pre-order the set", text: "Add the completed Discovery Set to your bag with your selections attached and complete the pre-order." },
+        { "@type": "HowToStep", position: 3, name: "Order the set", text: "Add the completed Discovery Set to your bag with your selections attached and complete checkout." },
         { "@type": "HowToStep", position: 4, name: "Test on skin", text: "Wear each sample across different days to compare opening, dry-down, projection, and longevity." },
       ],
     },

@@ -16,10 +16,11 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/hooks/use-toast";
 import { getProductPath } from "@/lib/product-route";
+import { AddReviewForm, type ReviewProductOption } from "./AddReviewForm";
 
 export type AdminReviewRow = {
   id: string;
-  productId: string;
+  productId: string | null;
   author: string;
   avatarUrl: string | null;
   reviewerCity: string | null;
@@ -59,6 +60,7 @@ function formatDate(value: string) {
 }
 
 function productLink(row: AdminReviewRow) {
+  if (!row.productId) return "/#reviews";
   if (!row.productName || !row.productInspiration) return `/product/${row.productId}`;
   return getProductPath({
     id: row.productId,
@@ -115,7 +117,7 @@ function ReviewCard({
   savingReply: boolean;
 }) {
   const kind = getKind(row);
-  const productName = row.productName || row.productId;
+  const productName = row.productName || row.productId || "General HUME review";
   const productMeta = [row.productInspirationBrand, row.productInspiration].filter(Boolean).join(" ");
 
   return (
@@ -137,7 +139,7 @@ function ReviewCard({
           <div>
             <p className="text-sm font-semibold text-white">{row.author}</p>
             <p className="mt-1 text-xs text-white/35">
-              {[row.reviewerCity, formatDate(row.createdAt)].filter(Boolean).join(" / ")}
+              {formatDate(row.createdAt)}
             </p>
           </div>
           <p className="max-w-3xl whitespace-pre-wrap text-sm leading-6 text-white/70">{row.content}</p>
@@ -156,7 +158,7 @@ function ReviewCard({
           <Button asChild variant="outline" size="sm" className="border-white/10 bg-white/[0.03] text-white hover:bg-white/10">
             <Link href={productLink(row)} target="_blank">
               <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
-              Product
+              {row.productId ? "Product" : "Home reviews"}
             </Link>
           </Button>
           {kind === "question" ? (
@@ -255,7 +257,7 @@ function ReviewCard({
   );
 }
 
-export function ReviewsPanel({ initialReviews }: { initialReviews: AdminReviewRow[] }) {
+export function ReviewsPanel({ initialReviews, products }: { initialReviews: AdminReviewRow[]; products: ReviewProductOption[] }) {
   const [reviews, setReviews] = useState(initialReviews);
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
@@ -298,7 +300,6 @@ export function ReviewsPanel({ initialReviews }: { initialReviews: AdminReviewRo
       if (!normalizedQuery) return true;
       return [
         row.author,
-        row.reviewerCity,
         row.content,
         row.productId,
         row.productName,
@@ -393,6 +394,11 @@ export function ReviewsPanel({ initialReviews }: { initialReviews: AdminReviewRo
 
   return (
     <div className="space-y-6">
+      <AddReviewForm products={products} onCreated={(review) => {
+        setReviews(current => [review, ...current]);
+        setFilter("all");
+        setQuery("");
+      }} />
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {statCards.map((card) => (
           <div key={card.label} className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
@@ -413,7 +419,7 @@ export function ReviewsPanel({ initialReviews }: { initialReviews: AdminReviewRo
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               className="h-11 w-full rounded-xl border border-white/10 bg-black/20 pl-10 pr-3 text-sm text-white outline-none placeholder:text-white/25 focus:border-white/25"
-              placeholder="Search author, product, city, or content"
+              placeholder="Search author, product, or content"
             />
           </div>
           <div className="flex flex-wrap gap-2">

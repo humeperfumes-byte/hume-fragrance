@@ -78,8 +78,8 @@ export default async function Footer() {
               <span className="text-caption opacity-60">FRAGRANCE</span>
             </Link>
             <p className="text-body opacity-70 max-w-sm">
-              Premium inspired perfumes crafted for modern luxury, long wear,
-              and signature presence.
+                Extrait de Parfum with 30–40% perfume oil. Inspired fragrances
+                crafted for modern luxury and signature presence.
             </p>
             <div className="space-y-2 text-body opacity-70 mt-5">
               <p>hello@humefragrance.com</p>

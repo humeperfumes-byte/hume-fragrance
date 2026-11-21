@@ -3,9 +3,10 @@
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useMemo, useState, type FormEvent, type ChangeEvent } from "react";
-import { Camera, Check, ChevronRight, HelpCircle, PenLine, Send, ShieldCheck, Star, User, X, ZoomIn } from "lucide-react";
+import { Camera, HelpCircle, PenLine, Send, ShieldCheck, Star, User, X, ZoomIn } from "lucide-react";
 import { Review, getAverageRating } from "@/data/perfumes";
 import { withCloudinaryTransforms } from "@/lib/cloudinary";
+import ReviewComposer from "@/components/ReviewComposer";
 
 interface ProductReviewsProps {
   productId: string;
@@ -25,7 +26,7 @@ const StarRating = ({
   onChange?: (rating: number) => void;
   size?: number;
 }) => (
-  <div className="flex gap-1">
+  <div className="flex gap-1" role={interactive ? undefined : "img"} aria-label={interactive ? undefined : `${rating} out of 5 stars`}>
     {[1, 2, 3, 4, 5].map((star) => {
       const icon = (
         <Star
@@ -68,7 +69,7 @@ const getResponseParentId = (review: Review) =>
     ? review.title.slice("Response:".length)
     : null;
 
-const ProductReviews = ({ productId, reviews, productName, inspiration }: ProductReviewsProps) => {
+const ProductReviews = ({ productId, reviews, productName }: ProductReviewsProps) => {
   const [reviewItems, setReviewItems] = useState<Review[]>(reviews);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [formMode, setFormMode] = useState<"review" | "question">("review");
@@ -76,7 +77,6 @@ const ProductReviews = ({ productId, reviews, productName, inspiration }: Produc
   const [replyContent, setReplyContent] = useState("");
   const [replyStatus, setReplyStatus] = useState<"idle" | "submitting" | "error">("idle");
   const [author, setAuthor] = useState("");
-  const [city, setCity] = useState("");
   const [rating, setRating] = useState(5);
   const [content, setContent] = useState("");
   const [selectedPhotos, setSelectedPhotos] = useState<File[]>([]);
@@ -104,31 +104,6 @@ const ProductReviews = ({ productId, reviews, productName, inspiration }: Produc
     });
     return counts;
   }, [ratingReviews]);
-
-  const formatDate = (dateString: string) => {
-    const months = [
-      "January",
-      "February",
-      "March",
-      "April",
-      "May",
-      "June",
-      "July",
-      "August",
-      "September",
-      "October",
-      "November",
-      "December",
-    ];
-
-    const date = new Date(dateString);
-    if (isNaN(date.getTime())) return dateString;
-
-    const monthIndex = date.getMonth();
-    const year = date.getFullYear();
-
-    return `${months[monthIndex]} ${year}`;
-  };
 
   const handlePhotoSelect = (e: ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files) return;
@@ -183,7 +158,6 @@ const ProductReviews = ({ productId, reviews, productName, inspiration }: Produc
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           author,
-          reviewerCity: city || undefined,
           rating: formMode === "review" ? rating : 5,
           reviewerLanguage: formMode,
           content,
@@ -198,7 +172,6 @@ const ProductReviews = ({ productId, reviews, productName, inspiration }: Produc
 
       setReviewItems((current) => [data as Review, ...current]);
       setAuthor("");
-      setCity("");
       setRating(5);
       setContent("");
       setSelectedPhotos([]);
@@ -207,7 +180,7 @@ const ProductReviews = ({ productId, reviews, productName, inspiration }: Produc
       setMessage(
         formMode === "question"
           ? "Thank you. Your question has been posted."
-          : "Thank you. Your review has been posted with your photos!",
+          : "Thank you. Your review has been published and will also appear in the latest home page reviews.",
       );
       setIsFormOpen(false);
     } catch (error) {
@@ -256,7 +229,7 @@ const ProductReviews = ({ productId, reviews, productName, inspiration }: Produc
   };
 
   return (
-    <section className="border-t border-zinc-200 py-16 md:py-24 bg-gradient-to-b from-white via-zinc-50/50 to-white">
+    <section id="reviews" className="scroll-mt-24 border-t border-zinc-200 py-16 md:py-24 bg-gradient-to-b from-white via-zinc-50/50 to-white">
       <div className="container-luxury">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -274,7 +247,7 @@ const ProductReviews = ({ productId, reviews, productName, inspiration }: Produc
             </h2>
             <p className="text-body text-zinc-500 text-sm max-w-md mx-auto">
               {totalReviews > 0
-                ? `${averageRating} / 5 Rating based on ${totalReviews} verified customer review${totalReviews === 1 ? "" : "s"}`
+                ? `${averageRating} / 5 Rating based on ${totalReviews} customer review${totalReviews === 1 ? "" : "s"}`
                 : "Be the first fragrance lover to review this scent"}
             </p>
           </div>
@@ -351,21 +324,7 @@ const ProductReviews = ({ productId, reviews, productName, inspiration }: Produc
                 
                 {/* STANDALONE SEPARATE BUTTONS */}
                 <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setFormMode("review");
-                      setIsFormOpen((open) => (formMode === "review" ? !open : true));
-                    }}
-                    className={`inline-flex items-center justify-center gap-2.5 rounded-2xl px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-200 shadow-sm ${
-                      isFormOpen && formMode === "review"
-                        ? "bg-zinc-900 text-white ring-2 ring-zinc-900 ring-offset-2"
-                        : "bg-zinc-900 text-white hover:bg-black"
-                    }`}
-                  >
-                    <PenLine size={15} className="text-amber-400" />
-                    <span>{isFormOpen && formMode === "review" ? "Close Review Form" : "Write A Review"}</span>
-                  </button>
+                  <ReviewComposer products={[{ id: productId, name: productName }]} productId={productId} onPosted={review => setReviewItems(current => [review, ...current])} triggerClassName="inline-flex min-h-11 w-full items-center justify-center gap-2.5 rounded-2xl bg-zinc-900 px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-sm hover:bg-black" />
 
                   <button
                     type="button"
@@ -501,20 +460,6 @@ const ProductReviews = ({ productId, reviews, productName, inspiration }: Produc
                     />
                   </div>
 
-                  {/* ROW 4: CITY INPUT (MOVED DOWN BELOW TEXTAREA) */}
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-zinc-700 mb-1.5">
-                      City <span className="text-zinc-400 font-normal lowercase">(optional)</span>
-                    </label>
-                    <input
-                      value={city}
-                      onChange={(event) => setCity(event.target.value)}
-                      maxLength={255}
-                      className="h-11 w-full rounded-xl border border-zinc-300 bg-white px-3.5 text-sm text-zinc-900 placeholder-zinc-400 outline-none transition-colors focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 shadow-sm"
-                      placeholder="e.g. Mumbai, Ahmedabad"
-                    />
-                  </div>
-
                   {/* ROW 5: SUBMIT BUTTONS & ALERTS */}
                   <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
                     <p className="text-[11px] text-zinc-500">
@@ -576,7 +521,6 @@ const ProductReviews = ({ productId, reviews, productName, inspiration }: Produc
                 .filter((review) => !isResponseEntry(review))
                 .map((review, index) => {
                   const isQuestion = isQuestionEntry(review);
-                  const isResponse = isResponseEntry(review);
                   const responses = isQuestion
                     ? reviewItems.filter(
                         (item) =>
@@ -603,31 +547,21 @@ const ProductReviews = ({ productId, reviews, productName, inspiration }: Produc
                       </div>
 
                       <div>
-                        {/* CARD BADGES */}
-                        <div className="mb-4 flex items-center justify-between gap-3">
-                          {isQuestion ? (
+                        <div className="mb-4 flex items-center gap-3">
+                          <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#eee9df] font-serif text-lg text-[#766347]">
+                            {(review.avatarUrl || review.images?.[0]) ? <Image src={withCloudinaryTransforms((review.avatarUrl || review.images?.[0])!, { width: 120 })} alt={`${review.author}'s review photo`} fill sizes="44px" unoptimized className="object-cover" /> : review.author.charAt(0)}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="mb-1 truncate text-sm font-medium text-zinc-900">{review.author}</p>
+                            {isQuestion ? (
                             <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/60 bg-amber-50 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-800">
                               <HelpCircle size={12} />
                               Question
                             </span>
-                          ) : isResponse ? (
-                            <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-300/60 bg-sky-50 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-sky-800">
-                              <PenLine size={12} />
-                              Response
-                            </span>
                           ) : (
                             <StarRating rating={review.rating} size={13} />
                           )}
-
-                          {review.verified ? (
-                            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-300/60 bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-800">
-                              <Check size={11} /> Verified Buyer
-                            </span>
-                          ) : isQuestion || isResponse ? null : (
-                            <span className="rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-zinc-500">
-                              Review
-                            </span>
-                          )}
+                          </div>
                         </div>
 
                         {/* CONTENT */}
@@ -711,9 +645,6 @@ const ProductReviews = ({ productId, reviews, productName, inspiration }: Produc
                                     <User size={10} />
                                     {response.author}
                                   </span>
-                                  <span className="text-[10px] text-zinc-400">
-                                    {formatDate(response.date)}
-                                  </span>
                                 </div>
                                 <p className="mt-2 text-xs leading-relaxed text-slate-700">
                                   {response.content}
@@ -724,14 +655,6 @@ const ProductReviews = ({ productId, reviews, productName, inspiration }: Produc
                         )}
                       </div>
 
-                      {/* CARD FOOTER */}
-                      <div className="flex items-center justify-between border-t border-zinc-200/60 pt-3 text-xs text-zinc-500">
-                        <span className="font-medium text-zinc-900">
-                          {review.author}
-                          {review.reviewerCity ? `, ${review.reviewerCity}` : ""}
-                        </span>
-                        <span className="font-mono text-[11px] text-zinc-400">{formatDate(review.date)}</span>
-                      </div>
                     </motion.article>
                   );
                 })}

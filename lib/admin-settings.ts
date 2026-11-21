@@ -73,7 +73,7 @@ export function normalizeAdminControls(value: unknown): AdminControls {
     behavioralIntelligenceEnabled: raw.behavioralIntelligenceEnabled === true,
     announcementEnabled: raw.announcementEnabled !== false,
     announcementText: isDiscoverySetAnnouncement
-      ? `Pre-order the HUME Discovery Set: ${DISCOVERY_SET_SIZE} testers for ${formatINR(DISCOVERY_SET_PRICE)} (original ${formatINR(DISCOVERY_SET_ORIGINAL_PRICE)})`
+      ? `Build your HUME Discovery Set: ${DISCOVERY_SET_SIZE} testers for ${formatINR(DISCOVERY_SET_PRICE)} (original ${formatINR(DISCOVERY_SET_ORIGINAL_PRICE)})`
       : rawAnnouncementText,
     announcementLink: isDiscoverySetAnnouncement
       ? DISCOVERY_SET_PATH

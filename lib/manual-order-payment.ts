@@ -4,7 +4,7 @@ import { randomUUID, createHash } from "node:crypto";
 import { and, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { orders, products, orderEditAudits, type Order } from "@/db/schema";
-import { MANUAL_LINK_CHANNEL, manualOrderSchema, manualPaymentAmounts, readManualPayment, writeManualPayment, validateManualLink, manualPaymentNextStatus } from "./manual-order";
+import { MANUAL_LINK_CHANNEL, manualOrderSchema, manualOrderAmounts, readManualPayment, writeManualPayment, validateManualLink, manualPaymentNextStatus } from "./manual-order";
 import {externalPaymentPatch,isExternallySettled} from './external-order-payment';
 
 type Link = { id: string; short_url: string; reference_id: string; amount: number; amount_paid: number; currency: string; status: string; order_id?: string; payments?: { payment_id: string }[] };
@@ -54,20 +54,21 @@ export async function createManualOrder(raw: unknown) {
     return { id: product.id, name: product.name, price, quantity: item.quantity, image: discovery ? DISCOVERY_SET_IMAGES[0] : product.images[0], inspiration: product.inspiration, size: discovery ? DISCOVERY_SET_SIZE : product.size, ...(sampleSelections ? { sampleSelections } : {}) };
   });
   const subtotalMinor = cartSnapshot.reduce((sum, item) => sum + Math.round(item.price * 100) * item.quantity, 0);
-  const shippingMinor = Math.round(input.shippingFee * 100), discountMinor = Math.round(input.discount * 100);
-  if (discountMinor > subtotalMinor) throw new ManualOrderError("Discount cannot exceed the perfume subtotal");
-  let amounts: ReturnType<typeof manualPaymentAmounts>;
-  try { amounts = manualPaymentAmounts(subtotalMinor + shippingMinor - discountMinor, input.paymentMode === 'already_paid' ? 'full' : input.paymentMode); }
+  let amounts: ReturnType<typeof manualOrderAmounts>;
+  try { amounts = manualOrderAmounts(subtotalMinor, input.shippingFee, input.discount, input.paymentMode); }
   catch (error) { throw new ManualOrderError(error instanceof Error ? error.message : "Invalid order total"); }
-  const payment = { ...amounts, requestFingerprint };
+  const { shippingMinor, discountMinor, ...paymentAmounts } = amounts;
+  const payment = { ...paymentAmounts, requestFingerprint };
+  const receiptMethod = input.receiptMethod || 'upi_qr';
+  const receiptReference = input.receiptReference || (receiptMethod === 'cash' ? 'Cash receipt confirmed by admin' : '');
   let externalPatch:Partial<typeof orders.$inferInsert> = {};
   if(input.paymentMode === 'already_paid') {
-    try {externalPatch = externalPaymentPatch({grandTotal:payment.totalMinor/100,status:'payment_pending'}, {amountMinor:payment.totalMinor,method:input.receiptMethod || 'upi_qr',reference:input.receiptReference || ''});}
+    try {externalPatch = externalPaymentPatch({grandTotal:payment.totalMinor/100,status:'payment_pending'}, {amountMinor:payment.totalMinor,method:receiptMethod,reference:receiptReference});}
     catch(error){throw new ManualOrderError(error instanceof Error ? error.message : 'Add the external payment receipt');}
   }
   const created = await db.transaction(async tx=>{
   const [record] = await tx.insert(orders).values({ id: input.requestId, orderNumber: `HME-M-${randomUUID().slice(0, 12).toUpperCase()}`, sessionId: `manual-${input.requestId}`, checkoutChannel: MANUAL_LINK_CHANNEL, status: "payment_pending", paymentSyncStatus: "link_pending", paymentMethod: input.paymentMode === "partial_cod" ? "20% Prepaid + 80% Cash on Delivery" : "Razorpay Payment Link", fullName: input.fullName, phone: input.phone, email: input.email || null, addressLine1: input.addressLine1, addressLine2: input.addressLine2, city: input.city, state: input.state, pincode: input.pincode, notes: input.notes, country: "IN", acquisitionSource: "admin", acquisitionCategory: "manual", path: "/admin/orders", cartSnapshot, subtotal: (subtotalMinor / 100).toFixed(2), shippingFee: (shippingMinor / 100).toFixed(2), manualAdjustment: (-discountMinor / 100).toFixed(2), adjustmentReason: input.adjustmentReason, grandTotal: (payment.totalMinor / 100).toFixed(2), whatsappMessage: writeManualPayment(null, payment), ...externalPatch }).onConflictDoNothing({ target: orders.id }).returning();
-  if(record && input.paymentMode === 'already_paid')await tx.insert(orderEditAudits).values({id:randomUUID(),orderId:record.id,changeType:'external_payment',actor:'admin',reason:`Created confirmed, fully paid order: ${input.receiptMethod || 'upi_qr'}; ${input.receiptReference}`,beforeSnapshot:{},afterSnapshot:record});
+  if(record && input.paymentMode === 'already_paid')await tx.insert(orderEditAudits).values({id:randomUUID(),orderId:record.id,changeType:'external_payment',actor:'admin',reason:`Created confirmed, fully paid order: ${receiptMethod}; ${receiptReference}`,beforeSnapshot:{},afterSnapshot:record});
   return record;
   });
   const saved = created ?? await loadManualOrder(input.requestId);

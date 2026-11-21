@@ -18,6 +18,7 @@
     "db:setup-live-chat": "tsx scripts/apply-live-chat-schema.ts",
     "db:setup-qr": "tsx scripts/apply-qr-schema.ts",
     "db:setup-categories": "tsx scripts/apply-category-schema.ts",
+    "db:setup-general-reviews": "tsx scripts/apply-general-reviews-schema.ts",
     "test:categories": "node --import tsx --test tests/product-categories.test.ts",
     "test:categories:integration": "node scripts/verify-category-system.cjs",
     "test:qr": "node --import tsx --test tests/qr-system.test.ts",
@@ -27,7 +28,11 @@
     "test:growth": "node --import tsx --test tests/growth.test.ts tests/growth-backup.test.ts",
     "test:growth:integration": "node --conditions=react-server --import tsx scripts/verify-growth-system.ts",
     "test:growth:campaigns": "node --conditions=react-server --import tsx scripts/verify-growth-campaigns.ts",
-    "test:growth:checkout": "node --conditions=react-server --import tsx scripts/verify-growth-checkout.ts"
+    "test:growth:checkout": "node --conditions=react-server --import tsx scripts/verify-growth-checkout.ts",
+    "db:setup-analytics": "tsx scripts/apply-visitor-analytics-schema.ts",
+    "test:analytics": "node --import tsx --test tests/visitor-analytics.test.ts",
+    "test:analytics:integration": "node --import tsx scripts/verify-visitor-analytics.ts",
+    "test:quiz-analytics:integration": "node --import tsx scripts/verify-quiz-analytics.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

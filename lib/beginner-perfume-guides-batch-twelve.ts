@@ -94,11 +94,11 @@ export const BEGINNER_GUIDES_BATCH_TWELVE: BeginnerGuide[] = [
     ["Explore with a question", "Choose samples to compare a missing texture or mood rather than accumulating popular names."],
     ["Review before expanding", "Record what you actually wear. A discounted near-duplicate can add cost without adding a useful experience."],
   ], "List each current fragrance's role and name one genuine gap before planning the next purchase.", "Build HUME discovery choices around that gap, then consider a bottle only after repeat enjoyment."),
-  g("Perfume starter kit price India", "Perfume value", `Compare starter-kit prices in India by the actual contents, maker and complete order cost. HUME's listed discovery price is ${kitPrice}; verify the current checkout total and preorder details before buying.`, [
+  g("Perfume starter kit price India", "Perfume value", `Compare starter-kit prices in India by the actual contents, maker and complete order cost. HUME's listed discovery price is ${kitPrice}; verify the current checkout total and shipping details before buying.`, [
     ["Read the kit specification", "Check sample count, individual size and selected fragrances. A starter kit is not a standardized quantity across sellers."],
     ["Compare product identity", "Original-brand samples, decants and inspired perfumes are different offers. Familiar names do not remove that distinction."],
     ["Choose the useful format", "A kit serves exploration; a known favorite may call for a bottle instead. Do not assume a future purchase credit is included."],
-  ], "Compare two starter kits using maker, count, ml per sample, useful choices and delivered total.", "HUME's shared offer details below show its current discovery specification and preorder status rather than a separate starter-kit range."),
+  ], "Compare two starter kits using maker, count, ml per sample, useful choices and delivered total.", "HUME's shared offer details below show its current discovery specification and availability rather than a separate starter-kit range."),
   g("Perfume subscription vs discovery set", "Perfume value", "A subscription suits someone who wants an ongoing service under clear terms; a discovery set suits a defined one-time comparison. Compare actual renewal, selection and cancellation details rather than assuming either format is cheaper.", [
     ["Understand the commitment", "For a subscription, read the recurring schedule and total cost over the period you expect to use it."],
     ["Check choice and quantity", "Compare how selections are made and what each delivery contains. A one-time kit can offer a clearer fixed exploration plan."],
@@ -168,7 +168,7 @@ export const BEGINNER_GUIDES_BATCH_TWELVE: BeginnerGuide[] = [
     ["Check the narrow margin", "A near-ceiling price leaves little room for additional charges. Confirm the delivered amount before payment."],
     ["Count useful choices", "Variety is valuable when the scents interest you. Select contrasting directions rather than filling slots without a purpose."],
     ["Review the product type", "HUME samples are its own perfumes, including inspired interpretations, not original designer decants."],
-  ], "Check whether the complete discovery order stays below ₹1,000 before choosing the sample contents.", "Use the HUME builder to review current sample choices and preorder information after confirming the total fits."),
+  ], "Check whether the complete discovery order stays below ₹1,000 before choosing the sample contents.", "Use the HUME builder to review current sample choices and shipping details after confirming the total fits."),
   g("Perfume sample set under 1500 rupees", "Sample-set budgets", "Under ₹1,500, compare sample sets by useful variety and exact product identity rather than assuming the set nearest the ceiling is best. Leave room for any additional order costs.", [
     ["Define the comparison", "Fresh versus woody or sweet versus dry gives the selection a purpose. Avoid collecting similar descriptions without a question."],
     ["Read the quantities", "Check count, individual size and total perfume volume. Packaging does not add liquid millilitres."],
@@ -217,13 +217,13 @@ export const BEGINNER_GUIDES_BATCH_TWELVE: BeginnerGuide[] = [
   g("Perfume gift set under 1000 rupees", "Gift-set budgets", `HUME's ${kitPrice} discovery item can be considered below a ₹1,000 product-price ceiling if the recipient wants samples. Confirm the complete total and presentation details before treating it as a qualifying gift.`, [
     ["Confirm the recipient's interest", "Discovery suits someone who wants exploration; a known exact favorite may call for a different format."],
     ["Check the narrow price margin", "Additional charges can take a near-ceiling item beyond the limit. Verify the final amount."],
-    ["Review the gift deadline", "Current preorder timing matters for a birthday or event. Do not assume immediate dispatch or unlisted wrapping."],
+    ["Review the gift deadline", "Delivery timing matters for a birthday or event. Do not assume immediate dispatch or unlisted wrapping."],
   ], "Confirm recipient interest, delivery timing and a final total below ₹1,000 before selecting the kit.", "Review HUME's live discovery offer as an exploration gift rather than assuming a separately packaged gift-set range."),
   g("Perfume gift set under 1500 rupees", "Gift-set budgets", "For a gift set under ₹1,500, prioritize recipient-specific choices and a dependable purchase plan. The best gift need not consume the whole budget or contain the most items.", [
     ["Collect broad preferences", "Ask for two liked directions and one dislike. This is more useful than guessing from gender or age."],
     ["Check the included format", "Distinguish sample exploration from a single known favorite. Count perfume volume separately from extras."],
     ["Verify date and terms", "Review availability, delivery and returns before paying. A gift does not create automatic exchange rights."],
-  ], "Write the recipient's preferences and gift date beside the complete ₹1,500 limit.", "Choose HUME discovery samples together if exploration is welcome, checking current preorder details and checkout total."),
+  ], "Write the recipient's preferences and gift date beside the complete ₹1,500 limit.", "Choose HUME discovery samples together if exploration is welcome, checking current shipping details and checkout total."),
   g("Perfume gift set under 2000 rupees", "Gift-set budgets", "Under ₹2,000, choose a perfume gift by usefulness rather than component count. A single confirmed favorite can be more appropriate than a set whose extras the recipient will not use.", [
     ["Compare gift roles", "Known-favorite replacement and discovery are different aims. Confirm which one the recipient would welcome."],
     ["Assess every item", "Avoid counting packaging or accessories as perfume volume. Read the exact selected contents."],
@@ -237,7 +237,7 @@ export const BEGINNER_GUIDES_BATCH_TWELVE: BeginnerGuide[] = [
   g("Perfume gift set under 3000 rupees", "Gift-set budgets", "For a ₹3,000 gift ceiling, choose the format that fits the recipient rather than assembling extra bottles to reach the limit. A clear purchase and delivery plan matters as much as scent variety.", [
     ["Choose one useful purpose", "Exploration, replacing a favorite and occasional variety call for different quantities."],
     ["Avoid invented package benefits", "Check what wrapping, accessories or credits are actually listed. Do not infer them from a styled photograph."],
-    ["Review final terms", "Confirm current contents, delivered total and returns. Keep the deadline realistic for preorder items."],
+    ["Review final terms", "Confirm current contents, delivered total and returns. Keep the deadline realistic for time-sensitive gifts."],
   ], "Write the gift's purpose before choosing any optional extras within the ₹3,000 allowance.", "Use HUME's published kit and bottle details to choose the useful format, without assuming an unlisted combined gift package."),
   g("Perfume gift set under 4000 rupees", "Gift-set budgets", "Under ₹4,000, a perfume gift should have a clear product identity and a scent direction the recipient wants. Familiar designer references do not establish that a set contains original designer perfumes.", [
     ["Read maker and product type", "Separate original-brand samples, decants and inspired interpretations. Explain the gift accurately."],
@@ -257,7 +257,7 @@ export const BEGINNER_GUIDES_BATCH_TWELVE: BeginnerGuide[] = [
   g("Perfume gift set under 10000 rupees", "Gift-set budgets", "Under ₹10,000, choose a perfume gift around confirmed recipient preferences and a clear complete-order plan. A high limit does not require a large collection or an expensive blind choice.", [
     ["Reduce the important uncertainty", "If the exact favorite is unknown, ask or choose an agreed exploration format rather than relying on demographic recommendations."],
     ["Keep identity transparent", "Read maker, version, quantities and actual presentation details before deciding what the gift promises."],
-    ["Protect the occasion", "Check availability, delivery and returns early. Preorder timing matters regardless of the spending ceiling."],
+    ["Protect the occasion", "Check availability, delivery and returns early. Delivery timing matters regardless of the spending ceiling."],
   ], "Choose the gift only after confirming recipient intent, accurate contents and an achievable delivery date.", "Use HUME's current discovery specification when an exploration gift fits; the larger budget does not imply a separate premium HUME gift tier."),
 ];
 

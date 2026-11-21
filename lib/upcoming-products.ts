@@ -84,7 +84,7 @@ export const UPCOMING_PRODUCTS: UpcomingProduct[] = [
       {
         question: "Can I order the HUME Discovery Set now?",
         answer:
-          `Yes. Pre-order it by choosing ${DISCOVERY_SET_SAMPLE_COUNT} HUME testers in the Discovery Set builder and adding the finished set to your bag.`,
+          `Yes. Order it by choosing ${DISCOVERY_SET_SAMPLE_COUNT} HUME testers in the Discovery Set builder and adding the finished set to your bag.`,
       },
     ],
     detail: {
@@ -98,7 +98,7 @@ export const UPCOMING_PRODUCTS: UpcomingProduct[] = [
       pairingTips: [
         "Test one fragrance per day to understand opening, dry-down and longevity.",
         "Use the set for gifting, travel and first-time perfume discovery.",
-        `Choose ${DISCOVERY_SET_SAMPLE_COUNT} testers, add the set to your bag, and complete the pre-order when you are ready.`,
+        `Choose ${DISCOVERY_SET_SAMPLE_COUNT} testers, add the set to your bag, and complete checkout when you are ready.`,
       ],
       notes: {
         top: ["Discovery", "Choice", "First Spray"],

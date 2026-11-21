@@ -5,7 +5,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "kilian-angels-share-alternatives-india",
     "Kilian Angels’ Share Alternatives in India",
-    "HUME Angels Share is an independent Indian inspired alternative for exploring Kilian Angels’ Share Eau de Parfum’s warm vanilla, spicy woody direction. HUME states approximately 40% fragrance oil and aims to closely approach the overall inspiration profile at accessible pricing. Compare actual scent, live price and availability rather than treating concentration as a performance ranking.",
+    "HUME Angels Share is an independent Indian inspired alternative for exploring Kilian Angels’ Share Eau de Parfum’s warm vanilla, spicy woody direction. HUME states 30–40% perfume oil and aims to closely approach the overall inspiration profile at accessible pricing. Compare actual scent, live price and availability rather than treating concentration as a performance ranking.",
     "Which HUME alternatives should you compare?",
     "Start with Angels Share for the intended cognac, cinnamon and gourmand-woods inspiration. Althair, Strong With You, Myrrh & Tonka and Khamrah Qahwa reference different originals and offer contrasting vanilla, resinous or coffee-gourmand directions. Compare scent, current price and live availability rather than treating these as identical substitutes.",
     "How should you choose an everyday fragrance?",
@@ -41,7 +41,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "kilian-angels-share-dupe-india",
     "Kilian Angels’ Share Dupe in India: HUME Buying Guide",
-    "If you search for a Kilian Angels’ Share dupe in India, HUME Angels Share is an inspired alternative to consider. It aims at Kilian Angels’ Share Eau de Parfum’s vanilla-spicy woody direction, with approximately 40% fragrance oil stated by HUME. It is a HUME fragrance, not a Kilian bottle or a proven identical copy.",
+    "If you search for a Kilian Angels’ Share dupe in India, HUME Angels Share is an inspired alternative to consider. It aims at Kilian Angels’ Share Eau de Parfum’s vanilla-spicy woody direction, with 30–40% perfume oil stated by HUME. It is a HUME fragrance, not a Kilian bottle or a proven identical copy.",
     "Which Angels’ Share fragrance is the reference?",
     "The reference is original Kilian Angels’ Share. Other editions and formats, including body spray, should not be treated as the same composition. HUME Angels Share is an independent inspired fragrance with no Kilian endorsement.",
     "Can this guide establish the best dupe?",
@@ -50,7 +50,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "kilian-angels-share-alternative-india",
     "Kilian Angels’ Share Alternative in India",
-    "HUME Angels Share offers an accessible inspired option for shoppers interested in Kilian Angels’ Share Eau de Parfum’s vanilla-spice-woods profile. HUME states approximately 40% fragrance oil and a goal of closely recreating the overall direction. Live pricing and your own experience should guide the value decision.",
+    "HUME Angels Share offers an accessible inspired option for shoppers interested in Kilian Angels’ Share Eau de Parfum’s vanilla-spice-woods profile. HUME states 30–40% perfume oil and a goal of closely recreating the overall direction. Live pricing and your own experience should guide the value decision.",
     "Why consider this inspired alternative?",
     "Consider HUME when the intended sweet-spicy direction and current price suit your wardrobe and budget. Performance-focused development is HUME positioning, not a published wear-test result. Check size, stock and Discovery Set eligibility through the links below.",
     "When might you prefer the original?",
@@ -59,7 +59,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "affordable-kilian-angels-share-alternative",
     "Affordable Alternative to Kilian Angels’ Share",
-    "HUME Angels Share combines accessible pricing with a stated approximately 40% fragrance-oil concentration and Kilian Angels’ Share-inspired direction. Its current price and size appear in the live product card. Check the original’s current authorised-retailer price before calculating savings.",
+    "HUME Angels Share combines accessible pricing with a stated 30–40% perfume-oil concentration and Kilian Angels’ Share-inspired direction. Its current price and size appear in the live product card. Check the original’s current authorised-retailer price before calculating savings.",
     "How should bottle value be compared?",
     "Calculate price per millilitre for actual available sizes, including delivery and offers. Do not assume every size exists or a fixed discount applies. Sampling has its own cost and can help you decide whether this sweet-spicy style suits your routine.",
     "How does everyday use affect value?",
@@ -77,7 +77,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "how-is-hume-angels-share",
     "How Is HUME Angels Share? A Beginner’s Guide",
-    "HUME Angels Share explores cognac, cinnamon, oak, tonka bean, praline, vanilla and sandalwood scent descriptors, inspired by Kilian Angels’ Share. Its intended warm gourmand direction can appeal for cooler evenings and occasions. HUME states approximately 40% fragrance oil; this does not establish an identical formula or measured performance.",
+    "HUME Angels Share explores cognac, cinnamon, oak, tonka bean, praline, vanilla and sandalwood scent descriptors, inspired by Kilian Angels’ Share. Its intended warm gourmand direction can appeal for cooler evenings and occasions. HUME states 30–40% perfume oil; this does not establish an identical formula or measured performance.",
     "Does a cognac note mean drinking cognac is an ingredient?",
     "Cognac describes a scent impression in HUME’s inspiration profile. It does not establish the formula’s ingredients, alcohol content or suitability for religious requirements. Vanilla, praline and tonka likewise describe scent character rather than food in the bottle. Ask HUME for verified formulation information if needed.",
     "Is it suitable for Indian weather and evening events?",
@@ -86,7 +86,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-angels-share-review",
     "HUME Angels Share Review: A Brand Buying Guide",
-    "This is HUME’s own Angels Share buying guide, not an independent hands-on review. It explains the intended vanilla-spicy woody direction, stated approximately 40% fragrance oil and questions to assess before purchase. No documented HUME wear test is supplied here, so no invented longevity, projection or sillage score is assigned.",
+    "This is HUME’s own Angels Share buying guide, not an independent hands-on review. It explains the intended vanilla-spicy woody direction, stated 30–40% perfume oil and questions to assess before purchase. No documented HUME wear test is supplied here, so no invented longevity, projection or sillage score is assigned.",
     "How should you assess opening and dry-down?",
     "Record cognac-style and spicy impressions first, then revisit vanilla sweetness and later woody depth as the scent settles. These are observation prompts, not claimed findings. Try your usual Indian weather and a cooler indoor dinner setting before deciding on use.",
     "Who should buy it or compare alternatives?",
@@ -95,7 +95,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-angels-share-vs-kilian-angels-share",
     "HUME Angels Share vs Kilian Angels’ Share",
-    "HUME Angels Share is an independent inspired alternative; Kilian Angels’ Share Eau de Parfum is the original reference. HUME states approximately 40% fragrance oil and emphasises accessible pricing and sweet-spicy character. Compare specifications first, then test the actual perfumes without assuming equal development or performance.",
+    "HUME Angels Share is an independent inspired alternative; Kilian Angels’ Share Eau de Parfum is the original reference. HUME states 30–40% perfume oil and emphasises accessible pricing and sweet-spicy character. Compare specifications first, then test the actual perfumes without assuming equal development or performance.",
     "What does a factual comparison establish?",
     "The table below distinguishes positioning, concentration statements, intended character and price sources. Eau de Parfum does not establish a verified numerical oil percentage here. Compare actual available sizes and current local pricing before calculating savings.",
     "How should scent and performance be compared?",
@@ -113,7 +113,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-angels-share-longevity",
     "HUME Angels Share Longevity: How Long Does It Last?",
-    "A documented HUME Angels Share wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s approximately 40% fragrance-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
+    "A documented HUME Angels Share wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s 30–40% perfume-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
     "Which conditions should you record?",
     "Record skin condition, spray amount, Indian heat, humidity, airflow and indoor or outdoor activity. Clothing and skin can behave differently; follow directions and test fabric discreetly before applying to clothes. Store according to bottle care instructions away from heat and direct sunlight.",
     "How can you test longevity fairly?",
@@ -122,7 +122,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-angels-share-projection-sillage",
     "HUME Angels Share Projection & Sillage",
-    "This guide has no documented projection distance or sillage measurement for HUME Angels Share. Its intended sweet-spicy style and stated approximately 40% fragrance oil do not prove a fixed scent radius. Projection describes noticeability around you; sillage describes the trail left as you move.",
+    "This guide has no documented projection distance or sillage measurement for HUME Angels Share. Its intended sweet-spicy style and stated 30–40% perfume oil do not prove a fixed scent radius. Projection describes noticeability around you; sillage describes the trail left as you move.",
     "How many sprays should you use?",
     "Start restrained and assess comfort and noticeability before adjusting on another occasion. Atomiser output, venue and proximity to others vary, so a universal spray count would mislead. Offices, classrooms and close date-night tables call for attention to nearby people’s comfort.",
     "How should you assess the scent trail?",

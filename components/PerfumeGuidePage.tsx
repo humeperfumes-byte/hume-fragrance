@@ -52,13 +52,13 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
     </div>
   </section>
   <section className="my-10"><h2 className="text-2xl mb-4">What are the current HUME specifications?</h2><table className="w-full text-left text-sm"><tbody>{[
-    ["Product", cluster.name],["Inspiration", cluster.inspiration],["Bottle size",product.size],["Listed price",`₹${product.price}`],["Availability",product.badges?.soldOut?"Out of stock":product.badges?.comingSoon?"Coming soon":"Check the product page before ordering"],["Fragrance oil","Approximately 40%, as specified by HUME"],["Performance evidence","Controlled wear-test results not published in this guide"]
+    ["Product", cluster.name],["Inspiration", cluster.inspiration],["Bottle size",product.size],["Listed price",`₹${product.price}`],["Availability",product.badges?.soldOut?"Out of stock":product.badges?.comingSoon?"Coming soon":"Check the product page before ordering"],["Fragrance oil","30–40% (Extrait de Parfum), as specified by HUME"],["Performance evidence","Controlled wear-test results not published in this guide"]
   ].map(([label,value])=><tr key={label} className="border-b"><th className="py-3 pr-4 font-medium">{label}</th><td className="py-3">{value}</td></tr>)}</tbody></table><p className="mt-4 leading-relaxed">HUME developed this fragrance with the goal of approaching the inspiration profile closely. Oil concentration is a formulation specification, not a guarantee of superior longevity, projection or similarity.</p></section>
   {guide.sections.map(section=><section key={section.question} className="my-8"><h2 className="text-2xl mb-3">{section.question}</h2><p className="leading-relaxed">{section.answer}</p></section>)}
   {guide.slug === "hume-acqua-di-gio-vs-armani-acqua-di-gio-profondo" && <section className="my-10"><h2 className="text-2xl mb-4">How do the verified specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Acqua di Gio</th><th className="py-3">Armani Acqua di Giò Profondo</th></tr></thead><tbody>{[
     ["Position", "Independent inspired alternative", "Original designer fragrance"],
     ["Scent direction", "Designed around Profondo-style marine freshness", "Marine and aromatic Eau de Parfum reference"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified"],
     ["Listed price", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer price for your chosen size"],
     ["Buyer priority", "Accessible pricing and inspired scent direction", "The original composition and designer presentation"],
     ["Relative performance", "No controlled comparison published in this guide", "No relative result asserted"]
@@ -66,7 +66,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.slug === "hume-aventus-vs-creed-aventus" && <section className="my-10"><h2 className="text-2xl mb-4">How do the verified specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Aventus</th><th className="py-3">Creed Aventus</th></tr></thead><tbody>{[
     ["Position", "Independent inspired alternative", "Original niche fragrance"],
     ["Scent direction", "Designed around fruity, smoky and woody Aventus-style character", "Original Aventus composition"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
     ["Listed price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer price for your chosen size"],
     ["Buying focus", "Accessible pricing, stated concentration and performance-focused formulation", "The original scent and luxury niche presentation"],
     ["Similarity and performance", "No controlled side-by-side result published in this guide", "No relative result or batch comparison asserted"]
@@ -74,7 +74,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.slug === "hume-black-opium-vs-ysl-black-opium" && <section className="my-10"><h2 className="text-2xl mb-4">How do the verified specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Black Opium</th><th className="py-3">YSL Black Opium Eau de Parfum</th></tr></thead><tbody>{[
     ["Position", "Independent inspired alternative", "Original designer fragrance"],
     ["Scent direction", "Designed around Black Opium-style coffee, vanilla and white florals", "Original coffee-floral Eau de Parfum reference"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
     ["Character", "Intended warm, sweet gourmand-floral profile", "Coffee, white flowers and vanilla highlighted by YSL"],
     ["Listed price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer price for your chosen size"],
     ["Buying focus", "Accessible pricing, stated concentration and performance-focused formulation", "The original composition and designer presentation"],
@@ -84,7 +84,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.slug === "hume-good-girl-vs-carolina-herrera-good-girl" && <section className="my-10"><h2 className="text-2xl mb-4">How do the verified specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Good Girl</th><th className="py-3">Carolina Herrera Good Girl Eau de Parfum</th></tr></thead><tbody>{[
     ["Position", "Independent inspired alternative", "Original designer fragrance"],
     ["Scent direction", "Designed around Good Girl-style sweet white florals and warm gourmand depth", "Original ambery floral Eau de Parfum"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
     ["Character", "Intended sweet, floral and warm profile", "Jasmine, tuberose, tonka and cocoa highlighted by Carolina Herrera"],
     ["Listed price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer price for your chosen size"],
     ["Buying focus", "Accessible pricing, stated concentration and performance-focused formulation", "The original composition and designer presentation"],
@@ -93,7 +93,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.slug === "hume-hawas-vs-rasasi-hawas" && <section className="my-10"><h2 className="text-2xl mb-4">How do the verified specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Hawas</th><th className="py-3">Rasasi Hawas for Him</th></tr></thead><tbody>{[
     ["Position", "Independent inspired alternative", "Original Rasasi fragrance"],
     ["Scent direction", "Designed around Hawas-style aquatic freshness and fruity sweetness", "Original aquatic fragrance reference"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Numerical oil percentage not verified in this guide"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Numerical oil percentage not verified in this guide"],
     ["Character", "Intended fresh, aquatic, fruity and sweet profile", "Aquatic character with citrus, spice and warm woody aspects described by Rasasi"],
     ["Listed price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer price for your chosen size"],
     ["Buying focus", "Accessible pricing, stated concentration and performance-focused formulation", "The original Rasasi composition and presentation"],
@@ -102,7 +102,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.slug === "hume-imagine-vs-louis-vuitton-imagination" && <section className="my-10"><h2 className="text-2xl mb-4">How do the verified specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Imagine</th><th className="py-3">Louis Vuitton Imagination</th></tr></thead><tbody>{[
     ["Position", "Independent inspired alternative", "Original luxury fragrance"],
     ["Scent direction", "Designed around Imagination-style citrus, tea and clean amber warmth", "Original Imagination composition"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Numerical oil percentage not verified in this guide"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Numerical oil percentage not verified in this guide"],
     ["Character", "Intended fresh citrus-tea and amber/Ambrox-style profile", "Citrus, black tea and an Ambrox-based amber accord highlighted by Louis Vuitton"],
     ["Listed price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current official local price for your chosen size"],
     ["Buying focus", "Accessible pricing, stated concentration and performance-focused formulation", "The original composition and Louis Vuitton presentation"],
@@ -111,7 +111,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.slug === "hume-khamrah-qahwa-vs-lattafa-khamrah-qahwa" && <section className="my-10"><h2 className="text-2xl mb-4">How do the verified specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Khamrah Qahwa</th><th className="py-3">Lattafa Khamrah Qahwa</th></tr></thead><tbody>{[
     ["Position", "Independent inspired alternative", "Original Lattafa fragrance"],
     ["Scent direction", "Designed around Qahwa-style coffee, sweet spice and gourmand warmth", "Original Khamrah Qahwa composition"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Numerical oil percentage not verified in this guide"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Numerical oil percentage not verified in this guide"],
     ["Character", "Intended rich coffee-spice and vanilla-tonka-style sweetness", "Spice, praline, candied fruits, coffee and warm sweet base notes listed by Lattafa"],
     ["Listed price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer price for your chosen size"],
     ["Buying focus", "Accessible pricing, stated concentration and performance-focused formulation", "The original Lattafa composition and presentation"],
@@ -120,7 +120,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.slug === "hume-le-male-elixir-vs-jean-paul-gaultier-le-male-elixir" && <section className="my-10"><h2 className="text-2xl mb-4">How do the verified specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Le Male Elixir</th><th className="py-3">Jean Paul Gaultier Le Male Elixir Parfum</th></tr></thead><tbody>{[
     ["Position", "Independent inspired alternative", "Original designer fragrance"],
     ["Scent direction", "Designed around Le Male Elixir-style sweet aromatic warmth", "Original Le Male Elixir Parfum composition"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Marketed as Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Marketed as Parfum; numerical oil percentage not verified here"],
     ["Character", "Intended aromatic, sweet and warm tonka-vanilla-style profile", "Lavender, benzoin and tonka highlighted by Jean Paul Gaultier"],
     ["Listed price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer price for your chosen size"],
     ["Buying focus", "Accessible pricing, stated concentration and performance-focused formulation", "The original composition and designer presentation"],
@@ -129,7 +129,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.slug === "hume-myrrh-tonka-vs-jo-malone-myrrh-tonka" && <section className="my-10"><h2 className="text-2xl mb-4">How do the verified specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Myrrh & Tonka</th><th className="py-3">Jo Malone Myrrh & Tonka Cologne Intense</th></tr></thead><tbody>{[
     ["Position", "Independent inspired alternative", "Original luxury fragrance"],
     ["Scent direction", "Designed around Myrrh & Tonka-style resinous warmth and creamy sweetness", "Original Myrrh & Tonka composition"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Called Cologne Intense; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Called Cologne Intense; numerical oil percentage not verified here"],
     ["Character", "Intended warm, resinous and tonka-rich profile", "Lavender, Omumbiri myrrh and tonka highlighted by Jo Malone"],
     ["Listed price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer price for your chosen size"],
     ["Buying focus", "Accessible pricing, stated concentration and performance-focused formulation", "The original composition and Jo Malone presentation"],
@@ -137,7 +137,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   ].map(([factor,hume,original])=><tr key={factor} className="border-b"><th className="py-3 pr-4 font-medium">{factor}</th><td className="py-3 pr-4">{hume}</td><td className="py-3">{original}</td></tr>)}</tbody></table></div></section>}
   {guide.slug === "hume-sauvage-vs-dior-sauvage" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Sauvage</th><th className="py-3">Dior Sauvage Eau de Toilette</th></tr></thead><tbody>{[
     ["Position", "Independent inspired alternative", "Original Dior fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Toilette; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Toilette; numerical oil percentage not verified here"],
     ["Character", "Intended fresh citrus, peppery spice and woody-ambery depth", "Original Sauvage EDT composition"],
     ["Listed price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer price for your chosen size"],
     ["Buying focus", "Accessible price, stated concentration and inspiration direction", "Original composition and Dior presentation"],
@@ -145,7 +145,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   ].map(([factor,hume,original])=><tr key={factor} className="border-b"><th className="py-3 pr-4 font-medium">{factor}</th><td className="py-3 pr-4">{hume}</td><td className="py-3">{original}</td></tr>)}</tbody></table></div></section>}
   {guide.slug === "hume-red-tobacco-vs-mancera-red-tobacco" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Red Tobacco</th><th className="py-3">Mancera Red Tobacco</th></tr></thead><tbody>{[
     ["Position", "Independent inspired alternative", "Original Mancera fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
     ["Character", "Intended dark, spicy, smoky tobacco with warm sweetness", "Original Red Tobacco composition"],
     ["Listed price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer price for your chosen size"],
     ["Buying focus", "Accessible price, stated concentration and inspiration direction", "Original composition and Mancera presentation"],
@@ -153,7 +153,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   ].map(([factor,hume,original])=><tr key={factor} className="border-b"><th className="py-3 pr-4 font-medium">{factor}</th><td className="py-3 pr-4">{hume}</td><td className="py-3">{original}</td></tr>)}</tbody></table></div></section>}
   {guide.slug === "hume-oud-wood-vs-tom-ford-oud-wood" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Oud Wood</th><th className="py-3">Tom Ford Oud Wood Eau de Parfum</th></tr></thead><tbody>{[
     ["Position", "Independent inspired alternative", "Original luxury fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
     ["Character", "Intended refined woody spice, smooth oud and warm depth", "Original Oud Wood Eau de Parfum composition"],
     ["Listed price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer price for your chosen size"],
     ["Buying focus", "Accessible price, stated concentration and inspiration direction", "Original composition and Tom Ford presentation"],
@@ -161,7 +161,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   ].map(([factor,hume,original])=><tr key={factor} className="border-b"><th className="py-3 pr-4 font-medium">{factor}</th><td className="py-3 pr-4">{hume}</td><td className="py-3">{original}</td></tr>)}</tbody></table></div></section>}
   {guide.slug === "hume-ombre-nomade-vs-louis-vuitton-ombre-nomade" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Ombre Nomade</th><th className="py-3">Louis Vuitton Ombre Nomade</th></tr></thead><tbody>{[
     ["Position", "Independent inspired alternative", "Original Louis Vuitton fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Numerical oil percentage not verified in this guide"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Numerical oil percentage not verified in this guide"],
     ["Character", "Intended smoky, woody and resinous oud with fruity contrast", "Original oud-focused composition"],
     ["Listed price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current Louis Vuitton price for your chosen size"],
     ["Buying focus", "Accessible price, stated concentration and inspiration direction", "Original composition and Louis Vuitton presentation"],
@@ -169,7 +169,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   ].map(([factor,hume,original])=><tr key={factor} className="border-b"><th className="py-3 pr-4 font-medium">{factor}</th><td className="py-3 pr-4">{hume}</td><td className="py-3">{original}</td></tr>)}</tbody></table></div></section>}
   {guide.slug === "hume-omb-leather-vs-tom-ford-ombre-leather" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Omb Leather</th><th className="py-3">Tom Ford Ombré Leather Eau de Parfum</th></tr></thead><tbody>{[
     ["Position", "Independent inspired alternative", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
     ["Character", "Intended dark leather, spicy freshness, floral contrast and earthy warmth", "Original floral-leather composition"],
     ["Listed price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer price for your chosen size"],
     ["Buying focus", "Accessible price, stated concentration and inspiration direction", "Original composition and Tom Ford presentation"],
@@ -177,14 +177,14 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   ].map(([factor,hume,original])=><tr key={factor} className="border-b"><th className="py-3 pr-4 font-medium">{factor}</th><td className="py-3 pr-4">{hume}</td><td className="py-3">{original}</td></tr>)}</tbody></table></div></section>}
   {guide.slug === "hume-no-5-vs-chanel-no-5" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME No 5</th><th className="py-3">Chanel N°5 Eau de Parfum</th></tr></thead><tbody>{[
     ["Position", "Independent inspired alternative", "Original luxury fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
     ["Character", "Intended classic aldehydic-floral richness and vanilla-like warmth", "May rose, jasmine, citrus, aldehydes and vanilla described by Chanel"],
     ["Listed price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer price for your chosen size"],
     ["Similarity and performance", "No controlled side-by-side result published in this guide", "No relative result asserted"]
   ].map(([factor,hume,original])=><tr key={factor} className="border-b"><th className="py-3 pr-4 font-medium">{factor}</th><td className="py-3 pr-4">{hume}</td><td className="py-3">{original}</td></tr>)}</tbody></table></div></section>}
   {guide.slug === "hume-terre-de-hermes-vs-hermes-terre-d-hermes" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Terre de Hermes</th><th className="py-3">Hermès Terre d’Hermès Eau de Toilette</th></tr></thead><tbody>{[
     ["Position", "Independent inspired alternative", "Original Hermès fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Toilette; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Toilette; numerical oil percentage not verified here"],
     ["Character", "Intended citrus, mineral and dry woody direction", "Grapefruit, cedar and flint highlighted by Hermès"],
     ["Listed price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised price for your chosen size"],
     ["Similarity and performance", "No controlled side-by-side result published here", "No relative performance asserted"]
@@ -192,7 +192,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.cluster === "terre-de-hermes" && <p className="my-6">Explore contrasting fresh and woody directions: <Link className="underline" href="/how-is-hume-aventus">Aventus</Link>, <Link className="underline" href="/how-is-hume-sauvage">Sauvage</Link>, <Link className="underline" href="/how-is-hume-acqua-di-gio">Acqua di Gio</Link>, <Link className="underline" href="/how-is-hume-imagine">Imagine</Link> and <Link className="underline" href="/how-is-hume-oud-wood">Oud Wood</Link>.</p>}
   {guide.slug === "hume-jadore-vs-dior-jadore-edp" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME J’adore</th><th className="py-3">Dior J’adore Eau de Parfum</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
     ["Intended character", "Ylang-ylang, rose and jasmine bouquet direction", "Ylang-ylang, Damascus rose, jasmine grandiflorum and sambac"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -201,7 +201,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.cluster === "jadore" && <p className="my-6">Explore contrasting florals: <Link className="underline" href="/how-is-hume-bright-crystal">Bright Crystal</Link> and <Link className="underline" href="/how-is-hume-no-5">No 5</Link>.</p>}
   {guide.slug === "hume-her-vs-burberry-her-edp" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Her</th><th className="py-3">Burberry Her Eau de Parfum</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
     ["Intended character", "Berries, florals, woods and creamy amber", "Berry character, violet, jasmine, woods and creamy amber"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -210,7 +210,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.cluster === "her" && <p className="my-6">Explore contrasting directions: <Link className="underline" href="/how-is-hume-bright-crystal">Bright Crystal</Link> and <Link className="underline" href="/how-is-hume-goddess">Goddess</Link>.</p>}
   {guide.slug === "hume-invictus-vs-rabanne-invictus-edt" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Invictus</th><th className="py-3">Rabanne Invictus Eau de Toilette</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Toilette; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Toilette; numerical oil percentage not verified here"],
     ["Intended character", "Grapefruit, marine freshness and woody depth", "Grapefruit, marine accord and guaiac wood"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -219,7 +219,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.cluster === "invictus" && <p className="my-6">Explore fresh directions: <Link className="underline" href="/how-is-hume-hawas">Hawas</Link> and <Link className="underline" href="/how-is-hume-acqua-di-gio">Acqua di Gio</Link>.</p>}
   {guide.slug === "hume-la-nuit-vs-ysl-la-nuit-de-l-homme-edt" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME La Nuit</th><th className="py-3">YSL La Nuit de L’Homme Eau de Toilette</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Toilette; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Toilette; numerical oil percentage not verified here"],
     ["Intended character", "Cardamom, aromatic texture and woody depth", "Cardamom, cedar and coumarin highlighted by YSL"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -228,7 +228,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.cluster === "la-nuit" && <p className="my-6">Explore contrasting directions: <Link className="underline" href="/how-is-hume-y-edp">Y EDP</Link> and <Link className="underline" href="/how-is-hume-eros">Eros</Link>.</p>}
   {guide.slug === "hume-pacific-chill-vs-louis-vuitton-pacific-chill" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Pacific Chill</th><th className="py-3">Louis Vuitton Pacific Chill</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Numerical oil percentage not verified here"],
     ["Intended character", "Citrus, blackcurrant and aromatic freshness", "Blackcurrant, citron and carrot seeds highlighted by Louis Vuitton"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -237,7 +237,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.cluster === "pacific-chill" && <p className="my-6">Explore fresh directions: <Link className="underline" href="/how-is-hume-imagine">Imagine</Link> and <Link className="underline" href="/how-is-hume-acqua-di-gio">Acqua di Gio</Link>.</p>}
   {guide.slug === "hume-br-540-vs-mfk-baccarat-rouge-540" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME BR 540</th><th className="py-3">MFK Baccarat Rouge 540 EDP reference</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
     ["Intended character", "Ambery woody, saffron and floral direction", "Jasmine, saffron, ambergris-style accord and dry woods"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -245,7 +245,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   ].map(([factor,hume,original])=><tr key={factor} className="border-b"><th className="py-3 pr-4 font-medium">{factor}</th><td className="py-3 pr-4">{hume}</td><td className="py-3">{original}</td></tr>)}</tbody></table></div></section>}
   {guide.slug === "hume-guilty-pour-homme-vs-gucci-guilty-pour-homme" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Guilty Pour Homme</th><th className="py-3">Gucci Guilty Pour Homme EDT reference</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Toilette; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Toilette; numerical oil percentage not verified here"],
     ["Intended character", "Lavender, citrus, floral and woody direction", "Orange blossom, neroli, lavender, patchouli and cedar"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -253,7 +253,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   ].map(([factor,hume,original])=><tr key={factor} className="border-b"><th className="py-3 pr-4 font-medium">{factor}</th><td className="py-3 pr-4">{hume}</td><td className="py-3">{original}</td></tr>)}</tbody></table></div></section>}
   {guide.slug === "hume-hawas-ice-vs-rasasi-hawas-ice" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Hawas Ice</th><th className="py-3">Rasasi Hawas Ice reference</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Numerical fragrance-oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Numerical fragrance-oil percentage not verified here"],
     ["Intended character", "Fresh fruity, woody and musky direction", "Apple, citrus, marine accord, plum, moss and driftwood"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -262,7 +262,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.cluster === "hawas-ice" && <p className="my-6">Compare the separate classic inspiration: <Link className="underline" href="/how-is-hume-hawas">HUME Hawas guide</Link>.</p>}
   {guide.slug === "hume-homme-intense-vs-dior-homme-intense" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Homme Intense</th><th className="py-3">Dior Homme Intense EDP reference</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
     ["Intended character", "Powdery iris, floral and woody direction", "Iris, ambery facet and cedarwood"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -270,7 +270,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   ].map(([factor,hume,original])=><tr key={factor} className="border-b"><th className="py-3 pr-4 font-medium">{factor}</th><td className="py-3 pr-4">{hume}</td><td className="py-3">{original}</td></tr>)}</tbody></table></div></section>}
   {guide.slug === "hume-jazz-club-vs-maison-margiela-replica-jazz-club" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Jazz Club</th><th className="py-3">Maison Margiela REPLICA Jazz Club EDT</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Toilette; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Toilette; numerical oil percentage not verified here"],
     ["Intended character", "Rum-style tobacco and vanilla direction", "Rum, tobacco leaf, vanilla and pink pepper"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -278,7 +278,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   ].map(([factor,hume,original])=><tr key={factor} className="border-b"><th className="py-3 pr-4 font-medium">{factor}</th><td className="py-3 pr-4">{hume}</td><td className="py-3">{original}</td></tr>)}</tbody></table></div></section>}
   {guide.slug === "hume-libre-intense-vs-ysl-libre-intense" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Libre Intense</th><th className="py-3">YSL Libre Intense EDP reference</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
     ["Intended character", "Lavender, floral and vanilla direction", "Lavender, orange blossom, orchid and vanilla"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -286,7 +286,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   ].map(([factor,hume,original])=><tr key={factor} className="border-b"><th className="py-3 pr-4 font-medium">{factor}</th><td className="py-3 pr-4">{hume}</td><td className="py-3">{original}</td></tr>)}</tbody></table></div></section>}
   {guide.slug === "hume-myself-vs-ysl-myslf" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Myself</th><th className="py-3">YSL MYSLF EDP reference</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
     ["Intended character", "Citrus, orange blossom and woody direction", "Bergamot, orange blossom, patchouli and warm woods"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -294,7 +294,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   ].map(([factor,hume,original])=><tr key={factor} className="border-b"><th className="py-3 pr-4 font-medium">{factor}</th><td className="py-3 pr-4">{hume}</td><td className="py-3">{original}</td></tr>)}</tbody></table></div></section>}
   {guide.slug === "hume-oud-maracuja-vs-maison-crivelli-oud-maracuja" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Oud Maracuja</th><th className="py-3">Maison Crivelli Oud Maracujá Extrait</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Extrait de Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Extrait de Parfum; numerical oil percentage not verified here"],
     ["Intended character", "Passion fruit, oud and leather direction", "Passion fruit, oud, leather and warm resins"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -302,7 +302,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   ].map(([factor,hume,original])=><tr key={factor} className="border-b"><th className="py-3 pr-4 font-medium">{factor}</th><td className="py-3 pr-4">{hume}</td><td className="py-3">{original}</td></tr>)}</tbody></table></div></section>}
   {guide.slug === "hume-paradoxe-vs-prada-paradoxe" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Paradoxe</th><th className="py-3">Prada Paradoxe EDP reference</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
     ["Intended character", "Fruity brightness, white florals and amber musk", "Neroli bud, amber accord and musk"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -310,7 +310,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   ].map(([factor,hume,original])=><tr key={factor} className="border-b"><th className="py-3 pr-4 font-medium">{factor}</th><td className="py-3 pr-4">{hume}</td><td className="py-3">{original}</td></tr>)}</tbody></table></div></section>}
   {guide.slug === "hume-roma-intense-vs-valentino-born-in-roma-intense" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Roma Intense</th><th className="py-3">Valentino Uomo Born in Roma Intense EDP reference</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
     ["Intended character", "Vanilla, lavender and warm woody direction", "Vanilla, lavandin and vetiver"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -318,7 +318,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   ].map(([factor,hume,original])=><tr key={factor} className="border-b"><th className="py-3 pr-4 font-medium">{factor}</th><td className="py-3 pr-4">{hume}</td><td className="py-3">{original}</td></tr>)}</tbody></table></div></section>}
   {guide.slug === "hume-sauvage-elixir-vs-dior-sauvage-elixir" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Sauvage Elixir</th><th className="py-3">Dior Sauvage Elixir</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Elixir; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Elixir; numerical oil percentage not verified here"],
     ["Intended character", "Warm spices, lavender and woody depth", "Grapefruit, spices, lavender and rich woods"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -326,7 +326,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   ].map(([factor,hume,original])=><tr key={factor} className="border-b"><th className="py-3 pr-4 font-medium">{factor}</th><td className="py-3 pr-4">{hume}</td><td className="py-3">{original}</td></tr>)}</tbody></table></div></section>}
   {guide.slug === "hume-spice-inferno-vs-viktor-rolf-spicebomb" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Spice Inferno</th><th className="py-3">Viktor &amp; Rolf Spicebomb EDT</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Toilette; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Toilette; numerical oil percentage not verified here"],
     ["Intended character", "Warm spices, tobacco and leather", "Citrus, cinnamon, tobacco, leather and vetiver"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -334,7 +334,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   ].map(([factor,hume,original])=><tr key={factor} className="border-b"><th className="py-3 pr-4 font-medium">{factor}</th><td className="py-3 pr-4">{hume}</td><td className="py-3">{original}</td></tr>)}</tbody></table></div></section>}
   {guide.slug === "hume-flora-vs-gucci-flora" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Flora</th><th className="py-3">Gucci Flora — edition to confirm</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Depends on original edition; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Depends on original edition; numerical oil percentage not verified here"],
     ["Intended character", "Peony, rose, osmanthus and woody warmth", "Identify the exact Flora edition before comparing notes"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -342,7 +342,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   ].map(([factor,hume,original])=><tr key={factor} className="border-b"><th className="py-3 pr-4 font-medium">{factor}</th><td className="py-3 pr-4">{hume}</td><td className="py-3">{original}</td></tr>)}</tbody></table></div></section>}
   {guide.slug === "hume-allure-sport-vs-chanel-allure-homme-sport" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Allure Sport</th><th className="py-3">Chanel Allure Homme Sport EDT reference</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Toilette; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Toilette; numerical oil percentage not verified here"],
     ["Intended character", "Fresh citrus, woody and musky direction", "Mandarin, cedar, white musk and tonka"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -351,7 +351,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.cluster === "allure-sport" && <p className="my-6">Explore fresh directions: <Link className="underline" href="/how-is-hume-the-blue">The Blue</Link> and <Link className="underline" href="/how-is-hume-acqua-di-gio">Acqua di Gio</Link>.</p>}
   {guide.slug === "hume-hugo-boss-man-vs-hugo-man" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Hugo Boss Man</th><th className="py-3">HUGO Man Eau de Toilette</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Toilette; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Toilette; numerical oil percentage not verified here"],
     ["Intended character", "Green apple, fresh aromatics and woody depth", "Crisp green apple, aromatic notes and smoky fir balsam"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -360,7 +360,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.cluster === "hugo-boss-man" && <p className="my-6">Explore fresh directions: <Link className="underline" href="/how-is-hume-y-edp">Y EDP</Link> and <Link className="underline" href="/how-is-hume-acqua-di-gio">Acqua di Gio</Link>.</p>}
   {guide.slug === "hume-bright-crystal-vs-versace-bright-crystal" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Bright Crystal</th><th className="py-3">Versace Bright Crystal Eau de Toilette</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Toilette; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Toilette; numerical oil percentage not verified here"],
     ["Intended character", "Fresh floral, fruity and musky direction", "Yuzu, iced accord, pomegranate, peony, magnolia and lotus"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -369,7 +369,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.cluster === "bright-crystal" && <p className="my-6">Explore contrasting floral directions: <Link className="underline" href="/how-is-hume-no-5">No 5</Link> and <Link className="underline" href="/how-is-hume-good-girl">Good Girl</Link>.</p>}
   {guide.slug === "hume-angels-share-vs-kilian-angels-share" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Angels Share</th><th className="py-3">Kilian Angels’ Share</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
     ["Intended character", "Cognac, cinnamon, oak, tonka and sweet woods", "Cognac, oak, cinnamon, tonka, sandalwood, praline and vanilla"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -378,7 +378,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.cluster === "angels-share" && <p className="my-6">Explore other warm directions: <Link className="underline" href="/how-is-hume-althair">Althair</Link> and <Link className="underline" href="/how-is-hume-khamrah-qahwa">Khamrah Qahwa</Link>.</p>}
   {guide.slug === "hume-goddess-vs-burberry-goddess-edp" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Goddess</th><th className="py-3">Burberry Goddess Eau de Parfum</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
     ["Intended character", "Vanilla and aromatic lavender direction", "Trio of vanillas enriched with lavender"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -387,7 +387,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.cluster === "goddess" && <p className="my-6">Explore contrasting warm directions: <Link className="underline" href="/how-is-hume-althair">Althair</Link> and <Link className="underline" href="/how-is-hume-black-opium">Black Opium</Link>.</p>}
   {guide.slug === "hume-night-out-vs-afnan-9pm-night-out" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Night Out</th><th className="py-3">Afnan 9 PM Night Out</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Extrait de Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Extrait de Parfum; numerical oil percentage not verified here"],
     ["Intended character", "Fruit, spice, amber and woody depth", "Fruit, cardamom, suede, toffee and woody base descriptors"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -396,7 +396,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.cluster === "night-out" && <p className="my-6">Explore contrasting evening styles: <Link className="underline" href="/how-is-hume-most-wanted">Most Wanted</Link> and <Link className="underline" href="/how-is-hume-le-male-elixir">Le Male Elixir</Link>.</p>}
   {guide.slug === "hume-most-wanted-vs-azzaro-the-most-wanted-parfum" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Most Wanted</th><th className="py-3">Azzaro The Most Wanted Parfum</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Parfum; numerical oil percentage not verified here"],
     ["Intended character", "Red ginger, woods and Bourbon vanilla direction", "Spicy character; consult the official Parfum reference"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -405,7 +405,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.cluster === "most-wanted" && <p className="my-6">Explore contrasting warm styles: <Link className="underline" href="/how-is-hume-althair">Althair</Link> and <Link className="underline" href="/how-is-hume-le-male-elixir">Le Male Elixir</Link>.</p>}
   {guide.slug === "hume-tobacco-vanille-vs-tom-ford-tobacco-vanille" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Tobacco Vanille</th><th className="py-3">Tom Ford Tobacco Vanille Eau de Parfum</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
     ["Intended character", "Tobacco, vanilla, spice and woody direction", "Tobacco, tonka, vanilla, cocoa, dry fruit and sweet wood sap"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -414,7 +414,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.cluster === "tobacco-vanille" && <p className="my-6">Explore contrasting warm styles: <Link className="underline" href="/how-is-hume-red-tobacco">Red Tobacco</Link> and <Link className="underline" href="/how-is-hume-noir-extreme">Noir Extreme</Link>.</p>}
   {guide.slug === "hume-noir-extreme-vs-tom-ford-noir-extreme-edp" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Noir Extreme</th><th className="py-3">Tom Ford Noir Extreme Eau de Parfum</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
     ["Intended character", "Warm spice, kulfi-style sweetness, amber and woods", "Neroli, saffron, kulfi, rose, sandalwood and vanilla"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -423,7 +423,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.cluster === "noir-extreme" && <p className="my-6">Explore warm directions: <Link className="underline" href="/how-is-hume-althair">Althair</Link> and <Link className="underline" href="/how-is-hume-most-wanted">Most Wanted</Link>.</p>}
   {guide.slug === "hume-althair-vs-parfums-de-marly-althair" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Althair</th><th className="py-3">Parfums de Marly Althaïr Eau de Parfum</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
     ["Intended character", "Vanilla, praline, orange blossom, spice and woods", "Vanilla, praline and orange blossom highlighted by Parfums de Marly"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -432,7 +432,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.cluster === "althair" && <p className="my-6">Explore other warm directions: <Link className="underline" href="/how-is-hume-strong-with-you">Strong With You</Link>, <Link className="underline" href="/how-is-hume-myrrh-tonka">Myrrh &amp; Tonka</Link> and <Link className="underline" href="/how-is-hume-khamrah-qahwa">Khamrah Qahwa</Link>.</p>}
   {guide.slug === "hume-eros-vs-versace-eros-edp" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Eros</th><th className="py-3">Versace Eros Eau de Parfum</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
     ["Intended character", "Citrus, mint, sweet apple and woody vanilla", "Lemon, mandarin, mint, candied apple and aromatic character"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -441,7 +441,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.cluster === "eros" && <p className="my-6">Explore contrasting directions: <Link className="underline" href="/how-is-hume-1-million">1 Million</Link> and <Link className="underline" href="/how-is-hume-y-edp">Y EDP</Link>.</p>}
   {guide.slug === "hume-1-million-vs-rabanne-1-million" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME 1 Million</th><th className="py-3">Rabanne 1 Million Eau de Toilette</th></tr></thead><tbody>{[
     ["Positioning", "Independent inspired fragrance", "Original designer fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Toilette; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Toilette; numerical oil percentage not verified here"],
     ["Intended character", "Citrus, warm spice and leathery amber", "Blood mandarin, woody cinnamon and leathery amber"],
     ["Price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised-retailer pricing for the chosen size"],
     ["Performance evidence", "No documented comparative wear test supplied", "Original-brand claims cannot establish HUME performance"],
@@ -450,7 +450,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.cluster === "1-million" && <p className="my-6">Explore other warm styles: <Link className="underline" href="/how-is-hume-strong-with-you">Strong With You</Link> and <Link className="underline" href="/how-is-hume-le-male-elixir">Le Male Elixir</Link>.</p>}
   {guide.slug === "hume-y-edp-vs-ysl-y-edp" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Y EDP</th><th className="py-3">YSL Y Eau de Parfum</th></tr></thead><tbody>{[
     ["Position", "Independent inspired alternative", "Original Yves Saint Laurent fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Eau de Parfum; numerical oil percentage not verified here"],
     ["Character", "HUME describes fresh aromatic character", "Sage, geranium and woods highlighted by YSL Beauty"],
     ["Edition", "Inspired by Y Eau de Parfum", "Other Y editions have distinct compositions"],
     ["Listed price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised price for your chosen size"],
@@ -459,7 +459,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.cluster === "y-edp" && <p className="my-6">Explore contrasting fresh directions: <Link className="underline" href="/how-is-hume-sauvage">Sauvage</Link>, <Link className="underline" href="/how-is-hume-the-blue">The Blue</Link>, <Link className="underline" href="/how-is-hume-hawas">Hawas</Link> and <Link className="underline" href="/how-is-hume-imagine">Imagine</Link>.</p>}
   {guide.slug === "hume-viking-spirit-vs-creed-viking" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME Viking Spirit</th><th className="py-3">Creed Viking</th></tr></thead><tbody>{[
     ["Position", "Independent inspired alternative", "Original Creed fragrance"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Numerical oil percentage not verified here"],
     ["Character", "HUME describes citrus, spice and warm woods", "Original Viking’s fresh aromatic, peppery and woody direction"],
     ["Edition", "Inspired by original Viking", "Viking Cologne is a separate composition"],
     ["Listed price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised price for your chosen size"],
@@ -468,7 +468,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.cluster === "viking-spirit" && <p className="my-6">Explore contrasting fresh and woody directions: <Link className="underline" href="/how-is-hume-aventus">Aventus</Link>, <Link className="underline" href="/how-is-hume-terre-de-hermes">Terre de Hermes</Link> and <Link className="underline" href="/how-is-hume-srk-special">SRK Special</Link>.</p>}
   {guide.slug === "hume-the-blue-vs-bleu-de-chanel" && <section className="my-10"><h2 className="text-2xl mb-4">How do the specifications compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME The Blue</th><th className="py-3">Chanel Bleu de Chanel</th></tr></thead><tbody>{[
     ["Position", "Independent inspired alternative", "Original Chanel fragrance range"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Depends on chosen edition; numerical oil percentage not verified here"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Depends on chosen edition; numerical oil percentage not verified here"],
     ["Edition", "Listing names Bleu de Chanel without an edition", "EDT, EDP and Parfum have distinct compositions"],
     ["Character", "HUME describes fresh citrus, aromatic mint and sensual woods", "Fresh aromatic and woody directions vary by edition"],
     ["Listed price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised price for the exact edition and size"],
@@ -477,7 +477,7 @@ export default async function PerfumeGuidePage({ params }: { params: Promise<{sl
   {guide.cluster === "the-blue" && <p className="my-6">HUME’s listing does not specify a Bleu de Chanel edition. The linked Chanel Eau de Parfum profile provides context, not confirmation of an edition match. Explore other directions: <Link className="underline" href="/how-is-hume-sauvage">Sauvage</Link>, <Link className="underline" href="/how-is-hume-imagine">Imagine</Link> and <Link className="underline" href="/how-is-hume-srk-special">SRK Special</Link>.</p>}
   {guide.slug === "hume-srk-special-vs-tam-dao-dunhill-icon" && <section className="my-10"><h2 className="text-2xl mb-4">How do one bottle and layering compare?</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="py-3 pr-4">Factor</th><th className="py-3 pr-4">HUME SRK Special</th><th className="py-3">Tam Dao + Dunhill Icon</th></tr></thead><tbody>{[
     ["Position", "Independent single-bottle interpretation", "Layering two original fragrances"],
-    ["Concentration", "Approximately 40% fragrance oil, stated by HUME", "Two separate formulations; no combined percentage verified"],
+    ["Concentration", "Extrait de Parfum with 30–40% perfume oil, stated by HUME", "Two separate formulations; no combined percentage verified"],
     ["Character", "Intended creamy woods and fresh aromatic spice", "Balance depends on edition, application order and ratio"],
     ["Convenience", "One bottle to apply", "Two bottles with separately adjustable application"],
     ["Listed price and size", `₹${product.price.toLocaleString("en-IN")} / ${product.size}`, "Check current authorised prices for both chosen sizes"],

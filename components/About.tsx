@@ -30,9 +30,8 @@ const About = () => {
             className="space-y-6"
           >
             <p className="text-subheadline text-muted-foreground leading-relaxed">
-              Founded with a passion for fine fragrance and a commitment to
-              accessibility, HUME represents a new chapter in the world of
-              perfumery.
+              HUME creates Extrait de Parfum with 30–40% perfume oil,
+              bringing a rich, concentrated fragrance experience to everyday luxury.
             </p>
             <p className="text-body text-muted-foreground max-w-2xl mx-auto">
               We understand that a signature scent is more than a luxury—it&apos;s an

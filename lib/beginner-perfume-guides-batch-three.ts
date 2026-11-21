@@ -44,7 +44,7 @@ export const BEGINNER_GUIDES_BATCH_THREE: BeginnerGuide[] = [
   g("Fragrance starter kits for people buying online", "Starter kits",
     "An online fragrance starter kit should clearly state what arrives and help turn descriptions into personal experience. Verify the maker, sizes and selection method before treating the set as a route to a larger purchase.", [
       ["Read the actual contents", "Check whether the kit contains samples, bottles or accessories and whether the assortment is fixed. Familiar inspiration names do not make inspired fragrances original designer decants."],
-      ["Review order conditions", "Check availability, pre-order status, delivery information and final total. A starter name does not imply a voucher, subscription or later redemption benefit."],
+      ["Review order conditions", "Check availability, delivery information and final total. A starter name does not imply a voucher, subscription or later redemption benefit."],
       ["Keep identification simple", "Save the chosen sample names with the order details. Link your wear notes to the exact products so a later bottle purchase matches the fragrance you tested."],
     ], "Save a list of what the kit contains and the question you want each selected sample to answer.", "HUME's discovery builder lets online shoppers choose available fragrances; review the completed selection before checkout.", "samples"),
   g("Fragrance starter kits for people buying on a budget", "Starter kits",

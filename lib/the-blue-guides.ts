@@ -5,7 +5,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "bleu-de-chanel-alternatives-india",
     "Chanel Bleu de Chanel Alternatives in India",
-    "HUME The Blue is an independent Indian inspired alternative for exploring Chanel Bleu de Chanel’s fresh aromatic-woody direction. HUME states approximately 40% fragrance oil and aims to closely approach the overall inspiration profile at accessible pricing. HUME’s listing does not specify a Chanel edition, so compare actual scents and live price rather than assuming an EDT, EDP or Parfum match.",
+    "HUME The Blue is an independent Indian inspired alternative for exploring Chanel Bleu de Chanel’s fresh aromatic-woody direction. HUME states 30–40% perfume oil and aims to closely approach the overall inspiration profile at accessible pricing. HUME’s listing does not specify a Chanel edition, so compare actual scents and live price rather than assuming an EDT, EDP or Parfum match.",
     "Which HUME alternatives should you compare?",
     "Start with The Blue for the listed Bleu de Chanel inspiration. Sauvage, Acqua di Gio, Aventus, Hawas, Imagine and SRK Special offer contrasting fresh, marine, fruity or woody styles inspired by other originals. Their live product links show availability; these are wardrobe alternatives, not identical substitutes.",
     "How should you choose an everyday fragrance?",
@@ -16,7 +16,7 @@ const entries: [string,string,string,string,string,string,string][] = [
     "HUME The Blue: Day vs Night Wear",
     "HUME The Blue’s intended fresh citrus and woody character makes it an option to explore for daytime and casual evenings. Controlled application may suit morning routines or office hours, while spicy woody depth can appeal for dinner and parties. This is style guidance, not measured evidence of better performance at a particular time.",
     "How could morning and summer use work?",
-    "Start lightly and assess comfort on your commute, during afternoon heat and indoors. Indian weather and ventilation vary substantially. Approximately 40% fragrance oil is HUME’s specification, not proof of all-day comfort or fixed summer longevity.",
+    "Start lightly and assess comfort on your commute, during afternoon heat and indoors. Indian weather and ventilation vary substantially. 30–40% perfume oil is HUME’s specification, not proof of all-day comfort or fixed summer longevity.",
     "Why consider it for evening outings?",
     "Fresh spice and woody warmth can complement dates or casual dinners when you enjoy that style. Test beforehand and adjust to the venue rather than automatically applying more at night. Versatile positioning does not guarantee all-night performance or reactions."
   ],
@@ -41,7 +41,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "bleu-de-chanel-dupe-india",
     "Chanel Bleu de Chanel Dupe in India: HUME Buying Guide",
-    "If you search for a The Blue dupe in India, HUME The Blue is an inspired alternative to consider. It aims at Chanel Bleu de Chanel fragrance range’s fresh-spicy woody direction, with approximately 40% fragrance oil stated by HUME. It is a HUME fragrance, not a Chanel bottle or a proven identical copy.",
+    "If you search for a The Blue dupe in India, HUME The Blue is an inspired alternative to consider. It aims at Chanel Bleu de Chanel fragrance range’s fresh-spicy woody direction, with 30–40% perfume oil stated by HUME. It is a HUME fragrance, not a Chanel bottle or a proven identical copy.",
     "Which Bleu de Chanel edition is the reference?",
     "HUME’s listing names Bleu de Chanel without specifying EDT, EDP or Parfum. These Chanel editions have different compositions and should not be treated as interchangeable. This guide does not assign an unverified edition to HUME or infer identical development from a familiar opening.",
     "Can this guide establish the best dupe?",
@@ -50,7 +50,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "bleu-de-chanel-alternative-india",
     "Chanel Bleu de Chanel Alternative in India",
-    "HUME The Blue offers an accessible inspired option for shoppers interested in Chanel Bleu de Chanel fragrance range’s citrus-spice-woods profile. HUME states approximately 40% fragrance oil and a goal of closely recreating the overall direction. Live pricing and your own experience should guide the value decision.",
+    "HUME The Blue offers an accessible inspired option for shoppers interested in Chanel Bleu de Chanel fragrance range’s citrus-spice-woods profile. HUME states 30–40% perfume oil and a goal of closely recreating the overall direction. Live pricing and your own experience should guide the value decision.",
     "Why consider this inspired alternative?",
     "Consider HUME when the intended fresh direction and current price suit your wardrobe and budget. Performance-focused development is HUME positioning, not a published wear-test result. Check size, stock and Discovery Set eligibility through the links below.",
     "When might you prefer the original?",
@@ -59,7 +59,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "affordable-bleu-de-chanel-alternative",
     "Affordable Alternative to Chanel Bleu de Chanel",
-    "HUME The Blue combines accessible pricing with a stated approximately 40% fragrance-oil concentration and The Blue range-inspired direction. Its current price and size appear in the live product card. Check the original’s current authorised-retailer price before calculating savings.",
+    "HUME The Blue combines accessible pricing with a stated 30–40% perfume-oil concentration and The Blue range-inspired direction. Its current price and size appear in the live product card. Check the original’s current authorised-retailer price before calculating savings.",
     "How should bottle value be compared?",
     "Calculate price per millilitre for actual available sizes, including delivery and offers. Do not assume every size exists or a fixed discount applies. Sampling has its own cost and can help you decide whether this fresh-spicy style suits your routine.",
     "How does everyday use affect value?",
@@ -77,7 +77,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "how-is-hume-the-blue",
     "How Is HUME The Blue? A Beginner’s Guide",
-    "HUME The Blue is described by HUME through fresh citrus, aromatic mint and sensual woods, inspired by Chanel Bleu de Chanel. Think a polished fresh-woody direction rather than a sugary gourmand. HUME states approximately 40% fragrance oil; personal testing is needed to judge strength and comfort.",
+    "HUME The Blue is described by HUME through fresh citrus, aromatic mint and sensual woods, inspired by Chanel Bleu de Chanel. Think a polished fresh-woody direction rather than a sugary gourmand. HUME states 30–40% perfume oil; personal testing is needed to judge strength and comfort.",
     "Is The Blue fresh or woody?",
     "The intended direction combines citrus brightness and aromatic freshness with woody depth. Mint-style language describes HUME’s stated scent profile rather than proving a particular ingredient or an identical Chanel formula. Observe how freshness and warmth balance on your own skin.",
     "Is it suitable for Indian summers and everyday use?",
@@ -86,7 +86,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-the-blue-review",
     "HUME The Blue Review: A Brand Buying Guide",
-    "This is HUME’s own The Blue buying guide, not an independent hands-on review. It explains the intended fresh-spicy woody direction, stated approximately 40% fragrance oil and questions to assess before purchase. No documented HUME wear test is supplied here, so no invented longevity, projection or sillage score is assigned.",
+    "This is HUME’s own The Blue buying guide, not an independent hands-on review. It explains the intended fresh-spicy woody direction, stated 30–40% perfume oil and questions to assess before purchase. No documented HUME wear test is supplied here, so no invented longevity, projection or sillage score is assigned.",
     "How should you assess opening and dry-down?",
     "Record citrus and aromatic impressions first, then revisit aromatic freshness and later ambery woody depth as the scent settles. These are observation prompts, not claimed findings. Try your usual Indian weather and an indoor office or dinner setting before deciding on daily use.",
     "Who should buy it or compare alternatives?",
@@ -95,7 +95,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-the-blue-vs-bleu-de-chanel",
     "HUME The Blue vs Chanel Bleu de Chanel",
-    "HUME The Blue is an independent inspired alternative; Chanel Bleu de Chanel is the original fragrance range. HUME states approximately 40% fragrance oil and emphasises accessible pricing and fresh-woody character. Its listing does not specify a Chanel edition, so an edition-specific similarity or performance comparison remains unverified.",
+    "HUME The Blue is an independent inspired alternative; Chanel Bleu de Chanel is the original fragrance range. HUME states 30–40% perfume oil and emphasises accessible pricing and fresh-woody character. Its listing does not specify a Chanel edition, so an edition-specific similarity or performance comparison remains unverified.",
     "What does a factual comparison establish?",
     "The table below distinguishes positioning, concentration statements, intended character and current price sources. Chanel’s EDT, EDP and Parfum editions differ; no numerical original oil percentage or HUME edition match is verified here. Compare current prices for the exact original and size you choose.",
     "How should scent and performance be compared?",
@@ -113,7 +113,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-the-blue-longevity",
     "HUME The Blue Longevity: How Long Does It Last?",
-    "A documented HUME The Blue wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s approximately 40% fragrance-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
+    "A documented HUME The Blue wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s 30–40% perfume-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
     "Which conditions should you record?",
     "Record skin condition, spray amount, Indian heat, humidity, airflow and indoor or outdoor activity. Clothing and skin can behave differently; follow directions and test fabric discreetly before applying to clothes. Store according to bottle care instructions away from heat and direct sunlight.",
     "How can you test longevity fairly?",
@@ -122,7 +122,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-the-blue-projection-sillage",
     "HUME The Blue Projection & Sillage",
-    "This guide has no documented projection distance or sillage measurement for HUME The Blue. Its intended fresh-spicy style and stated approximately 40% fragrance oil do not prove a fixed scent radius. Projection describes noticeability around you; sillage describes the trail left as you move.",
+    "This guide has no documented projection distance or sillage measurement for HUME The Blue. Its intended fresh-spicy style and stated 30–40% perfume oil do not prove a fixed scent radius. Projection describes noticeability around you; sillage describes the trail left as you move.",
     "How many sprays should you use?",
     "Start restrained and assess comfort and noticeability before adjusting on another occasion. Atomiser output, venue and proximity to others vary, so a universal spray count would mislead. Offices, classrooms and close date-night tables call for attention to nearby people’s comfort.",
     "How should you assess the scent trail?",

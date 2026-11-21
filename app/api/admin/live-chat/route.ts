@@ -58,7 +58,11 @@ export async function GET(request: NextRequest) {
   }
 }
 
-const replySchema = z.object({ sessionId: z.string().min(1).max(255), message: z.string().trim().min(1).max(1200) });
+const replySchema = z.object({
+  sessionId: z.string().min(1).max(255),
+  messageId: z.string().uuid().optional(),
+  message: z.string().trim().min(1).max(1200),
+});
 
 export async function POST(request: NextRequest) {
   const unauthorized = requireAdminToken(request);
@@ -68,8 +72,18 @@ export async function POST(request: NextRequest) {
     const message = await db.transaction(async tx => {
       const [session] = await tx.select().from(liveChatSessions).where(eq(liveChatSessions.id, input.sessionId)).for("update");
       if (!session || session.updatedAt < chatCutoff()) return null;
+      if (input.messageId) {
+        const [existing] = await tx.select().from(liveChatMessages)
+          .where(eq(liveChatMessages.id, input.messageId));
+        if (existing) {
+          if (existing.sessionId !== input.sessionId || existing.sender !== "admin" || existing.message !== input.message) {
+            throw new Error("Reply identifier already used");
+          }
+          return existing;
+        }
+      }
       const createdAt = new Date(Math.max(Date.now(), session.updatedAt.getTime() + 1));
-      const message = { id: randomUUID(), sessionId: input.sessionId, sender: "admin", message: input.message, createdAt };
+      const message = { id: input.messageId ?? randomUUID(), sessionId: input.sessionId, sender: "admin", message: input.message, createdAt };
       await tx.insert(liveChatMessages).values(message);
       await tx.update(liveChatSessions).set({ updatedAt: createdAt, handlingMode: "manual", status: "open" }).where(eq(liveChatSessions.id, input.sessionId));
       return message;

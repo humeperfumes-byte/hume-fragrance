@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import PrivateCustomerGate from "@/components/PrivateCustomerGate";
 import { Suspense } from "react";
 import Script from "next/script";
@@ -9,6 +9,7 @@ import ClientGlobalOverlays from "@/components/ClientGlobalOverlays";
 import BrowserRecoveryGuard from "@/components/BrowserRecoveryGuard";
 import ConsentCaptureBanner from "@/components/ConsentCaptureBanner";
 import ConsentTimelineTracker from "@/components/ConsentTimelineTracker";
+import { BehavioralTracker } from "@/components/analytics/BehavioralTracker";
 import CartAnalyticsTracker from "@/components/CartAnalyticsTracker";
 import ScrollRestoration from "@/components/ScrollRestoration";
 import { SITE_URL } from "@/lib/site";
@@ -32,6 +33,12 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  interactiveWidget: "resizes-content",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -39,7 +46,7 @@ export const metadata: Metadata = {
     template: "%s | HUME Perfumes",
   },
   description:
-    "HUME Fragrance is an Indian perfume brand from Kannauj that creates premium inspired alternatives to designer fragrances like Creed Aventus, Dior Sauvage and Tom Ford Oud Wood. EDP concentration, 8-12hr longevity, designed for Indian weather. Starting INR 499. Free shipping.",
+    "HUME Fragrance is an Indian perfume brand from Kannauj that creates premium inspired alternatives to designer fragrances like Creed Aventus, Dior Sauvage and Tom Ford Oud Wood. Extrait de Parfum with 30–40% perfume oil, designed for Indian weather. Starting INR 499. Free shipping.",
   icons: {
     icon: "/icon.png",
     shortcut: "/favicon.ico",
@@ -95,7 +102,7 @@ export default async function RootLayout({
   const cloudflareBeaconToken = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN;
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://res.cloudinary.com" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
@@ -119,6 +126,7 @@ export default async function RootLayout({
             <CartAnalyticsTracker />
           </Suspense>}
           <Suspense fallback={null}>
+            <BehavioralTracker />
             <ScrollRestoration />
           </Suspense>
           </PrivateCustomerGate>

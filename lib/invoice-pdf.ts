@@ -93,6 +93,7 @@ export async function renderInvoicePdf(data:InvoiceDocument):Promise<Buffer> {
   const summary:Array<[string,number,boolean?]>=[[noGst?'Subtotal':'Taxable value',totals.itemSubtotal]];
   if(totals.totalGst>0){if(totals.taxKind==='split')summary.push(['CGST',totals.cgst],['SGST',totals.sgst]);else if(totals.taxKind==='igst')summary.push(['IGST',totals.igst]);}
   if(data.shippingFee>0)summary.push([noGst?'Shipping':'Shipping (excl. GST)',totals.shippingTaxable]);
+  if((data.packagingFee ?? 0)>0)summary.push([noGst?'Packaging':'Packaging (excl. GST)',totals.packagingTaxable]);
   if(totals.discountAmount>0)summary.push(['Discount included',totals.discountAmount]);
   summary.push(['Grand Total',totals.grandTotal,true]);
   if(data.showPaymentAmounts)summary.push(['Amount recorded received',totals.amountReceived],['Balance due',totals.balanceDue,true]);

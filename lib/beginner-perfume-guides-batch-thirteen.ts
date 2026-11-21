@@ -219,8 +219,8 @@ export const BEGINNER_GUIDES_BATCH_THIRTEEN: BeginnerGuide[] = [
   g("Perfume discovery kit under 1000 rupees", "Discovery-kit budgets", `${kitWithin(1000)} A qualifying item price is only one check: the available scents and trial format must also match your discovery goal.`, [
     ["Verify checkout affordability", "A near-ceiling item leaves little room for additional charges. Confirm the total before selecting optional extras."],
     ["Choose meaningful contrasts", "Fresh, woody or sweeter directions can answer different questions. Avoid filling choices only from popular names."],
-    ["Check availability and timing", "A preorder kit needs planning if the comparison is for a fixed date. Read the current offer."],
-  ], "Confirm a complete total below ₹1,000 before assigning each discovery choice a specific trial purpose.", "Review HUME's current builder choices and preorder details; the shared specification below describes the existing kit.", "samples"),
+    ["Check availability and timing", "A sample kit needs planning if the comparison is for a fixed date. Read the current offer."],
+  ], "Confirm a complete total below ₹1,000 before assigning each discovery choice a specific trial purpose.", "Review HUME's current builder choices and shipping details; the shared specification below describes the existing kit.", "samples"),
   g("Perfume discovery kit under 1500 rupees", "Discovery-kit budgets", "For discovery below ₹1,500, choose a kit that helps answer clear preference questions. A lower-priced relevant selection can be more useful than spending to the limit on scents you do not want.", [
     ["Define the learning goal", "Comparing bright freshness with softer woods is a clearer purpose than collecting a long list of names."],
     ["Inspect quantities", "Read sample count and ml per sample. Presentation does not increase perfume volume."],

@@ -5,7 +5,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "dior-jadore-edp-alternatives-india",
     "Dior J’adore Alternatives in India",
-    "HUME J’adore is an independent inspired alternative for exploring Dior J’adore Eau de Parfum’s floral bouquet direction. HUME describes ylang-ylang, Damascus rose and jasmine impressions, and states approximately 40% fragrance oil. Compare scent, live price and availability rather than treating concentration as proof of superior performance.",
+    "HUME J’adore is an independent inspired alternative for exploring Dior J’adore Eau de Parfum’s floral bouquet direction. HUME describes ylang-ylang, Damascus rose and jasmine impressions, and states 30–40% perfume oil. Compare scent, live price and availability rather than treating concentration as proof of superior performance.",
     "Which HUME alternatives should you compare?",
     "Start with J’adore for the intended EDP inspiration. Flora, Bright Crystal, No 5 and Good Girl reference different originals and offer contrasting floral styles. Compare their actual scent and live stock rather than treating these wardrobe alternatives as identical substitutes.",
     "How should you choose an everyday fragrance?",
@@ -41,7 +41,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "dior-jadore-edp-dupe-india",
     "Dior J’adore Dupe in India: HUME Buying Guide",
-    "If you search for a Dior J’adore dupe in India, HUME J’adore is an independent inspired option to explore. It references Dior J’adore Eau de Parfum’s floral bouquet direction, with approximately 40% fragrance oil stated by HUME. It is not a Dior bottle or a proven identical copy.",
+    "If you search for a Dior J’adore dupe in India, HUME J’adore is an independent inspired option to explore. It references Dior J’adore Eau de Parfum’s floral bouquet direction, with 30–40% perfume oil stated by HUME. It is not a Dior bottle or a proven identical copy.",
     "Is the reference J’adore EDP, L’Or or Parfum d’eau?",
     "The reference is Dior J’adore Eau de Parfum. J’adore L’Or and Parfum d’eau are separate editions and should not be treated as identical compositions. HUME J’adore is an independent interpretation with no Dior affiliation or endorsement.",
     "Can this guide establish the best dupe?",
@@ -50,7 +50,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "dior-jadore-edp-alternative-india",
     "Dior J’adore Alternative in India",
-    "HUME J’adore offers an accessible inspired option for shoppers exploring original Dior J’adore EDP’s floral, fruity and floral style. HUME states approximately 40% fragrance oil. The live price, current availability and your own scent preference should guide the value decision.",
+    "HUME J’adore offers an accessible inspired option for shoppers exploring original Dior J’adore EDP’s floral, fruity and floral style. HUME states 30–40% perfume oil. The live price, current availability and your own scent preference should guide the value decision.",
     "Why consider this inspired alternative?",
     "Consider HUME when the intended floral bouquet direction and current price suit your wardrobe. Check bottle size, stock and Discovery Set eligibility using the links. Product visibility does not guarantee that a bottle or sample is available to buy.",
     "When might you prefer the original?",
@@ -59,7 +59,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "affordable-dior-jadore-edp-alternative",
     "Affordable Alternative to Dior J’adore",
-    "HUME J’adore combines accessible pricing with a stated approximately 40% fragrance-oil concentration and Dior J’adore-inspired direction. Its current price and size appear in the live product card. Check the original’s current authorised-retailer price before calculating savings.",
+    "HUME J’adore combines accessible pricing with a stated 30–40% perfume-oil concentration and Dior J’adore-inspired direction. Its current price and size appear in the live product card. Check the original’s current authorised-retailer price before calculating savings.",
     "How should bottle value be compared?",
     "Calculate price per millilitre for actual available sizes, including delivery and offers. No fixed saving against Dior is assumed. Sampling has its own cost and can help assess whether this floral bouquet direction suits you.",
     "How does everyday use affect value?",
@@ -77,7 +77,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "how-is-hume-jadore",
     "How Is HUME J’adore? A Beginner’s Guide",
-    "HUME J’adore explores a floral bouquet with ylang-ylang, Damascus rose, jasmine grandiflorum and jasmine sambac descriptors, inspired by Dior J’adore EDP. HUME states approximately 40% fragrance oil. These descriptors do not establish matching floral extracts, an identical formula or measured performance.",
+    "HUME J’adore explores a floral bouquet with ylang-ylang, Damascus rose, jasmine grandiflorum and jasmine sambac descriptors, inspired by Dior J’adore EDP. HUME states 30–40% perfume oil. These descriptors do not establish matching floral extracts, an identical formula or measured performance.",
     "Do flower notes establish the ingredients?",
     "Ylang-ylang, rose and jasmine describe the intended floral character. They do not establish the source, extraction method or exact materials used by HUME. The grouped reference notes help browsing rather than proving a timed top-heart-base pyramid or ingredient declaration.",
     "How could it fit Indian weather and everyday use?",
@@ -86,7 +86,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-jadore-review",
     "HUME J’adore Review: A Brand Buying Guide",
-    "This is HUME’s own J’adore buying guide, not an independent hands-on review. It explains the intended floral bouquet floral direction, stated approximately 40% fragrance oil and questions to assess before buying. No documented HUME wear test is supplied, so no invented longevity or projection score is assigned.",
+    "This is HUME’s own J’adore buying guide, not an independent hands-on review. It explains the intended floral bouquet floral direction, stated 30–40% perfume oil and questions to assess before buying. No documented HUME wear test is supplied, so no invented longevity or projection score is assigned.",
     "How should you assess opening and dry-down?",
     "Record the floral texture and balance you perceive, then revisit how it changes as the perfume settles. Note whether you detect rose, jasmine or ylang-ylang-like impressions without forcing every descriptor. These are observation prompts rather than HUME test findings.",
     "Who should buy it or compare alternatives?",
@@ -95,7 +95,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-jadore-vs-dior-jadore-edp",
     "HUME J’adore vs Dior J’adore",
-    "HUME J’adore is an independent inspired alternative; Dior J’adore Eau de Parfum is the original reference. HUME states approximately 40% fragrance oil and accessible pricing. Compare specifications and actual scents without assuming equal development or performance.",
+    "HUME J’adore is an independent inspired alternative; Dior J’adore Eau de Parfum is the original reference. HUME states 30–40% perfume oil and accessible pricing. Compare specifications and actual scents without assuming equal development or performance.",
     "What does a factual comparison establish?",
     "The table below distinguishes positioning, concentration statements, intended character and price sources. Eau de Parfum does not establish a verified numerical oil percentage here. Compare actual available sizes and current local pricing before calculating savings.",
     "How should scent and performance be compared?",
@@ -113,7 +113,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-jadore-longevity",
     "HUME J’adore Longevity: How Long Does It Last?",
-    "A documented HUME J’adore wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s approximately 40% fragrance-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
+    "A documented HUME J’adore wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s 30–40% perfume-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
     "Which conditions should you record?",
     "Record skin condition, spray amount, Indian heat, humidity, airflow and indoor or outdoor activity. Clothing and skin can behave differently; follow directions and test fabric discreetly before applying to clothes. Store according to bottle care instructions away from heat and direct sunlight.",
     "How can you test longevity fairly?",
@@ -122,7 +122,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-jadore-projection-sillage",
     "HUME J’adore Projection & Sillage",
-    "This guide has no documented projection distance or sillage measurement for HUME J’adore. Its intended floral style and stated approximately 40% fragrance oil do not prove a fixed radius. Projection describes noticeability around you; sillage describes the trail as you move.",
+    "This guide has no documented projection distance or sillage measurement for HUME J’adore. Its intended floral style and stated 30–40% perfume oil do not prove a fixed radius. Projection describes noticeability around you; sillage describes the trail as you move.",
     "How many sprays should you use?",
     "Start restrained and assess comfort and noticeability before adjusting on another occasion. Atomiser output, venue and proximity to others vary, so a universal spray count would mislead. Offices, classrooms and close date-night tables call for attention to nearby people’s comfort.",
     "How should you assess the scent trail?",

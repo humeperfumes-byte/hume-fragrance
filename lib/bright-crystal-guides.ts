@@ -5,7 +5,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "versace-bright-crystal-alternatives-india",
     "Versace Bright Crystal Alternatives in India",
-    "HUME Bright Crystal is an independent inspired alternative for exploring original Versace Bright Crystal EDT’s fresh floral, fruity and musky direction. HUME states approximately 40% fragrance oil. Compare the intended scent, live price and availability rather than treating concentration as proof of better performance.",
+    "HUME Bright Crystal is an independent inspired alternative for exploring original Versace Bright Crystal EDT’s fresh floral, fruity and musky direction. HUME states 30–40% perfume oil. Compare the intended scent, live price and availability rather than treating concentration as proof of better performance.",
     "Which HUME alternatives should you compare?",
     "Start with Bright Crystal for the intended EDT inspiration. Flora, J’adore, Her and No 5 reference different originals and provide floral, fruity or classic contrasting directions. Their live product links help compare availability; they are wardrobe alternatives rather than identical substitutes.",
     "How should you choose an everyday fragrance?",
@@ -41,7 +41,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "versace-bright-crystal-dupe-india",
     "Versace Bright Crystal Dupe in India: HUME Buying Guide",
-    "If you search for a Versace Bright Crystal dupe in India, HUME Bright Crystal is an independent inspired option to explore. It references original Bright Crystal Eau de Toilette’s floral-fruity direction, with approximately 40% fragrance oil stated by HUME. It is not a Versace bottle or a proven identical copy.",
+    "If you search for a Versace Bright Crystal dupe in India, HUME Bright Crystal is an independent inspired option to explore. It references original Bright Crystal Eau de Toilette’s floral-fruity direction, with 30–40% perfume oil stated by HUME. It is not a Versace bottle or a proven identical copy.",
     "Is the reference Bright Crystal EDT or Absolu?",
     "The reference is original Versace Bright Crystal Eau de Toilette. Bright Crystal Absolu and Parfum are separate versions and should not be treated as interchangeable. HUME Bright Crystal has no Versace affiliation or endorsement.",
     "Can this guide establish the best dupe?",
@@ -50,7 +50,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "versace-bright-crystal-alternative-india",
     "Versace Bright Crystal Alternative in India",
-    "HUME Bright Crystal offers an accessible inspired option for shoppers exploring original Versace Bright Crystal EDT’s fresh floral, fruity and musky style. HUME states approximately 40% fragrance oil. The live price, current availability and your own scent preference should guide the value decision.",
+    "HUME Bright Crystal offers an accessible inspired option for shoppers exploring original Versace Bright Crystal EDT’s fresh floral, fruity and musky style. HUME states 30–40% perfume oil. The live price, current availability and your own scent preference should guide the value decision.",
     "Why consider this inspired alternative?",
     "Consider HUME when the intended floral-fruity direction and current price suit your wardrobe. Check bottle size, stock and Discovery Set eligibility using the links. Product visibility does not guarantee that a bottle or sample is available to buy.",
     "When might you prefer the original?",
@@ -59,7 +59,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "affordable-versace-bright-crystal-alternative",
     "Affordable Alternative to Versace Bright Crystal",
-    "HUME Bright Crystal combines accessible pricing with a stated approximately 40% fragrance-oil concentration and Versace Bright Crystal-inspired direction. Its current price and size appear in the live product card. Check the original’s current authorised-retailer price before calculating savings.",
+    "HUME Bright Crystal combines accessible pricing with a stated 30–40% perfume-oil concentration and Versace Bright Crystal-inspired direction. Its current price and size appear in the live product card. Check the original’s current authorised-retailer price before calculating savings.",
     "How should bottle value be compared?",
     "Calculate price per millilitre for actual available sizes, including delivery and offers. No fixed saving against Versace is assumed. Sampling has its own cost and can help assess whether this floral-fruity direction suits you.",
     "How does everyday use affect value?",
@@ -77,7 +77,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "how-is-hume-bright-crystal",
     "How Is HUME Bright Crystal? A Beginner’s Guide",
-    "HUME Bright Crystal explores a fresh floral, fruity and musky direction inspired by original Versace Bright Crystal EDT. HUME describes yuzu, pomegranate, peony, magnolia and lotus impressions. Its stated approximately 40% fragrance oil does not prove identical formulation or measured performance.",
+    "HUME Bright Crystal explores a fresh floral, fruity and musky direction inspired by original Versace Bright Crystal EDT. HUME describes yuzu, pomegranate, peony, magnolia and lotus impressions. Its stated 30–40% perfume oil does not prove identical formulation or measured performance.",
     "What does an iced accord mean?",
     "An iced accord describes a cool, crisp scent impression in the reference profile, not ice in the bottle or a cooling effect on skin. Yuzu suggests citrus brightness; peony, magnolia and lotus suggest floral character. These are descriptors rather than verified HUME ingredients.",
     "How could it fit Indian weather and everyday use?",
@@ -86,7 +86,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-bright-crystal-review",
     "HUME Bright Crystal Review: A Brand Buying Guide",
-    "This is HUME’s own Bright Crystal buying guide, not an independent hands-on review. It explains the intended floral-fruity musky direction, stated approximately 40% fragrance oil and questions to assess before buying. No documented HUME wear test is supplied, so no invented longevity or projection score is assigned.",
+    "This is HUME’s own Bright Crystal buying guide, not an independent hands-on review. It explains the intended floral-fruity musky direction, stated 30–40% perfume oil and questions to assess before buying. No documented HUME wear test is supplied, so no invented longevity or projection score is assigned.",
     "How should you assess opening and dry-down?",
     "Record fruity and citrus impressions first, then observe floral texture and later musky or woody depth. These are observation prompts, not findings from a HUME test. Try the perfume in your actual daytime routine before choosing how to wear it.",
     "Who should buy it or compare alternatives?",
@@ -95,7 +95,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-bright-crystal-vs-versace-bright-crystal",
     "HUME Bright Crystal vs Versace Bright Crystal",
-    "HUME Bright Crystal is an independent inspired alternative; Versace Bright Crystal Eau de Toilette is the original reference. HUME states approximately 40% fragrance oil and accessible pricing. Compare specifications and actual scents without assuming equal development or performance.",
+    "HUME Bright Crystal is an independent inspired alternative; Versace Bright Crystal Eau de Toilette is the original reference. HUME states 30–40% perfume oil and accessible pricing. Compare specifications and actual scents without assuming equal development or performance.",
     "What does a factual comparison establish?",
     "The table below distinguishes positioning, concentration statements, intended character and price sources. Eau de Toilette does not establish a verified numerical oil percentage here. Compare actual available sizes and current local pricing before calculating savings.",
     "How should scent and performance be compared?",
@@ -113,7 +113,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-bright-crystal-longevity",
     "HUME Bright Crystal Longevity: How Long Does It Last?",
-    "A documented HUME Bright Crystal wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s approximately 40% fragrance-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
+    "A documented HUME Bright Crystal wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s 30–40% perfume-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
     "Which conditions should you record?",
     "Record skin condition, spray amount, Indian heat, humidity, airflow and indoor or outdoor activity. Clothing and skin can behave differently; follow directions and test fabric discreetly before applying to clothes. Store according to bottle care instructions away from heat and direct sunlight.",
     "How can you test longevity fairly?",
@@ -122,7 +122,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-bright-crystal-projection-sillage",
     "HUME Bright Crystal Projection & Sillage",
-    "This guide has no documented projection distance or sillage measurement for HUME Bright Crystal. Its intended fresh floral style and stated approximately 40% fragrance oil do not prove a fixed radius. Projection describes noticeability around you; sillage describes the trail as you move.",
+    "This guide has no documented projection distance or sillage measurement for HUME Bright Crystal. Its intended fresh floral style and stated 30–40% perfume oil do not prove a fixed radius. Projection describes noticeability around you; sillage describes the trail as you move.",
     "How many sprays should you use?",
     "Start restrained and assess comfort and noticeability before adjusting on another occasion. Atomiser output, venue and proximity to others vary, so a universal spray count would mislead. Offices, classrooms and close date-night tables call for attention to nearby people’s comfort.",
     "How should you assess the scent trail?",

@@ -10,7 +10,7 @@ import {
   productCategories,
   catalogCategories,
 } from "@/db/schema";
-import { inArray, sql } from "drizzle-orm";
+import { desc, inArray, sql } from "drizzle-orm";
 import {
   perfumes as catalogueFallback,
   type PerfumeData,
@@ -32,6 +32,7 @@ import {
 } from "@/lib/discovery-set";
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
+import { withHumeConcentration } from "@/lib/fragrance-concentration";
 
 type ProductRow = typeof products.$inferSelect;
 type ReviewRow = typeof reviews.$inferSelect;
@@ -98,7 +99,8 @@ async function fetchReviewsByProductIds(
     return await db
       .select()
       .from(reviews)
-      .where(inArray(reviews.productId, productIds));
+      .where(inArray(reviews.productId, productIds))
+      .orderBy(desc(reviews.createdAt), desc(reviews.id));
   } catch {
     if (!hasLoggedLegacyReviewsFallback) {
       hasLoggedLegacyReviewsFallback = true;
@@ -126,6 +128,7 @@ async function fetchReviewsByProductIds(
         productIds.map((productId) => sql`${productId}`),
         sql`, `,
       )})
+      order by created_at desc, id desc
     `);
     return readExecuteRows<ReviewRow>(result);
   }
@@ -207,12 +210,12 @@ function transformProduct(
       : imageUrls.map((url) => withCloudinaryTransforms(url)),
     price: isDiscoverySet ? DISCOVERY_SET_PRICE : parseFloat(product.price),
     priceCurrency: "INR",
-    description: isDiscoverySet
+    description: withHumeConcentration(isDiscoverySet
       ? DISCOVERY_SET_SHORT_DESCRIPTION
-      : product.description,
-    seoDescription: isDiscoverySet
+      : product.description, product),
+    seoDescription: withHumeConcentration(isDiscoverySet
       ? DISCOVERY_SET_DESCRIPTION
-      : product.seoDescription,
+      : product.seoDescription, product),
     seoKeywords,
     badges: {
       bestSeller: Boolean(badges.bestSeller),
@@ -258,6 +261,7 @@ async function getAllProductsRaw(): Promise<PerfumeData[]> {
 
     const reviewsByProduct = new Map<string, ReviewRow[]>();
     allReviews.forEach((review) => {
+      if (!review.productId) return;
       const existing = reviewsByProduct.get(review.productId);
       if (existing) existing.push(review);
       else reviewsByProduct.set(review.productId, [review]);
@@ -296,7 +300,7 @@ async function getAllProductsRaw(): Promise<PerfumeData[]> {
 
 const getAllProductsCached = unstable_cache(
   getAllProductsRaw,
-  ["products:all:v2"],
+  ["products:all:v3-concentration"],
   {
     revalidate: STOREFRONT_CACHE_SECONDS,
     tags: ["products"],

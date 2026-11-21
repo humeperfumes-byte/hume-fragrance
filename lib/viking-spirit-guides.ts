@@ -5,7 +5,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "creed-viking-alternatives-india",
     "Creed Viking Alternatives in India",
-    "HUME Viking Spirit is an independent Indian inspired alternative for exploring Creed Viking Eau de Parfum’s fresh citrus, spice and woody direction. HUME states approximately 40% fragrance oil and aims to closely approach the overall inspiration profile at accessible pricing. Compare actual scent, live price and stock rather than treating concentration as a performance ranking.",
+    "HUME Viking Spirit is an independent Indian inspired alternative for exploring Creed Viking Eau de Parfum’s fresh citrus, spice and woody direction. HUME states 30–40% perfume oil and aims to closely approach the overall inspiration profile at accessible pricing. Compare actual scent, live price and stock rather than treating concentration as a performance ranking.",
     "Which HUME alternatives should you compare?",
     "Start with Viking Spirit for the intended Creed Viking inspiration. Aventus, Sauvage, Terre de Hermes, SRK Special and Oud Wood reference different originals and offer contrasting fruity, fresh, mineral or woody directions. Their live links below show availability; they are wardrobe alternatives, not identical substitutes.",
     "How should you choose an everyday fragrance?",
@@ -16,7 +16,7 @@ const entries: [string,string,string,string,string,string,string][] = [
     "HUME Viking Spirit: Day vs Night Wear",
     "HUME Viking Spirit’s intended fresh citrus and woody character makes it an option to explore for daytime and casual evenings. Controlled application may suit morning routines or office hours, while spicy woody depth can appeal for dinner and parties. This is style guidance, not measured evidence of better performance at a particular time.",
     "How could morning and summer use work?",
-    "Start lightly and assess comfort on your commute, during afternoon heat and indoors. Indian weather and ventilation vary substantially. Approximately 40% fragrance oil is HUME’s specification, not proof of all-day comfort or fixed summer longevity.",
+    "Start lightly and assess comfort on your commute, during afternoon heat and indoors. Indian weather and ventilation vary substantially. 30–40% perfume oil is HUME’s specification, not proof of all-day comfort or fixed summer longevity.",
     "Why consider it for evening outings?",
     "Fresh spice and woody warmth can complement dates or casual dinners when you enjoy that style. Test beforehand and adjust to the venue rather than automatically applying more at night. Versatile positioning does not guarantee all-night performance or reactions."
   ],
@@ -41,7 +41,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "creed-viking-dupe-india",
     "Creed Viking Dupe in India: HUME Buying Guide",
-    "If you search for a Sauvage dupe in India, HUME Viking Spirit is an inspired alternative to consider. It aims at Creed Viking Eau de Parfum’s fresh-spicy woody direction, with approximately 40% fragrance oil stated by HUME. It is a HUME fragrance, not a Creed bottle or a proven identical copy.",
+    "If you search for a Sauvage dupe in India, HUME Viking Spirit is an inspired alternative to consider. It aims at Creed Viking Eau de Parfum’s fresh-spicy woody direction, with 30–40% perfume oil stated by HUME. It is a HUME fragrance, not a Creed bottle or a proven identical copy.",
     "Is the inspiration Viking or Viking Cologne?",
     "The reference here is original Creed Viking. Viking Cologne is a separate composition, not another name for the same perfume. Check the exact original edition when sampling; HUME Viking Spirit takes inspiration from Viking and has no Creed endorsement.",
     "Can this guide establish the best dupe?",
@@ -50,7 +50,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "creed-viking-alternative-india",
     "Creed Viking Alternative in India",
-    "HUME Viking Spirit offers an accessible inspired option for shoppers interested in Creed Viking Eau de Parfum’s citrus-spice-woods profile. HUME states approximately 40% fragrance oil and a goal of closely recreating the overall direction. Live pricing and your own experience should guide the value decision.",
+    "HUME Viking Spirit offers an accessible inspired option for shoppers interested in Creed Viking Eau de Parfum’s citrus-spice-woods profile. HUME states 30–40% perfume oil and a goal of closely recreating the overall direction. Live pricing and your own experience should guide the value decision.",
     "Why consider this inspired alternative?",
     "Consider HUME when the intended fresh direction and current price suit your wardrobe and budget. Performance-focused development is HUME positioning, not a published wear-test result. Check size, stock and Discovery Set eligibility through the links below.",
     "When might you prefer the original?",
@@ -59,7 +59,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "affordable-creed-viking-alternative",
     "Affordable Alternative to Creed Viking",
-    "HUME Viking Spirit combines accessible pricing with a stated approximately 40% fragrance-oil concentration and Sauvage EDP-inspired direction. Its current price and size appear in the live product card. Check the original’s current authorised-retailer price before calculating savings.",
+    "HUME Viking Spirit combines accessible pricing with a stated 30–40% perfume-oil concentration and Sauvage EDP-inspired direction. Its current price and size appear in the live product card. Check the original’s current authorised-retailer price before calculating savings.",
     "How should bottle value be compared?",
     "Calculate price per millilitre for actual available sizes, including delivery and offers. Do not assume every size exists or a fixed discount applies. Sampling has its own cost and can help you decide whether this fresh-spicy style suits your routine.",
     "How does everyday use affect value?",
@@ -77,7 +77,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "how-is-hume-viking-spirit",
     "How Is HUME Viking Spirit? A Beginner’s Guide",
-    "HUME Viking Spirit is described by HUME as a bold aromatic-woody composition with citrus, spice and warm woods inspired by Creed Viking. The original’s mint-and-pepper contrast provides context for understanding that inspiration, not a verified HUME ingredient list. HUME states approximately 40% fragrance oil; personal testing is needed to judge strength and comfort.",
+    "HUME Viking Spirit is described by HUME as a bold aromatic-woody composition with citrus, spice and warm woods inspired by Creed Viking. The original’s mint-and-pepper contrast provides context for understanding that inspiration, not a verified HUME ingredient list. HUME states 30–40% perfume oil; personal testing is needed to judge strength and comfort.",
     "How do fresh and spicy impressions work together?",
     "Citrus suggests brightness, peppery facets suggest lively spice and woody warmth adds depth. Peppermint-style coolness is part of the original Viking context rather than proof of a specific HUME material. Observe your actual bottle to judge whether freshness, spice or woods stand out.",
     "Is it suitable for Indian summers and everyday use?",
@@ -86,7 +86,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-viking-spirit-review",
     "HUME Viking Spirit Review: A Brand Buying Guide",
-    "This is HUME’s own Sauvage buying guide, not an independent hands-on review. It explains the intended fresh-spicy woody direction, stated approximately 40% fragrance oil and questions to assess before purchase. No documented HUME wear test is supplied here, so no invented longevity, projection or sillage score is assigned.",
+    "This is HUME’s own Sauvage buying guide, not an independent hands-on review. It explains the intended fresh-spicy woody direction, stated 30–40% perfume oil and questions to assess before purchase. No documented HUME wear test is supplied here, so no invented longevity, projection or sillage score is assigned.",
     "How should you assess opening and dry-down?",
     "Record citrus and peppery impressions first, then revisit aromatic freshness and later ambery woody depth as the scent settles. These are observation prompts, not claimed findings. Try your usual Indian weather and an indoor office or dinner setting before deciding on daily use.",
     "Who should buy it or compare alternatives?",
@@ -95,7 +95,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-viking-spirit-vs-creed-viking",
     "HUME Viking Spirit vs Creed Viking",
-    "HUME Viking Spirit is an independent inspired alternative; Creed Viking Eau de Parfum is the original reference. HUME states approximately 40% fragrance oil and emphasises accessible pricing and fresh-spicy character. Compare specifications first, then test the actual perfumes without assuming equal development or performance.",
+    "HUME Viking Spirit is an independent inspired alternative; Creed Viking Eau de Parfum is the original reference. HUME states 30–40% perfume oil and emphasises accessible pricing and fresh-spicy character. Compare specifications first, then test the actual perfumes without assuming equal development or performance.",
     "What does a factual comparison establish?",
     "The table below distinguishes positioning, concentration statements, intended character and price sources. No numerical oil percentage for Creed Viking is verified here. Compare current local prices for actual sizes and use original Viking rather than Viking Cologne as the reference.",
     "How should scent and performance be compared?",
@@ -113,7 +113,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-viking-spirit-longevity",
     "HUME Viking Spirit Longevity: How Long Does It Last?",
-    "A documented HUME Viking Spirit wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s approximately 40% fragrance-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
+    "A documented HUME Viking Spirit wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s 30–40% perfume-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
     "Which conditions should you record?",
     "Record skin condition, spray amount, Indian heat, humidity, airflow and indoor or outdoor activity. Clothing and skin can behave differently; follow directions and test fabric discreetly before applying to clothes. Store according to bottle care instructions away from heat and direct sunlight.",
     "How can you test longevity fairly?",
@@ -122,7 +122,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-viking-spirit-projection-sillage",
     "HUME Viking Spirit Projection & Sillage",
-    "This guide has no documented projection distance or sillage measurement for HUME Viking Spirit. Its intended fresh-spicy style and stated approximately 40% fragrance oil do not prove a fixed scent radius. Projection describes noticeability around you; sillage describes the trail left as you move.",
+    "This guide has no documented projection distance or sillage measurement for HUME Viking Spirit. Its intended fresh-spicy style and stated 30–40% perfume oil do not prove a fixed scent radius. Projection describes noticeability around you; sillage describes the trail left as you move.",
     "How many sprays should you use?",
     "Start restrained and assess comfort and noticeability before adjusting on another occasion. Atomiser output, venue and proximity to others vary, so a universal spray count would mislead. Offices, classrooms and close date-night tables call for attention to nearby people’s comfort.",
     "How should you assess the scent trail?",

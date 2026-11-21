@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { normalizeIndianMobile } from "../lib/phone";
-import { manualPaymentAmounts, readManualPayment, writeManualPayment, validateManualLink, manualOrderSchema, manualPaymentNextStatus, isManualPaymentEvent } from "../lib/manual-order";
+import { manualOrderAmounts, manualPaymentAmounts, readManualPayment, writeManualPayment, validateManualLink, manualOrderSchema, manualPaymentNextStatus, isManualPaymentEvent } from "../lib/manual-order";
 
 test("20% advance and remaining COD preserve paise and the complete order total", () => {
   const amounts = manualPaymentAmounts(99999, "partial_cod");
@@ -11,6 +11,17 @@ test("20% advance and remaining COD preserve paise and the complete order total"
   assert.equal(manualPaymentAmounts(99999, "full").advanceMinor, 99999);
   assert.throws(() => manualPaymentAmounts(101, "partial_cod"));
   assert.throws(() => manualPaymentAmounts(NaN, "full"));
+});
+test("manual order preview applies the same adjustment and payment rules for all three choices", () => {
+  const subtotal = 99999;
+  for (const mode of ["full", "partial_cod", "already_paid"] as const) {
+    const amounts = manualOrderAmounts(subtotal, 20.05, 10.01, mode);
+    assert.equal(amounts.totalMinor, 101003);
+    assert.equal(amounts.advanceMinor, mode === "partial_cod" ? 20201 : 101003);
+    assert.equal(amounts.codMinor, mode === "partial_cod" ? 80802 : 0);
+  }
+  assert.throws(() => manualOrderAmounts(497, 0, 0.01, "partial_cod"), /at least ₹1/);
+  assert.throws(() => manualOrderAmounts(1000, 50, 10.01, "full"), /exceed the item subtotal/);
 });
 test("payment verification rejects the full amount on an advance link, wrong references and unpaid links", () => {
   const payment = manualPaymentAmounts(100000, "partial_cod");

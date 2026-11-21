@@ -5,7 +5,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "rabanne-1-million-alternatives-india",
     "Rabanne 1 Million Alternatives in India",
-    "HUME 1 Million is an independent Indian inspired alternative for exploring Rabanne 1 Million Eau de Toilette’s fresh spicy, woody amber direction. HUME states approximately 40% fragrance oil and aims to closely approach the overall inspiration profile at accessible pricing. Compare actual scent, live price and availability rather than treating concentration as a performance ranking.",
+    "HUME 1 Million is an independent Indian inspired alternative for exploring Rabanne 1 Million Eau de Toilette’s fresh spicy, woody amber direction. HUME states 30–40% perfume oil and aims to closely approach the overall inspiration profile at accessible pricing. Compare actual scent, live price and availability rather than treating concentration as a performance ranking.",
     "Which HUME alternatives should you compare?",
     "Start with 1 Million for the intended EDT inspiration. Strong With You, Le Male Elixir, Khamrah Qahwa, Most Wanted and Eros reference different originals and offer contrasting sweet or spicy styles. Their live links below show availability; these are wardrobe alternatives, not identical substitutes.",
     "How should you choose an everyday fragrance?",
@@ -41,7 +41,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "rabanne-1-million-dupe-india",
     "Rabanne 1 Million Dupe in India: HUME Buying Guide",
-    "If you search for a Rabanne 1 Million dupe in India, HUME 1 Million is an inspired alternative to consider. It aims at Rabanne 1 Million Eau de Toilette’s sweet-spicy woody direction, with approximately 40% fragrance oil stated by HUME. It is a HUME fragrance, not a Rabanne bottle or a proven identical copy.",
+    "If you search for a Rabanne 1 Million dupe in India, HUME 1 Million is an inspired alternative to consider. It aims at Rabanne 1 Million Eau de Toilette’s sweet-spicy woody direction, with 30–40% perfume oil stated by HUME. It is a HUME fragrance, not a Rabanne bottle or a proven identical copy.",
     "Which 1 Million edition is the reference?",
     "The reference here is original 1 Million Eau de Toilette. Parfum, Elixir and other Million editions have distinct compositions and should not be treated as interchangeable. HUME 1 Million is an independent interpretation with no Rabanne endorsement.",
     "Can this guide establish the best dupe?",
@@ -50,7 +50,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "rabanne-1-million-alternative-india",
     "Rabanne 1 Million Alternative in India",
-    "HUME 1 Million offers an accessible inspired option for shoppers interested in Rabanne 1 Million Eau de Toilette’s citrus-spice-woods profile. HUME states approximately 40% fragrance oil and a goal of closely recreating the overall direction. Live pricing and your own experience should guide the value decision.",
+    "HUME 1 Million offers an accessible inspired option for shoppers interested in Rabanne 1 Million Eau de Toilette’s citrus-spice-woods profile. HUME states 30–40% perfume oil and a goal of closely recreating the overall direction. Live pricing and your own experience should guide the value decision.",
     "Why consider this inspired alternative?",
     "Consider HUME when the intended sweet-spicy direction and current price suit your wardrobe and budget. Performance-focused development is HUME positioning, not a published wear-test result. Check size, stock and Discovery Set eligibility through the links below.",
     "When might you prefer the original?",
@@ -59,7 +59,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "affordable-rabanne-1-million-alternative",
     "Affordable Alternative to Rabanne 1 Million",
-    "HUME 1 Million combines accessible pricing with a stated approximately 40% fragrance-oil concentration and Rabanne 1 Million EDT-inspired direction. Its current price and size appear in the live product card. Check the original’s current authorised-retailer price before calculating savings.",
+    "HUME 1 Million combines accessible pricing with a stated 30–40% perfume-oil concentration and Rabanne 1 Million EDT-inspired direction. Its current price and size appear in the live product card. Check the original’s current authorised-retailer price before calculating savings.",
     "How should bottle value be compared?",
     "Calculate price per millilitre for actual available sizes, including delivery and offers. Do not assume every size exists or a fixed discount applies. Sampling has its own cost and can help you decide whether this sweet-spicy style suits your routine.",
     "How does everyday use affect value?",
@@ -77,7 +77,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "how-is-hume-1-million",
     "How Is HUME 1 Million? A Beginner’s Guide",
-    "HUME 1 Million is described by HUME through blood-mandarin-style freshness, cinnamon-style spice and leathery-amber warmth, inspired by Rabanne 1 Million EDT. Think fresh spice moving toward warm woody depth rather than an airy marine fragrance. HUME states approximately 40% fragrance oil; personal testing is needed to judge strength and comfort.",
+    "HUME 1 Million is described by HUME through blood-mandarin-style freshness, cinnamon-style spice and leathery-amber warmth, inspired by Rabanne 1 Million EDT. Think fresh spice moving toward warm woody depth rather than an airy marine fragrance. HUME states 30–40% perfume oil; personal testing is needed to judge strength and comfort.",
     "What does leathery amber mean?",
     "It describes a warm, textured scent impression rather than actual leather in the bottle. Cinnamon-style spice suggests warm sweetness, while mandarin-style freshness adds contrast. These are HUME’s intended descriptors, not a verified ingredient list or measured progression.",
     "Is it suitable for Indian weather and evening events?",
@@ -86,7 +86,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-1-million-review",
     "HUME 1 Million Review: A Brand Buying Guide",
-    "This is HUME’s own 1 Million buying guide, not an independent hands-on review. It explains the intended sweet-spicy woody direction, stated approximately 40% fragrance oil and questions to assess before purchase. No documented HUME wear test is supplied here, so no invented longevity, projection or sillage score is assigned.",
+    "This is HUME’s own 1 Million buying guide, not an independent hands-on review. It explains the intended sweet-spicy woody direction, stated 30–40% perfume oil and questions to assess before purchase. No documented HUME wear test is supplied here, so no invented longevity, projection or sillage score is assigned.",
     "How should you assess opening and dry-down?",
     "Record fresh citrus impressions first, then revisit warm spice and later leathery-amber or woody depth as the scent settles. These are observation prompts, not claimed findings. Try your usual Indian weather and a cooler indoor dinner setting before deciding on use.",
     "Who should buy it or compare alternatives?",
@@ -95,7 +95,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-1-million-vs-rabanne-1-million",
     "HUME 1 Million vs Rabanne 1 Million EDT",
-    "HUME 1 Million is an independent inspired alternative; Rabanne 1 Million Eau de Toilette is the original reference. HUME states approximately 40% fragrance oil and emphasises accessible pricing and sweet-spicy character. Compare specifications first, then test the actual perfumes without assuming equal development or performance.",
+    "HUME 1 Million is an independent inspired alternative; Rabanne 1 Million Eau de Toilette is the original reference. HUME states 30–40% perfume oil and emphasises accessible pricing and sweet-spicy character. Compare specifications first, then test the actual perfumes without assuming equal development or performance.",
     "What does a factual comparison establish?",
     "The table below distinguishes positioning, concentration statements, intended character and price sources. Eau de Toilette does not supply a verified numerical oil percentage here. Compare current local prices for actual sizes before calculating savings or judging value.",
     "How should scent and performance be compared?",
@@ -113,7 +113,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-1-million-longevity",
     "HUME 1 Million Longevity: How Long Does It Last?",
-    "A documented HUME 1 Million wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s approximately 40% fragrance-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
+    "A documented HUME 1 Million wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s 30–40% perfume-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
     "Which conditions should you record?",
     "Record skin condition, spray amount, Indian heat, humidity, airflow and indoor or outdoor activity. Clothing and skin can behave differently; follow directions and test fabric discreetly before applying to clothes. Store according to bottle care instructions away from heat and direct sunlight.",
     "How can you test longevity fairly?",
@@ -122,7 +122,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-1-million-projection-sillage",
     "HUME 1 Million Projection & Sillage",
-    "This guide has no documented projection distance or sillage measurement for HUME 1 Million. Its intended sweet-spicy style and stated approximately 40% fragrance oil do not prove a fixed scent radius. Projection describes noticeability around you; sillage describes the trail left as you move.",
+    "This guide has no documented projection distance or sillage measurement for HUME 1 Million. Its intended sweet-spicy style and stated 30–40% perfume oil do not prove a fixed scent radius. Projection describes noticeability around you; sillage describes the trail left as you move.",
     "How many sprays should you use?",
     "Start restrained and assess comfort and noticeability before adjusting on another occasion. Atomiser output, venue and proximity to others vary, so a universal spray count would mislead. Offices, classrooms and close date-night tables call for attention to nearby people’s comfort.",
     "How should you assess the scent trail?",

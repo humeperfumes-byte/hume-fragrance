@@ -17,11 +17,15 @@ export const invoiceDocumentSchema = z.object({
   invoiceNumber: z.string().trim().min(1).max(100), invoiceDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(value=>{const date=new Date(value+"T00:00:00Z");return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===value;}, "Enter a valid calendar date"),
   paymentStatus: z.enum(["Paid", "Unpaid", "Partially Paid"]), showPaymentStatus: z.boolean().default(false), items: z.array(invoiceItemSchema).min(1).max(100),
   targetGrandTotal: z.string().max(30).refine(value => value === "" || (Number.isFinite(Number(value)) && Number(value) >= 0), "Enter a valid target total"),
+  discountMode: z.enum(["amount", "percent", "target"]).optional(),
+  discountValue: z.number().min(0).max(100000000000000).optional(),
   lifecycle: z.enum(["draft", "issued"]).optional(), issuedAt: z.string().datetime().optional(),
   priceMode: z.enum(["inclusive", "exclusive"]).optional(), taxMode: z.enum(["auto", "intra", "inter", "none"]).optional(),
   sellerStateCode: z.string().regex(/^$|^\d{2}$/).optional(), placeOfSupplyCode: z.string().regex(/^$|^\d{2}$/).optional(), placeOfSupply: z.string().max(100).optional(),
   shippingGstPercent: z.number().min(0).max(100).nullable().optional(), amountReceived: z.number().min(0).max(100000000).optional(), showPaymentAmounts: z.boolean().optional(),
   shippingFee: z.number().min(0).max(1000000), bankDetails: text, terms: text, notes: text,
+  packagingFee: z.number().min(0).max(1000000).optional(),
+  packagingGstPercent: z.number().min(0).max(100).nullable().optional(),
 }).strict();
 export type InvoiceDocument = z.infer<typeof invoiceDocumentSchema>;
 export type InvoiceItem = z.infer<typeof invoiceItemSchema>;
@@ -36,7 +40,14 @@ export function duplicateInvoice(document: InvoiceDocument): InvoiceDocument {
 }
 export type InvoiceOptions = {buyerAlternativePhone?:string;separateShipping:boolean;shippingName:string;shippingAddress:string;shippingPhone:string;customerId?:string;lifecycle: "draft"|"issued";priceMode:"inclusive"|"exclusive";taxMode:"auto"|"intra"|"inter"|"none";sellerStateCode:string;placeOfSupplyCode:string;placeOfSupply:string;shippingGstPercent:number|null;amountReceived:number;showPaymentAmounts:boolean;issuedAt?:string};
 export const invoiceOptionDefaults:InvoiceOptions = { separateShipping:false, shippingName:'', shippingAddress:'', shippingPhone:'', lifecycle: 'draft' as const, priceMode: 'inclusive' as const, taxMode: 'auto' as const, sellerStateCode: '09', placeOfSupplyCode: '', placeOfSupply: '', shippingGstPercent: null as number | null, amountReceived: 0, showPaymentAmounts: false };
-export function invoiceOptions(document: InvoiceDocument) { return {buyerAlternativePhone:document.buyerAlternativePhone,customerId:document.customerId,...Object.fromEntries(Object.entries(invoiceOptionDefaults).map(([key,value])=>[key,document[key as keyof InvoiceDocument]??value]))} as InvoiceOptions; }
+type InvoiceAdjustments = Pick<InvoiceDocument, "packagingFee" | "packagingGstPercent" | "discountMode" | "discountValue">;
+export function invoiceOptions(document: InvoiceDocument): InvoiceOptions & InvoiceAdjustments {
+  const { packagingFee, packagingGstPercent, discountMode, discountValue } = document;
+  return { buyerAlternativePhone: document.buyerAlternativePhone, customerId: document.customerId,
+    ...Object.fromEntries(Object.entries(invoiceOptionDefaults).map(([key,value])=>[key,document[key as keyof InvoiceDocument]??value])),
+    packagingFee, packagingGstPercent, discountMode, discountValue,
+  } as InvoiceOptions & InvoiceAdjustments;
+}
 export function invoiceSnapshotFingerprint(value: unknown) {
   const stable = (value: unknown): unknown => Array.isArray(value) ? value.map(stable) : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).filter(([,entry])=>entry!==undefined).sort(([a],[b])=>a.localeCompare(b)).map(([key,entry])=>[key,stable(entry)])) : value;
   return JSON.stringify(stable(value));

@@ -117,7 +117,7 @@ export const SAUVAGE_ELIXIR_GUIDES: PerfumeGuide[] = [
   {
     "slug": "hume-sauvage-elixir-vs-dior-sauvage-elixir",
     "title": "HUME Sauvage Elixir vs Dior Born in Sauvage Elixir",
-    "answer": "HUME Sauvage Elixir is an independent inspired interpretation; Dior Sauvage Elixir is the original fragrance family. Compare brand, edition, live price and actual scent. HUME’s stated approximately 40% fragrance oil does not prove equal or better performance.",
+    "answer": "HUME Sauvage Elixir is an independent inspired interpretation; Dior Sauvage Elixir is the original fragrance family. Compare brand, edition, live price and actual scent. HUME’s stated 30–40% perfume oil does not prove equal or better performance.",
     "cluster": "sauvage-elixir",
     "sections": [
       {
@@ -149,7 +149,7 @@ export const SAUVAGE_ELIXIR_GUIDES: PerfumeGuide[] = [
   {
     "slug": "hume-sauvage-elixir-longevity",
     "title": "HUME Sauvage Elixir Longevity: How Long Does It Last?",
-    "answer": "A documented HUME Sauvage Elixir wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s approximately 40% fragrance-oil statement is formulation context, not proof of a fixed duration.",
+    "answer": "A documented HUME Sauvage Elixir wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s 30–40% perfume-oil statement is formulation context, not proof of a fixed duration.",
     "cluster": "sauvage-elixir",
     "sections": [
       {

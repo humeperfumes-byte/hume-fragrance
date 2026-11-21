@@ -122,7 +122,6 @@ export const products = pgTable("products", {
 export const reviews = pgTable("reviews", {
   id: varchar("id", { length: 255 }).primaryKey(),
   productId: varchar("product_id", { length: 255 })
-    .notNull()
     .references(() => products.id, { onDelete: "cascade" }),
   author: varchar("author", { length: 255 }).notNull(),
   avatarUrl: varchar("avatar_url", { length: 2048 }),
@@ -607,7 +606,11 @@ export const behavioralEvents = pgTable("behavioral_events", {
   userAgent: text("user_agent"),
   payload: jsonb("payload").$type<Record<string, unknown>>().notNull().default({}),
   createdAt: timestamp("created_at").defaultNow().notNull(),
-});
+}, (table) => [
+  index("behavioral_events_created_idx").on(table.createdAt),
+  index("behavioral_events_session_created_idx").on(table.sessionId, table.createdAt),
+  index("behavioral_events_visitor_created_idx").on(sql`(${table.payload}->>'visitorId')`, table.createdAt).where(sql`${table.payload}->>'v' = '2'`),
+]);
 
 // Real-time Session Intelligence (Intent & Prediction)
 export const sessionIntelligence = pgTable("session_intelligence", {

@@ -31,7 +31,7 @@ const ProductImageGallery = ({ images, videos = [], name }: ProductImageGalleryP
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [isZoomed, setIsZoomed] = useState(false);
   const [failedImages, setFailedImages] = useState<Set<string>>(new Set());
-  const carouselOptions = useMemo(() => ({ loop: true }), []);
+  const carouselOptions = useMemo(() => ({ loop: true, duration: 40 }), []);
   const blurDataURL =
     "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iNDIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjQyIiBmaWxsPSIjZmZmZmZmIi8+PC9zdmc+";
 
@@ -63,7 +63,7 @@ const ProductImageGallery = ({ images, videos = [], name }: ProductImageGalleryP
     }
 
     const intervalId = window.setInterval(() => {
-      if (document.visibilityState !== "visible") {
+      if (document.visibilityState !== "visible" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         return;
       }
 
@@ -158,7 +158,7 @@ const ProductImageGallery = ({ images, videos = [], name }: ProductImageGalleryP
                       sizes="(min-width: 1024px) 50vw, 100vw"
                       priority={index === 0}
                       fetchPriority={index === 0 ? "high" : "auto"}
-                      className="object-contain"
+                      className={`object-contain transition-transform duration-1000 ease-out motion-reduce:transition-none motion-reduce:transform-none ${selectedIndex === index ? "scale-100" : "scale-[1.04]"}`}
                       placeholder="blur"
                       blurDataURL={blurDataURL}
                       onError={() => markImageFailed(item.src)}

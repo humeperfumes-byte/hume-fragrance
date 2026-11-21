@@ -102,7 +102,7 @@ const Hero = ({
               <span className="italic font-light">without designer prices</span>
             </h1>
             <p className="mx-auto max-w-xl text-body leading-relaxed text-muted-foreground lg:mx-0">
-              Long-lasting EDPs inspired by iconic fragrance profiles, made for
+              Extrait de Parfum with 30–40% perfume oil, inspired by iconic fragrance profiles. Made for
               daily wear, gifting, dates, office, and compliments.
             </p>
 

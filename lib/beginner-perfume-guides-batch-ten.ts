@@ -64,7 +64,7 @@ export const BEGINNER_GUIDES_BATCH_TEN: BeginnerGuide[] = [
     ["Map the celebration", "Outdoor rituals, dining and transport may require different restraint. Plan for the closest shared setting."],
     ["Rehearse the choice", "Evaluate the exact perfume in advance and return to the favorite. Keep experiments away from delicate event clothing."],
     ["Allow order lead time", "Check current availability and delivery before relying on a discovery purchase. An existing familiar favorite is also an option."],
-  ], "Set a final-choice date before the wedding and compare candidates in relevant ordinary conditions.", "Order HUME samples only when the current preorder timing leaves room for delivery and repeat trials before the celebration."),
+  ], "Set a final-choice date before the wedding and compare candidates in relevant ordinary conditions.", "Order HUME samples only when the current delivery timing leaves room for delivery and repeat trials before the celebration."),
   g("Winter evening fragrance ideas", "Weather and perfume", "Winter evenings can be a chance to explore dry woods, spice or soft sweetness if those moods appeal to you. Fresh perfume remains an option, and cool weather does not require strong application.", [
     ["Choose a texture to explore", "Compare smooth wood, dry spice and gentler warmth as distinct preferences rather than one generic winter category."],
     ["Account for the venue", "A crowded restaurant can be warm and close even when the street is cool. Let the indoor setting influence presence."],
@@ -134,7 +134,7 @@ export const BEGINNER_GUIDES_BATCH_TEN: BeginnerGuide[] = [
     ["Use the actual itinerary", "City dining, outdoor walks and transport require different restraint. One familiar choice may cover enough."],
     ["Settle preferences before leaving", "Try candidates at home before making them the trip's only option."],
     ["Review carrying and storage", "Check current travel requirements and avoid prolonged heat. Small format alone is not an exemption."],
-  ], "Match one tested candidate to the trip's real activities and verify the current packing requirements.", "HUME fresh-direction samples can support pre-trip discovery if current preorder timing leaves enough time to compare."),
+  ], "Match one tested candidate to the trip's real activities and verify the current packing requirements.", "HUME fresh-direction samples can support pre-trip discovery if current delivery timing leaves enough time to compare."),
   g("Best perfume for summer office days", "Weather shortlists", "For a summer office day, choose around workplace policy and close seating as well as the commute. A fresh label does not guarantee unobtrusive wear.", [
     ["Set the office constraint", "Fragrance-free requirements take priority over seasonal preferences."],
     ["Evaluate the arrival scent", "Notice the transition from travel to the desk and whether you enjoy the later character."],
@@ -184,7 +184,7 @@ export const BEGINNER_GUIDES_BATCH_TEN: BeginnerGuide[] = [
     ["Test before the trip", "Choose a familiar later scent rather than relying on beach-themed packaging."],
     ["Plan for shared travel", "Crowded transport and dining can require restraint even on an outdoor-focused holiday."],
     ["Check the format", "Review current route restrictions and storage instructions. Protect containers from prolonged heat."],
-  ], "Choose one tested fresh travel favorite after listing the holiday's actual shared and outdoor settings.", "HUME discovery samples can help settle a fresh preference before departure, allowing for the current preorder timing."),
+  ], "Choose one tested fresh travel favorite after listing the holiday's actual shared and outdoor settings.", "HUME discovery samples can help settle a fresh preference before departure, allowing for the current delivery timing."),
   g("Fresh fragrances for summer office days", "Fresh weather choices", "Fresh office fragrance in summer should fit both the commute and workplace rules. Freshness describes the smell, not a guarantee that colleagues will find its presence subtle.", [
     ["Check policy before buying", "A fragrance-free workplace makes a dedicated office purchase unnecessary."],
     ["Compare restrained wear", "Evaluate the exact candidate on suitable earlier days. Do not infer presence from notes alone."],

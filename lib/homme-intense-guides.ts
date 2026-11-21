@@ -5,7 +5,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "dior-homme-intense-alternatives-india",
     "Dior Homme Intense Alternatives in India",
-    "HUME Homme Intense is an independent inspired alternative for exploring Dior Homme Intense’s powdery woody direction. HUME states approximately 40% fragrance oil. Compare actual scent, live price and availability rather than treating concentration as proof of better performance.",
+    "HUME Homme Intense is an independent inspired alternative for exploring Dior Homme Intense’s powdery woody direction. HUME states 30–40% perfume oil. Compare actual scent, live price and availability rather than treating concentration as proof of better performance.",
     "Which HUME alternatives should you compare?",
     "Start with Homme Intense for the intended inspiration. Noir Extreme, La Nuit, Myrrh & Tonka and Omb Leather reference different originals and offer contrasting woody, spicy and warm styles. They are wardrobe alternatives rather than identical substitutes; compare actual scents and live stock.",
     "How should you choose an everyday fragrance?",
@@ -41,7 +41,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "dior-homme-intense-dupe-india",
     "Dior Homme Intense Dupe in India: HUME Buying Guide",
-    "If you search for a Dior Homme Intense dupe in India, HUME Homme Intense is an independent inspired option to explore. It references Dior Homme Intense Eau de Parfum’s powdery floral woody direction, with approximately 40% fragrance oil stated by HUME. It is not a Dior bottle or a proven identical copy.",
+    "If you search for a Dior Homme Intense dupe in India, HUME Homme Intense is an independent inspired option to explore. It references Dior Homme Intense Eau de Parfum’s powdery floral woody direction, with 30–40% perfume oil stated by HUME. It is not a Dior bottle or a proven identical copy.",
     "Is Dior Homme Intense the same as Dior Homme Parfum?",
     "No. Dior Homme Intense EDP, Dior Homme Parfum and other Dior Homme fragrances are distinct references. This guide uses the official Intense EDP page for context, not to assign Dior’s concentration or formula to HUME. HUME Homme Intense is an independent interpretation with no Dior endorsement.",
     "Can this guide establish the best dupe?",
@@ -50,7 +50,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "dior-homme-intense-alternative-india",
     "Dior Homme Intense Alternative in India",
-    "HUME Homme Intense offers an accessible inspired option for shoppers exploring Dior Homme Intense EDP’s powdery floral woody style. HUME states approximately 40% fragrance oil. The live price, current availability and your own scent preference should guide the value decision.",
+    "HUME Homme Intense offers an accessible inspired option for shoppers exploring Dior Homme Intense EDP’s powdery floral woody style. HUME states 30–40% perfume oil. The live price, current availability and your own scent preference should guide the value decision.",
     "Why consider this inspired alternative?",
     "Consider HUME when the intended aromatic woody direction and current price suit your wardrobe. Check bottle size, stock and Discovery Set eligibility using the links. Product visibility does not guarantee that a bottle or sample is available to buy.",
     "When might you prefer the original?",
@@ -59,7 +59,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "affordable-dior-homme-intense-alternative",
     "Affordable Alternative to Dior Homme Intense",
-    "HUME Homme Intense combines accessible pricing with a stated approximately 40% fragrance-oil concentration and Dior Homme Intense-inspired direction. Its current price and size appear in the live product card. Check the original’s current authorised-retailer price before calculating savings.",
+    "HUME Homme Intense combines accessible pricing with a stated 30–40% perfume-oil concentration and Dior Homme Intense-inspired direction. Its current price and size appear in the live product card. Check the original’s current authorised-retailer price before calculating savings.",
     "How should bottle value be compared?",
     "Calculate price per millilitre for actual available sizes, including delivery and offers. No fixed saving against Dior is assumed. Sampling has its own cost and can help assess whether this aromatic woody direction suits you.",
     "How does everyday use affect value?",
@@ -86,7 +86,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-homme-intense-review",
     "HUME Homme Intense Review: A Brand Buying Guide",
-    "This is HUME’s own Homme Intense buying guide, not an independent hands-on review. It explains the intended powdery floral woody direction, stated approximately 40% fragrance oil and questions to assess before buying. No documented HUME wear test is supplied, so no invented longevity or projection score is assigned.",
+    "This is HUME’s own Homme Intense buying guide, not an independent hands-on review. It explains the intended powdery floral woody direction, stated 30–40% perfume oil and questions to assess before buying. No documented HUME wear test is supplied, so no invented longevity or projection score is assigned.",
     "How should you assess opening and dry-down?",
     "Record floral character, powdery texture and later woody or musky impressions. These are observation prompts rather than claimed HUME test findings. Try it during your own routine before deciding how to wear it.",
     "Who should buy it or compare alternatives?",
@@ -95,7 +95,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-homme-intense-vs-dior-homme-intense",
     "HUME Homme Intense vs Dior Homme Intense",
-    "HUME Homme Intense is an independent inspired alternative; Dior Homme Intense Eau de Parfum is the original reference. HUME states approximately 40% fragrance oil and accessible pricing. Compare specifications and actual scents without assuming equal development or performance.",
+    "HUME Homme Intense is an independent inspired alternative; Dior Homme Intense Eau de Parfum is the original reference. HUME states 30–40% perfume oil and accessible pricing. Compare specifications and actual scents without assuming equal development or performance.",
     "What does a factual comparison establish?",
     "The table distinguishes positioning, concentration statements, intended character and price sources. Dior’s official EDP reference gives context for the original; it does not assign that concentration to HUME or a verified numerical oil percentage to Dior. Compare current prices for actual sizes.",
     "How should scent and performance be compared?",
@@ -113,7 +113,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-homme-intense-longevity",
     "HUME Homme Intense Longevity: How Long Does It Last?",
-    "A documented HUME Homme Intense wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s approximately 40% fragrance-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
+    "A documented HUME Homme Intense wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s 30–40% perfume-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
     "Which conditions should you record?",
     "Record skin condition, spray amount, Indian heat, humidity, airflow and indoor or outdoor activity. Clothing and skin can behave differently; follow directions and test fabric discreetly before applying to clothes. Store according to bottle care instructions away from heat and direct sunlight.",
     "How can you test longevity fairly?",
@@ -122,7 +122,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-homme-intense-projection-sillage",
     "HUME Homme Intense Projection & Sillage",
-    "This guide has no documented projection distance or sillage measurement for HUME Homme Intense. Its intended powdery woody style and stated approximately 40% fragrance oil do not prove a fixed radius. Projection describes noticeability around you; sillage describes the trail as you move.",
+    "This guide has no documented projection distance or sillage measurement for HUME Homme Intense. Its intended powdery woody style and stated 30–40% perfume oil do not prove a fixed radius. Projection describes noticeability around you; sillage describes the trail as you move.",
     "How many sprays should you use?",
     "Start restrained and assess comfort and noticeability before adjusting on another occasion. Atomiser output, venue and proximity to others vary, so a universal spray count would mislead. Offices, classrooms and close date-night tables call for attention to nearby people’s comfort.",
     "How should you assess the scent trail?",

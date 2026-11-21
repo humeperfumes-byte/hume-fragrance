@@ -35,7 +35,7 @@ export const BEGINNER_GUIDES_BATCH_FOURTEEN: BeginnerGuide[] = [
     ["Choose the discovery goal", "Finding a daily favorite, learning scent families and exploring occasional variety are different aims."],
     ["Compare the offer", "Read count, individual sample size, selection method and complete total. Do not assume redemption credits are included."],
     ["Use the set deliberately", "Trial unfamiliar fragrances separately and revisit favorites. The result can be useful even without another purchase."],
-  ], "Write your discovery goal and a realistic trial schedule before choosing the contents.", "HUME's builder supports choosing existing available fragrances; the current kit details and preorder status appear alongside this guide."),
+  ], "Write your discovery goal and a realistic trial schedule before choosing the contents.", "HUME's builder supports choosing existing available fragrances; the current kit details and availability appear alongside this guide."),
   g("Sample perfumes", "Samples and testers", "Sample perfumes are best evaluated as exact fragrances rather than small versions of a vague marketing promise. Record what you tried and how its later character felt before making a larger commitment.", [
     ["Check the version", "Similar names or inspiration references can describe different products. Read the maker and format."],
     ["Keep application readable", "Follow directions and note the applicator. Equal spray counts across containers do not necessarily mean equal quantities."],
@@ -119,8 +119,8 @@ export const BEGINNER_GUIDES_BATCH_FOURTEEN: BeginnerGuide[] = [
   g("Where to buy perfume discovery sets in India", "Buying sample formats", "For a discovery-set purchase in India, use a maker or seller that explains who makes the fragrances and what the set contains. Choose the offer that supports your learning goal and timing.", [
     ["Define the goal before the shop", "Finding one regular favorite and exploring unfamiliar families call for different selections."],
     ["Read the commitment", "Check whether the purchase is one-time and whether any credits or extras are explicitly included."],
-    ["Check delivery fit", "Preorder information matters for gifts or events. An attractive set arriving too late may not serve the need."],
-  ], "Write the discovery goal and deadline before choosing the seller or set.", "Review HUME's current discovery builder and preorder details if exploring its fragrances matches that goal."),
+    ["Check delivery fit", "Delivery estimates matter for gifts or events. An attractive set arriving too late may not serve the need."],
+  ], "Write the discovery goal and deadline before choosing the seller or set.", "Review HUME's current discovery builder and shipping details if exploring its fragrances matches that goal."),
   g("Where to buy mini perfume testers in India", "Buying sample formats", "When buying mini testers in India, prioritize a listing with actual millilitres and applicator details. Mini can describe a trial vial or a miniature-style bottle, and the difference matters to the purchase.", [
     ["Confirm physical format", "Read container size and spray or dab application rather than estimating from photographs."],
     ["Verify fragrance identity", "Small size does not establish an official brand sample or a particular concentration."],
@@ -150,12 +150,12 @@ export const BEGINNER_GUIDES_BATCH_FOURTEEN: BeginnerGuide[] = [
     ["Verify what arrives", "Read count, individual volumes and any explicitly included accessories. Do not infer extra items from styling."],
     ["Check the actual variant", "A price can change with selected quantity or contents. Compare the same option you intend to order."],
     ["Plan a dated purchase", "For a gift or event, review current availability and delivery information before relying on the box."],
-  ], "Write a plain-language inventory of the selected box before comparing its price with another offer.", "Review HUME's current discovery specification and preorder details instead of assuming separate tester-box editions."),
+  ], "Write a plain-language inventory of the selected box before comparing its price with another offer.", "Review HUME's current discovery specification and shipping details instead of assuming separate tester-box editions."),
   g("Where to buy perfume sampler gifts in India", "Buying sample formats", "Choose a sampler gift from a seller whose scents, presentation information and delivery timing fit the recipient. A discovery gift should suit someone who actually wants exploration.", [
     ["Ask about the recipient", "Broad likes and dislikes help more than demographics. A known exact favorite may call for a bottle instead."],
     ["Check gift details", "Verify any wrapping, message or accessories explicitly. Do not assume they are included."],
-    ["Work backwards from the date", "Review preorder and delivery information and leave enough time. Check returns without promising automatic exchanges."],
-  ], "Confirm recipient interest and the gift deadline before choosing a sampler seller.", "Build HUME discovery choices with the recipient when possible, checking current kit details and preorder timing."),
+    ["Work backwards from the date", "Review delivery information and leave enough time. Check returns without promising automatic exchanges."],
+  ], "Confirm recipient interest and the gift deadline before choosing a sampler seller.", "Build HUME discovery choices with the recipient when possible, checking current kit details and delivery timing."),
   g("How to choose perfume samples", "Choosing sample formats", "Choose perfume samples by the decisions you want to make: preferred direction, later texture or occasion fit. A small purposeful shortlist is easier to learn from than many nearly identical candidates.", [
     ["Start with known clues", "List liked smells and strong dislikes. Use notes as shortlist information rather than a promise of the finished scent."],
     ["Add one useful contrast", "A fresh favorite and a woodier alternative can reveal a preference boundary without overwhelming the comparison."],
@@ -180,7 +180,7 @@ export const BEGINNER_GUIDES_BATCH_FOURTEEN: BeginnerGuide[] = [
     ["Name the uncertainty", "You might want a daily favorite or a less sweet direction. Different questions need different contents."],
     ["Plan appropriate wears", "Use unfamiliar scents individually before important occasions. Leave time for a second wear of a favorite."],
     ["Read the purchase rules", "Check delivery, returns and what is included. Trial wording does not itself promise reimbursement or credit."],
-  ], "Write a short trial plan with one question, separate wear days and a final review point.", "Choose HUME discovery samples around that plan and check the current preorder timing before relying on the schedule."),
+  ], "Write a short trial plan with one question, separate wear days and a final review point.", "Choose HUME discovery samples around that plan and check the current delivery timing before relying on the schedule."),
   g("How to choose travel perfume sets", "Choosing sample formats", "Choose a travel perfume set by the trip's real activities, known scent preferences and container requirements. You do not need a different fragrance for every imagined holiday occasion.", [
     ["Keep the selection purposeful", "One familiar versatile favorite can be enough. Test unfamiliar scents before departure if discovery is needed."],
     ["Check physical practicality", "Review volume, applicator and closure information. Small size alone does not prevent leaks or remove storage needs."],
@@ -204,8 +204,8 @@ export const BEGINNER_GUIDES_BATCH_FOURTEEN: BeginnerGuide[] = [
   g("How to choose perfume sampler gifts", "Choosing sample formats", "Choose a sampler gift by confirming that the recipient wants exploration and using their likes and dislikes to guide the contents. A broad assortment is not automatically a safer gift.", [
     ["Ask a useful preference question", "Request two liked directions and one dislike, or an exact fragrance they already enjoy."],
     ["Decide how much surprise matters", "Choosing samples together can preserve the gift occasion while reducing uncertainty about scent."],
-    ["Check timing and presentation", "Review current delivery, preorder status and explicitly included gift details. Do not promise an exchange without reading terms."],
-  ], "Choose between an agreed sampler and a known-favorite bottle based on what the recipient actually wants.", "Build HUME discovery choices together when useful and check current preorder timing against the gift date."),
+    ["Check timing and presentation", "Review current delivery and explicitly included gift details. Do not promise an exchange without reading terms."],
+  ], "Choose between an agreed sampler and a known-favorite bottle based on what the recipient actually wants.", "Build HUME discovery choices together when useful and check current delivery timing against the gift date."),
   g("Are perfume samples worth buying", "Sample-format value", "Perfume samples are worth considering when a small trial can resolve uncertainty before a larger purchase. They can be unnecessary when you already know the exact favorite and simply want more of it.", [
     ["Identify the unknown", "Scent preference, later development and ordinary setting fit are useful questions. A sample cannot guarantee everyone will experience the same result."],
     ["Compare commitment", "A higher unit price can still involve less total spending than an unwanted bottle."],
@@ -250,12 +250,12 @@ export const BEGINNER_GUIDES_BATCH_FOURTEEN: BeginnerGuide[] = [
     ["Count actual contents", "Verify selected fragrances, volumes and accessories explicitly. Do not treat a styled photograph as an inventory."],
     ["Consider the user", "A personal trial and a gift can place different value on presentation. Neither justifies unwanted scents."],
     ["Check delivery and terms", "Current availability and timing can decide whether the box is practical for a planned occasion."],
-  ], "Evaluate useful contents, presentation and delivery fit as separate reasons for a tester-box purchase.", "Compare HUME's published discovery contents and preorder information, without assuming additional box editions or gift extras."),
+  ], "Evaluate useful contents, presentation and delivery fit as separate reasons for a tester-box purchase.", "Compare HUME's published discovery contents and shipping details, without assuming additional box editions or gift extras."),
   g("Are perfume sampler gifts worth buying", "Sample-format value", "A sampler gift can be worthwhile for someone who wants fragrance exploration and would enjoy the actual selection. It is not automatically better than a confirmed favorite or a different gift.", [
     ["Confirm interest before variety", "Some recipients prefer one known scent or avoid perfume. Their wishes are more useful than a universal gift ranking."],
     ["Reduce unnecessary guessing", "Use liked directions and exclusions, or choose the samples together while keeping the occasion special."],
     ["Verify the complete gift plan", "Check contents, timing, presentation and returns before paying. Do not promise exchanges or extras that are not listed."],
-  ], "Ask whether the recipient wants discovery before comparing sampler-gift prices or item counts.", "Choose HUME discovery as an agreed exploration gift when its current sample choices and preorder timing fit the recipient."),
+  ], "Ask whether the recipient wants discovery before comparing sampler-gift prices or item counts.", "Choose HUME discovery as an agreed exploration gift when its current sample choices and delivery timing fit the recipient."),
 ];
 
 BEGINNER_GUIDES_BATCH_FOURTEEN.find(guide => guide.title === "Perfume discovery set")!.chart = {

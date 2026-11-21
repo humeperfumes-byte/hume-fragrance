@@ -15,6 +15,7 @@ import {
   Sparkles,
   ExternalLink,
   UserRound,
+  Truck,
 } from "lucide-react";
 import { HiOutlineShoppingBag } from "react-icons/hi2";
 import { useCart } from "@/context/CartContext";
@@ -32,8 +33,6 @@ import {
   prepareOverlayNavigation,
   useOverlayHistory,
 } from "@/hooks/use-overlay-history";
-import { categoryOptions } from "@/lib/product-categories";
-import { getClientCachedProducts } from "@/lib/client-products-cache";
 import {
   getMobileBackFallback,
   getStorefrontBreadcrumbs,
@@ -48,18 +47,6 @@ const RAKSHA_BANDHAN_MENU_END_AT = new Date(
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [mobileCategoryOptions, setMobileCategoryOptions] = useState<
-    ReturnType<typeof categoryOptions>
-  >([]);
-  useEffect(() => {
-    let active = true;
-    getClientCachedProducts().then((products) => {
-      if (active) setMobileCategoryOptions(categoryOptions(products));
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
   const [isShopOpen, setIsShopOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileGiftingOpen, setIsMobileGiftingOpen] = useState(false);
@@ -381,34 +368,6 @@ const Header = () => {
                       </div>
 
                       <div className="px-4 py-5 space-y-6">
-                        {mobileCategoryOptions.length > 0 && (
-                          <section>
-                            <h3 className="mb-3 text-[10px] uppercase tracking-[.2em] text-muted-foreground">
-                              Shop by scent family
-                            </h3>
-                            <div className="flex flex-wrap gap-2">
-                              {mobileCategoryOptions.slice(0, 8).map((c) => (
-                                <button
-                                  key={c.id}
-                                  onClick={() => {
-                                    setIsMenuOpen(false);
-                                    navigateTo(
-                                      "/shop?filter=nature&value=" +
-                                        encodeURIComponent(c.id),
-                                    );
-                                  }}
-                                  className="rounded-full border border-border px-3 py-2 text-xs"
-                                >
-                                  {c.label}
-                                  <span className="ml-1.5 text-muted-foreground">
-                                    {c.count}
-                                  </span>
-                                </button>
-                              ))}
-                            </div>
-                          </section>
-                        )}
-
                         <section>
                           <div className="space-y-3">
                             <button
@@ -651,6 +610,17 @@ const Header = () => {
                             ))}
                           </div>
                         </section>
+                        <Link
+                          href="/track-order"
+                          onClick={() => setIsMenuOpen(false)}
+                          className="flex min-h-14 items-center justify-between gap-3 border-t border-border/60 py-4 text-sm text-foreground transition-colors hover:text-muted-foreground"
+                        >
+                          <span className="flex items-center gap-3">
+                            <Truck size={18} aria-hidden="true" />
+                            Track Order
+                          </span>
+                          <ArrowRight size={16} aria-hidden="true" />
+                        </Link>
                       </div>
                     </div>
                   </motion.div>

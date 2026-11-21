@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/db";
 import { products, reviews } from "@/db/schema";
-import { eq, sql } from "drizzle-orm";
+import { desc, eq, sql } from "drizzle-orm";
 import { z } from "zod";
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidateReviewPages } from "@/lib/db/reviews";
 import {
   getUpcomingProductAsPerfume,
   getUpcomingProductBySlug,
@@ -38,7 +38,8 @@ export async function GET(
     const { id } = await params;
     let productReviews: Array<typeof reviews.$inferSelect> = [];
     try {
-      productReviews = await db.select().from(reviews).where(eq(reviews.productId, id));
+      productReviews = await db.select().from(reviews).where(eq(reviews.productId, id))
+        .orderBy(desc(reviews.createdAt), desc(reviews.id));
     } catch (error) {
       console.warn("Falling back to raw SQL product reviews query.", error);
       const result = await db.execute(sql`
@@ -58,6 +59,7 @@ export async function GET(
           created_at as "createdAt"
         from reviews
         where product_id = ${id}
+        order by created_at desc, id desc
       `);
       productReviews = readExecuteRows<typeof reviews.$inferSelect>(result);
     }
@@ -100,7 +102,6 @@ export async function POST(
       content: z.string().trim().min(5).max(1200),
       images: z.array(z.string()).optional().default([]),
       replyTo: z.string().trim().min(1).max(200).optional(),
-      verified: z.boolean().optional(),
     });
 
     const validatedData = reviewSchema.parse(body);
@@ -112,6 +113,9 @@ export async function POST(
 
     if (!existingProduct) {
       const staticProduct = getUpcomingProductBySlug(id);
+      if (!staticProduct) {
+        return NextResponse.json({ error: "Product not found" }, { status: 404 });
+      }
       if (staticProduct) {
         const perfume = getUpcomingProductAsPerfume(staticProduct);
         await db
@@ -169,7 +173,7 @@ export async function POST(
           title: reviewTitle,
           content: validatedData.content,
           images: validatedData.images ?? [],
-          verified: Boolean(validatedData.verified),
+          verified: false,
         })
         .returning();
     } catch (error) {
@@ -185,13 +189,12 @@ export async function POST(
           title: reviewTitle,
           content: validatedData.content,
           images: validatedData.images ?? [],
-          verified: Boolean(validatedData.verified),
+          verified: false,
         })
         .returning();
     }
 
-    revalidateTag("products", "max");
-    revalidatePath(`/product/${id}`, "page");
+    await revalidateReviewPages(id);
 
     return NextResponse.json(
       {

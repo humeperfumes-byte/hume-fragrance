@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   DISCOVERY_SET_IMAGES,
+  DISCOVERY_SET_ADDITIONAL_IMAGES,
   DISCOVERY_SET_ORIGINAL_PRICE,
   DISCOVERY_SET_PATH,
   DISCOVERY_SET_PRICE,
@@ -12,6 +13,7 @@ import {
   DISCOVERY_SET_SIZE,
 } from "@/lib/discovery-set";
 import { formatINR } from "@/lib/currency";
+import AnimatedProductImage from "@/components/AnimatedProductImage";
 
 function ImageGalleryTeaser({
   images,
@@ -23,10 +25,11 @@ function ImageGalleryTeaser({
   href: string;
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const activeImage = images[activeIndex] ?? images[0];
 
   useEffect(() => {
+    if (images.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const interval = window.setInterval(() => {
+      if (document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       setActiveIndex((current) => (current + 1) % images.length);
     }, 3200);
 
@@ -40,12 +43,12 @@ function ImageGalleryTeaser({
         aria-label={title}
         className="relative block aspect-[1.08] overflow-hidden border border-border bg-secondary shadow-[0_18px_48px_rgba(12,14,18,0.08)] min-[400px]:aspect-square"
       >
-        <Image
-          src={activeImage}
+        <AnimatedProductImage
+          images={images}
+          activeIndex={activeIndex}
+          containImages={DISCOVERY_SET_ADDITIONAL_IMAGES}
           alt={title}
-          fill
           sizes="(max-width: 768px) 92vw, 42vw"
-          className="object-cover transition duration-500"
         />
       </Link>
 
@@ -139,11 +142,12 @@ export default function HomeKitDiscoveryTeasers() {
             A {DISCOVERY_SET_SAMPLE_COUNT}-piece tester box for finding the scent that actually works on your skin before
             committing to a full bottle.
           </p>
+          <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.14em] text-[#8b7551]">Extrait de Parfum · 30–40% perfume oil</p>
 
           <div className="mt-6 flex flex-wrap items-end justify-center gap-x-4 gap-y-3 min-[400px]:mt-7 min-[400px]:gap-x-5">
             <div>
               <p className="text-[8px] font-bold uppercase tracking-[0.2em] text-zinc-500 min-[400px]:text-[9px] min-[400px]:tracking-[0.24em]">
-                Pre-order price
+                Discovery Set price
               </p>
               <p className="mt-1 flex items-baseline gap-2">
                 <span className="text-2xl font-semibold min-[400px]:text-3xl">

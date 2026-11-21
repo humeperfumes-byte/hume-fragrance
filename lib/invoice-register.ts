@@ -21,12 +21,24 @@ export function registerQuery(params: URLSearchParams) {
     input.unlinked ? sql`not exists(select 1 from ${invoiceCustomerLinks} where ${invoiceCustomerLinks.invoiceId}=${savedInvoices.id})` : undefined,
     input.customerId ? sql`exists(select 1 from ${invoiceCustomerLinks} where ${invoiceCustomerLinks.invoiceId}=${savedInvoices.id} and ${invoiceCustomerLinks.customerId}=${input.customerId})` : undefined,
   );
-  // Same gross-value rules as calculateInvoice: per-line paise rounding, tax-exclusive additions, and an optional target total.
-  const amount = sql<number>`case when coalesce(${savedInvoices.document}->>'targetGrandTotal','') <> '' then (${savedInvoices.document}->>'targetGrandTotal')::numeric else (
-    select coalesce(sum(case when ${savedInvoices.document}->>'priceMode'='exclusive' and coalesce(${savedInvoices.document}->>'taxMode','auto')<>'none'
-      then round((item->>'price')::numeric*(item->>'quantity')::numeric*100) + round(round((item->>'price')::numeric*(item->>'quantity')::numeric*100)*(item->>'gstPercent')::numeric/100)
-      else round((item->>'price')::numeric*(item->>'quantity')::numeric*100) end),0)/100 from jsonb_array_elements(${savedInvoices.document}->'items') item
-    ) + coalesce((${savedInvoices.document}->>'shippingFee')::numeric,0) + case when ${savedInvoices.document}->>'priceMode'='exclusive' and coalesce(${savedInvoices.document}->>'taxMode','auto')<>'none' then round(coalesce((${savedInvoices.document}->>'shippingFee')::numeric,0)*coalesce((${savedInvoices.document}->>'shippingGstPercent')::numeric,0))/100 else 0 end end`;
+  // Mirror calculateInvoice in integer paise so amount sorting matches the displayed total.
+  const doc = savedInvoices.document;
+  const exclusive = sql`${doc}->>'priceMode' = 'exclusive' and coalesce(${doc}->>'taxMode', 'auto') <> 'none'`;
+  const gross = (base: ReturnType<typeof sql>, rate: ReturnType<typeof sql>) =>
+    sql`(${base} + case when ${exclusive} then round(${base} * ${rate} / 100) else 0 end)`;
+  const itemGross = gross(sql`round((item->>'price')::numeric * (item->>'quantity')::numeric * 100)`, sql`(item->>'gstPercent')::numeric`);
+  const shipping = gross(sql`round(coalesce((${doc}->>'shippingFee')::numeric, 0) * 100)`, sql`coalesce((${doc}->>'shippingGstPercent')::numeric, 0)`);
+  const packaging = gross(sql`round(coalesce((${doc}->>'packagingFee')::numeric, 0) * 100)`, sql`coalesce((${doc}->>'packagingGstPercent')::numeric, 0)`);
+  const value = sql`coalesce((${doc}->>'discountValue')::numeric, 0)`;
+  const amount = sql<number>`(
+    select (items + charges - least(items, greatest(0, case
+      when ${doc}->>'discountMode' = 'percent' then round(items * ${value} / 100)
+      when ${doc}->>'discountMode' = 'amount' then round(${value} * 100)
+      when coalesce(${doc}->>'targetGrandTotal', '') <> '' then items + charges - round((${doc}->>'targetGrandTotal')::numeric * 100)
+      else 0 end))) / 100
+    from (select (select coalesce(sum(${itemGross}), 0) from jsonb_array_elements(${doc}->'items') item) as items,
+      ${shipping} + ${packaging} as charges) invoice_amount
+  )`;
   const order = input.sort === "amount" ? desc(amount) : input.sort === "date" ? desc(sql`${savedInvoices.document}->>'invoiceDate'`) : desc(savedInvoices.updatedAt);
   return { input, where, order: [order, asc(savedInvoices.id)], offset: (input.page-1)*input.pageSize };
 }

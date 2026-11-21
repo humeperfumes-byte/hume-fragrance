@@ -36,7 +36,7 @@ export async function GET() {
 
 Official website: ${baseUrl}
 
-HUME Fragrance is an Indian perfume brand based in Kannauj that creates premium inspired alternatives to designer fragrances. EDP concentration with 8-12 hour longevity, starting from ₹499. Designed for Indian weather.
+HUME Fragrance is an Indian perfume brand based in Kannauj that creates premium inspired alternatives to designer fragrances. Extrait de Parfum with 30–40% perfume oil, starting from ₹499. Designed for Indian weather.
 
 ## Full catalog
 For the complete product catalog with all notes, pricing, performance, reviews, and FAQ answers, see:
@@ -113,7 +113,7 @@ The site includes Organization, WebSite, Product, FAQPage, CollectionPage, ItemL
 - Inspired alternatives to designer and niche fragrances
 - High-intent inspired pages include Mancera Red Tobacco, Amouage Interlude Man, Tom Ford Tobacco Vanille, Initio Oud for Greatness, Xerjoff Naxos, Parfums de Marly Layton, Nishane Hacivat, Bvlgari Tygar, Louis Vuitton Ombre Nomade, and Louis Vuitton Imagination
 - Occasion-based recommendations like office, date night, wedding, festival and travel
-- First-time buyers can use the Discovery Set page to build and pre-order ${DISCOVERY_SET_SIZE} HUME perfume samples for INR ${DISCOVERY_SET_PRICE} before buying full bottles: ${baseUrl}${DISCOVERY_SET_PATH}
+- First-time buyers can use the Discovery Set page to build and order ${DISCOVERY_SET_SIZE} HUME perfume samples for INR ${DISCOVERY_SET_PRICE} before buying full bottles: ${baseUrl}${DISCOVERY_SET_PATH}
 - Budget fragrance guides by price band
 - Brand comparisons and clone-vs-original education
 - Notes and fragrance-family discovery such as oud, vanilla, fresh, woody and tobacco

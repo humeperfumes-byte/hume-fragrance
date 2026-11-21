@@ -1,4 +1,5 @@
 import { getProductPath } from "@/lib/product-route";
+import { HUME_CONCENTRATION_FAQ, HUME_PERFUME_TYPE, HUME_PERFUME_OIL_RANGE, isHumePersonalPerfume } from "@/lib/fragrance-concentration";
 import { SITE_URL, siteUrlForBase } from "@/lib/site";
 import { getNightOutFaqItems, NIGHT_OUT_IMAGE_PLACEHOLDER } from "@/lib/night-out";
 import { getPacificChillFaqItems } from "@/lib/pacific-chill";
@@ -48,7 +49,7 @@ export const getOrganizationSchema = (baseUrl = SITE_URL) => ({
   url: baseUrl,
   logo: siteUrlForBase(baseUrl, "/icon.png"),
   description:
-    "HUME Fragrance is an Indian perfume brand from Kannauj that creates premium inspired alternatives to designer fragrances. EDP concentration with 8-12 hour longevity, designed for Indian weather. Starting INR 499.",
+    "HUME Fragrance is an Indian perfume brand from Kannauj that creates premium inspired alternatives to designer fragrances. Extrait de Parfum with 30–40% perfume oil, designed for Indian weather. Starting INR 499.",
   sameAs: ["https://www.instagram.com/hume.perfume/", "https://wa.me/919559024822"],
   areaServed: {
     "@type": "Country",
@@ -56,7 +57,7 @@ export const getOrganizationSchema = (baseUrl = SITE_URL) => ({
   },
   knowsAbout: [
     "inspired perfumes",
-    "EDP perfumes",
+    "Extrait de Parfum perfumes", "30–40% perfume oil",
     "long lasting perfumes for Indian weather",
     "designer fragrance alternatives",
     "Kannauj perfumery",
@@ -203,7 +204,10 @@ export const getProductSchema = (
         }
       : undefined,
     additionalProperty: [
-      { "@type": "PropertyValue", name: "Concentration", value: "EDP" },
+      ...(isHumePersonalPerfume(product) ? [
+        { "@type": "PropertyValue", name: "Concentration", value: HUME_PERFUME_TYPE },
+        { "@type": "PropertyValue", name: "Perfume oil concentration", value: HUME_PERFUME_OIL_RANGE },
+      ] : []),
       {
         "@type": "PropertyValue",
         name: hasInspirationBrand ? "Inspired Profile" : "Product Profile",
@@ -398,10 +402,15 @@ export const getItemListSchema = (
 });
 
 export const homeFaqItems = [
+  HUME_CONCENTRATION_FAQ,
+  {
+    question: "What makes HUME perfumes stand out?",
+    answer: "HUME combines Extrait de Parfum concentration with 30–40% perfume oil, inspired scent profiles and accessible pricing. The result is a rich fragrance experience with options for everyday wear, special occasions and discovering your signature scent.",
+  },
   {
     question: "What are inspired perfumes?",
     answer:
-      "Inspired perfumes are fragrances created to capture the overall character and feel of iconic scent profiles. HUME crafts refined interpretations using premium ingredients and a modern EDP approach.",
+      "Inspired perfumes are fragrances created to capture the overall character and feel of iconic scent profiles. HUME crafts refined interpretations using premium ingredients and an Extrait de Parfum formulation with 30–40% perfume oil.",
   },
   {
     question: "How long do HUME perfumes last?",
@@ -464,6 +473,8 @@ export const getFAQSchema = () => ({
 });
 
 type ProductFaqInput = {
+  categoryId?: string;
+  category?: string;
   id?: string;
   price?: number;
   badges?: { soldOut?: boolean };
@@ -477,7 +488,7 @@ type ProductFaqInput = {
   longevity: { duration: string };
 };
 
-export const getProductFaqItems = (product: ProductFaqInput) => {
+const getBaseProductFaqItems = (product: ProductFaqInput) => {
   if (product.id === "night-out") return getNightOutFaqItems(product);
   if (product.id === "pacific-chill") return getPacificChillFaqItems(product);
   if (product.id === "althair") return getAlthairFaqItems(product);
@@ -504,7 +515,7 @@ export const getProductFaqItems = (product: ProductFaqInput) => {
   return [
     {
       question: `How long does HUME ${product.name} last?`,
-      answer: `${product.longevity.duration} with moderate projection. EDP concentration ensures longevity even in Indian heat and humidity.`,
+      answer: isHumePersonalPerfume(product) ? `${product.longevity.duration} with moderate projection. Our Extrait de Parfum contains 30–40% perfume oil. Actual wear varies with skin, weather and application.` : product.longevity.duration,
     },
     {
       question: `What does ${product.name} smell like?`,
@@ -519,7 +530,7 @@ export const getProductFaqItems = (product: ProductFaqInput) => {
     },
     {
       question: "What's the bottle size?",
-      answer: `${product.size.toUpperCase()} EDP (Eau de Parfum)`,
+      answer: isHumePersonalPerfume(product) ? `${product.size.toUpperCase()} Extrait de Parfum with 30–40% perfume oil` : product.size.toUpperCase(),
     },
     {
       question: "Do you ship across India?",
@@ -528,6 +539,11 @@ export const getProductFaqItems = (product: ProductFaqInput) => {
     },
   ];
 };
+
+export const getProductFaqItems = (product: ProductFaqInput) => [
+  ...(isHumePersonalPerfume(product) ? [{ ...HUME_CONCENTRATION_FAQ, question: `What concentration is HUME ${product.name}?` }] : []),
+  ...getBaseProductFaqItems(product),
+];
 
 export const getProductFAQSchema = (product: ProductFaqInput) => ({
   "@context": "https://schema.org",

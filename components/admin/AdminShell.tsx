@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   Bell,
+  BarChart3,
   ChevronRight,
   Download,
   FileText,
@@ -40,10 +41,12 @@ import { AdminAiInsightDock } from "@/components/admin/AdminAiInsights";
 
 const navItems = [
   { title: "Dashboard", url: "/admin/dashboard", icon: LayoutDashboard },
+  { title: "Analytics", url: "/admin/analytics", icon: BarChart3 },
   { title: "QR Codes", url: "/admin/qr-generator", icon: QrCode },
   { title: "AI Visibility", url: "/admin/ai-visibility", icon: Sparkles },
   { title: "Catalog", url: "/admin/products", icon: Package },
   { title: "Categories", url: "/admin/categories", icon: Package },
+  { title: "Homepage Specials", url: "/admin/homepage-specials", icon: Sparkles },
   { title: "Content", url: "/admin/blogs", icon: FileText },
   { title: "Images", url: "/admin/images", icon: ImageIcon },
   { title: "Reviews", url: "/admin/reviews", icon: MessageSquareText },
@@ -72,10 +75,12 @@ const navGroups = [
     items: navItems.filter((item) =>
       [
         "Dashboard",
+        "Analytics",
         "QR Codes",
         "AI Visibility",
         "Catalog",
         "Categories",
+        "Homepage Specials",
         "Content",
         "Images",
         "Reviews",
@@ -191,6 +196,7 @@ function AdminNav({ onNavigate }: { onNavigate?: () => void }) {
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
+  const chatWorkspace = pathname === "/admin/live-chat";
   const searchParams = useSearchParams();
   const router = useRouter();
   const market = parseAdminMarket(searchParams.get("market"));
@@ -206,14 +212,14 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="admin-shell dark min-h-screen overflow-x-hidden bg-[#0e0e10] text-foreground">
-      <div className="flex min-h-screen min-w-0">
+    <div className={`admin-shell dark bg-[#0e0e10] text-foreground ${chatWorkspace ? "h-dvh overflow-hidden" : "min-h-dvh overflow-x-hidden"}`}>
+      <div className={`flex min-w-0 ${chatWorkspace ? "h-full" : "min-h-dvh"}`}>
         <aside className="hidden w-[17rem] shrink-0 border-r border-white/[0.08] bg-[#111113] md:block">
           <AdminNav />
         </aside>
 
-        <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-20 flex h-16 max-w-full shrink-0 items-center gap-2 border-b border-white/[0.08] bg-[#111113]/95 px-3 backdrop-blur-xl sm:gap-3 md:px-6">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+          <header className={`sticky top-0 z-20 flex ${chatWorkspace ? "h-12" : "h-16"} max-w-full shrink-0 items-center gap-2 border-b border-white/[0.08] bg-[#111113]/95 px-3 backdrop-blur-xl sm:gap-3 md:px-6`}>
             <Button
               type="button"
               variant="ghost"
@@ -232,7 +238,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 {currentItem.title}
               </p>
             </div>
-            <AdminDateWindowControl />
+            {!chatWorkspace && <><AdminDateWindowControl />
             <AdminAiInsightDock />
             <div className="flex shrink-0 items-center gap-1 rounded-lg border border-white/10 bg-white/[0.035] p-1 sm:gap-2">
               <button
@@ -257,15 +263,15 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               >
                 Out of India
               </button>
-            </div>
+            </div></>}
             <div className="hidden items-center gap-2 rounded-lg border border-emerald-400/15 bg-emerald-400/10 px-3 py-2 xl:flex">
               <div className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
               <span className="text-xs font-semibold text-emerald-100/80">Live</span>
             </div>
           </header>
 
-          <main className="custom-scrollbar min-w-0 max-w-full flex-1 overflow-x-hidden overflow-y-auto bg-[radial-gradient(circle_at_80%_-10%,rgba(201,179,255,.055),transparent_24%),#0e0e10] p-3 sm:p-4 md:p-5 xl:p-6">
-            <div className="admin-page-frame">{children}</div>
+          <main className={`custom-scrollbar min-h-0 min-w-0 max-w-full flex-1 bg-[#0e0e10] ${chatWorkspace ? "overflow-hidden" : "overflow-x-hidden overflow-y-auto p-3 sm:p-4 md:p-5 xl:p-6"}`}>
+            <div className={chatWorkspace ? "h-full min-h-0" : "admin-page-frame"}>{children}</div>
           </main>
         </div>
       </div>

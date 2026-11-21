@@ -17,7 +17,7 @@ export const correctionSchema = z.object({
   kind: z.enum(["credit", "refund", "cancel"]), date: calendarDate,
   reason: z.string().trim().min(3).max(2000), reference: z.string().trim().max(255).default(""),
   lines: z.array(z.object({ itemId: z.string().min(1).max(100), quantity: z.number().positive().max(100000) }).strict()).max(100).default([]),
-  includeShipping: z.boolean().default(false), amount: z.number().positive().max(100000000).optional(),
+  includeShipping: z.boolean().default(false), includePackaging: z.literal(true).optional(), amount: z.number().positive().max(100000000).optional(),
 }).strict();
 export type CreditLine = { itemId: string; description: string; quantity: number; grossMinor: number; taxableMinor: number; cgstMinor: number; sgstMinor: number; igstMinor: number };
 export type Correction = {
@@ -50,7 +50,7 @@ export function buildCorrection(document: InvoiceDocument, existing: Correction[
   if (input.date < document.invoiceDate) throw new Error("Correction date cannot precede the invoice date");
   if (existing.some(row => row.date > input.date)) throw new Error("Correction date cannot precede an existing correction");
   if (input.kind === "refund") {
-    if (input.lines.length || input.includeShipping) throw new Error("Refunds cannot include credit lines");
+    if (input.lines.length || input.includeShipping || input.includePackaging) throw new Error("Refunds cannot include credit lines");
     if (!input.reference) throw new Error("Enter the refund payment method and reference");
     if (!balance.paymentKnown) throw new Error("Record the actual amount received before recording a refund");
     const amountMinor = toMinor(input.amount || 0);
@@ -89,8 +89,14 @@ export function buildCorrection(document: InvoiceDocument, existing: Correction[
     const tax = toMinor(totals.shippingTax), cgstMinor = totals.taxKind === "split" ? Math.floor(tax / 2) : 0;
     lines.push({ itemId: "__shipping__", description: "Shipping", quantity: 1, grossMinor: toMinor(totals.shippingGross), taxableMinor: toMinor(totals.shippingTaxable), cgstMinor, sgstMinor: totals.taxKind === "split" ? tax - cgstMinor : 0, igstMinor: totals.taxKind === "igst" ? tax : 0 });
   }
+  if ((input.kind === "cancel" || input.includePackaging) && (document.packagingFee ?? 0) > 0) {
+    if (existing.some(row => row.lines.some(line => line.itemId === "__packaging__"))) throw new Error("Packaging has already been credited");
+    const tax = toMinor(totals.packagingTax);
+    const cgstMinor = totals.taxKind === "split" ? Math.floor(tax / 2) : 0;
+    lines.push({ itemId: "__packaging__", description: "Packaging", quantity: 1, grossMinor: toMinor(totals.packagingGross), taxableMinor: toMinor(totals.packagingTaxable), cgstMinor, sgstMinor: totals.taxKind === "split" ? tax - cgstMinor : 0, igstMinor: totals.taxKind === "igst" ? tax : 0 });
+  }
   const amountMinor = lines.reduce((sum, row) => sum + row.grossMinor, 0);
-  if (!lines.length) throw new Error("Choose at least one item or the shipping charge to credit");
+  if (!lines.length) throw new Error("Choose at least one item, shipping or packaging charge to credit");
   if (amountMinor > balance.totalMinor - balance.creditMinor) throw new Error("Credit exceeds the remaining invoice value");
   return { amountMinor, lines, includeShipping };
 }

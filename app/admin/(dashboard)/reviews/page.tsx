@@ -1,10 +1,11 @@
-import { desc, eq } from "drizzle-orm";
+import { asc, desc, eq } from "drizzle-orm";
 import { HelpCircle, MessageSquareText } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { db } from "@/db";
 import { products, reviews } from "@/db/schema";
 import { ReviewsPanel, type AdminReviewRow } from "./ReviewsPanel";
+import type { ReviewProductOption } from "./AddReviewForm";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +22,7 @@ async function getAdminReviews(): Promise<AdminReviewRow[]> {
       date: reviews.date,
       title: reviews.title,
       content: reviews.content,
+      images: reviews.images,
       verified: reviews.verified,
       createdAt: reviews.createdAt,
       productName: products.name,
@@ -41,10 +43,14 @@ async function getAdminReviews(): Promise<AdminReviewRow[]> {
 
 export default async function AdminReviewsPage() {
   let initialReviews: AdminReviewRow[] = [];
+  let productOptions: ReviewProductOption[] = [];
   let dbError = false;
 
   try {
-    initialReviews = await getAdminReviews();
+    [initialReviews, productOptions] = await Promise.all([
+      getAdminReviews(),
+      db.select({ id: products.id, name: products.name, visibility: products.visibility }).from(products).orderBy(asc(products.name)),
+    ]);
   } catch (error) {
     console.error("Admin reviews page DB error:", error);
     dbError = true;
@@ -90,7 +96,7 @@ export default async function AdminReviewsPage() {
         </div>
       </div>
 
-      <ReviewsPanel initialReviews={initialReviews} />
+      <ReviewsPanel initialReviews={initialReviews} products={productOptions} />
     </div>
   );
 }

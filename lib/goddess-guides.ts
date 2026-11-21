@@ -5,7 +5,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "burberry-goddess-edp-alternatives-india",
     "Burberry Goddess Alternatives in India",
-    "HUME Goddess is an independent inspired alternative for exploring original Burberry Goddess Eau de Parfum’s vanilla and lavender gourmand direction. HUME states approximately 40% fragrance oil. Compare scent, live price and availability rather than treating concentration as proof of better performance.",
+    "HUME Goddess is an independent inspired alternative for exploring original Burberry Goddess Eau de Parfum’s vanilla and lavender gourmand direction. HUME states 30–40% perfume oil. Compare scent, live price and availability rather than treating concentration as proof of better performance.",
     "Which HUME alternatives should you compare?",
     "Start with Goddess for the intended original EDP inspiration. Althair, Black Opium, Good Girl and Libre Intense reference different originals and provide contrasting vanilla, coffee-floral or aromatic styles. These are wardrobe alternatives rather than identical substitutes; compare their actual scent and current stock.",
     "How should you choose an everyday fragrance?",
@@ -41,7 +41,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "burberry-goddess-edp-dupe-india",
     "Burberry Goddess Dupe in India: HUME Buying Guide",
-    "If you search for a Burberry Goddess dupe in India, HUME Goddess is an inspired alternative to consider. It aims at Burberry Goddess Eau de Parfum’s vanilla-aromatic gourmand direction, with approximately 40% fragrance oil stated by HUME. It is a HUME fragrance, not a Burberry bottle or a proven identical copy.",
+    "If you search for a Burberry Goddess dupe in India, HUME Goddess is an inspired alternative to consider. It aims at Burberry Goddess Eau de Parfum’s vanilla-aromatic gourmand direction, with 30–40% perfume oil stated by HUME. It is a HUME fragrance, not a Burberry bottle or a proven identical copy.",
     "Is the reference Goddess EDP, Intense or Parfum?",
     "The reference is original Burberry Goddess Eau de Parfum. Intense and Parfum are separate versions and should not be treated as identical compositions. HUME Goddess is an independent inspired fragrance with no Burberry affiliation or endorsement.",
     "Can this guide establish the best dupe?",
@@ -50,7 +50,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "burberry-goddess-edp-alternative-india",
     "Burberry Goddess Alternative in India",
-    "HUME Goddess offers an accessible inspired option for shoppers interested in Burberry Goddess Eau de Parfum’s vanilla-lavender profile. HUME states approximately 40% fragrance oil and a goal of closely recreating the overall direction. Live pricing and your own experience should guide the value decision.",
+    "HUME Goddess offers an accessible inspired option for shoppers interested in Burberry Goddess Eau de Parfum’s vanilla-lavender profile. HUME states 30–40% perfume oil and a goal of closely recreating the overall direction. Live pricing and your own experience should guide the value decision.",
     "Why consider this inspired alternative?",
     "Consider HUME when the intended vanilla-aromatic direction and current price suit your wardrobe and budget. Performance-focused development is HUME positioning, not a published wear-test result. Check size, stock and Discovery Set eligibility through the links below.",
     "When might you prefer the original?",
@@ -59,7 +59,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "affordable-burberry-goddess-edp-alternative",
     "Affordable Alternative to Burberry Goddess",
-    "HUME Goddess combines accessible pricing with a stated approximately 40% fragrance-oil concentration and Burberry Goddess-inspired direction. Its current price and size appear in the live product card. Check the original’s current authorised-retailer price before calculating savings.",
+    "HUME Goddess combines accessible pricing with a stated 30–40% perfume-oil concentration and Burberry Goddess-inspired direction. Its current price and size appear in the live product card. Check the original’s current authorised-retailer price before calculating savings.",
     "How should bottle value be compared?",
     "Calculate price per millilitre for actual available sizes, including delivery and offers. Do not assume every size exists or a fixed discount applies. Sampling has its own cost and can help you decide whether this vanilla-aromatic style suits your routine.",
     "How does everyday use affect value?",
@@ -77,7 +77,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "how-is-hume-goddess",
     "How Is HUME Goddess? A Beginner’s Guide",
-    "HUME Goddess explores an aromatic gourmand direction centred on vanilla and lavender, inspired by original Burberry Goddess EDP. HUME states approximately 40% fragrance oil. These scent descriptors do not establish an identical ingredient formula or measured strength and longevity.",
+    "HUME Goddess explores an aromatic gourmand direction centred on vanilla and lavender, inspired by original Burberry Goddess EDP. HUME states 30–40% perfume oil. These scent descriptors do not establish an identical ingredient formula or measured strength and longevity.",
     "What does a trio of vanillas mean in the reference?",
     "Burberry describes the original EDP through three vanilla expressions enriched with lavender. That original-brand description does not establish three matching extracts in HUME’s formula. For HUME, vanilla and lavender are intended scent descriptors rather than a verified ingredient declaration.",
     "Is it suitable for Indian weather and evening events?",
@@ -86,7 +86,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-goddess-review",
     "HUME Goddess Review: A Brand Buying Guide",
-    "This is HUME’s own Goddess buying guide, not an independent hands-on review. It explains the intended vanilla-aromatic gourmand direction, stated approximately 40% fragrance oil and questions to assess before purchase. No documented HUME wear test is supplied here, so no invented longevity, projection or sillage score is assigned.",
+    "This is HUME’s own Goddess buying guide, not an independent hands-on review. It explains the intended vanilla-aromatic gourmand direction, stated 30–40% perfume oil and questions to assess before purchase. No documented HUME wear test is supplied here, so no invented longevity, projection or sillage score is assigned.",
     "How should you assess opening and dry-down?",
     "Record any aromatic lavender impression and vanilla sweetness, then revisit how their balance changes as the perfume settles. These are observation prompts, not claimed HUME test findings. Try it in your normal indoor and outdoor conditions before deciding how to wear it.",
     "Who should buy it or compare alternatives?",
@@ -95,7 +95,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-goddess-vs-burberry-goddess-edp",
     "HUME Goddess vs Burberry Goddess",
-    "HUME Goddess is an independent inspired alternative; Burberry Goddess Eau de Parfum is the original reference. HUME states approximately 40% fragrance oil and emphasises accessible pricing and vanilla-aromatic character. Compare specifications first, then test the actual perfumes without assuming equal development or performance.",
+    "HUME Goddess is an independent inspired alternative; Burberry Goddess Eau de Parfum is the original reference. HUME states 30–40% perfume oil and emphasises accessible pricing and vanilla-aromatic character. Compare specifications first, then test the actual perfumes without assuming equal development or performance.",
     "What does a factual comparison establish?",
     "The table below distinguishes positioning, concentration statements, intended character and price sources. Eau de Parfum does not establish a verified numerical oil percentage here. Compare actual available sizes and current local pricing before calculating savings.",
     "How should scent and performance be compared?",
@@ -113,7 +113,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-goddess-longevity",
     "HUME Goddess Longevity: How Long Does It Last?",
-    "A documented HUME Goddess wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s approximately 40% fragrance-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
+    "A documented HUME Goddess wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s 30–40% perfume-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
     "Which conditions should you record?",
     "Record skin condition, spray amount, Indian heat, humidity, airflow and indoor or outdoor activity. Clothing and skin can behave differently; follow directions and test fabric discreetly before applying to clothes. Store according to bottle care instructions away from heat and direct sunlight.",
     "How can you test longevity fairly?",
@@ -122,7 +122,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-goddess-projection-sillage",
     "HUME Goddess Projection & Sillage",
-    "This guide has no documented projection distance or sillage measurement for HUME Goddess. Its intended vanilla-aromatic style and stated approximately 40% fragrance oil do not prove a fixed scent radius. Projection describes noticeability around you; sillage describes the trail left as you move.",
+    "This guide has no documented projection distance or sillage measurement for HUME Goddess. Its intended vanilla-aromatic style and stated 30–40% perfume oil do not prove a fixed scent radius. Projection describes noticeability around you; sillage describes the trail left as you move.",
     "How many sprays should you use?",
     "Start restrained and assess comfort and noticeability before adjusting on another occasion. Atomiser output, venue and proximity to others vary, so a universal spray count would mislead. Offices, classrooms and close date-night tables call for attention to nearby people’s comfort.",
     "How should you assess the scent trail?",

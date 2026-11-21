@@ -4,6 +4,8 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import HumeSpecialSection from "@/components/HumeSpecialSection";
 import BestsellerSection from "@/components/BestsellerSection";
+import GenderPerfumeSection from "@/components/GenderPerfumeSection";
+import HomeSeasonalCollections from "@/components/HomeSeasonalCollections";
 import HomeOccasionSection from "@/components/HomeOccasionSection";
 import ComingSoonSection from "@/components/ComingSoonSection";
 import RefillProgramSection from "@/components/RefillProgramSection";
@@ -25,16 +27,19 @@ import {
 } from "@/lib/seo";
 import { getAllPublicProducts } from "@/lib/db/products";
 import { getImagesByUsage } from "@/lib/db/images";
+import { getPublicHomepageCollections } from "@/lib/db/homepage-collections";
 import type { HomepagePerfumeCardData } from "@/types/homepage";
 import { SITE_URL } from "@/lib/site";
 
 export const revalidate = 21600;
+// Enable this when the next launch is ready to feature on the homepage.
+const SHOW_NEW_LAUNCHES = false;
 
 export function generateMetadata(): Metadata {
   return {
     title: "HUME Fragrance | Premium Inspired Perfumes in India",
     description:
-      "Shop HUME Fragrance for premium inspired EDP perfumes in India. Long-lasting scents, designer-style profiles, free delivery over INR 500, and WhatsApp support.",
+      "Shop HUME Fragrance for Extrait de Parfum with 30–40% perfume oil in India. Long-lasting scents, designer-style profiles, free delivery over INR 500, and WhatsApp support.",
     alternates: {
       canonical: SITE_URL,
     },
@@ -50,9 +55,10 @@ const About = nextDynamic(() => import("@/components/About"), {
 export default async function Home() {
   const baseUrl = SITE_URL;
 
-  const [perfumes, heroSlides] = await Promise.all([
+  const [perfumes, heroSlides, seasonalCollections] = await Promise.all([
     getAllPublicProducts(),
     getImagesByUsage("hero"),
+    getPublicHomepageCollections(),
   ]);
 
   function getProductScore(product: {
@@ -74,6 +80,8 @@ export default async function Home() {
       name: product.name,
       inspiration: product.inspiration,
       inspirationBrand: product.inspirationBrand,
+      gender: product.gender,
+      visibility: product.visibility,
       category: product.category,
       categoryId: product.categoryId,
       categoryTags: product.categoryTags,
@@ -108,6 +116,7 @@ export default async function Home() {
       <div data-analytics-section="bestsellers">
         <BestsellerSection perfumes={homepagePerfumes} />
       </div>
+      <HomeSeasonalCollections collections={seasonalCollections} perfumes={homepagePerfumes} />
       <div
         style={{ contentVisibility: "auto", containIntrinsicSize: "1400px" }}
         data-analytics-section="hume_special"
@@ -118,13 +127,19 @@ export default async function Home() {
         style={{ contentVisibility: "auto", containIntrinsicSize: "1200px" }}
         data-analytics-section="occasions"
       >
-        <HomeOccasionSection perfumes={homepagePerfumes} />
+        <HomeOccasionSection />
       </div>
-      <div
+      {SHOW_NEW_LAUNCHES && <div
         style={{ contentVisibility: "auto", containIntrinsicSize: "980px" }}
         data-analytics-section="new_launches"
       >
         <ComingSoonSection products={availablePerfumes} />
+      </div>}
+      <div data-analytics-section="perfumes_for_men">
+        <GenderPerfumeSection perfumes={homepagePerfumes} gender="Men" />
+      </div>
+      <div data-analytics-section="perfumes_for_women">
+        <GenderPerfumeSection perfumes={homepagePerfumes} gender="Women" />
       </div>
       <div data-analytics-section="collection">
         <Collection perfumes={homepagePerfumes} />
@@ -148,7 +163,9 @@ export default async function Home() {
         <RefillProgramSection />
       </div>
       <div data-analytics-section="reviews">
-        <HomeReviewsSection perfumes={homepagePerfumes} />
+        <Suspense fallback={null}>
+          <HomeReviewsSection products={perfumes.map(({ id, name }) => ({ id, name }))} />
+        </Suspense>
       </div>
       <div data-analytics-section="hume_spaces">
         <HomeSpacesTeaser />

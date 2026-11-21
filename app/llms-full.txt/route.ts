@@ -1,3 +1,4 @@
+import { isHumePersonalPerfume } from "@/lib/fragrance-concentration";
 import { PERFUME_GUIDES } from "@/lib/perfume-guides";
 import { getAllPublicProducts } from "@/lib/db/products";
 import { homeFaqItems } from "@/lib/seo";
@@ -38,7 +39,7 @@ export async function GET() {
   lines.push(`> Source: ${baseUrl}`);
   lines.push(``);
   lines.push(
-    `HUME Fragrance is an Indian perfume brand based in Kannauj, India's city of scent. We create premium inspired alternatives to iconic designer and niche fragrances with EDP concentration, 8-12 hour longevity, and pricing starting from ₹499. All products are crafted in our own manufacturing facility and designed specifically for Indian weather conditions.`,
+    `HUME Fragrance is an Indian perfume brand based in Kannauj, India's city of scent. We create premium inspired alternatives to iconic designer and niche fragrances formulated as Extrait de Parfum with 30–40% perfume oil, and pricing starting from ₹499. All products are crafted in our own manufacturing facility and designed specifically for Indian weather conditions.`,
   );
   lines.push(``);
   lines.push(`## Key Facts`);
@@ -54,7 +55,7 @@ export async function GET() {
   lines.push(
     `- Price range: ₹${Math.min(...products.map((p) => p.price))} – ₹${Math.max(...products.map((p) => p.price))}`,
   );
-  lines.push(`- Concentration: EDP (Eau de Parfum)`);
+  lines.push(`- Concentration: Extrait de Parfum with 30–40% perfume oil`);
   lines.push(`- Shipping: Free shipping above ₹500, pan-India delivery`);
   lines.push(`- Payment: Razorpay online checkout, UPI, cards, net banking, and WhatsApp-assisted ordering`);
   lines.push(`- Tracking: HUME provides public order tracking links after dispatch`);
@@ -103,7 +104,8 @@ export async function GET() {
       `- Inspired by: ${product.inspirationBrand} ${product.inspiration}`,
     );
     lines.push(`- Price: ₹${product.price}`);
-    lines.push(`- Size: ${product.size.toUpperCase()} EDP`);
+    lines.push(`- Size: ${product.size.toUpperCase()}`);
+    if (isHumePersonalPerfume(product)) lines.push(`- Concentration: Extrait de Parfum with 30–40% perfume oil`);
     lines.push(`- Category: ${product.category}`);
     lines.push(`- Gender: ${product.gender}`);
     lines.push(`- Availability: ${product.badges?.soldOut || product.badges?.comingSoon ? "Out of stock; not available to order" : "In stock"}`);
@@ -219,7 +221,7 @@ export async function GET() {
   lines.push(`- Celebrities' Favorites: ${baseUrl}/celebrities-favorites`);
   lines.push(`- 15 ml kit: ${baseUrl}/kit-pack`);
   lines.push(
-    `- Perfume Trial Kit / Discovery Set: ${baseUrl}${DISCOVERY_SET_PATH} - choose and pre-order ${DISCOVERY_SET_SIZE} perfume testers for INR ${DISCOVERY_SET_PRICE}`,
+    `- Perfume Trial Kit / Discovery Set: ${baseUrl}${DISCOVERY_SET_PATH} - choose and order ${DISCOVERY_SET_SIZE} perfume testers for INR ${DISCOVERY_SET_PRICE}`,
   );
   DETAIL_UPCOMING_PRODUCTS.forEach((product) => {
     lines.push(

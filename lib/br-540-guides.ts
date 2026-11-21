@@ -117,7 +117,7 @@ export const BR_540_GUIDES: PerfumeGuide[] = [
   {
     "slug": "hume-br-540-vs-mfk-baccarat-rouge-540",
     "title": "HUME BR 540 vs MFK Baccarat Rouge 540",
-    "answer": "HUME BR 540 is an independent inspired interpretation; Maison Francis Kurkdjian Baccarat Rouge 540 is the original fragrance family. Compare brand, edition, live price and actual scent. HUME’s stated approximately 40% fragrance oil does not prove equal or better performance.",
+    "answer": "HUME BR 540 is an independent inspired interpretation; Maison Francis Kurkdjian Baccarat Rouge 540 is the original fragrance family. Compare brand, edition, live price and actual scent. HUME’s stated 30–40% perfume oil does not prove equal or better performance.",
     "cluster": "br-540",
     "sections": [
       {
@@ -149,7 +149,7 @@ export const BR_540_GUIDES: PerfumeGuide[] = [
   {
     "slug": "hume-br-540-longevity",
     "title": "HUME BR 540 Longevity: How Long Does It Last?",
-    "answer": "A documented HUME BR 540 wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s approximately 40% fragrance-oil statement is formulation context, not proof of a fixed duration.",
+    "answer": "A documented HUME BR 540 wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s 30–40% perfume-oil statement is formulation context, not proof of a fixed duration.",
     "cluster": "br-540",
     "sections": [
       {

@@ -20,7 +20,7 @@ export const BEGINNER_GUIDES_BATCH_FIFTEEN: BeginnerGuide[] = [
     ["Choose a discovery endpoint", "Finding one daily favorite and enjoying occasional variety are both valid goals. Decide which interests you now."],
     ["Check what is included", "Read count, size, selection method and current availability. Do not assume bottle credits or membership benefits."],
     ["Let results guide the next step", "Learning a dislike is useful. You do not have to convert every pleasant sample into another purchase."],
-  ], "Define successful first discovery without requiring yourself to buy a full bottle afterward.", "HUME's selectable kit can support that introduction, with its current specification and preorder status shown alongside."),
+  ], "Define successful first discovery without requiring yourself to buy a full bottle afterward.", "HUME's selectable kit can support that introduction, with its current specification and availability shown alongside."),
   g("Mini perfume testers for first time buyers", "First sample purchases", "For a first mini tester, check the actual container and fragrance identity before buying. Mini may mean a trial vial or a miniature-style bottle, not a standardized size or weaker formula.", [
     ["Choose a usable applicator", "Read whether the item sprays or dabs and follow its directions. Do not assume every pictured mini is a spray."],
     ["Use stated millilitres", "Images can make containers look larger. Compare quantities rather than the bottle's apparent height."],
@@ -30,7 +30,7 @@ export const BEGINNER_GUIDES_BATCH_FIFTEEN: BeginnerGuide[] = [
     ["Set one main question", "A small clear brief makes the contents easier to judge than trying to find every possible occasion scent at once."],
     ["Choose ordinary trial days", "Learn an unfamiliar fragrance before interviews, weddings or dates. Separate samples so impressions remain readable."],
     ["Review the purchase commitment", "Check delivery, returns and any explicitly included benefits before ordering. Do not assume dislike qualifies for an exchange."],
-  ], "Write one trial question, a few suitable wear days and a review point before your first kit purchase.", "Select HUME discovery choices around that question and check current preorder timing before planning the trials."),
+  ], "Write one trial question, a few suitable wear days and a review point before your first kit purchase.", "Select HUME discovery choices around that question and check current delivery timing before planning the trials."),
   g("Travel perfume sets for first time buyers", "First sample purchases", "If your first fragrance purchase is for travel, separate learning the scent from packing it. A set marketed for travel still needs familiar contents, secure handling and checks against current route requirements.", [
     ["Start with the actual trip", "One tested favorite may cover your plans. You do not need a new scent for every imagined holiday activity."],
     ["Try before departure", "Observe later development at home rather than discovering a mismatch once travelling."],
@@ -55,12 +55,12 @@ export const BEGINNER_GUIDES_BATCH_FIFTEEN: BeginnerGuide[] = [
     ["Ask for useful preferences", "Two liked directions and one dislike help more than assumptions based on age or gender."],
     ["Choose the surprise boundary", "Selecting scents together can reduce uncertainty while keeping the gifting occasion special."],
     ["Review the gift plan", "Check current contents, delivery timing, presentation and returns. Do not promise exchanges or extras that are not listed."],
-  ], "Confirm whether the recipient wants discovery before comparing sampler count or gift-box appearance.", "Build HUME discovery choices together if helpful, checking preorder timing against the occasion."),
+  ], "Confirm whether the recipient wants discovery before comparing sampler count or gift-box appearance.", "Build HUME discovery choices together if helpful, checking delivery timing against the occasion."),
   g("Perfume samples with online delivery", "Ordering sample formats", "For perfume samples ordered online, verify the exact selected product and final delivery terms before payment. Online availability alone does not establish immediate dispatch or service to every destination.", [
     ["Check the product identity", "Save maker, fragrance version, millilitres and applicator. Similar reference names may describe different perfumes."],
-    ["Read the delivery information", "Review current availability, preorder status and checkout details for the intended address. Do not assume a banner applies to every order."],
+    ["Read the delivery information", "Review current availability and checkout details for the intended address. Do not assume a banner applies to every order."],
     ["Keep the order record", "Save confirmation and use the seller's contact process if the delivered contents do not match the selection."],
-  ], "Review exact sample identity, address details and final total before confirming an online order.", "Order HUME discovery through its builder, reviewing the current shipping policy and preorder information rather than assuming dispatch dates."),
+  ], "Review exact sample identity, address details and final total before confirming an online order.", "Order HUME discovery through its builder, reviewing the current shipping policy and shipping details rather than assuming dispatch dates."),
   g("Fragrance sample packs with online delivery", "Ordering sample formats", "When ordering a sample pack online, confirm the actual assortment and whether substitutions are described. The pack name or photograph may not fully specify the selected contents.", [
     ["Save the assortment", "Record fragrance names, sample count and individual volumes. This gives you a clear reference when the pack arrives."],
     ["Check availability rules", "Read current selection and fulfilment information. Do not assume unavailable scents will be replaced to your preference."],
@@ -68,9 +68,9 @@ export const BEGINNER_GUIDES_BATCH_FIFTEEN: BeginnerGuide[] = [
   ], "Save a plain list of the pack contents and expected quantities before payment.", "Review the selected HUME builder choices in the order flow and use current contact information for any clarification."),
   g("Perfume discovery sets with online delivery", "Ordering sample formats", "An online discovery-set order should fit both your exploration goal and the seller's current fulfilment information. A kit for a fixed event needs more planning than an open-ended personal trial.", [
     ["Set the deadline", "Leave time for delivery and separate wear trials before any occasion that depends on the result."],
-    ["Read the offer", "Check count, sample size and selection method. Preorder and ready-to-dispatch are different availability states."],
+    ["Read the offer", "Check count, sample size and selection method. Check the expected dispatch window before ordering."],
     ["Review purchase terms", "Check complete cost and returns without assuming a discovery credit or satisfaction refund."],
-  ], "Work backwards from your first planned trial date before choosing an online discovery offer.", "HUME's current discovery preorder status and shipping information should guide the order plan; no specific arrival date is promised here."),
+  ], "Work backwards from your first planned trial date before choosing an online discovery offer.", "HUME's current Discovery Set status and shipping information should guide the order plan; no specific arrival date is promised here."),
   g("Mini perfume testers with online delivery", "Ordering sample formats", "For mini testers delivered online, use written dimensions of the offer—especially millilitres and applicator—rather than estimating from images. Mini does not standardize the package you receive.", [
     ["Verify the selected size", "Check whether the price buys a vial, miniature bottle or an assortment. Main photographs may show multiple options."],
     ["Read identity and condition", "Confirm maker, exact fragrance and any stated packaging details. Tester wording does not certify original-brand contents."],
@@ -85,11 +85,11 @@ export const BEGINNER_GUIDES_BATCH_FIFTEEN: BeginnerGuide[] = [
     ["Work backwards from travel", "Allow time to receive and check the containers and learn any unfamiliar scents."],
     ["Verify packing needs", "Review listed volumes, applicators and closure information, then check current carrier and security requirements."],
     ["Avoid unnecessary variety", "One known favorite may cover the trip. Do not let a delivery deadline push you into untested extras."],
-  ], "Set an order deadline that leaves room for receiving, checking and trying the travel selection.", "Check HUME's current discovery preorder information before relying on samples for a trip; transport requirements remain a separate check."),
+  ], "Set an order deadline that leaves room for receiving, checking and trying the travel selection.", "Check HUME's current Discovery Set information before relying on samples for a trip; transport requirements remain a separate check."),
   g("Customizable perfume kits with online delivery", "Ordering sample formats", "For a customizable kit ordered online, review the exact selection before paying and save it with the order. Choosing existing fragrances does not imply formula development or unrestricted customization.", [
     ["Check selection rules", "Read required count, eligible fragrances and available quantities. Use only the builder options currently offered."],
     ["Verify names carefully", "Similar references can be easy to confuse. Check each selected fragrance against the intended comparison."],
-    ["Confirm fulfilment details", "Review preorder status, delivery information and final total for the completed selection."],
+    ["Confirm fulfilment details", "Review availability and delivery information and final total for the completed selection."],
   ], "Read the final fragrance list aloud against your planned choices before submitting the order.", "HUME's builder selects existing available perfumes; keep the final choice list as a reference for delivery and later wear notes."),
   g("Luxury fragrance samples with online delivery", "Ordering sample formats", "When ordering luxury-labelled samples online, establish product identity before delivery convenience. A premium image or famous reference name does not show whether the contents are official samples, decants or inspired fragrances.", [
     ["Read the actual maker", "The seller should clearly describe what is being supplied. Avoid comparing different categories as though identical."],
@@ -100,12 +100,12 @@ export const BEGINNER_GUIDES_BATCH_FIFTEEN: BeginnerGuide[] = [
     ["Confirm included items", "Check fragrance names, sample sizes, count and explicitly listed accessories. Do not infer extras."],
     ["Review the selected variant", "A headline price may refer to a smaller box or different assortment. Compare the exact cart contents."],
     ["Plan for the intended use", "A gift deadline requires current availability and delivery information, not only an attractive product page."],
-  ], "Create a final-order inventory before buying a tester box for delivery.", "Review HUME's published discovery specification and preorder details instead of assuming a separate gift-box delivery service."),
+  ], "Create a final-order inventory before buying a tester box for delivery.", "Review HUME's published discovery specification and shipping details instead of assuming a separate gift-box delivery service."),
   g("Perfume sampler gifts with online delivery", "Ordering sample formats", "For a sampler gift sent by online delivery, confirm recipient preference, address details and timing before payment. A gift order does not automatically include wrapping, a note or preference-based exchanges.", [
     ["Agree the scent direction", "Use actual likes and dislikes or select samples together if exploration is welcome."],
     ["Check gift options explicitly", "Use only presentation and message services actually offered in the order flow. Do not promise unlisted extras."],
-    ["Review the delivery plan", "Confirm intended recipient details and current availability. Leave enough time for preorder items."],
-  ], "Check the recipient, fragrance selection, listed gift options and achievable date as four separate decisions.", "Use HUME discovery as an exploration gift when its current choices and preorder timing fit, with shipping terms reviewed before ordering."),
+    ["Review the delivery plan", "Confirm intended recipient details and current availability. Leave enough time for time-sensitive gifts."],
+  ], "Check the recipient, fragrance selection, listed gift options and achievable date as four separate decisions.", "Use HUME discovery as an exploration gift when its current choices and delivery timing fit, with shipping terms reviewed before ordering."),
   g("Compare prices of perfume samples", "Comparing sample prices", "Compare sample prices using exact identity, stated volume and a consistent complete-cost basis. A lower price per ml does not make two differently made fragrances the same product.", [
     ["Match the category", "Official brand samples, decants and inspired interpretations are different offers. Record maker and version first."],
     ["Calculate consistently", "Divide price by stated ml and use either item prices or delivered totals on the same basis."],
@@ -155,7 +155,7 @@ export const BEGINNER_GUIDES_BATCH_FIFTEEN: BeginnerGuide[] = [
     ["Check recipient intent", "Discovery suits someone who wants exploration. A confirmed favorite may make a bottle a better use of the budget."],
     ["Verify gift extras", "Use only wrapping, messages or accessories actually offered. Do not assume they are included in a headline price."],
     ["Include timing and terms", "Check availability, delivery and returns before treating an offer as suitable for the occasion."],
-  ], "Compare gift candidates by useful contents, final total and delivery fit before ranking presentation.", "Review HUME discovery as an exploration gift with its current preorder status, not as an unlisted dedicated gift package."),
+  ], "Compare gift candidates by useful contents, final total and delivery fit before ranking presentation.", "Review HUME discovery as an exploration gift with its current availability, not as an unlisted dedicated gift package."),
   g("Perfume samples for men and women", "Preference-led samples", "Choose perfume samples for men and women by individual scent preferences rather than treating gender as a smell or performance category. Fresh, floral, woody and sweet directions can interest any wearer.", [
     ["Use liked textures", "Ask each person for familiar smells they enjoy and clear dislikes. This creates a more useful shortlist than demographics."],
     ["Evaluate separately", "Two people can prefer different stages of the same fragrance. Record individual impressions before agreeing on a favorite."],
@@ -205,7 +205,7 @@ export const BEGINNER_GUIDES_BATCH_FIFTEEN: BeginnerGuide[] = [
     ["Ask specific preference questions", "Two liked directions and one dislike are stronger clues than a demographic recommendation."],
     ["Choose the surprise carefully", "Selecting samples together can reduce uncertainty while preserving the celebration."],
     ["Review practical gift details", "Check availability, delivery and any explicitly included presentation. Do not promise automatic preference exchanges."],
-  ], "Write the recipient's actual scent wishes before choosing a sampler gift for any wearer.", "Build HUME discovery choices with the recipient when useful, checking current preorder details for the intended gift date."),
+  ], "Write the recipient's actual scent wishes before choosing a sampler gift for any wearer.", "Build HUME discovery choices with the recipient when useful, checking current shipping details for the intended gift date."),
   g("Perfume samples before buying a full bottle", "From samples to bottles", "Before buying a full bottle, use a sample to assess the exact fragrance's later character and whether you want another wear. A single impressive opening is incomplete evidence for a larger commitment.", [
     ["Match the exact product", "Save maker, name and version. A similar reference or different concentration can describe another offer."],
     ["Repeat the favorite", "Use suitable ordinary days and note the development without layering unfamiliar scents."],

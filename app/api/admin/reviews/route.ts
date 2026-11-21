@@ -1,12 +1,13 @@
 import { randomUUID } from "crypto";
 import { and, desc, eq, or } from "drizzle-orm";
-import { revalidatePath, revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 
 import { db } from "@/db";
 import { products, reviews } from "@/db/schema";
 import { requireAdminToken } from "@/lib/admin-auth";
+import { adminReviewSchema } from "@/lib/reviews";
+import { revalidateReviewPages } from "@/lib/db/reviews";
 
 export const dynamic = "force-dynamic";
 
@@ -71,7 +72,34 @@ export async function POST(request: NextRequest) {
   if (unauthorized) return unauthorized;
 
   try {
-    const data = responseSchema.parse(await request.json());
+    const body = await request.json();
+    if (body?.action === "createReview") {
+      const data = adminReviewSchema.parse(body);
+      const [product] = await db.select({
+        id: products.id, name: products.name, inspiration: products.inspiration,
+        inspirationBrand: products.inspirationBrand,
+      }).from(products).where(eq(products.id, data.productId)).limit(1);
+      if (!product) return NextResponse.json({ error: "Product not found" }, { status: 404 });
+      const [created] = await db.insert(reviews).values({
+        id: `review-${randomUUID()}`,
+        productId: product.id,
+        author: data.author,
+        reviewerCity: data.reviewerCity || null,
+        reviewerLanguage: "review",
+        rating: String(data.rating),
+        date: data.date,
+        title: data.title,
+        content: data.content,
+        verified: data.verified,
+      }).returning();
+      await revalidateReviewPages(product.id);
+      return NextResponse.json({ review: {
+        ...created, rating: Number(created.rating), createdAt: created.createdAt.toISOString(),
+        productName: product.name, productInspiration: product.inspiration,
+        productInspirationBrand: product.inspirationBrand,
+      } }, { status: 201 });
+    }
+    const data = responseSchema.parse(body);
     const [question] = await db
       .select()
       .from(reviews)
@@ -98,8 +126,7 @@ export async function POST(request: NextRequest) {
       })
       .returning();
 
-    revalidateTag("products", "max");
-    revalidatePath(`/product/${question.productId}`, "page");
+    await revalidateReviewPages(question.productId);
 
     return NextResponse.json(
       { review: { ...created, rating: Number.parseFloat(created.rating), createdAt: created.createdAt.toISOString() } },
@@ -108,9 +135,9 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error("Admin review response create error:", error);
     if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: "Invalid response details" }, { status: 400 });
+      return NextResponse.json({ error: error.errors[0]?.message || "Invalid review details" }, { status: 400 });
     }
-    return NextResponse.json({ error: "Failed to save response" }, { status: 500 });
+    return NextResponse.json({ error: "Failed to save review or response" }, { status: 500 });
   }
 }
 
@@ -140,8 +167,7 @@ export async function DELETE(request: NextRequest) {
 
     await db.delete(reviews).where(eq(reviews.id, id));
 
-    revalidateTag("products", "max");
-    revalidatePath(`/product/${row.productId}`, "page");
+    await revalidateReviewPages(row.productId);
 
     return NextResponse.json({ ok: true });
   } catch (error) {

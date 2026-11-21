@@ -116,7 +116,7 @@ export const BEGINNER_GUIDES_BATCH_TWO: BeginnerGuide[] = [
   g("Perfume discovery sets for people buying online", "Discovery sets",
     "For online shoppers, a discovery set bridges the gap between a description and wearing the fragrance. Check the exact contents and order conditions first, then use the samples as evidence for any later bottle choice.", [
       ["Confirm what is in the box", "Review sample count, size, maker and whether choices are fixed or selectable. Inspired fragrances and designer-brand decants are different products even when familiar names appear in descriptions."],
-      ["Check the checkout details", "Review availability, any pre-order label, delivery information and final total. Do not assume the kit includes a future bottle credit or return right based on preference."],
+      ["Check the checkout details", "Review availability, delivery information and final total. Do not assume the kit includes a future bottle credit or return right based on preference."],
       ["Keep the selection list", "Match each sample with its exact recorded name. Save favorite product links so you can find the correct listing when choosing a bottle later."],
     ], "Save your selected sample names with the order confirmation before beginning wear tests.", "HUME's kit is built from your available-fragrance selections; review the builder and order summary instead of assuming a fixed assortment.", "samples"),
   g("Perfume discovery sets for people buying on a budget", "Discovery sets",

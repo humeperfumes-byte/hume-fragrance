@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { getAverageRating } from "@/data/perfumes";
 import ProductImageGallery from "@/components/ProductImageGallery";
+import { HUME_CONCENTRATION_DESCRIPTION, HUME_PERFUME_TYPE, HUME_PERFUME_OIL_RANGE, isHumePersonalPerfume } from "@/lib/fragrance-concentration";
 import ProductReviews from "@/components/ProductReviews";
 import ProductDetailClient from "./ProductDetailClient";
 import type { PerfumeData } from "@/data/perfumes";
@@ -321,7 +322,11 @@ export default function ProductDetailView({
               </p>
               </div>
 
-              <p className="text-body text-muted-foreground leading-relaxed mb-10">{perfume.description}</p>
+              <p className="text-body text-muted-foreground leading-relaxed mb-5">{isHumePersonalPerfume(perfume) ? perfume.description.replace(HUME_CONCENTRATION_DESCRIPTION, "").trim() : perfume.description}</p>
+              {isHumePersonalPerfume(perfume) && <div className="mb-8 rounded-2xl border border-[#b69a65]/25 bg-[#f8f5ee] p-4">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#897044]">{HUME_PERFUME_TYPE} · {HUME_PERFUME_OIL_RANGE} perfume oil</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Crafted for a rich, concentrated fragrance experience. The exact perfume-oil percentage varies by scent.</p>
+              </div>}
 
               <ProductDetailClient perfume={perfume} priceLabel={priceLabel} />
             </motion.div>

@@ -1,3 +1,4 @@
+import { HUME_CONCENTRATION_DESCRIPTION } from "@/lib/fragrance-concentration";
 export const DISCOVERY_SET_PRODUCT_ID = "hume-discovery-set";
 export const DISCOVERY_SET_CART_ITEM_PREFIX = "discovery-set-";
 export const DISCOVERY_SET_LEGACY_PATH = "/discovery-set";
@@ -9,17 +10,26 @@ export const DISCOVERY_SET_SAMPLE_COUNT = 15;
 export const DISCOVERY_SET_SAMPLE_SIZE_ML = 3;
 export const DISCOVERY_SET_PRICE = 999;
 export const DISCOVERY_SET_ORIGINAL_PRICE = 1500;
-export const DISCOVERY_SET_STATUS = "Pre-Order";
-export const DISCOVERY_SET_SCHEMA_AVAILABILITY = "https://schema.org/PreOrder";
+export const DISCOVERY_SET_STATUS = "Order online";
+export const DISCOVERY_SET_SCHEMA_AVAILABILITY = "https://schema.org/InStock";
 export const DISCOVERY_SET_SIZE =
   `${DISCOVERY_SET_SAMPLE_COUNT} x ${DISCOVERY_SET_SAMPLE_SIZE_ML}ml`;
 export const DISCOVERY_SET_SHORT_DESCRIPTION =
-  `Choose any ${DISCOVERY_SET_SAMPLE_COUNT} HUME perfume testers of ${DISCOVERY_SET_SAMPLE_SIZE_ML}ml each and compare them before buying a full bottle.`;
+  `Choose any ${DISCOVERY_SET_SAMPLE_COUNT} HUME perfume testers of ${DISCOVERY_SET_SAMPLE_SIZE_ML}ml each and compare them before buying a full bottle. ${HUME_CONCENTRATION_DESCRIPTION}`;
 export const DISCOVERY_SET_DESCRIPTION =
-  `Pre-order the HUME Discovery Set with ${DISCOVERY_SET_SIZE} testers for INR ${DISCOVERY_SET_PRICE} (original price INR ${DISCOVERY_SET_ORIGINAL_PRICE}). Choose your own 15 fragrances: 45ml total to compare on skin before buying a full bottle.`;
+  `Build your HUME Discovery Set with ${DISCOVERY_SET_SIZE} testers for INR ${DISCOVERY_SET_PRICE} (original price INR ${DISCOVERY_SET_ORIGINAL_PRICE}). Choose your own 15 fragrances: 45ml total to compare on skin before buying a full bottle. ${HUME_CONCENTRATION_DESCRIPTION}`;
+
+export const DISCOVERY_SET_ADDITIONAL_IMAGES = [
+  "/images/discovery-set/discovery-set-presentation-overview.png",
+  "/images/discovery-set/discovery-set-benefits.png",
+  "/images/discovery-set/discovery-set-whats-inside.png",
+];
 
 export const DISCOVERY_SET_IMAGES = [
-  "/images/bg/discovery-set-15x3ml.png",
+  "/images/discovery-set/discovery-set-box-hero.png",
+  "/images/discovery-set/discovery-set-fragrance-samples.png",
+  "/images/discovery-set/discovery-set-open-box.png",
+  ...DISCOVERY_SET_ADDITIONAL_IMAGES,
 ];
 
 export type FragranceSelection = {

@@ -5,7 +5,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hermes-terre-d-hermes-alternatives-india",
     "Hermès Terre d’Hermès Alternatives in India",
-    "HUME Terre de Hermes is an independent Indian inspired alternative for exploring Hermès Terre d’Hermès’s citrus, mineral and dry woody direction. HUME states approximately 40% fragrance oil and aims to closely approach the inspiration profile at accessible pricing. This guide uses the original Eau de Toilette reference; compare live price and actual scent rather than assuming concentration predicts performance.",
+    "HUME Terre de Hermes is an independent Indian inspired alternative for exploring Hermès Terre d’Hermès’s citrus, mineral and dry woody direction. HUME states 30–40% perfume oil and aims to closely approach the inspiration profile at accessible pricing. This guide uses the original Eau de Toilette reference; compare live price and actual scent rather than assuming concentration predicts performance.",
     "Which HUME alternatives should you compare?",
     "Start with Terre de Hermes for the intended original inspiration. Aventus, Sauvage, Acqua di Gio, Imagine and Oud Wood reference different originals and offer contrasting fruity, fresh, marine or woody styles. Their live links below show availability; these are wardrobe alternatives, not identical substitutes.",
     "How should you choose a refined citrus-woody fragrance?",
@@ -16,7 +16,7 @@ const entries: [string,string,string,string,string,string,string][] = [
     "HUME Terre de Hermes: Day vs Night Wear",
     "HUME Terre de Hermes’s intended smooth woody and spicy character makes it an option to explore for both daytime and evening use. Controlled application may suit office hours, while warm woody depth can appeal for dinners and cooler evenings. This is style guidance, not measured evidence of better performance at a particular time.",
     "How could morning and office use work?",
-    "Start lightly and assess comfort on your commute, in meetings and during the afternoon. Heat and ventilation change the wearing experience. Approximately 40% fragrance oil is HUME’s specification, not proof of comfortable all-day projection in every workplace.",
+    "Start lightly and assess comfort on your commute, in meetings and during the afternoon. Heat and ventilation change the wearing experience. 30–40% perfume oil is HUME’s specification, not proof of comfortable all-day projection in every workplace.",
     "Why consider it for dinner or formal events?",
     "Warm spice and refined woods can complement smart casual or formal occasions if you enjoy that direction. Test your bottle beforehand and adjust to the venue rather than automatically applying more at night. Evening positioning does not establish all-night longevity."
   ],
@@ -41,7 +41,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hermes-terre-d-hermes-dupe-india",
     "Hermès Terre d’Hermès Dupe in India: HUME Buying Guide",
-    "If you search for an Terre de Hermes dupe in India, HUME Terre de Hermes is an inspired alternative to consider. It aims at Hermès Terre d’Hermès Eau de Toilette’s citrus-woody direction, with approximately 40% fragrance oil stated by HUME. It is a HUME fragrance, not a Hermès bottle or a proven identical copy.",
+    "If you search for an Terre de Hermes dupe in India, HUME Terre de Hermes is an inspired alternative to consider. It aims at Hermès Terre d’Hermès Eau de Toilette’s citrus-woody direction, with 30–40% perfume oil stated by HUME. It is a HUME fragrance, not a Hermès bottle or a proven identical copy.",
     "What should dupe shoppers check?",
     "The reference here is the original Eau de Toilette. Parfum, Eau Givrée and other Terre editions have their own compositions and should not be treated as interchangeable. A familiar first spray does not establish identical materials or progression.",
     "Can this guide establish the best dupe?",
@@ -50,7 +50,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hermes-terre-d-hermes-alternative-india",
     "Hermès Terre d’Hermès Alternative in India",
-    "HUME Terre de Hermes offers an accessible inspired option for shoppers interested in Hermès Terre d’Hermès Eau de Toilette’s refined woods and mineral freshness. HUME states approximately 40% fragrance oil and a goal of closely recreating the overall profile. Live pricing and your own experience should guide the value decision.",
+    "HUME Terre de Hermes offers an accessible inspired option for shoppers interested in Hermès Terre d’Hermès Eau de Toilette’s refined woods and mineral freshness. HUME states 30–40% perfume oil and a goal of closely recreating the overall profile. Live pricing and your own experience should guide the value decision.",
     "Why consider this inspired alternative?",
     "Consider HUME when the intended woody direction and current price suit your wardrobe and budget. Performance-focused development is HUME positioning, not a published wear-test result. Check size, stock and Discovery Set eligibility through the links below.",
     "When might you prefer the original?",
@@ -59,7 +59,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "affordable-hermes-terre-d-hermes-alternative",
     "Affordable Alternative to Hermès Terre d’Hermès",
-    "HUME Terre de Hermes combines accessible pricing with a stated approximately 40% fragrance-oil concentration and refined Terre de Hermes-inspired direction. Its current price and size appear in the live product card. Check the original’s current local price before calculating savings.",
+    "HUME Terre de Hermes combines accessible pricing with a stated 30–40% perfume-oil concentration and refined Terre de Hermes-inspired direction. Its current price and size appear in the live product card. Check the original’s current local price before calculating savings.",
     "How should bottle value be compared?",
     "Calculate price per millilitre for actual available sizes, including delivery and applicable offers. Do not assume every size exists or a fixed discount applies. Sampling has its own cost and can help you assess whether this woody style is something you will use regularly.",
     "How does versatility affect value?",
@@ -77,7 +77,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "how-is-hume-terre-de-hermes",
     "How Is HUME Terre de Hermes? A Beginner’s Guide",
-    "HUME Terre de Hermes is intended to explore bright citrus, a flinty mineral impression and dry woody depth inspired by Hermès Terre d’Hermès. This guide uses the original Eau de Toilette’s grapefruit, cedar and flint direction as reference rather than a verified HUME ingredient list. HUME states approximately 40% fragrance oil; personal testing is needed to judge strength and comfort.",
+    "HUME Terre de Hermes is intended to explore bright citrus, a flinty mineral impression and dry woody depth inspired by Hermès Terre d’Hermès. This guide uses the original Eau de Toilette’s grapefruit, cedar and flint direction as reference rather than a verified HUME ingredient list. HUME states 30–40% perfume oil; personal testing is needed to judge strength and comfort.",
     "What does mineral or flinty character mean?",
     "These terms describe a dry, stony scent impression alongside citrus and woods, not actual crushed stone in the bottle. Grapefruit-style brightness can feel zesty or bitter rather than sugary. These explain the chosen inspiration, not established HUME test findings.",
     "Is it suitable for Indian weather or office use?",
@@ -86,7 +86,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-terre-de-hermes-review",
     "HUME Terre de Hermes Review: A Brand Buying Guide",
-    "This is HUME’s own Terre de Hermes buying guide, not an independent hands-on review. It explains the intended citrus-woody direction, stated approximately 40% fragrance oil and questions to assess before purchase. No documented HUME wear test is supplied here, so no invented longevity, projection or sillage score is assigned.",
+    "This is HUME’s own Terre de Hermes buying guide, not an independent hands-on review. It explains the intended citrus-woody direction, stated 30–40% perfume oil and questions to assess before purchase. No documented HUME wear test is supplied here, so no invented longevity, projection or sillage score is assigned.",
     "How should you assess opening and dry-down?",
     "Record citrus brightness first, then revisit mineral impressions and woody dryness as the scent settles. These are observation prompts, not claimed findings. Try your usual Indian weather and an indoor office or dinner setting before deciding on daily or formal use.",
     "Who should buy it or compare alternatives?",
@@ -95,7 +95,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-terre-de-hermes-vs-hermes-terre-d-hermes",
     "HUME Terre de Hermes vs Hermès Terre d’Hermès EDT",
-    "HUME Terre de Hermes is an independent inspired alternative; Hermès Terre d’Hermès Eau de Toilette is the original reference. HUME states approximately 40% fragrance oil and emphasises accessible pricing and refined woody character. Compare specifications first, then test the actual perfumes without assuming equal development or performance.",
+    "HUME Terre de Hermes is an independent inspired alternative; Hermès Terre d’Hermès Eau de Toilette is the original reference. HUME states 30–40% perfume oil and emphasises accessible pricing and refined woody character. Compare specifications first, then test the actual perfumes without assuming equal development or performance.",
     "What does a factual comparison establish?",
     "The table below distinguishes positioning, concentration statements, intended character and price sources. Eau de Toilette does not supply a verified numerical oil percentage here. Compare current local prices for actual sizes before calculating savings or judging value.",
     "How should scent and performance be compared?",
@@ -113,7 +113,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-terre-de-hermes-longevity",
     "HUME Terre de Hermes Longevity: How Long Does It Last?",
-    "A documented HUME Terre de Hermes wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s approximately 40% fragrance-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
+    "A documented HUME Terre de Hermes wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s 30–40% perfume-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
     "Which conditions should you record?",
     "Record skin condition, spray amount, temperature, humidity, airflow and indoor or outdoor activity. Clothing and skin can behave differently; follow directions and test fabric discreetly before applying to clothes. Store according to bottle care instructions away from heat and direct sunlight.",
     "How can you test longevity fairly?",
@@ -122,7 +122,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-terre-de-hermes-projection-sillage",
     "HUME Terre de Hermes Projection & Sillage",
-    "This guide has no documented projection distance or sillage measurement for HUME Terre de Hermes. Its intended refined woody style and stated approximately 40% fragrance oil do not prove a fixed scent radius. Projection describes noticeability around you; sillage describes the trail left as you move.",
+    "This guide has no documented projection distance or sillage measurement for HUME Terre de Hermes. Its intended refined woody style and stated 30–40% perfume oil do not prove a fixed scent radius. Projection describes noticeability around you; sillage describes the trail left as you move.",
     "How many sprays should you use?",
     "Start restrained and assess comfort and noticeability before adjusting on another occasion. Atomiser output, venue and proximity to others vary, so a universal spray count would mislead. Offices, business meetings and close dinner tables call for attention to nearby people.",
     "How should you assess the scent trail?",

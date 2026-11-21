@@ -9,14 +9,14 @@ import {
   DISCOVERY_SET_SIZE,
 } from "@/lib/discovery-set";
 
-const EMAIL_SUBJECT = "Pre-Order Now: Build Your 15-Sample HUME Discovery Set";
+const EMAIL_SUBJECT = "Build Your 15-Sample HUME Discovery Set";
 
 const EMAIL_HTML = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Discovery Set - Pre-Order Now</title>
+  <title>Build Your Discovery Set</title>
   <style>
     body {
       margin: 0;
@@ -162,7 +162,7 @@ const EMAIL_HTML = `<!DOCTYPE html>
       
       <!-- Content Body -->
       <div class="content">
-        <span class="badge">Pre-Order Open</span>
+        <span class="badge">Discovery Set</span>
         <h1 class="title">The Discovery Set</h1>
         <p class="description" style="font-size: 20px; font-weight: 500; color: #FFFFFF; letter-spacing: 1px; margin-bottom: 25px;">
           ${DISCOVERY_SET_SIZE} Testers
@@ -170,16 +170,16 @@ const EMAIL_HTML = `<!DOCTYPE html>
         
         <!-- Pricing Block -->
         <div class="pricing-box" style="margin-bottom: 35px;">
-          <div class="price-label" style="margin-bottom: 12px;">Pre-Order Launch Comparison</div>
+          <div class="price-label" style="margin-bottom: 12px;">Discovery Set Pricing</div>
           <div style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;">
             <span class="price-original">Original Price: INR ${DISCOVERY_SET_ORIGINAL_PRICE}</span>
-            <span class="price-preorder">Pre-Order Price: INR ${DISCOVERY_SET_PRICE}</span>
+            <span class="price-preorder">Discovery Set Price: INR ${DISCOVERY_SET_PRICE}</span>
           </div>
         </div>
         
         <!-- CTA -->
         <div style="margin-bottom: 20px;">
-          <a href="https://www.humefragrance.com/discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples?utm_source=preorder_campaign&utm_medium=email&utm_campaign=discovery_set_launch" class="cta-button">Pre-Order Now</a>
+          <a href="https://www.humefragrance.com/discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples?utm_source=preorder_campaign&utm_medium=email&utm_campaign=discovery_set_launch" class="cta-button">Build Your Set</a>
         </div>
       </div>
       

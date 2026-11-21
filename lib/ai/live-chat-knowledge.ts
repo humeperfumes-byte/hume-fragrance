@@ -5,7 +5,7 @@ import { db } from '@/db';
 import { products, coupons, siteSettings } from '@/db/schema';
 import { ADMIN_CONTROLS_KEY, normalizeAdminControls } from '@/lib/admin-settings';
 import { getProductPath } from '@/lib/product-route';
-import { DISCOVERY_SET_PATH, DISCOVERY_SET_PRICE, DISCOVERY_SET_SAMPLE_COUNT, isEligibleDiscoverySample } from '@/lib/discovery-set';
+import { DISCOVERY_SET_PRODUCT_ID, DISCOVERY_SET_PATH, DISCOVERY_SET_PRICE, DISCOVERY_SET_SAMPLE_COUNT, isEligibleDiscoverySample } from '@/lib/discovery-set';
 import type { ChatTurn } from './live-chat-core';
 export async function readChatKnowledge(){
   const [catalogue,offers,settings]=await Promise.all([
@@ -14,7 +14,8 @@ export async function readChatKnowledge(){
     db.select({value:siteSettings.value}).from(siteSettings).where(eq(siteSettings.key,ADMIN_CONTROLS_KEY)).limit(1),
   ]);
   const controls=normalizeAdminControls(settings[0]?.value);
-  return {catalogue:catalogue.filter(p=>p.visibility==='public'||p.badges.showInDiscoverySet).map(p=>({...p,path:getProductPath(p),sampleEligible:isEligibleDiscoverySample(p)})),offers,controls:{onlinePaymentEnabled:controls.razorpayEnabled,whatsappCheckoutEnabled:controls.whatsappCheckoutEnabled,freeDeliveryThreshold:controls.freeDeliveryThreshold,shippingChargeBelowThreshold:controls.shippingChargeBelowThreshold,giftOneThreshold:controls.giftOneThreshold,giftTwoThreshold:controls.giftTwoThreshold,supportWhatsApp:`https://wa.me/${controls.whatsappNumber}`},discovery:{path:DISCOVERY_SET_PATH,price:DISCOVERY_SET_PRICE,samples:DISCOVERY_SET_SAMPLE_COUNT,status:'pre-order'}};
+  const discovery = catalogue.find(product => product.id === DISCOVERY_SET_PRODUCT_ID);
+  return {catalogue:catalogue.filter(p=>p.visibility==='public'||p.badges.showInDiscoverySet).map(p=>({...p,path:getProductPath(p),sampleEligible:isEligibleDiscoverySample(p)})),offers,controls:{onlinePaymentEnabled:controls.razorpayEnabled,whatsappCheckoutEnabled:controls.whatsappCheckoutEnabled,freeDeliveryThreshold:controls.freeDeliveryThreshold,shippingChargeBelowThreshold:controls.shippingChargeBelowThreshold,giftOneThreshold:controls.giftOneThreshold,giftTwoThreshold:controls.giftTwoThreshold,supportWhatsApp:`https://wa.me/${controls.whatsappNumber}`},discovery:{path:DISCOVERY_SET_PATH,price:DISCOVERY_SET_PRICE,samples:DISCOVERY_SET_SAMPLE_COUNT,status:discovery && !discovery.badges.soldOut && !discovery.badges.comingSoon ? 'order online' : 'check availability'}};
 }
 export const loadChatKnowledge = unstable_cache(readChatKnowledge,['hume-chat-knowledge-v2'],{revalidate:60,tags:['products','settings','coupons']});
 export async function chatKnowledgeFor(turns:ChatTurn[]) {

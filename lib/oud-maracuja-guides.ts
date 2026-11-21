@@ -117,7 +117,7 @@ export const OUD_MARACUJA_GUIDES: PerfumeGuide[] = [
   {
     "slug": "hume-oud-maracuja-vs-maison-crivelli-oud-maracuja",
     "title": "HUME Oud Maracuja vs Maison Crivelli Oud Maracuja",
-    "answer": "HUME Oud Maracuja is an independent inspired interpretation; Maison Crivelli Oud Maracuja is the original fragrance family. Compare brand, edition, live price and actual scent. HUME’s stated approximately 40% fragrance oil does not prove equal or better performance.",
+    "answer": "HUME Oud Maracuja is an independent inspired interpretation; Maison Crivelli Oud Maracuja is the original fragrance family. Compare brand, edition, live price and actual scent. HUME’s stated 30–40% perfume oil does not prove equal or better performance.",
     "cluster": "oud-maracuja",
     "sections": [
       {
@@ -149,7 +149,7 @@ export const OUD_MARACUJA_GUIDES: PerfumeGuide[] = [
   {
     "slug": "hume-oud-maracuja-longevity",
     "title": "HUME Oud Maracuja Longevity: How Long Does It Last?",
-    "answer": "A documented HUME Oud Maracuja wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s approximately 40% fragrance-oil statement is formulation context, not proof of a fixed duration.",
+    "answer": "A documented HUME Oud Maracuja wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s 30–40% perfume-oil statement is formulation context, not proof of a fixed duration.",
     "cluster": "oud-maracuja",
     "sections": [
       {

@@ -74,7 +74,7 @@ export async function POST(request: NextRequest) {
     await Promise.all(updatePromises.filter(Boolean));
 
     try {
-      (revalidateTag as any)("products");
+      revalidateTag("products", { expire: 0 });
     } catch (e) {
       console.warn("revalidateTag warning:", e);
     }

@@ -18,12 +18,6 @@ const AnnouncementBar = ({ isVisible, onClose }: AnnouncementBarProps) => {
       <div className="flex items-center whitespace-nowrap animate-marquee-custom">
         {Array.from({ length: 4 }).map((_, idx) => (
           <div key={idx} className="inline-flex items-center gap-3 px-8 shrink-0">
-            {/* Pill Badge */}
-            <span className="inline-flex items-center gap-1.5 bg-[#FF3F56] text-white text-[9px] font-black uppercase tracking-[0.16em] px-2.5 py-0.5 rounded-full shadow-sm shrink-0">
-              <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
-              PRE ORDER
-            </span>
-            {/* Text */}
             <span className="text-[11px] font-medium tracking-[0.16em] text-stone-200 uppercase">
               {settings.announcementText}
             </span>

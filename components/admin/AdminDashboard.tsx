@@ -369,7 +369,7 @@ export default function AdminDashboard() {
       if (response.ok && data.ok) {
         toast({
           title: "Test email sent!",
-          description: `Pre-order newsletter sent to ${testPreorderEmail}`,
+          description: `Discovery Set newsletter sent to ${testPreorderEmail}`,
         });
       } else {
         throw new Error(data.error || "Failed to send email");
@@ -388,7 +388,7 @@ export default function AdminDashboard() {
   const sendPreorderToAllLeads = async () => {
     if (
       !confirm(
-        `Are you sure you want to broadcast this pre-order campaign email to all ${checkoutDrafts.length} checkout leads?`,
+        `Are you sure you want to broadcast this Discovery Set campaign email to all ${checkoutDrafts.length} checkout leads?`,
       )
     ) {
       return;
@@ -407,7 +407,7 @@ export default function AdminDashboard() {
       if (response.ok && data.ok) {
         toast({
           title: "Broadcast completed!",
-          description: `Pre-order campaign sent successfully to ${data.sent} of ${data.total} leads.`,
+          description: `Discovery Set campaign sent successfully to ${data.sent} of ${data.total} leads.`,
         });
       } else {
         throw new Error(data.error || "Failed to broadcast emails");
@@ -1260,10 +1260,10 @@ export default function AdminDashboard() {
                   {/* Pre-Order Email Campaign */}
                   <div className="rounded-2xl border border-border/70 bg-card p-5">
                     <h3 className="text-lg font-semibold">
-                      Pre-order Email Campaign
+                      Discovery Set Email Campaign
                     </h3>
                     <p className="text-xs text-muted-foreground">
-                      Send a sleek pre-order newsletter about the Discovery Set
+                      Send a newsletter about the Discovery Set
                       to your checkout leads.
                     </p>
 

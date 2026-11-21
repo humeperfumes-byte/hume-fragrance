@@ -8,15 +8,15 @@ export const DISCOVERY_GUIDES = [
   {
     slug: "15-perfume-samples-under-1000",
     title: `${count} Perfume Samples for ₹${price}`,
-    description: `Explore the HUME discovery set: choose ${count} fragrances in ${size}ml testers for ₹${price}. Understand the sample sizes, price and pre-order before buying.`,
+    description: `Explore the HUME discovery set: choose ${count} fragrances in ${size}ml testers for ₹${price}. Understand the sample sizes, price and availability before buying.`,
     intro: `The HUME Discovery Set gives you ${count} different HUME perfume samples of ${size}ml each for ₹${price}. You choose the fragrances instead of receiving a fixed assortment.`,
     sections: [
       { title: "What does the sample pack include?", body: `Your set contains ${count} selected fragrances, each in a ${size}ml spray tester. That is ${count * size}ml in total, divided across different scents rather than one bottle. The kit price is ₹${price}; check checkout for any delivery charges and your final payable total.` },
       { title: "What does each trial cost?", body: `Dividing the kit price by ${count} gives approximately ₹${(price / count).toFixed(2)} per fragrance. This is a comparison of the complete set price, not an offer to purchase individual testers at that price. The value is in exploring several options before choosing a larger bottle.` },
       { title: "Samples versus a full bottle", body: "Choose a sample set when you are unsure which scent you enjoy wearing. Choose a full bottle when you already know your favorite and want more of one fragrance. Samples let you compare on skin; they are not a promise that every fragrance will suit you." },
-      { title: "Check before you order", body: "The discovery set is offered on pre-order. Review the current product page for price and availability, choose the required number of available fragrances, and review the order summary before paying. The samples are HUME perfumes, not original designer-brand decants." },
+      { title: "Check before you order", body: "Review the current product page for price and availability, choose the required number of available fragrances, and review the order summary before paying. The samples are HUME perfumes, not original designer-brand decants." },
     ],
-    checklist: ["Compare the kit price and final checkout total", `Select ${count} distinct available fragrances`, "Review the pre-order status", "Keep a list of your favorites for a future full bottle"],
+    checklist: ["Compare the kit price and final checkout total", `Select ${count} distinct available fragrances`, "Check current availability", "Keep a list of your favorites for a future full bottle"],
   },
   {
     slug: "build-your-own-perfume-sample-kit",

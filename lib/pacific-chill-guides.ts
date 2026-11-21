@@ -5,7 +5,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "louis-vuitton-pacific-chill-alternatives-india",
     "Louis Vuitton Pacific Chill Alternatives in India",
-    "HUME Pacific Chill is an independent inspired alternative for exploring Louis Vuitton Pacific Chill’s fresh citrus-fruity direction. HUME describes blackcurrant, citrus and aromatic freshness and states approximately 40% fragrance oil. Compare scent and live price rather than treating concentration as proof of better performance.",
+    "HUME Pacific Chill is an independent inspired alternative for exploring Louis Vuitton Pacific Chill’s fresh citrus-fruity direction. HUME describes blackcurrant, citrus and aromatic freshness and states 30–40% perfume oil. Compare scent and live price rather than treating concentration as proof of better performance.",
     "Which HUME alternatives should you compare?",
     "Start with Pacific Chill for the intended inspiration. Imagine, Acqua di Gio, Hawas and Invictus reference different originals and offer contrasting fresh styles. These are wardrobe alternatives rather than identical substitutes; compare actual scents and current stock.",
     "How should you choose an everyday fragrance?",
@@ -41,7 +41,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "louis-vuitton-pacific-chill-dupe-india",
     "Louis Vuitton Pacific Chill Dupe in India: HUME Buying Guide",
-    "If you search for a Louis Vuitton Pacific Chill dupe in India, HUME Pacific Chill is an independent inspired option to explore. It references Louis Vuitton Pacific Chill’s fresh aromatic fruity direction, with approximately 40% fragrance oil stated by HUME. It is not a Louis Vuitton bottle or a proven identical copy.",
+    "If you search for a Louis Vuitton Pacific Chill dupe in India, HUME Pacific Chill is an independent inspired option to explore. It references Louis Vuitton Pacific Chill’s fresh aromatic fruity direction, with 30–40% perfume oil stated by HUME. It is not a Louis Vuitton bottle or a proven identical copy.",
     "Is Pacific Chill the same as Imagination or Afternoon Swim?",
     "No. Pacific Chill is a distinct Louis Vuitton fragrance. Imagination and Afternoon Swim reference different scent directions. HUME Pacific Chill is an independent inspired product with no Louis Vuitton affiliation or endorsement.",
     "Can this guide establish the best dupe?",
@@ -50,7 +50,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "louis-vuitton-pacific-chill-alternative-india",
     "Louis Vuitton Pacific Chill Alternative in India",
-    "HUME Pacific Chill offers an accessible inspired option for shoppers exploring Louis Vuitton Pacific Chill’s fresh aromatic fruity style. HUME states approximately 40% fragrance oil. The live price, current availability and your own scent preference should guide the value decision.",
+    "HUME Pacific Chill offers an accessible inspired option for shoppers exploring Louis Vuitton Pacific Chill’s fresh aromatic fruity style. HUME states 30–40% perfume oil. The live price, current availability and your own scent preference should guide the value decision.",
     "Why consider this inspired alternative?",
     "Consider HUME when the intended aromatic fruity direction and current price suit your wardrobe. Check bottle size, stock and Discovery Set eligibility using the links. Product visibility does not guarantee that a bottle or sample is available to buy.",
     "When might you prefer the original?",
@@ -59,7 +59,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "affordable-louis-vuitton-pacific-chill-alternative",
     "Affordable Alternative to Louis Vuitton Pacific Chill",
-    "HUME Pacific Chill combines accessible pricing with a stated approximately 40% fragrance-oil concentration and Louis Vuitton Pacific Chill-inspired direction. Its current price and size appear in the live product card. Check the original’s current authorised-retailer price before calculating savings.",
+    "HUME Pacific Chill combines accessible pricing with a stated 30–40% perfume-oil concentration and Louis Vuitton Pacific Chill-inspired direction. Its current price and size appear in the live product card. Check the original’s current authorised-retailer price before calculating savings.",
     "How should bottle value be compared?",
     "Calculate price per millilitre for actual available sizes, including delivery and offers. No fixed saving against Louis Vuitton is assumed. Sampling has its own cost and can help assess whether this aromatic fruity direction suits you.",
     "How does everyday use affect value?",
@@ -77,7 +77,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "how-is-hume-pacific-chill",
     "How Is HUME Pacific Chill? A Beginner’s Guide",
-    "HUME Pacific Chill explores fresh citrus, blackcurrant and aromatic impressions inspired by Louis Vuitton Pacific Chill. Its intended fruit and freshness contrast may appeal for daytime or casual use. HUME states approximately 40% fragrance oil; this does not establish an identical formula or measured performance.",
+    "HUME Pacific Chill explores fresh citrus, blackcurrant and aromatic impressions inspired by Louis Vuitton Pacific Chill. Its intended fruit and freshness contrast may appeal for daytime or casual use. HUME states 30–40% perfume oil; this does not establish an identical formula or measured performance.",
     "Does cooling character imply a cooling or detox effect?",
     "Cooling describes a fresh scent impression rather than lowering skin temperature or providing a health effect. Louis Vuitton’s lifestyle imagery does not establish detox benefits for HUME. Citrus, blackcurrant and aromatic note names describe scent rather than a verified HUME ingredient declaration.",
     "How could it fit Indian weather and everyday use?",
@@ -86,7 +86,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-pacific-chill-review",
     "HUME Pacific Chill Review: A Brand Buying Guide",
-    "This is HUME’s own Pacific Chill buying guide, not an independent hands-on review. It explains the intended fresh aromatic fruity direction, stated approximately 40% fragrance oil and questions to assess before buying. No documented HUME wear test is supplied, so no invented longevity or projection score is assigned.",
+    "This is HUME’s own Pacific Chill buying guide, not an independent hands-on review. It explains the intended fresh aromatic fruity direction, stated 30–40% perfume oil and questions to assess before buying. No documented HUME wear test is supplied, so no invented longevity or projection score is assigned.",
     "How should you assess opening and dry-down?",
     "Record citrus-fruity freshness, aromatic texture and later fruity or resinous impressions. These are observation prompts rather than claimed HUME test findings. Try it during your own routine before deciding how to wear it.",
     "Who should buy it or compare alternatives?",
@@ -95,7 +95,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-pacific-chill-vs-louis-vuitton-pacific-chill",
     "HUME Pacific Chill vs Louis Vuitton Pacific Chill",
-    "HUME Pacific Chill is an independent inspired alternative; Louis Vuitton Pacific Chill is the original reference. HUME states approximately 40% fragrance oil and accessible pricing. Compare specifications and actual scents without assuming equal development or performance.",
+    "HUME Pacific Chill is an independent inspired alternative; Louis Vuitton Pacific Chill is the original reference. HUME states 30–40% perfume oil and accessible pricing. Compare specifications and actual scents without assuming equal development or performance.",
     "What does a factual comparison establish?",
     "The table distinguishes positioning, concentration statements, intended character and price sources. This guide does not assign a verified numerical oil percentage to the original. Compare actual available sizes and current official pricing before calculating savings.",
     "How should scent and performance be compared?",
@@ -113,7 +113,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-pacific-chill-longevity",
     "HUME Pacific Chill Longevity: How Long Does It Last?",
-    "A documented HUME Pacific Chill wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s approximately 40% fragrance-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
+    "A documented HUME Pacific Chill wear test is not available in this guide, so a reliable hour range cannot be stated. HUME’s 30–40% perfume-oil concentration gives formulation context, not proof of a fixed duration. Skin, weather, application and activity affect persistence and perception.",
     "Which conditions should you record?",
     "Record skin condition, spray amount, Indian heat, humidity, airflow and indoor or outdoor activity. Clothing and skin can behave differently; follow directions and test fabric discreetly before applying to clothes. Store according to bottle care instructions away from heat and direct sunlight.",
     "How can you test longevity fairly?",
@@ -122,7 +122,7 @@ const entries: [string,string,string,string,string,string,string][] = [
   [
     "hume-pacific-chill-projection-sillage",
     "HUME Pacific Chill Projection & Sillage",
-    "This guide has no documented projection distance or sillage measurement for HUME Pacific Chill. Its intended fresh floral style and stated approximately 40% fragrance oil do not prove a fixed radius. Projection describes noticeability around you; sillage describes the trail as you move.",
+    "This guide has no documented projection distance or sillage measurement for HUME Pacific Chill. Its intended fresh floral style and stated 30–40% perfume oil do not prove a fixed radius. Projection describes noticeability around you; sillage describes the trail as you move.",
     "How many sprays should you use?",
     "Start restrained and assess comfort and noticeability before adjusting on another occasion. Atomiser output, venue and proximity to others vary, so a universal spray count would mislead. Offices, classrooms and close date-night tables call for attention to nearby people’s comfort.",
     "How should you assess the scent trail?",

@@ -76,6 +76,7 @@ export default function LiveChatWidget() {
   const [awaiting, setAwaiting] = useState(false);
   const [loadingHistory, setLoadingHistory] = useState(true);
   const panelRef = useRef<HTMLDivElement>(null);
+  const composerRef = useRef<HTMLTextAreaElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
   const nearBottom = useRef(true);
   const firstPoll = useRef(true);
@@ -112,7 +113,7 @@ export default function LiveChatWidget() {
     const poll = async () => {
       if (!document.hidden) {
         try {
-          const data = await fetchHistory(auth, AbortSignal.timeout(8000));
+          const data = await fetchHistory(auth, AbortSignal.any([controller.signal, AbortSignal.timeout(8000)]));
           if (controller.signal.aborted) return;
           setLoadingHistory(false);
           if (!data) { setConnection("invalid"); return; }
@@ -168,6 +169,12 @@ export default function LiveChatWidget() {
     finally { setLoadingOlder(false); }
   };
   useEffect(() => { if (open) closeRef.current?.focus(); }, [open]);
+  useEffect(() => {
+    const field = composerRef.current;
+    if (!field) return;
+    field.style.height = "auto";
+    field.style.height = `${Math.min(field.scrollHeight, 96)}px`;
+  }, [text, open]);
   useEffect(() => {
     const panel = panelRef.current;
     if (open && panel && nearBottom.current) panel.scrollTop = panel.scrollHeight;
@@ -245,21 +252,21 @@ export default function LiveChatWidget() {
         <h2 className="mt-1 pr-11 font-serif text-[23px] font-light leading-tight">Hi, how can I help?</h2>
         <p className="mt-0.5 flex items-center text-[10px] text-white/55"><span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#b8dc69] shadow-[0_0_8px_rgba(184,220,105,.55)]" />{chatStatus === "waiting" ? "Waiting for the HUME team" : chatStatus === "closed" || chatStatus === "resolved" ? "Send a message to reopen this chat" : handlingMode === "manual" ? "With the HUME team" : "AI assistance · human support available"}</p>
       </header>
-      <div ref={panelRef} onScroll={event => { const panel = event.currentTarget; nearBottom.current = panel.scrollHeight - panel.scrollTop - panel.clientHeight < 72; }} role="log" aria-label="Conversation" className="flex-1 space-y-2 overflow-y-auto bg-[radial-gradient(circle_at_15%_30%,rgba(207,255,100,.035),transparent_32%)] px-4 py-4 [scrollbar-color:rgba(216,243,154,.28)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-button]:hidden [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#d8f39a]/25 [&::-webkit-scrollbar-thumb:hover]:bg-[#d8f39a]/40 [&::-webkit-scrollbar-track]:bg-transparent">
+      <div ref={panelRef} onScroll={event => { const panel = event.currentTarget; nearBottom.current = panel.scrollHeight - panel.scrollTop - panel.clientHeight < 72; }} role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions" className="min-h-0 flex-1 space-y-2 overflow-y-auto bg-[radial-gradient(circle_at_15%_30%,rgba(207,255,100,.035),transparent_32%)] px-4 py-4 [scrollbar-color:rgba(216,243,154,.28)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-button]:hidden [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#d8f39a]/25 [&::-webkit-scrollbar-thumb:hover]:bg-[#d8f39a]/40 [&::-webkit-scrollbar-track]:bg-transparent">
         {loadingHistory && <p className="text-sm text-white/70">Loading conversation…</p>}
         {connection === "offline" && <p role="status" className="rounded-lg bg-white/10 p-3 text-sm">Chat connection interrupted. Reconnecting…</p>}
         {connection === "invalid" && <div role="status" className="rounded-lg bg-white/10 p-3 text-sm">This browser can’t access the previous chat. <button type="button" disabled={sending || loadingOlder} className="underline" onClick={() => { firstPoll.current = true; setMessages([]); setHasMore(false); setConnection("loading"); setAuth(identity(true)); }}>Start a new chat</button></div>}
         {hasMore && <button type="button" disabled={loadingOlder} onClick={() => void loadOlder()} className="mx-auto block rounded-lg border border-white/20 px-3 py-2 text-sm">{loadingOlder ? "Loading…" : "Load earlier messages"}</button>}
         {!messages.length && connection === "ready" && <div className="flex items-end gap-2"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#d8f39a] text-[10px] font-bold text-[#11150f]">H</span><div className="max-w-[78%] rounded-[20px] rounded-bl-md bg-[#292c28] px-4 py-3 text-[13px] leading-5 text-white/90">Hi! I’m HUME’s AI assistant. I can help you choose a fragrance or connect you with our team.</div></div>}
-        {messages.map(item => <div key={item.id} className={`flex items-end gap-2 ${item.sender === "customer" ? "justify-end" : "justify-start"}`}>{item.sender !== "customer" && <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#d8f39a] text-[10px] font-bold text-[#11150f]">H</span>}<div className={`max-w-[78%] ${item.sender === "customer" ? "text-right" : "text-left"}`}><div className={`whitespace-pre-line [overflow-wrap:anywhere] rounded-[20px] px-4 py-3 text-left text-[13px] leading-5 ${item.sender === "customer" ? "rounded-br-md bg-[#d8f39a] text-[#11150f]" : "rounded-bl-md bg-[#292c28] text-white/90"}`}><MessageText text={item.message} customer={item.sender === "customer"}/></div><div className={`mt-1 flex items-center gap-1.5 px-1 text-[9px] ${item.sender === "customer" ? "justify-end" : "justify-start"} ${item.status === "failed" ? "text-[#ef9b91]" : "text-white/30"}`}><span>{item.status === "sending" ? "Sending…" : item.status === "failed" ? "Couldn’t send" : messageTime(item.createdAt)}</span>{item.status === "failed" && <button type="button" disabled={sending || connection === "invalid"} onClick={() => void sendMessage(item.message, item.id)} className="inline-flex items-center gap-1 font-medium text-[#d8f39a]"><RotateCcw className="h-2.5 w-2.5" />Retry</button>}</div></div></div>)}
+        {messages.map(item => <div key={item.id} className={`flex items-end gap-2 ${item.sender === "customer" ? "justify-end" : "justify-start"}`}>{item.sender !== "customer" && <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#d8f39a] text-[10px] font-bold text-[#11150f]">H</span>}<div className={`max-w-[78%] ${item.sender === "customer" ? "text-right" : "text-left"}`}><div className={`whitespace-pre-line [overflow-wrap:anywhere] rounded-[20px] px-4 py-3 text-left text-[13px] leading-5 ${item.sender === "customer" ? "rounded-br-md bg-[#d8f39a] text-[#11150f]" : "rounded-bl-md bg-[#292c28] text-white/90"}`}><MessageText text={item.message} customer={item.sender === "customer"}/></div><div className={`mt-1 flex items-center gap-1.5 px-1 text-[9px] ${item.sender === "customer" ? "justify-end" : "justify-start"} ${item.status === "failed" ? "text-[#ef9b91]" : "text-white/30"}`}>{item.sender !== "customer" && <span className="font-medium text-white/60">{item.sender === "ai" ? "HUME AI" : "HUME team"} ·</span>}<span>{item.status === "sending" ? "Sending…" : item.status === "failed" ? "Couldn’t send" : messageTime(item.createdAt)}</span>{item.status === "failed" && <button type="button" disabled={sending || connection === "invalid"} onClick={() => void sendMessage(item.message, item.id)} className="inline-flex items-center gap-1 font-medium text-[#d8f39a]"><RotateCcw className="h-2.5 w-2.5" />Retry</button>}</div></div></div>)}
         {waitingForReply && <div className="flex items-end gap-2" aria-label="HUME assistant is replying"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#d8f39a] text-[10px] font-bold text-[#11150f]">H</span><div className="flex h-10 items-center gap-1 rounded-[18px] rounded-bl-md bg-[#292c28] px-4"><span className="h-1.5 w-1.5 animate-bounce rounded-full bg-white/55 [animation-delay:-.3s]"/><span className="h-1.5 w-1.5 animate-bounce rounded-full bg-white/55 [animation-delay:-.15s]"/><span className="h-1.5 w-1.5 animate-bounce rounded-full bg-white/55"/></div></div>}
       </div>
-      <form onSubmit={send} className="border-t border-white/[.07] bg-[#11140f]/95 px-4 pb-[max(16px,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
+      <form onSubmit={send} className="shrink-0 border-t border-white/[.07] bg-[#11140f]/95 px-4 pb-[max(16px,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
         {!!messages.length && <button type="button" onClick={() => setShowQuestions(value => !value)} className="mb-2 flex items-center gap-1 text-[10px] font-medium text-white/45 hover:text-white/70">Common questions <ChevronDown className={`h-3 w-3 transition-transform ${showQuestions ? "rotate-180" : ""}`} /></button>}
         {showQuestions && <div className="mb-2.5 grid grid-flow-col grid-rows-2 gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">{QUICK_QUESTIONS.map(question => <button key={question} type="button" disabled={sending || connection === "invalid"} onClick={() => void sendMessage(question)} className="whitespace-nowrap rounded-full border border-white/10 bg-white/[.06] px-2.5 py-1.5 text-[10px] leading-4 text-white/65 transition-colors hover:border-[#d8f39a]/35 hover:bg-[#d8f39a]/10 hover:text-white disabled:opacity-40">{question}</button>)}</div>}
-        <p className="mb-2 text-xs text-white/60">Chat history is kept for five days.</p>
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2"><p className="text-xs text-white/60">History available for five days.</p>{handlingMode === "ai" && <button type="button" disabled={sending || connection !== "ready"} onClick={() => void sendMessage("I’d like to talk to a human")} className="min-h-9 rounded-full border border-white/20 px-3 text-xs font-medium text-white/80 hover:bg-white/10 disabled:opacity-40">Talk to the team</button>}</div>
         <div className="flex items-end gap-2 rounded-[18px] border border-white/10 bg-[#222520] p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,.04)] focus-within:border-[#cfff64]/40 focus-within:ring-2 focus-within:ring-[#cfff64]/10">
-          <textarea aria-label="Chat message" value={text} onChange={e => setText(e.target.value)} onKeyDown={onKeyDown} rows={1} maxLength={1200} placeholder="Write a message..." className="max-h-24 min-h-9 flex-1 resize-none bg-transparent px-2 py-2 text-sm text-white outline-none placeholder:text-white/30" />
+          <textarea ref={composerRef} aria-label="Chat message" value={text} onChange={e => setText(e.target.value)} onKeyDown={onKeyDown} rows={1} maxLength={1200} placeholder="Write a message..." className="max-h-24 min-h-9 flex-1 resize-none bg-transparent px-2 py-2 text-sm text-white outline-none placeholder:text-white/30" />
           <button type="submit" disabled={sending || connection === "invalid" || !text.trim()} aria-label={sending ? "Sending message" : "Send message"} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[13px] bg-[#d8f39a] text-[#11150f] hover:bg-[#e2f8ad] disabled:opacity-30"><ArrowUp className="h-[18px] w-[18px]" /></button>
         </div>
       </form>

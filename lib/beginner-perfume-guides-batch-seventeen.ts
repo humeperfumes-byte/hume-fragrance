@@ -104,7 +104,7 @@ export const BEGINNER_GUIDES_BATCH_SEVENTEEN: BeginnerGuide[] = [
     ["Check the purchase type", "Ready-stock, preorder and sourced offers can have different described timing. Read the exact current arrangement."],
     ["Clarify preference terms", "A polarizing scent is not necessarily a product defect. Ask what the seller states about opened products."],
     ["Find the support process", "Keep product identity and order records for wrong or damaged-item concerns."],
-  ], "Write the order's fulfilment status and current opened-product rule before buying a specialist fragrance.", "HUME's discovery preorder and direct-site policy should be reviewed as their actual published offer, not a presumed niche-retail program."),
+  ], "Write the order's fulfilment status and current opened-product rule before buying a specialist fragrance.", "HUME's Discovery Set and direct-site policy should be reviewed as their actual published offer, not a presumed niche-retail program."),
   g("Authenticity questions for perfume websites", "Clarifying authenticity", "Ask a perfume website whose fragrance it supplies, who sells it and how any brand-authorization claim can be independently checked. A broad original guarantee is weaker than clear product identity and traceable information.", [
     ["Ask for exact identity", "Confirm maker, version, concentration label and selected volume rather than relying on a reference name."],
     ["Check the claimed channel", "Use the maker's own retailer or contact information where available. A seller badge alone is not confirmation."],

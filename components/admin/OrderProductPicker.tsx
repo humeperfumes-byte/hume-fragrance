@@ -4,7 +4,7 @@ import Image from "next/image";
 import type { Product } from "@/db/schema";
 import { DISCOVERY_SET_IMAGES, DISCOVERY_SET_SAMPLE_COUNT, isDiscoverySetProductId } from "@/lib/discovery-set";
 
-export function OrderProductPicker({ products, onAdd }: { products: Product[]; onAdd: (product: Product, samples: Product[]) => void }) {
+export function OrderProductPicker({ products, onAdd }: { products: Product[]; onAdd: (product: Product, samples: Product[]) => void | boolean }) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<Product | null>(null);
@@ -15,7 +15,8 @@ export function OrderProductPicker({ products, onAdd }: { products: Product[]; o
     <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex w-full items-center justify-between rounded-xl px-2 py-2 text-left text-sm font-semibold text-white"><span>{discovery ? `Choose discovery samples (${samples.length}/${DISCOVERY_SET_SAMPLE_COUNT})` : "Add a product"}</span><span>{open ? "−" : "+"}</span></button>
     {open && <div className="mt-3 space-y-3">
       {discovery && <div className="text-sm text-purple-200">{selected.name}<button type="button" onClick={() => { setSelected(null); setSamples([]); }} className="ml-3 underline">Back to products</button><p className="mt-2 text-xs text-white/60">{samples.map(sample => sample.name).join(", ") || "Choose the fragrances to pack in this set."}</p></div>}
-      <input aria-label="Search order products" placeholder="Search perfume, inspiration or SEO-only…" value={search} onChange={event => setSearch(event.target.value)} className="w-full rounded-xl border border-white/15 px-3 py-3 text-sm" />
+      <input aria-label="Search order products" placeholder="Search perfume, inspiration or SEO-only…" value={search} onChange={event => setSearch(event.target.value)}
+        onKeyDown={event => { if (event.key === "Enter") event.preventDefault(); }} className="w-full rounded-xl border border-white/15 px-3 py-3 text-base sm:text-sm" />
       <p className="text-xs text-white/55">{visible.length} products · Public and SEO-only products included. Stock labels are shown for packing.</p>
       <div className="grid max-h-80 gap-2 overflow-y-auto overscroll-contain sm:grid-cols-2">
         {visible.map(product => {
@@ -31,7 +32,7 @@ export function OrderProductPicker({ products, onAdd }: { products: Product[]; o
         })}
         {!visible.length && <p className="p-3 text-sm text-white/60">No matching products.</p>}
       </div>
-      <button type="button" disabled={!selected || (!!discovery && samples.length !== DISCOVERY_SET_SAMPLE_COUNT)} onClick={() => { if (selected) onAdd(selected, samples); setSelected(null); setSamples([]); setSearch(""); setOpen(false); }} className="w-full rounded-xl bg-purple-300 px-4 py-3 text-sm font-semibold text-black disabled:opacity-40">{discovery ? `Add discovery set (${samples.length}/${DISCOVERY_SET_SAMPLE_COUNT})` : selected ? `Add ${selected.name}` : "Select a product"}</button>
+      <button type="button" disabled={!selected || (!!discovery && samples.length !== DISCOVERY_SET_SAMPLE_COUNT)} onClick={() => { if (!selected || onAdd(selected, samples) === false) return; setSelected(null); setSamples([]); setSearch(""); setOpen(false); }} className="w-full rounded-xl bg-purple-300 px-4 py-3 text-sm font-semibold text-black disabled:opacity-40">{discovery ? `Add discovery set (${samples.length}/${DISCOVERY_SET_SAMPLE_COUNT})` : selected ? `Add ${selected.name}` : "Select a product"}</button>
     </div>}
   </div>;
 }

@@ -32,6 +32,17 @@ export function manualPaymentAmounts(totalMinor: number, mode: "full" | "partial
   return { totalMinor, advanceMinor, codMinor: totalMinor - advanceMinor, mode };
 }
 
+export function manualOrderAmounts(subtotalMinor: number, shippingFee: number, discount: number, mode: "full" | "partial_cod" | "already_paid") {
+  const shippingMinor = Math.round(shippingFee * 100);
+  const discountMinor = Math.round(discount * 100);
+  if (discountMinor > subtotalMinor) throw new Error("Discount cannot exceed the item subtotal");
+  return {
+    ...manualPaymentAmounts(subtotalMinor + shippingMinor - discountMinor, mode === "already_paid" ? "full" : mode),
+    shippingMinor,
+    discountMinor,
+  };
+}
+
 export type ManualPayment = ReturnType<typeof manualPaymentAmounts> & { linkId?: string; url?: string; requestFingerprint?: string };
 const MARKER = "HUME manual payment: ";
 export function readManualPayment(message: string | null | undefined): ManualPayment | null {

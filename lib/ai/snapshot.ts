@@ -317,8 +317,10 @@ export async function buildAiAnalyticsSnapshot(now = new Date()) {
   const productNameById = new Map(productRows.map((row) => [row.id, row.name]));
   const reviewDemand = new Map<string, number>();
   reviewRows
-    .filter((row) => row.createdAt >= periodStart)
-    .forEach((row) => increment(reviewDemand, productNameById.get(row.productId) || "Unknown product"));
+    .filter((row) => row.createdAt >= periodStart && row.productId !== null)
+    .forEach((row) => {
+      if (row.productId) increment(reviewDemand, productNameById.get(row.productId) || "Unknown product");
+    });
   const notifyDemand = new Map<string, number>();
   notifyRows.forEach((row) => increment(notifyDemand, row.productName));
   const couponMix = new Map<string, number>();

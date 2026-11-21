@@ -1,3 +1,4 @@
+import { withHumeConcentration } from "@/lib/fragrance-concentration";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import ProductJournal from "@/components/ProductJournal";
@@ -70,14 +71,14 @@ export async function generateMetadata({
 
     return {
       title: `${launchProduct.name} | HUME Fragrance`,
-      description: product.seoDescription,
+      description: withHumeConcentration(product.seoDescription, product),
       keywords: product.seoKeywords,
       alternates: {
         canonical: canonicalUrl,
       },
       openGraph: {
         title: `${launchProduct.name} | HUME Fragrance`,
-        description: product.seoDescription,
+        description: withHumeConcentration(product.seoDescription, product),
         url: canonicalUrl,
         images: product.images?.[0] ? [siteUrlForBase(baseUrl, product.images[0])] : [],
       },
@@ -88,14 +89,14 @@ export async function generateMetadata({
 
   return {
     title: `${perfume.name} - ${perfume.inspirationBrand} ${perfume.inspiration} Inspired Perfume`,
-    description: perfume.seoDescription,
+    description: withHumeConcentration(perfume.seoDescription, perfume),
     ...(["night-out", "pacific-chill", "althair", "angels-share", "hugo-boss", "most-wanted", "her", "jadore", "eros", "1-million", "la-nuit", "tobacco-vanille", "noir-extreme", "bright-crystal", "goddess", "invictus"].includes(perfume.id) ? { keywords: perfume.seoKeywords } : {}),
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
       title: `${perfume.name} | HUME Fragrance`,
-      description: perfume.seoDescription,
+      description: withHumeConcentration(perfume.seoDescription, perfume),
       url: canonicalUrl,
       images: perfume.images?.[0] ? [perfume.images[0]] : [],
     },

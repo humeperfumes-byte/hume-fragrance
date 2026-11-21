@@ -4,6 +4,7 @@ export type HomepagePerfumeCardData = {
   name: string;
   inspiration: string;
   inspirationBrand?: string;
+  gender?: "Men" | "Women" | "Unisex";
   visibility?: "public" | "seo_only";
   category: string;
   categoryId: string;
@@ -30,5 +31,6 @@ export type HomepagePerfumeCardData = {
     humeSpecial?: boolean;
     limitedStock?: boolean;
     soldOut?: boolean;
+    comingSoon?: boolean;
   };
 };

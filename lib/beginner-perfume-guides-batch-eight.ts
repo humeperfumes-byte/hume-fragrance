@@ -64,12 +64,12 @@ export const BEGINNER_GUIDES_BATCH_EIGHT: BeginnerGuide[] = [
     ["Plan for shared spaces", "Libraries, labs and classrooms may have rules or close seating. Avoid applying fragrance around other students."],
     ["Buy for actual use", "A manageable size can make more sense than several untested bottles. Compare total cost and available formats rather than bottle appearance alone."],
     ["Keep exploration simple", "Try one unfamiliar candidate at a time on a suitable day. Note whether the later scent still interests you after the initial novelty."],
-  ], "Choose a college-day budget and two scent directions that suit your usual classes and travel.", "HUME's selectable discovery kit can help explore contrasting directions; check the current preorder timing against your needs."),
+  ], "Choose a college-day budget and two scent directions that suit your usual classes and travel.", "HUME's selectable discovery kit can help explore contrasting directions; check the current delivery timing against your needs."),
   g("How to choose a wedding perfume", "Occasions and etiquette", "Choose a wedding perfume well before the event and test it in conditions resembling the ceremony and reception. Personal meaning, close contact and enjoyment matter more than maximum projection.", [
     ["Map the celebration", "Outdoor rituals, indoor dining and dancing create different settings. Select for the closest shared portion rather than the largest venue alone."],
     ["Rehearse the choice", "Wear the exact candidate on a suitable earlier day. Check the later character and avoid introducing an unfamiliar perfume on the wedding morning."],
     ["Protect the outfit", "Follow garment and product guidance; do not experiment on silk, embroidery or jewellery. A fragrance should not put special clothing at risk."],
-  ], "Record the event schedule and select a tested fragrance that remains enjoyable through its different settings.", "Order HUME samples with enough time for delivery and repeat trials; the discovery set's current preorder status matters for a fixed date."),
+  ], "Record the event schedule and select a tested fragrance that remains enjoyable through its different settings.", "Order HUME samples with enough time for delivery and repeat trials; the discovery set's current availability matters for a fixed date."),
   g("Perfume for a first date", "Occasions and etiquette", "For a first date, wear a fragrance you already enjoy at a considerate presence. No scent guarantees attraction, and an unfamiliar strong application can distract from the time together.", [
     ["Match the plan", "A café table, cinema and outdoor walk create different distances. Let the most enclosed setting guide restraint."],
     ["Choose familiarity", "A fragrance you have worn before removes one uncertainty. You do not need to buy a supposedly seductive category for a single meeting."],
@@ -109,12 +109,12 @@ export const BEGINNER_GUIDES_BATCH_EIGHT: BeginnerGuide[] = [
     ["Ask about broad preferences", "Find out whether they enjoy fresh, floral, woody or sweeter smells and whether they avoid fragrance. Personal taste outweighs demographic labels."],
     ["Choose how much surprise", "You can choose samples together while keeping the presentation a surprise. Do not assume an unwanted opened perfume can be returned."],
     ["Check the practical details", "Review current contents, delivery timing and gift presentation information. Do not invent a voucher or recipient-selection service that the seller does not offer."],
-  ], "Ask the recipient for two liked scent directions and one dislike before selecting the gift format.", "Build HUME's selectable sample kit together if the recipient wants exploration, checking current availability and preorder timing."),
+  ], "Ask the recipient for two liked scent directions and one dislike before selecting the gift format.", "Build HUME's selectable sample kit together if the recipient wants exploration, checking current availability and delivery timing."),
   g("How to choose a birthday perfume gift", "Occasions and etiquette", "A birthday perfume gift works best when you know the recipient's preferences and can meet the date. Confirm the exact favorite or choose an agreed exploration format instead of guessing from packaging.", [
     ["Use specific clues", "An exact fragrance and version is stronger evidence than a vague memory of a bottle colour. Ask discreetly when the choice matters."],
-    ["Work backwards from the birthday", "Allow for current order lead times and delivery. Preorder products need particular attention when the date is fixed."],
+    ["Work backwards from the birthday", "Allow for current order lead times and delivery. Check the estimated dispatch date when the date is fixed."],
     ["Respect gift limitations", "Check returns, packaging and size before purchase. A birthday does not create an automatic exchange entitlement for scent preference."],
-  ], "Write the birthday deadline, confirmed preferences and delivery allowance beside the shortlist.", "Choose a HUME discovery gift only when its current preorder information fits the date and the recipient wants to try several scents."),
+  ], "Write the birthday deadline, confirmed preferences and delivery allowance beside the shortlist.", "Choose a HUME discovery gift only when its current shipping details fits the date and the recipient wants to try several scents."),
   g("Perfume for restaurant visits", "Occasions and etiquette", "For restaurants, keep fragrance restrained so it does not compete with food or nearby diners. The right choice may be a familiar quiet scent or no perfume for a close tasting experience.", [
     ["Think beyond your own table", "Small dining rooms and closely spaced seats extend the impact of a strong scent. Consider the venue rather than only your outfit."],
     ["Avoid fragrance at the table", "Do not spray or open several samples during a meal. Applying more immediately before sitting down can make the opening especially noticeable."],
@@ -164,7 +164,7 @@ export const BEGINNER_GUIDES_BATCH_EIGHT: BeginnerGuide[] = [
     ["Choose your own mood", "Floral, woody and fresh directions can all belong at a wedding. There is no requirement to select by gender or dress colour."],
     ["Trial the whole experience", "Check the later scent and your comfort before the day. Avoid experimenting on delicate event clothing."],
     ["Confirm timing", "Order early enough for delivery and repeat wears. Current availability is more useful than an ideal shortlist that misses the date."],
-  ], "Rank wedding candidates by personal enjoyment, setting fit and arrival time rather than projected attention.", "HUME discovery trials can help compare floral and warm woody directions if current preorder timing allows.", ["homme-intense", "tom-ford-oud-wood"]),
+  ], "Rank wedding candidates by personal enjoyment, setting fit and arrival time rather than projected attention.", "HUME discovery trials can help compare floral and warm woody directions if current delivery timing allows.", ["homme-intense", "tom-ford-oud-wood"]),
   g("Best perfume for daily commuting", "Occasion shortlists", "The best commuting perfume is comfortable for you and restrained around fellow passengers. A fresh-smelling composition is a candidate to test, not proof of suitability for crowded travel.", [
     ["Account for travel conditions", "Heat, enclosed vehicles and close seating can matter more than the destination. Choose with the busiest part of the journey in mind."],
     ["Compare after arrival", "Record whether the later scent is still enjoyable once you reach your destination. Avoid judging only immediately after application."],
@@ -194,7 +194,7 @@ export const BEGINNER_GUIDES_BATCH_EIGHT: BeginnerGuide[] = [
     ["Get useful evidence", "Ask for the exact product or broad likes and dislikes. Demographic recommendations cannot establish individual preference."],
     ["Choose the right commitment", "A full bottle suits a confirmed favorite; discovery suits someone who wants exploration. Neither is automatically the more thoughtful option."],
     ["Check the purchase conditions", "Confirm delivery timing, current contents and returns before paying. Do not promise exchange rights or presentation extras without checking."],
-  ], "Write the recipient's preferences in their words before deciding between a bottle and a discovery gift.", "Let the recipient help choose HUME discovery samples when possible, and check the current preorder status against the gift date."),
+  ], "Write the recipient's preferences in their words before deciding between a bottle and a discovery gift.", "Let the recipient help choose HUME discovery samples when possible, and check the current availability against the gift date."),
   g("Subtle fragrance for office wear", "Subtle occasions", "A subtle office fragrance should remain considerate during close work, but workplace policy comes first. Subtlety must be evaluated from the exact product and application rather than a soft-sounding note name.", [
     ["Define the office boundary", "Shared desks and long meetings make surrounding presence particularly relevant. Some workplaces require no fragrance."],
     ["Trial the quiet preference", "On a suitable earlier day, assess later enjoyment and presence. Your own adaptation is not proof of subtlety."],
@@ -214,7 +214,7 @@ export const BEGINNER_GUIDES_BATCH_EIGHT: BeginnerGuide[] = [
     ["Consider the close moments", "Hugs, seated ceremonies and photographs bring people close even in a large venue."],
     ["Practise the choice", "Wear the exact candidate beforehand and record its development. A quiet opening alone does not establish the whole wear."],
     ["Preserve special garments", "Avoid using bridal or formal clothing as an experiment. Follow garment care and fragrance directions."],
-  ], "Add a fragrance rehearsal to your event preparation, focusing on close-contact comfort and later enjoyment.", "Choose HUME samples early enough for repeat wears and check preorder delivery before relying on them for a wedding."),
+  ], "Add a fragrance rehearsal to your event preparation, focusing on close-contact comfort and later enjoyment.", "Choose HUME samples early enough for repeat wears and check delivery before relying on them for a wedding."),
   g("Subtle fragrance for daily commuting", "Subtle occasions", "A subtle commuting fragrance should be considerate in the smallest shared part of the journey. A packed carriage or cab is a reason to reduce scent presence rather than add more for endurance.", [
     ["Plan before departure", "Apply only in an appropriate private setting and follow product directions. Do not spray around fellow passengers."],
     ["Check after travel", "Notice whether you enjoy the scent at arrival, without treating reduced self-awareness as proof it disappeared."],
@@ -264,7 +264,7 @@ export const BEGINNER_GUIDES_BATCH_EIGHT: BeginnerGuide[] = [
     ["Match the celebration", "Consider heat, close greetings and indoor meals. A bright scent direction still needs considerate application."],
     ["Rehearse the development", "Test the opening and later scent before the event. A fresh first impression is only one stage of the experience."],
     ["Allow preparation time", "Check availability and delivery early, and avoid experimenting on wedding garments."],
-  ], "Choose a tested fresh candidate after noting the ceremony, dining and close-contact parts of the celebration.", "Explore HUME's fresh-direction samples well before the wedding and confirm current preorder timing.", ["allure-sport", "lv-imagination"]),
+  ], "Choose a tested fresh candidate after noting the ceremony, dining and close-contact parts of the celebration.", "Explore HUME's fresh-direction samples well before the wedding and confirm current delivery timing.", ["allure-sport", "lv-imagination"]),
   g("Fresh perfume for daily commuting", "Fresh occasions", "For daily commuting, a fresh perfume should remain considerate in shared transport and enjoyable after arrival. Fresh notes describe character; they do not replace hygiene or guarantee quiet wear.", [
     ["Choose the fresh texture", "Marine, citrus and aromatic impressions offer different starting points. Select one you actually enjoy rather than a generic clean label."],
     ["Test the arrival experience", "Record how the later scent feels after your usual travel. Do not demand that the opening remain unchanged."],
