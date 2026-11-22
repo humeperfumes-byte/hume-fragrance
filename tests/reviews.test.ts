@@ -1,6 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { adminReviewSchema, generalReviewSchema, isRatingReview } from "../lib/reviews";
+import { adminReviewSchema, generalReviewSchema, isRatingReview, uniqueHomeReviews } from "../lib/reviews";
+
+test("homepage keeps 30 unique reviews in photo-priority order", () => {
+  const first = { author: "Aakarsh", content: "Lovely perfume", photo: true };
+  const remaining = Array.from({ length: 35 }, (_, index) => ({ author: `Customer ${index}`, content: `Review ${index}`, photo: false }));
+  const selected = uniqueHomeReviews([first, { ...first, author: " AAKARSH ", content: " Lovely   perfume " }, ...remaining]);
+  assert.equal(selected.length, 30);
+  assert.equal(selected[0], first);
+  assert.equal(new Set(selected.map(review => review.content)).size, 30);
+  assert.deepEqual(uniqueHomeReviews([]), []);
+});
 
 const review = {
   action: "createReview", productId: "test-scent", author: "Customer Name",

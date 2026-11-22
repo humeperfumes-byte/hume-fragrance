@@ -1,5 +1,15 @@
 import { z } from "zod";
 
+export function uniqueHomeReviews<T extends { author: string; content: string }>(reviews: T[], limit = 30): T[] {
+  const seen = new Set<string>();
+  return reviews.filter(review => {
+    const key = JSON.stringify([review.author.trim().toLocaleLowerCase(), review.content.trim().replace(/\s+/g, " ").toLocaleLowerCase()]);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).slice(0, limit);
+}
+
 export function isRatingReview(review: { title?: string | null; reviewerLanguage?: string | null }) {
   const kind = review.reviewerLanguage?.trim().toLowerCase();
   const title = review.title?.trim().toLowerCase();

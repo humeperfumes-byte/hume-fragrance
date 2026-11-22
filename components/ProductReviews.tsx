@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
+import ReviewAvatar from "@/components/ReviewAvatar";
 import { useMemo, useState, type FormEvent, type ChangeEvent } from "react";
 import { Camera, HelpCircle, PenLine, Send, ShieldCheck, Star, User, X, ZoomIn } from "lucide-react";
 import { Review, getAverageRating } from "@/data/perfumes";
@@ -548,9 +548,7 @@ const ProductReviews = ({ productId, reviews, productName }: ProductReviewsProps
 
                       <div>
                         <div className="mb-4 flex items-center gap-3">
-                          <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#eee9df] font-serif text-lg text-[#766347]">
-                            {(review.avatarUrl || review.images?.[0]) ? <Image src={withCloudinaryTransforms((review.avatarUrl || review.images?.[0])!, { width: 120 })} alt={`${review.author}'s review photo`} fill sizes="44px" unoptimized className="object-cover" /> : review.author.charAt(0)}
-                          </div>
+                          <ReviewAvatar author={review.author} />
                           <div className="min-w-0">
                             <p className="mb-1 truncate text-sm font-medium text-zinc-900">{review.author}</p>
                             {isQuestion ? (

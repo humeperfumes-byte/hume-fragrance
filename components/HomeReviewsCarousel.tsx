@@ -60,7 +60,10 @@ export default function HomeReviewsCarousel({ children, duplicates, count }: {
   children: ReactNode; duplicates: ReactNode; count: number;
 }) {
   const [paused, setPaused] = useState(false);
+  const [page, setPage] = useState(0);
   const cards = Children.toArray(children), copies = Children.toArray(duplicates);
+  const pages = Math.max(1, Math.ceil(cards.length / 8));
+  const currentPage = Math.min(page, pages - 1);
   return <div>
     <div className="space-y-3 md:hidden">
       {[0, 1].map(row => {
@@ -68,7 +71,14 @@ export default function HomeReviewsCarousel({ children, duplicates, count }: {
         return rowCards.length > 0 && <ReviewRow key={row} reverse={row === 1} paused={paused} duplicates={copies.filter((_, index) => index % 2 === row)}>{rowCards}</ReviewRow>;
       })}
     </div>
-    <div className="hidden md:grid md:grid-cols-2 md:gap-5 xl:grid-cols-4">{children}</div>
+    <div className="hidden md:block">
+      <div className="grid grid-cols-2 gap-5 xl:grid-cols-4" aria-label="Customer reviews" aria-live="polite">{cards.slice(currentPage * 8, currentPage * 8 + 8)}</div>
+      {pages > 1 && <nav aria-label="Review pages" className="mt-4 flex items-center justify-center gap-4 text-xs text-muted-foreground">
+        <button type="button" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)} className="min-h-11 px-3 disabled:opacity-30">Previous reviews</button>
+        <span>{currentPage * 8 + 1}–{Math.min(cards.length, (currentPage + 1) * 8)} of {count}</span>
+        <button type="button" disabled={currentPage === pages - 1} onClick={() => setPage(currentPage + 1)} className="min-h-11 px-3 disabled:opacity-30">Next reviews</button>
+      </nav>}
+    </div>
     {count > 2 && <div className="mt-1 flex items-center justify-between text-[11px] text-muted-foreground md:hidden">
       <p>Swipe to explore</p>
       <button type="button" onClick={() => setPaused(value => !value)} aria-label={paused ? "Play review animation" : "Pause review animation"} aria-pressed={paused} className="home-review-animation-control inline-flex min-h-11 items-center gap-1.5 px-2">
