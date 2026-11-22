@@ -14,7 +14,9 @@ const PaymentRecoveryPrompt = dynamic(
   () => import("@/components/PaymentRecoveryPrompt"),
   { ssr: false },
 );
-const LiveChatWidget = dynamic(() => import("@/components/LiveChatWidget"), { ssr: false });
+const LiveChatWidget = dynamic(() => import("@/components/LiveChatWidget"), {
+  ssr: false,
+});
 
 export default function ClientGlobalOverlays() {
   const pathname = usePathname();
@@ -25,10 +27,10 @@ export default function ClientGlobalOverlays() {
 
   return (
     <>
-      <EarlyBirdPopup />
-      <WelcomeBackRewardBanner />
+      {pathname !== "/scent-quiz" && <EarlyBirdPopup />}
+      {pathname !== "/scent-quiz" && <WelcomeBackRewardBanner />}
       <PaymentRecoveryPrompt />
-      {!isAdmin && <LiveChatWidget />}
+      {pathname !== "/scent-quiz" && <LiveChatWidget />}
     </>
   );
 }

@@ -36,7 +36,9 @@
     "db:setup-analytics": "tsx scripts/apply-visitor-analytics-schema.ts",
     "test:analytics": "node --import tsx --test tests/visitor-analytics.test.ts",
     "test:analytics:integration": "node --import tsx scripts/verify-visitor-analytics.ts",
-    "test:quiz-analytics:integration": "node --import tsx scripts/verify-quiz-analytics.ts"
+    "test:quiz-analytics:integration": "node --import tsx scripts/verify-quiz-analytics.ts",
+    "test:perfume-finder": "node --import tsx --test tests/perfume-finder.test.ts tests/visitor-analytics.test.ts",
+    "test:perfume-finder:catalog": "node --import tsx scripts/verify-perfume-finder-catalog.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

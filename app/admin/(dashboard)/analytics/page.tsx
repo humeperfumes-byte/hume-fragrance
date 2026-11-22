@@ -18,7 +18,11 @@ import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";
 import type { CollectionSettings } from "@/lib/visitor-analytics";
 import { QuizAnalyticsPanel } from "@/components/admin/QuizAnalyticsPanel";
-import type { QuizReport, QuizEvent } from "@/lib/quiz-analytics";
+import {
+  QUIZ_VERSION,
+  type QuizReport,
+  type QuizEvent,
+} from "@/lib/quiz-analytics";
 type CountRow = { visitors: number; sessions: number };
 type Session = {
   id: string;
@@ -150,6 +154,7 @@ function Heading({ title }: { title: string }) {
   return <h2 className="mb-2 text-[10px] font-semibold text-white">{title}</h2>;
 }
 export default function AnalyticsPage() {
+  const [quizVersion, setQuizVersion] = useState<string>(QUIZ_VERSION);
   const [report, setReport] = useState<Report | null>(null),
     [days, setDays] = useState(7),
     [page, setPage] = useState(0),
@@ -170,7 +175,7 @@ export default function AnalyticsPage() {
     setError("");
     try {
       const r = await fetch(
-        `/api/admin/analytics?days=${days}&page=${page}&visitor=${encodeURIComponent(visitor)}`,
+        `/api/admin/analytics?days=${days}&page=${page}&quizVersion=${quizVersion}&visitor=${encodeURIComponent(visitor)}`,
         { cache: "no-store" },
       );
       const data = await r.json();
@@ -182,7 +187,7 @@ export default function AnalyticsPage() {
     } finally {
       if (id === requestId.current) setLoading(false);
     }
-  }, [days, page, visitor]);
+  }, [days, page, visitor, quizVersion]);
   useEffect(() => {
     void load();
   }, [load]);
@@ -423,7 +428,11 @@ export default function AnalyticsPage() {
         })}
       </div>
 
-      <QuizAnalyticsPanel report={report?.quiz} />
+      <QuizAnalyticsPanel
+        report={report?.quiz}
+        version={quizVersion}
+        onVersionChange={setQuizVersion}
+      />
       <section className={panel}>
         <Heading title="Traffic over time" />
         <div className="flex h-24 items-end gap-1 overflow-x-auto border-b border-white/10 pb-2">

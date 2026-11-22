@@ -1,6 +1,18 @@
 import { z } from "zod";
-export const QUIZ_VERSION = "scent-quiz-v1";
-export const quizSteps = [
+import {
+  finderNatures,
+  finderNotes,
+  finderOccasions,
+} from "@/lib/perfume-finder";
+export const QUIZ_VERSION = "pick-perfume-v5";
+export const quizVersions = [
+  "scent-quiz-v1",
+  "pick-perfume-v2",
+  "pick-perfume-v3",
+  "pick-perfume-v4",
+  QUIZ_VERSION,
+] as const;
+export const legacyQuizSteps = [
   {
     key: "gender",
     label: "Shopping for",
@@ -22,9 +34,50 @@ export const quizSteps = [
     options: ["Soft", "Moderate", "Strong"],
   },
 ] as const;
+export const photoV2Steps = [
+  { key: "gender", label: "Shopping for", options: ["Men", "Women"] },
+  {
+    key: "nature",
+    label: "Scent nature",
+    options: finderNatures.map((n) => n.label),
+  },
+  {
+    key: "notes",
+    label: "Ingredients",
+    options: [...Object.values(finderNotes).map((n) => n.label), "Surprise me"],
+  },
+  {
+    key: "occasion",
+    label: "Occasion",
+    options: ["Everyday", "Office", "Date night", "Night out"],
+  },
+] as const;
+export const threeStageV3Steps = [
+  photoV2Steps[0],
+  photoV2Steps[1],
+  photoV2Steps[3],
+] as const;
+export const quizSteps = [
+  photoV2Steps[0],
+  photoV2Steps[1],
+  {
+    key: "occasion",
+    label: "Occasion",
+    options: finderOccasions.map((o) => o.label),
+  },
+] as const;
+export function stepsForQuiz(version: string) {
+  return version === "scent-quiz-v1"
+    ? legacyQuizSteps
+    : version === "pick-perfume-v2"
+      ? photoV2Steps
+      : version === "pick-perfume-v3"
+        ? threeStageV3Steps
+        : quizSteps;
+}
 export const quizEventSchema = z
   .object({
-    version: z.literal(QUIZ_VERSION),
+    version: z.enum(quizVersions),
     attempt: z.string().uuid(),
     sequence: z.number().int().min(1).max(100000),
     action: z.enum([
@@ -39,7 +92,12 @@ export const quizEventSchema = z
       "recommendation_add",
     ]),
     step: z.number().int().min(1).max(4).optional(),
-    question: z.enum(["gender", "vibe", "occasion", "sillage"]).optional(),
+    question: z
+      .enum(["gender", "vibe", "occasion", "sillage", "nature", "notes"])
+      .optional(),
+    answers: z.array(z.string().max(30)).max(2).optional(),
+    imageId: z.string().max(80).optional(),
+    position: z.number().int().min(1).max(6).optional(),
     answer: z.string().max(30).optional(),
     elapsedMs: z.number().int().min(0).max(86400000).optional(),
     productId: z.string().min(1).max(100).optional(),
@@ -53,8 +111,13 @@ export const quizEventSchema = z
       .optional(),
   })
   .superRefine((event, ctx) => {
-    const step = quizSteps.find((s) => s.key === event.question);
-    if (event.step && step && quizSteps.indexOf(step) + 1 !== event.step)
+    const definitions = stepsForQuiz(event.version);
+    const step = definitions.find((s) => s.key === event.question);
+    if (
+      event.step &&
+      step &&
+      definitions.findIndex((s) => s.key === step.key) + 1 !== event.step
+    )
       ctx.addIssue({ code: "custom", message: "Question does not match step" });
     if (
       ["step_view", "answer", "next", "back"].includes(event.action) &&
@@ -67,6 +130,23 @@ export const quizEventSchema = z
         !(step.options as readonly string[]).includes(event.answer || ""))
     )
       ctx.addIssue({ code: "custom", message: "Invalid answer" });
+    if (
+      event.answers &&
+      (event.question !== "notes" ||
+        event.version !== "pick-perfume-v2" ||
+        event.answers.some(
+          (a) => !(photoV2Steps[2].options as readonly string[]).includes(a),
+        ) ||
+        new Set(event.answers).size !== event.answers.length)
+    )
+      ctx.addIssue({ code: "custom", message: "Invalid note selection" });
+    if (
+      event.version === "pick-perfume-v2" &&
+      event.action === "answer" &&
+      event.question === "notes" &&
+      !event.answers
+    )
+      ctx.addIssue({ code: "custom", message: "Selected notes required" });
     if (event.action === "complete" && !event.products)
       ctx.addIssue({ code: "custom", message: "Recommendations required" });
     if (
@@ -94,6 +174,7 @@ export function subscribeQuizEvents(next: (event: QuizEvent) => void) {
   };
 }
 export type QuizReport = {
+  version?: string;
   summary: {
     starts: number;
     visitors: number;

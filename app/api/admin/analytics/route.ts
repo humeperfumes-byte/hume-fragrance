@@ -5,6 +5,7 @@ import { siteSettings } from "@/db/schema";
 import { requireAdminToken } from "@/lib/admin-auth";
 import { COLLECTION_KEY, normalizeCollection } from "@/lib/visitor-analytics";
 import { getCollectionSettings } from "@/lib/visitor-analytics-server";
+import { QUIZ_VERSION, quizVersions } from "@/lib/quiz-analytics";
 import { getQuizAnalytics } from "@/lib/quiz-analytics-server";
 export const dynamic = "force-dynamic";
 const rows = <T>(result: unknown) =>
@@ -15,6 +16,12 @@ export async function GET(req: NextRequest) {
   try {
     const settings = await getCollectionSettings();
     const params = req.nextUrl.searchParams;
+    const quizVersion = params.get("quizVersion") || QUIZ_VERSION;
+    if (!(quizVersions as readonly string[]).includes(quizVersion))
+      return NextResponse.json(
+        { error: "Invalid quiz version" },
+        { status: 400 },
+      );
     const rawDays = Number(params.get("days") || 7);
     const days = [1, 7, 14, 30].includes(rawDays) ? rawDays : 7;
     const page = Math.max(
@@ -84,7 +91,7 @@ export async function GET(req: NextRequest) {
       db.execute(
         sql`with p as (select path, lead(path) over(partition by session_id order by (payload->>'time')::double precision,id) as next from behavioral_events where ${filter} and event_type='page_view') select path, next, count(*)::int as count from p where next is not null group by 1,2 order by count desc limit 25`,
       ),
-      getQuizAnalytics(filter),
+      getQuizAnalytics(filter, db, quizVersion),
     ]);
     return NextResponse.json(
       {

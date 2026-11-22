@@ -10,7 +10,9 @@ ImageKit is used only by `/admin/motion`, `/api/admin/motion/*`, and the HUME in
 
 ## Publishing
 
-Select one or multiple images (up to 25 MB each) or videos (up to 100 MB each). Each queued file has a preview, editable title/caption, visibility checkbox, and progress. Enable **Show selected uploads in HUME live feed** to mark the batch, or change individual checkboxes. Files upload sequentially; one failed file does not stop the others. Retry pending files to reuse existing ImageKit file IDs after failed gallery saves; completed files are skipped. Uploads are hidden by default. Saved media appears in compact cards with small thumbnails, visibility controls, ordering arrows, and collapsible title/caption/cover editing. Hiding an asset does not delete its ImageKit file. Upload an image with visibility off and copy its URL to use it as a video's cover.
+Choose photos or videos, set **Show this batch in live feed** if desired, then tap Upload. Titles are generated from filenames; there are no title or caption fields to fill in. Selected files appear in a three-column mobile thumbnail grid capped at 256px, with progress and remove controls. The upload buttons stay above the previews. Files upload sequentially; failed saves reuse existing ImageKit file IDs on retry, and successful files are skipped.
+
+Saved media uses a compact thumbnail grid with 12 items per page. Tap Live/Hidden to save visibility immediately. Select several items (or Select all) to Show/Hide them together. Select one item to move it earlier or later. Hiding media keeps the ImageKit original.
 
 Only uploaded, marked items appear in the live feed. An empty library, hidden items, or an unavailable gallery API leaves the section hidden. Changes appear on the next homepage load. All local dummy images and default films have been removed from the feed.
 

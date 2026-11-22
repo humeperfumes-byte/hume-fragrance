@@ -1,5 +1,9 @@
 "use client";
-import { quizSteps, type QuizReport } from "@/lib/quiz-analytics";
+import {
+  stepsForQuiz,
+  QUIZ_VERSION,
+  type QuizReport,
+} from "@/lib/quiz-analytics";
 const number = (n: number) => Number(n || 0).toLocaleString("en-IN");
 const percent = (a: number, b: number) =>
   b ? `${Math.round((a / b) * 100)}%` : "—";
@@ -47,7 +51,16 @@ function Grid({
     </div>
   );
 }
-export function QuizAnalyticsPanel({ report }: { report?: QuizReport }) {
+export function QuizAnalyticsPanel({
+  report,
+  version = QUIZ_VERSION,
+  onVersionChange,
+}: {
+  report?: QuizReport;
+  version?: string;
+  onVersionChange?: (version: string) => void;
+}) {
+  const quizSteps = stepsForQuiz(version);
   const summary = report?.summary;
   const starts = summary?.starts || 0,
     completed = summary?.completed || 0;
@@ -72,8 +85,20 @@ export function QuizAnalyticsPanel({ report }: { report?: QuizReport }) {
           id="quiz-analytics-title"
           className="text-xs font-semibold text-white"
         >
-          Scent quiz / Choose your perfume
+          Pick Your Perfume
         </h2>
+        <select
+          aria-label="Quiz report version"
+          value={version}
+          onChange={(e) => onVersionChange?.(e.target.value)}
+          className="ml-auto rounded border border-white/10 bg-[#19191c] p-1 text-[10px] text-white"
+        >
+          <option value="pick-perfume-v5">Profile matching · v5</option>
+          <option value="pick-perfume-v4">Photo quiz · 5 occasions</option>
+          <option value="pick-perfume-v3">Previous 3-step quiz · v3</option>
+          <option value="pick-perfume-v2">Previous photo quiz · v2</option>
+          <option value="scent-quiz-v1">Original quiz · v1</option>
+        </select>
         <a
           href="/scent-quiz"
           target="_blank"
@@ -143,7 +168,12 @@ export function QuizAnalyticsPanel({ report }: { report?: QuizReport }) {
                   step.label,
                   answer,
                   number(count),
-                  percent(count, total),
+                  percent(
+                    count,
+                    step.key === "notes"
+                      ? report?.funnel.find((r) => r.step === 3)?.answered || 0
+                      : total,
+                  ),
                 ];
               }),
             )}

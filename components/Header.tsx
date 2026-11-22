@@ -45,7 +45,7 @@ const RAKSHA_BANDHAN_MENU_END_AT = new Date(
   "2026-08-26T23:59:59+05:30",
 ).getTime();
 
-const Header = () => {
+const Header = ({ compact = false }: { compact?: boolean }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isShopOpen, setIsShopOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -60,13 +60,13 @@ const Header = () => {
   const router = useRouter();
   const pathname = usePathname();
   const breadcrumbs = getStorefrontBreadcrumbs(pathname);
-  const showBreadcrumbs = breadcrumbs.length > 0;
+  const showBreadcrumbs = !compact && breadcrumbs.length > 0;
 
   useOverlayHistory(isMenuOpen, setIsMenuOpen, "menu");
   useOverlayHistory(isSearchOpen, setIsSearchOpen, "search");
   useOverlayHistory(isCartOpen, setIsCartOpen, "cart");
 
-  const isShown = isAnnouncementVisible && settings.announcementEnabled;
+  const isShown = !compact && isAnnouncementVisible && settings.announcementEnabled;
   const displayCartCount = totalItems > 99 ? "99+" : `${totalItems}`;
 
   const navigateTo = (href: string) => {
@@ -173,6 +173,7 @@ const Header = () => {
   return (
     <>
       <header
+        data-finder-header={compact ? "true" : undefined}
         className="fixed left-0 right-0 z-50 bg-background/95 backdrop-blur-sm transition-[top] duration-100 ease-out"
         style={{ top: `${topOffset}px` }}
       >
@@ -191,7 +192,7 @@ const Header = () => {
           onClose={() => setIsAnnouncementVisible(false)}
         />
         <div className="container-luxury">
-          <div className="grid grid-cols-[1fr_auto_1fr] items-center py-5 md:flex md:justify-between">
+          <div className={`grid grid-cols-[1fr_auto_1fr] items-center md:flex md:justify-between ${compact ? "py-2.5" : "py-5"}`}>
             <div className="flex items-center justify-self-start gap-1.5 md:gap-6">
               <button
                 onClick={() => {
@@ -516,7 +517,7 @@ const Header = () => {
                                   <Sparkles size={13} />
                                 </span>
                                 <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em]">
-                                  Scent Quiz
+                                  Pick Your Perfume
                                 </p>
                                 <span className="rounded-full border border-[#e1d7c8] bg-white/70 px-2 py-0.5 text-[10px] font-medium lowercase tracking-normal text-muted-foreground">
                                   60s

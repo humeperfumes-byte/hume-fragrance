@@ -51,12 +51,12 @@ function HomeReviewCard({ review, duplicate = false }: { review: HomeReview; dup
     inspiration: review.inspiration || "",
     inspirationBrand: review.inspirationBrand || "",
   }) : null;
-  const descriptionClass = "line-clamp-5 text-[13px] font-light leading-5 text-foreground/80 md:line-clamp-none md:text-sm md:leading-relaxed";
+  const descriptionClass = "line-clamp-4 text-[13px] font-light leading-5 text-foreground/80 md:line-clamp-5 md:text-sm md:leading-relaxed";
   return (
     <article
-      className="flex h-[216px] w-[min(78vw,290px)] shrink-0 flex-col overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-b from-white to-secondary/20 p-5 md:h-full md:min-h-[216px] md:w-auto md:rounded-[24px] md:p-6"
+      className="flex h-[190px] w-[min(78vw,290px)] shrink-0 flex-col overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-b from-white to-secondary/20 p-4 md:h-[216px] md:w-auto md:rounded-[24px] md:p-6"
     >
-      <div className="mb-4 flex items-center gap-3">
+      <div className="mb-3 flex items-center gap-3">
         <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#eee9df] font-serif text-lg text-[#766347]">
           {photo ? <Image src={withCloudinaryTransforms(photo, { width: 120 })} alt={`${review.author}'s review photo`} fill sizes="44px" unoptimized className="object-cover" /> : review.author.charAt(0)}
         </div>

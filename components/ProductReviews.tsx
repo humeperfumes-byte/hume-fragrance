@@ -253,10 +253,10 @@ const ProductReviews = ({ productId, reviews, productName }: ProductReviewsProps
           </div>
 
           {/* REDESIGNED LUXURY NEUTRAL REVIEW CARD & HERO */}
-          <div className="mx-auto mb-12 max-w-3xl overflow-hidden rounded-3xl border border-zinc-200/80 bg-gradient-to-b from-white via-[#FAF9F6] to-[#F4F3EF] p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.04)] backdrop-blur-sm transition-all duration-300">
+          <div data-review-summary className="mx-auto mb-12 max-w-3xl overflow-hidden rounded-3xl border border-zinc-200/80 bg-gradient-to-b from-white via-[#FAF9F6] to-[#F4F3EF] p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.04)] backdrop-blur-sm transition-all duration-300">
             
             {/* RATING OVERVIEW & SUMMARY GRID */}
-            <div className="grid gap-6 sm:grid-cols-12 sm:items-center">
+            <div data-review-rating-grid className="grid gap-6 sm:grid-cols-12 sm:items-center">
               
               {/* Left Column: Rating & Stars */}
               <div className="sm:col-span-6 flex flex-col items-center text-center sm:items-start sm:text-left sm:border-r sm:border-zinc-200/80 sm:pr-8">
@@ -319,7 +319,7 @@ const ProductReviews = ({ productId, reviews, productName }: ProductReviewsProps
             </div>
 
             {/* SEPARATE LOOKING ACTION BUTTONS */}
-            <div className="mt-8 border-t border-zinc-200/80 pt-6">
+            <div data-review-actions className="mt-8 border-t border-zinc-200/80 pt-6">
               <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
                 
                 {/* STANDALONE SEPARATE BUTTONS */}

@@ -24,10 +24,13 @@ export const getHomeReviews = unstable_cache(async (): Promise<HomeReview[]> => 
       sql`lower(trim(${reviews.title})) not in ('question', 'response')`,
       sql`lower(trim(${reviews.title})) not like 'response:%'`,
     ))
-    .orderBy(desc(reviews.createdAt), desc(reviews.id))
+    .orderBy(
+      desc(sql`case when nullif(trim(coalesce(${reviews.avatarUrl}, '')), '') is not null or exists (select 1 from jsonb_array_elements_text(${reviews.images}) as photo(url) where nullif(trim(photo.url), '') is not null) then 1 else 0 end`),
+      desc(reviews.createdAt), desc(reviews.id),
+    )
     .limit(8);
   return rows.map(row => ({ ...row, rating: Number(row.rating) }));
-}, ["homepage:latest-reviews:v3"], { tags: ["products"], revalidate: 21600 });
+}, ["homepage:photo-first-reviews:v4"], { tags: ["products"], revalidate: 21600 });
 
 export function revalidateReviewPages(productId?: string | null) {
   // Expire immediately so a redirect to the home page sees the saved review.

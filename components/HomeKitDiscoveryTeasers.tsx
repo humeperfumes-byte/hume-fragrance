@@ -3,178 +3,56 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  DISCOVERY_SET_IMAGES,
-  DISCOVERY_SET_ADDITIONAL_IMAGES,
-  DISCOVERY_SET_ORIGINAL_PRICE,
-  DISCOVERY_SET_PATH,
-  DISCOVERY_SET_PRICE,
-  DISCOVERY_SET_SAMPLE_COUNT,
-  DISCOVERY_SET_SIZE,
-} from "@/lib/discovery-set";
+import { ArrowUpRight, Pause, Play } from "lucide-react";
+import { DISCOVERY_SET_IMAGES, DISCOVERY_SET_ORIGINAL_PRICE, DISCOVERY_SET_PATH, DISCOVERY_SET_PRICE, DISCOVERY_SET_SAMPLE_COUNT, DISCOVERY_SET_SAMPLE_SIZE_ML } from "@/lib/discovery-set";
 import { formatINR } from "@/lib/currency";
-import AnimatedProductImage from "@/components/AnimatedProductImage";
+import styles from "./HomeKitDiscoveryTeasers.module.css";
 
-function ImageGalleryTeaser({
-  images,
-  title,
-  href,
-}: {
-  images: string[];
-  title: string;
-  href: string;
-}) {
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    if (images.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const interval = window.setInterval(() => {
-      if (document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      setActiveIndex((current) => (current + 1) % images.length);
-    }, 3200);
-
-    return () => window.clearInterval(interval);
-  }, [images.length]);
-
-  return (
-    <div>
-      <Link
-        href={href}
-        aria-label={title}
-        className="relative block aspect-[1.08] overflow-hidden border border-border bg-secondary shadow-[0_18px_48px_rgba(12,14,18,0.08)] min-[400px]:aspect-square"
-      >
-        <AnimatedProductImage
-          images={images}
-          activeIndex={activeIndex}
-          containImages={DISCOVERY_SET_ADDITIONAL_IMAGES}
-          alt={title}
-          sizes="(max-width: 768px) 92vw, 42vw"
-        />
-      </Link>
-
-      <div className="mt-2.5 flex gap-1.5 overflow-x-auto pb-1 scrollbar-none min-[400px]:mt-3 min-[400px]:gap-2">
-        {images.map((image, index) => (
-          <button
-            key={image}
-            type="button"
-            aria-label={`Show ${title} image ${index + 1}`}
-            onClick={() => setActiveIndex(index)}
-            className={`relative h-11 w-11 shrink-0 overflow-hidden border bg-secondary transition min-[400px]:h-14 min-[400px]:w-14 sm:h-16 sm:w-16 ${
-              activeIndex === index
-                ? "border-foreground opacity-100 shadow-[0_10px_24px_rgba(12,14,18,0.1)]"
-                : "border-border opacity-55 hover:opacity-100"
-            }`}
-          >
-            <Image
-              src={image}
-              alt={`${title} thumbnail ${index + 1}`}
-              fill
-              sizes="64px"
-              className="object-cover"
-            />
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
+const photographs = DISCOVERY_SET_IMAGES.map(src => src.replace(".png", "-home.webp"));
+const captions = ["The signature box", "The fragrance samples", "Inside the discovery box", "The complete set", "Why choose HUME", "What’s inside"];
 
 export default function HomeKitDiscoveryTeasers() {
-  return (
-    <section className="bg-[#f8f7f4] py-10 text-foreground min-[400px]:py-14 md:py-20">
-      <div className="mx-auto flex w-full max-w-[620px] flex-col items-center px-4 min-[400px]:px-5 sm:px-8 lg:px-10">
-        {/* 15 ml kit hidden for now
-        <article className="flex flex-col">
-          <Link href="/kit-pack" className="group block">
-            <p className="text-[9px] font-semibold uppercase tracking-[0.28em] text-[#8d6b32] min-[400px]:text-[10px] min-[400px]:tracking-[0.34em]">
-              15 ml perfume rotation
-            </p>
-            <h2 className="mt-3 font-serif text-[2.55rem] font-light leading-[0.92] tracking-tight min-[400px]:mt-4 min-[400px]:text-[3.1rem] sm:text-[4.3rem]">
-              15 ml kit
-            </h2>
-          </Link>
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [interacting, setInteracting] = useState(false);
+  useEffect(() => {
+    if (paused || interacting) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) setActive(index => (index + 1) % photographs.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [paused, interacting]);
 
-          <div className="mt-5 min-[400px]:mt-6">
-            <ImageGalleryTeaser images={KIT_IMAGES} title="15 ml kit" href="/kit-pack" />
+  return <section className={styles.section} aria-labelledby="discovery-heading">
+    <div className={styles.feature}>
+      <div className={styles.gallery} onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)} onFocusCapture={() => setInteracting(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }}>
+        <Link href={DISCOVERY_SET_PATH} className={styles.photograph} aria-label="Explore the HUME Discovery Set">
+          {photographs.map((src, index) => <Image key={src} src={src} alt={active === index ? `HUME Discovery Set — ${captions[index]}` : ""} aria-hidden={active !== index} unoptimized fill sizes="(max-width: 767px) 100vw, 55vw" className={`${styles.image} ${index >= 3 ? styles.contain : ""} ${active === index ? styles.active : ""}`} />)}
+        </Link>
+        <span className={styles.photoLabel}>The discovery edit <span>01 / HUME</span></span>
+        <div className={styles.galleryBar}>
+          <div className={styles.photoChoices} aria-label="Discovery Set photographs">
+            {photographs.map((src, index) => <button key={src} type="button" onClick={() => setActive(index)} aria-pressed={active === index} aria-label={`Show ${captions[index].toLowerCase()}`}><Image src={src} alt="" unoptimized fill sizes="44px" className="object-cover" /></button>)}
           </div>
-
-          <div className="mt-6 flex flex-wrap items-end gap-x-4 gap-y-3 min-[400px]:mt-7 min-[400px]:gap-x-5">
-            <div>
-              <p className="text-[8px] font-bold uppercase tracking-[0.2em] text-zinc-500 min-[400px]:text-[9px] min-[400px]:tracking-[0.24em]">
-                Kit price
-              </p>
-              <p className="mt-1 text-2xl font-semibold min-[400px]:text-3xl">{formatINR(999)}</p>
-            </div>
-            <div className="h-9 w-px bg-zinc-300 min-[400px]:h-10" aria-hidden="true" />
-            <div>
-              <p className="text-[8px] font-bold uppercase tracking-[0.2em] text-zinc-500 min-[400px]:text-[9px] min-[400px]:tracking-[0.24em]">
-                Includes
-              </p>
-              <p className="mt-1 text-base font-semibold min-[400px]:text-lg">5 x 15ml</p>
-            </div>
-          </div>
-
-          <Link
-            href="/kit-pack"
-            className="mt-7 inline-flex h-11 w-fit items-center justify-center bg-[#151515] px-6 text-[9px] font-bold uppercase tracking-[0.18em] text-white transition hover:bg-black min-[400px]:mt-8 min-[400px]:h-12 min-[400px]:px-7 min-[400px]:text-[10px] min-[400px]:tracking-[0.2em]"
-          >
-            Start building
-          </Link>
-        </article>
-        */}
-
-        <article className="flex flex-col items-center text-center">
-          <Link href={DISCOVERY_SET_PATH} className="group block">
-            <h2 className="font-serif text-[2.55rem] font-light leading-[0.92] tracking-tight min-[400px]:text-[3.1rem] sm:text-[4.3rem]">
-              HUME Discovery Set
-            </h2>
-          </Link>
-
-          <div className="mt-5 min-[400px]:mt-6 w-full">
-            <ImageGalleryTeaser
-              images={DISCOVERY_SET_IMAGES}
-              title="HUME Discovery Set"
-              href={DISCOVERY_SET_PATH}
-            />
-          </div>
-
-          <p className="mt-6 max-w-[36rem] text-sm leading-6 text-zinc-600 min-[400px]:mt-7 min-[400px]:text-base min-[400px]:leading-7 sm:text-lg">
-            A {DISCOVERY_SET_SAMPLE_COUNT}-piece tester box for finding the scent that actually works on your skin before
-            committing to a full bottle.
-          </p>
-          <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.14em] text-[#8b7551]">Extrait de Parfum · 30–40% perfume oil</p>
-
-          <div className="mt-6 flex flex-wrap items-end justify-center gap-x-4 gap-y-3 min-[400px]:mt-7 min-[400px]:gap-x-5">
-            <div>
-              <p className="text-[8px] font-bold uppercase tracking-[0.2em] text-zinc-500 min-[400px]:text-[9px] min-[400px]:tracking-[0.24em]">
-                Discovery Set price
-              </p>
-              <p className="mt-1 flex items-baseline gap-2">
-                <span className="text-2xl font-semibold min-[400px]:text-3xl">
-                  {formatINR(DISCOVERY_SET_PRICE)}
-                </span>
-                <span className="text-sm text-zinc-400 line-through">
-                  {formatINR(DISCOVERY_SET_ORIGINAL_PRICE)}
-                </span>
-              </p>
-            </div>
-            <div className="h-9 w-px bg-zinc-300 min-[400px]:h-10" aria-hidden="true" />
-            <div>
-              <p className="text-[8px] font-bold uppercase tracking-[0.2em] text-zinc-500 min-[400px]:text-[9px] min-[400px]:tracking-[0.24em]">
-                Includes
-              </p>
-              <p className="mt-1 text-base font-semibold min-[400px]:text-lg">{DISCOVERY_SET_SIZE}</p>
-            </div>
-          </div>
-
-          <Link
-            href={DISCOVERY_SET_PATH}
-            className="mt-7 inline-flex h-11 w-fit items-center justify-center bg-[#151515] px-6 text-[9px] font-bold uppercase tracking-[0.18em] text-white transition hover:bg-black min-[400px]:mt-8 min-[400px]:h-12 min-[400px]:px-7 min-[400px]:text-[10px] min-[400px]:tracking-[0.2em]"
-          >
-            Choose testers
-          </Link>
-        </article>
+          <button type="button" className={styles.pause} onClick={() => setPaused(value => !value)} aria-label={paused ? "Play discovery images" : "Pause discovery images"}>{paused ? <Play size={14} /> : <Pause size={14} />}</button>
+        </div>
       </div>
-    </section>
-  );
+      <div className={styles.story}>
+        <p className={styles.eyebrow}>HUME Discovery Set</p>
+        <h2 id="discovery-heading">Many scents.<br /><em>One that’s you.</em></h2>
+        <p className={styles.description}>Meet your next signature, one scent at a time. Choose {DISCOVERY_SET_SAMPLE_COUNT} fragrances, try them on your skin, and fall for your favourite.</p>
+        <div className={styles.details}>
+          <div><strong>{DISCOVERY_SET_SAMPLE_COUNT}</strong><span>Scents you choose</span></div>
+          <div><strong>{DISCOVERY_SET_SAMPLE_SIZE_ML}<small>ml</small></strong><span>In every tester</span></div>
+          <div><strong>30–40<small>%</small></strong><span>Perfume oil</span></div>
+        </div>
+        <div className={styles.purchase}>
+          <div className={styles.price}><span>{formatINR(DISCOVERY_SET_PRICE)}</span><del>{formatINR(DISCOVERY_SET_ORIGINAL_PRICE)}</del></div>
+          <span className={styles.extrait}>Extrait de Parfum</span>
+        </div>
+        <Link href={DISCOVERY_SET_PATH} className={styles.cta}>Build your discovery set <ArrowUpRight size={19} /></Link>
+        <p className={styles.footnote}>Explore first. Find your favourite. Make it yours.</p>
+      </div>
+    </div>
+  </section>;
 }

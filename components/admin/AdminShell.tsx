@@ -192,6 +192,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     mainRef.current?.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [pathname]);
   const chatWorkspace = pathname === "/admin/live-chat";
+  const showBusinessControls = !chatWorkspace && pathname !== "/admin/motion";
   const searchParams = useSearchParams();
   const router = useRouter();
   const market = parseAdminMarket(searchParams.get("market"));
@@ -233,7 +234,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 {currentItem.title}
               </p>
             </div>
-            {!chatWorkspace && <><AdminDateWindowControl />
+            {showBusinessControls && <><AdminDateWindowControl />
             <AdminAiInsightDock />
             <div className="flex shrink-0 items-center gap-1 rounded-lg border border-white/10 bg-white/[0.035] p-1 sm:gap-2">
               <button

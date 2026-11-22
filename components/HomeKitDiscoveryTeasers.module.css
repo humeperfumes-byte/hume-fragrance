@@ -1,0 +1,58 @@
+.section { padding: 48px 20px; background: #fff; color: #27231d; }
+.feature { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1.08fr 1fr; background: #fff; border: 1px solid #e6dfd2; }
+.gallery { position: relative; min-width: 0; }
+.photograph { display: block; position: relative; height: 100%; min-height: 570px; overflow: hidden; background: #e6ddcd; }
+.image { object-fit: cover; opacity: 0; transform: scale(1.035); transition: opacity 900ms ease, transform 5s ease; }
+.active { opacity: 1; transform: scale(1); }
+.photoLabel { position: absolute; inset: 22px 22px auto; display: flex; justify-content: space-between; gap: 12px; pointer-events: none; font-size: 9px; text-transform: uppercase; letter-spacing: .19em; color: #302a21; }
+.photoLabel span { font-size: 8px; }
+.galleryBar { position: absolute; bottom: 18px; left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: center; }
+.photoChoices { display: flex; gap: 7px; padding: 6px; background: #faf7f0e8; border: 1px solid #ffffff80; backdrop-filter: blur(12px); }
+.photoChoices button { width: 44px; height: 44px; position: relative; border: 1px solid transparent; opacity: .55; transition: opacity .2s; }
+.photoChoices button[aria-pressed="true"] { opacity: 1; outline: 1px solid #6c5737; outline-offset: 2px; }
+.pause { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #faf7f0e8; color: #302a21; }
+.story { padding: 58px clamp(28px,4.5vw,66px); display: flex; flex-direction: column; justify-content: center; }
+.eyebrow { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: #8a704b; }
+.story h2 { font-family: var(--font-serif), Georgia, serif; font-size: clamp(42px,4.5vw,64px); font-weight: 300; line-height: 1.02; letter-spacing: -.025em; margin-top: 20px; }
+.story h2 em { font-weight: 300; }
+.description { max-width: 380px; font-size: 13px; line-height: 1.85; color: #756c5e; margin-top: 22px; }
+.details { display: grid; grid-template-columns: 1fr 1fr 1.25fr; border-block: 1px solid #dcd3c4; padding: 22px 0; margin-top: 28px; }
+.details > div { display: flex; flex-direction: column; gap: 6px; }
+.details > div + div { padding-left: 16px; border-left: 1px solid #dcd3c4; }
+.details strong { font-family: Georgia, serif; font-size: 27px; font-weight: 400; line-height: 1; white-space: nowrap; }
+.details small { font-size: 15px; margin-left: 2px; }
+.details span { font-size: 9px; color: #817560; }
+.purchase { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 25px; }
+.price { display: flex; align-items: baseline; gap: 10px; }
+.price > span { font-size: 24px; }
+.price del { font-size: 12px; color: #9b9182; }
+.extrait { font-size: 9px; color: #817560; }
+.cta { margin-top: 18px; display: flex; justify-content: space-between; align-items: center; min-height: 52px; background: #242019; color: #faf7f0; padding: 12px 20px; font-size: 10px; text-transform: uppercase; letter-spacing: .12em; transition: background .2s; }
+.cta:hover { background: #4b3b27; }
+.footnote { text-align: center; font-size: 9px; margin-top: 12px; color: #8b806d; }
+@media (max-width: 767px) {
+.section { padding: 28px 16px; }
+.feature { grid-template-columns: 1fr; }
+.photograph { min-height: 0; height: auto; aspect-ratio: 1.25; }
+.photoLabel { inset: 15px 15px auto; font-size: 8px; }
+.photoLabel span { font-size: 7px; }
+.galleryBar { bottom: 12px; left: 14px; right: 14px; }
+.photoChoices { padding: 5px; }
+.photoChoices button { width: 36px; height: 36px; }
+.story { padding: 26px 24px 24px; }
+.eyebrow { font-size: 9px; }
+.story h2 { font-size: 41px; margin-top: 12px; }
+.description { font-size: 12px; line-height: 1.7; margin-top: 14px; }
+.details { padding: 16px 0; margin-top: 19px; }
+.details strong { font-size: 24px; }
+.details > div + div { padding-left: 12px; }
+.details span { font-size: 8px; }
+.purchase { margin-top: 18px; }
+.price > span { font-size: 22px; }
+.cta { margin-top: 13px; min-height: 48px; font-size: 9px; padding-inline: 15px; }
+.footnote { font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .image { transition: none; transform: none; } }
+
+.contain { object-fit: contain; background: #fff; }
+@media (max-width: 767px) { .photoChoices { gap: 5px; } .photoChoices button { width: 30px; height: 34px; } }

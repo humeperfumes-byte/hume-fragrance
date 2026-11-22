@@ -5,7 +5,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import CheckoutOfferStatus from "@/components/CheckoutOfferStatus";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowRight,
   X,
   Minus,
   Plus,
@@ -16,7 +15,6 @@ import {
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
-import { Button } from "@/components/ui/button";
 import { toast } from "@/hooks/use-toast";
 import ImageWithFallback from "@/components/ImageWithFallback";
 import { formatINR } from "@/lib/currency";
@@ -1319,10 +1317,11 @@ const CartDrawer = () => {
             <motion.button
               type="button"
               onClick={handleContinueCheckout}
+              aria-label="Checkout"
               disabled={isEmptyCart||growthQuotePending||Boolean(growthQuoteError)}
               whileHover={{ scale: isEmptyCart ? 1 : 1.015 }}
               whileTap={{ scale: isEmptyCart ? 1 : 0.98 }}
-              className="group relative flex h-13 w-full items-center justify-center gap-2.5 overflow-hidden rounded-full bg-black px-6 text-sm font-semibold tracking-[0.14em] text-white transition-all duration-300 disabled:opacity-50"
+              className="group relative flex min-h-14 w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-black px-4 text-base font-bold tracking-normal text-white transition-all duration-300 disabled:opacity-50"
             >
               {/* Surface Light Sweep */}
               {!isEmptyCart && (
@@ -1340,23 +1339,19 @@ const CartDrawer = () => {
               )}
 
               {/* Label */}
-              <span className="relative z-10 flex items-center gap-2 font-medium text-white/90 group-hover:text-white">
-                <Sparkles className="h-4 w-4 text-white/70 group-hover:text-white" />
-                <span>Checkout</span>
-              </span>
+              <span className="relative z-10 font-bold uppercase text-white">Checkout</span>
 
-              {/* Arrow */}
-              <span className="relative z-10 flex items-center font-medium text-white">
-                <motion.span
-                  animate={{ x: [0, 4, 0] }}
-                  transition={{
-                    duration: 1,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                >
-                  <ArrowRight className="h-4.5 w-4.5 text-white/80 group-hover:text-white" />
-                </motion.span>
+              <span className="relative z-10 flex shrink-0 items-center -space-x-1.5" aria-hidden="true">
+                {[
+                  { id: "google-pay", name: "Google Pay" },
+                  { id: "phonepe", name: "PhonePe" },
+                  { id: "paytm", name: "Paytm" },
+                  { id: "amazon-pay", name: "Amazon Pay" },
+                ].map(app => (
+                  <span key={app.id} title={app.name} className="relative flex h-7 w-7 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-white p-0.5 shadow-sm">
+                    <Image src={`/images/payments/${app.id}.svg`} alt="" width={24} height={24} unoptimized className="h-full w-full object-contain" />
+                  </span>
+                ))}
               </span>
             </motion.button>
           </div>

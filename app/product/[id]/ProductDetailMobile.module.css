@@ -1,0 +1,50 @@
+@media (max-width: 767px) {
+  .details { margin-top: 20px; }
+  .details h2 { font-size: 25px; line-height: 1.15; }
+  .details h3 { font-size: 21px; line-height: 1.2; }
+  .details :global(.text-caption) { font-size: 9px; letter-spacing: .16em; }
+  .details :global(.text-body) { font-size: 13px; line-height: 1.65; }
+  .details :global(.pt-8) { padding-top: 20px; }
+  .details :global(.mb-12) { margin-bottom: 24px; }
+  .details :global(.mb-7) { margin-bottom: 16px; }
+  .details :global(.mb-5), .details :global(.mb-4) { margin-bottom: 12px; }
+  .details :global(.mt-7) { margin-top: 16px; }
+  .details :global(.mt-6) { margin-top: 18px; }
+  .details :global(.gap-6) { gap: 16px; }
+  .details :global(.p-5) { padding: 16px; }
+  .details :global(.p-4) { padding: 12px; }
+  .details :global(.pb-6) { padding-bottom: 16px; }
+  .details :global(.font-serif.text-\[1\.12rem\]) { font-size: 15px; line-height: 1.6; }
+  .details :global(.min-h-\[118px\]) { min-height: 98px; border-radius: 12px; }
+  .details :global(.text-\[1\.24rem\]) { font-size: 17px; line-height: 1.25; }
+  .details :global(.min-h-\[118px\]) > div:nth-child(2) { margin-bottom: 12px; }
+  .details :global(.grid-cols-\[2\.25rem_minmax\(0\,1fr\)\]) { grid-template-columns: 26px minmax(0,1fr); gap: 10px; padding: 10px; }
+  .details :global(.grid-cols-\[2\.25rem_minmax\(0\,1fr\)\]) > span { width: 26px; height: 26px; font-size: 11px; }
+  .details details { padding: 12px; border-radius: 12px; }
+  .details summary { font-size: 13px; gap: 10px; line-height: 1.5; }
+  .details summary > span:last-child { width: 28px; height: 28px; }
+  .noteGroup { border-radius: 12px; }
+  .noteGroup > div:last-child { padding: 12px; gap: 10px; }
+  .noteGroup > div:last-child > div:first-child { padding-bottom: 9px; align-items: center; }
+  .noteGroup h3 { font-size: 23px; margin-top: 4px; }
+  .noteGrid { grid-template-columns: repeat(auto-fit, minmax(60px, 1fr)); gap: 8px; justify-content: start; }
+  .noteGrid > div { max-width: 96px; width: 100%; justify-self: center; }
+  .noteGrid p { margin-top: 6px; white-space: normal; overflow-wrap: anywhere; font-size: 9px; letter-spacing: .04em; line-height: 1.35; }
+  .reviews > section { padding-top: 28px; padding-bottom: 36px; }
+  .reviews h2 { font-size: 25px; line-height: 1.2; }
+  .reviews :global(.text-body) { font-size: 13px; line-height: 1.65; }
+  .reviews :global(.mb-10) { margin-bottom: 20px; }
+  .reviews [data-review-summary] { padding: 16px; margin-bottom: 24px; border-radius: 16px; }
+  .reviews [data-review-rating-grid] { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 14px; align-items: center; }
+  .reviews [data-review-rating-grid] > div { grid-column: auto; padding: 0; border: 0; }
+  .reviews [data-review-rating-grid] :global(.text-5xl) { font-size: 36px; }
+  .reviews [data-review-rating-grid] :global(.text-xs) { font-size: 10px; }
+  .reviews [data-review-rating-grid] :global(.mt-3) { margin-top: 8px; }
+  .reviews [data-review-actions] { margin-top: 16px; padding-top: 14px; }
+  .reviews [data-review-actions] > div > div { flex-direction: row; width: 100%; gap: 8px; }
+  .reviews [data-review-actions] button { min-height: 44px; padding: 9px 10px; font-size: 9px; letter-spacing: .06em; border-radius: 10px; flex: 1; }
+  .reviews article { padding: 16px; border-radius: 16px; }
+  .reviews article :global(.mb-5) { margin-bottom: 12px; }
+  .reviews article :global(.mb-4) { margin-bottom: 12px; }
+  .reviews input, .reviews textarea { font-size: 16px; }
+}

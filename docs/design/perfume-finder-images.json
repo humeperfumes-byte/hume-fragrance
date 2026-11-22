@@ -1,0 +1,125 @@
+{
+  "tool": "Built-in image_gen",
+  "artDirection": "Premium photorealistic fragrance editorial; warm ivory, black and muted gold; natural materials; no text or logos. Gender portraits and family images portrait 4:5; ingredient still lifes square.",
+  "images": [
+    {
+      "name": "men",
+      "subject": "An elegant Indian man aged around 30, black linen open collar shirt, softly lit waist-up editorial portrait, natural skin texture, relaxed confident expression, warm ivory plaster architectural background, morning window light, no perfume bottle, no text.",
+      "source": "C:\\Users\\athen\\.codex\\generated_images\\01a1f7a4-0a27-72c1-ad38-0bc085773912\\exec-a6165125-545d-46e5-a420-bb43d91d2705.png",
+      "target": "public/images/perfume-finder/men.webp",
+      "prompt": "Create ONE premium editorial photograph for a luxury perfume website visual chooser. Portrait 4:5 composition with subject centered and some quiet breathing room, beautiful photographic realism, warm ivory / black / muted gold brand palette, natural materials, coherent high-end art direction. An elegant Indian man aged around 30, black linen open collar shirt, softly lit waist-up editorial portrait, natural skin texture, relaxed confident expression, warm ivory plaster architectural background, morning window light, no perfume bottle, no text. NO words, letters, typography, logos, watermarks, collage or split panels. Save the finished image as a project asset."
+    },
+    {
+      "name": "women",
+      "subject": "An elegant Indian woman aged around 30, ivory silk blouse with covered shoulders, softly lit waist-up editorial portrait, natural skin texture, relaxed confident expression, warm ivory plaster architectural background, morning window light, no perfume bottle, no text.",
+      "source": "C:\\Users\\athen\\.codex\\generated_images\\01a1f7a4-0a27-72c1-ad38-0bc085773912\\exec-02d9f881-e113-42d3-a7d3-8f4ddc97539e.png",
+      "target": "public/images/perfume-finder/women.webp",
+      "prompt": "Create ONE premium editorial photograph for a luxury perfume website visual chooser. Portrait 4:5 composition with subject centered and some quiet breathing room, beautiful photographic realism, warm ivory / black / muted gold brand palette, natural materials, coherent high-end art direction. An elegant Indian woman aged around 30, ivory silk blouse with covered shoulders, softly lit waist-up editorial portrait, natural skin texture, relaxed confident expression, warm ivory plaster architectural background, morning window light, no perfume bottle, no text. NO words, letters, typography, logos, watermarks, collage or split panels. Save the finished image as a project asset."
+    },
+    {
+      "name": "fresh",
+      "subject": "A photorealistic luxury fragrance ingredient still life: freshly sliced bergamot and lemon, crisp green mint leaves, droplets, pale travertine beside a softly blurred blue sea. Bright fresh morning light.",
+      "source": "C:\\Users\\athen\\.codex\\generated_images\\01a1f7a4-0a27-72c1-ad38-0bc085773912\\exec-a616a8e4-e13c-4534-93bf-685aae01cd06.png",
+      "target": "public/images/perfume-finder/fresh.webp",
+      "prompt": "Create ONE premium editorial photograph for a luxury perfume website visual chooser. Portrait 4:5 composition with subject centered and some quiet breathing room, beautiful photographic realism, warm ivory / black / muted gold brand palette, natural materials, coherent high-end art direction. A photorealistic luxury fragrance ingredient still life: freshly sliced bergamot and lemon, crisp green mint leaves, droplets, pale travertine beside a softly blurred blue sea. Bright fresh morning light. NO words, letters, typography, logos, watermarks, collage or split panels. Save the finished image as a project asset."
+    },
+    {
+      "name": "floral",
+      "subject": "A photorealistic luxury fragrance ingredient still life: lush white jasmine and delicate pale iris blossoms on ivory linen and pale travertine, botanical details, soft afternoon light.",
+      "source": "C:\\Users\\athen\\.codex\\generated_images\\01a1f7a4-0a27-72c1-ad38-0bc085773912\\exec-d7bcf45c-d650-4755-8f1b-8374d3f805f2.png",
+      "target": "public/images/perfume-finder/floral.webp",
+      "prompt": "Create ONE premium editorial photograph for a luxury perfume website visual chooser. Portrait 4:5 composition with subject centered and some quiet breathing room, beautiful photographic realism, warm ivory / black / muted gold brand palette, natural materials, coherent high-end art direction. A photorealistic luxury fragrance ingredient still life: lush white jasmine and delicate pale iris blossoms on ivory linen and pale travertine, botanical details, soft afternoon light. NO words, letters, typography, logos, watermarks, collage or split panels. Save the finished image as a project asset."
+    },
+    {
+      "name": "fruity",
+      "subject": "A photorealistic luxury fragrance ingredient still life: ripe golden pineapple cut open beside juicy peach halves and dark berries, pale travertine and cream linen, sunny soft shadows.",
+      "source": "C:\\Users\\athen\\.codex\\generated_images\\01a1f7a4-0a27-72c1-ad38-0bc085773912\\exec-78ef46fa-042f-404e-9a9d-d6f00f3bc911.png",
+      "target": "public/images/perfume-finder/fruity.webp",
+      "prompt": "Create ONE premium editorial photograph for a luxury perfume website visual chooser. Portrait 4:5 composition with subject centered and some quiet breathing room, beautiful photographic realism, warm ivory / black / muted gold brand palette, natural materials, coherent high-end art direction. A photorealistic luxury fragrance ingredient still life: ripe golden pineapple cut open beside juicy peach halves and dark berries, pale travertine and cream linen, sunny soft shadows. NO words, letters, typography, logos, watermarks, collage or split panels. Save the finished image as a project asset."
+    },
+    {
+      "name": "sweet",
+      "subject": "A photorealistic luxury fragrance ingredient still life: vanilla pods and vanilla blossom, caramel ribbon, cinnamon and tonka beans on a warm cream stone surface, sensual amber afternoon light.",
+      "source": "C:\\Users\\athen\\.codex\\generated_images\\01a1f7a4-0a27-72c1-ad38-0bc085773912\\exec-4b62e621-1505-4baa-b6d0-7a930bc6e4dd.png",
+      "target": "public/images/perfume-finder/sweet.webp",
+      "prompt": "Create ONE premium editorial photograph for a luxury perfume website visual chooser. Portrait 4:5 composition with subject centered and some quiet breathing room, beautiful photographic realism, warm ivory / black / muted gold brand palette, natural materials, coherent high-end art direction. A photorealistic luxury fragrance ingredient still life: vanilla pods and vanilla blossom, caramel ribbon, cinnamon and tonka beans on a warm cream stone surface, sensual amber afternoon light. NO words, letters, typography, logos, watermarks, collage or split panels. Save the finished image as a project asset."
+    },
+    {
+      "name": "woody",
+      "subject": "A photorealistic luxury fragrance ingredient still life: sculptural cedar and sandalwood pieces with fine wood grain, pale iris and subtle citrus peel, cream stone background, warm deep shadows.",
+      "source": "C:\\Users\\athen\\.codex\\generated_images\\01a1f7a4-0a27-72c1-ad38-0bc085773912\\exec-a3847d45-08ac-4748-b2c1-5f6955987d41.png",
+      "target": "public/images/perfume-finder/woody.webp",
+      "prompt": "Create ONE premium editorial photograph for a luxury perfume website visual chooser. Portrait 4:5 composition with subject centered and some quiet breathing room, beautiful photographic realism, warm ivory / black / muted gold brand palette, natural materials, coherent high-end art direction. A photorealistic luxury fragrance ingredient still life: sculptural cedar and sandalwood pieces with fine wood grain, pale iris and subtle citrus peel, cream stone background, warm deep shadows. NO words, letters, typography, logos, watermarks, collage or split panels. Save the finished image as a project asset."
+    },
+    {
+      "name": "dark",
+      "subject": "A photorealistic luxury fragrance ingredient still life: folded black leather, dark oud wood, a little resin and delicate incense smoke, warm ivory stone and dramatic controlled amber light, tactile rich materials.",
+      "source": "C:\\Users\\athen\\.codex\\generated_images\\01a1f7a4-0a27-72c1-ad38-0bc085773912\\exec-b8df9b18-65da-4161-9554-6d71a91efff1.png",
+      "target": "public/images/perfume-finder/dark.webp",
+      "prompt": "Create ONE premium editorial photograph for a luxury perfume website visual chooser. Portrait 4:5 composition with subject centered and some quiet breathing room, beautiful photographic realism, warm ivory / black / muted gold brand palette, natural materials, coherent high-end art direction. A photorealistic luxury fragrance ingredient still life: folded black leather, dark oud wood, a little resin and delicate incense smoke, warm ivory stone and dramatic controlled amber light, tactile rich materials. NO words, letters, typography, logos, watermarks, collage or split panels. Save the finished image as a project asset."
+    },
+    {
+      "name": "blue",
+      "subject": "Fresh blue aromatic perfume notes: lavender sprigs, sage and mint on a pale stone slab, a sculptural translucent blue glass vessel softly blurred behind, cool clean daylight.",
+      "source": "C:\\Users\\athen\\.codex\\generated_images\\01a1f7a4-0a27-72c1-ad38-0bc085773912\\exec-63fba6f2-d026-45f1-a12c-d06bae523e5b.png",
+      "target": "public/images/perfume-finder/blue.webp",
+      "prompt": "Create ONE premium photorealistic luxury perfume ingredient photograph, square composition, visually coherent with an ivory/black/muted gold fragrance website. Centered tangible ingredients, beautiful fine natural texture, refined editorial still-life photography, calm negative space, no bottle labels. Fresh blue aromatic perfume notes: lavender sprigs, sage and mint on a pale stone slab, a sculptural translucent blue glass vessel softly blurred behind, cool clean daylight. NO text, typography, letters, logos, watermarks, collage or multiple panels."
+    },
+    {
+      "name": "aquatic",
+      "subject": "Aquatic perfume mood: crystal-clear water flowing over pale mineral stones, subtle sea foam and soft ocean blue water, clean sunlit light.",
+      "source": "C:\\Users\\athen\\.codex\\generated_images\\01a1f7a4-0a27-72c1-ad38-0bc085773912\\exec-c89ec6ec-53f0-4d70-8060-09ca3960c716.png",
+      "target": "public/images/perfume-finder/aquatic.webp",
+      "prompt": "Create ONE premium photorealistic luxury perfume ingredient photograph, square composition, visually coherent with an ivory/black/muted gold fragrance website. Centered tangible ingredients, beautiful fine natural texture, refined editorial still-life photography, calm negative space, no bottle labels. Aquatic perfume mood: crystal-clear water flowing over pale mineral stones, subtle sea foam and soft ocean blue water, clean sunlit light. NO text, typography, letters, logos, watermarks, collage or multiple panels."
+    },
+    {
+      "name": "rose",
+      "subject": "Fresh delicate pale blush and rich muted pink roses, a few petals on ivory linen, sunlight across cream travertine.",
+      "source": "C:\\Users\\athen\\.codex\\generated_images\\01a1f7a4-0a27-72c1-ad38-0bc085773912\\exec-f85a9b0a-a34b-4923-8c18-3095f4876077.png",
+      "target": "public/images/perfume-finder/rose.webp",
+      "prompt": "Create ONE premium photorealistic luxury perfume ingredient photograph, square composition, visually coherent with an ivory/black/muted gold fragrance website. Centered tangible ingredients, beautiful fine natural texture, refined editorial still-life photography, calm negative space, no bottle labels. Fresh delicate pale blush and rich muted pink roses, a few petals on ivory linen, sunlight across cream travertine. NO text, typography, letters, logos, watermarks, collage or multiple panels."
+    },
+    {
+      "name": "peach",
+      "subject": "Ripe peaches and juicy peach halves, one green leaf, tiny droplets on fresh cut flesh, pale travertine and ivory linen.",
+      "source": "C:\\Users\\athen\\.codex\\generated_images\\01a1f7a4-0a27-72c1-ad38-0bc085773912\\exec-e27a74bc-f06c-4698-bad3-fbd612d5732f.png",
+      "target": "public/images/perfume-finder/peach.webp",
+      "prompt": "Create ONE premium photorealistic luxury perfume ingredient photograph, square composition, visually coherent with an ivory/black/muted gold fragrance website. Centered tangible ingredients, beautiful fine natural texture, refined editorial still-life photography, calm negative space, no bottle labels. Ripe peaches and juicy peach halves, one green leaf, tiny droplets on fresh cut flesh, pale travertine and ivory linen. NO text, typography, letters, logos, watermarks, collage or multiple panels."
+    },
+    {
+      "name": "berries",
+      "subject": "A still life of ripe blackcurrants, raspberries and deep purple berries, natural green leaves, pale stone and ivory linen.",
+      "source": "C:\\Users\\athen\\.codex\\generated_images\\01a1f7a4-0a27-72c1-ad38-0bc085773912\\exec-4497cb32-57c8-4bb9-8378-3b99a9e30db2.png",
+      "target": "public/images/perfume-finder/berries.webp",
+      "prompt": "Create ONE premium photorealistic luxury perfume ingredient photograph, square composition, visually coherent with an ivory/black/muted gold fragrance website. Centered tangible ingredients, beautiful fine natural texture, refined editorial still-life photography, calm negative space, no bottle labels. A still life of ripe blackcurrants, raspberries and deep purple berries, natural green leaves, pale stone and ivory linen. NO text, typography, letters, logos, watermarks, collage or multiple panels."
+    },
+    {
+      "name": "coffee",
+      "subject": "Fragrant coffee beans and a small espresso in a plain black ceramic cup, cinnamon sticks and cardamom on warm ivory travertine.",
+      "source": "C:\\Users\\athen\\.codex\\generated_images\\01a1f7a4-0a27-72c1-ad38-0bc085773912\\exec-e73685fb-57d9-47f5-8bdd-afa9628400ed.png",
+      "target": "public/images/perfume-finder/coffee.webp",
+      "prompt": "Create ONE premium photorealistic luxury perfume ingredient photograph, square composition, visually coherent with an ivory/black/muted gold fragrance website. Centered tangible ingredients, beautiful fine natural texture, refined editorial still-life photography, calm negative space, no bottle labels. Fragrant coffee beans and a small espresso in a plain black ceramic cup, cinnamon sticks and cardamom on warm ivory travertine. NO text, typography, letters, logos, watermarks, collage or multiple panels."
+    },
+    {
+      "name": "amber",
+      "subject": "Luminous natural golden amber resin pieces with soft amber highlights, a little benzoin resin and cream linen on pale stone, rich warm afternoon light.",
+      "source": "C:\\Users\\athen\\.codex\\generated_images\\01a1f7a4-0a27-72c1-ad38-0bc085773912\\exec-3f1044e7-c29a-4a0b-95e5-1286440a3cf6.png",
+      "target": "public/images/perfume-finder/amber.webp",
+      "prompt": "Create ONE premium photorealistic luxury perfume ingredient photograph, square composition, visually coherent with an ivory/black/muted gold fragrance website. Centered tangible ingredients, beautiful fine natural texture, refined editorial still-life photography, calm negative space, no bottle labels. Luminous natural golden amber resin pieces with soft amber highlights, a little benzoin resin and cream linen on pale stone, rich warm afternoon light. NO text, typography, letters, logos, watermarks, collage or multiple panels."
+    },
+    {
+      "name": "oud",
+      "subject": "Dark sculptural oud agarwood chips with exquisite natural grain, minimal composition on pale travertine, deep elegant shadows, subtle smoky atmosphere.",
+      "source": "C:\\Users\\athen\\.codex\\generated_images\\01a1f7a4-0a27-72c1-ad38-0bc085773912\\exec-fea08c01-3937-45ae-888c-4de8edaeb7f3.png",
+      "target": "public/images/perfume-finder/oud.webp",
+      "prompt": "Create ONE premium photorealistic luxury perfume ingredient photograph, square composition, visually coherent with an ivory/black/muted gold fragrance website. Centered tangible ingredients, beautiful fine natural texture, refined editorial still-life photography, calm negative space, no bottle labels. Dark sculptural oud agarwood chips with exquisite natural grain, minimal composition on pale travertine, deep elegant shadows, subtle smoky atmosphere. NO text, typography, letters, logos, watermarks, collage or multiple panels."
+    },
+    {
+      "name": "tobacco",
+      "subject": "Dry cured tobacco leaves gently curled, a vanilla pod, warm dark brown natural texture on pale stone and ivory linen, no cigarettes, no smoking people.",
+      "source": "C:\\Users\\athen\\.codex\\generated_images\\01a1f7a4-0a27-72c1-ad38-0bc085773912\\exec-1b46f6c2-cfef-4633-aa60-8793f6299d39.png",
+      "target": "public/images/perfume-finder/tobacco.webp",
+      "prompt": "Create ONE premium photorealistic luxury perfume ingredient photograph, square composition, visually coherent with an ivory/black/muted gold fragrance website. Centered tangible ingredients, beautiful fine natural texture, refined editorial still-life photography, calm negative space, no bottle labels. Dry cured tobacco leaves gently curled, a vanilla pod, warm dark brown natural texture on pale stone and ivory linen, no cigarettes, no smoking people. NO text, typography, letters, logos, watermarks, collage or multiple panels."
+    }
+  ]
+}

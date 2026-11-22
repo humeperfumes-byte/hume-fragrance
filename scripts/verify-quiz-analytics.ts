@@ -1,6 +1,6 @@
 import { config } from "dotenv";
-config({ path: ".env.local", quiet: true });
 config({ quiet: true });
+config({ path: ".env.local", quiet: true });
 import postgres from "postgres";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { sql } from "drizzle-orm";
@@ -47,7 +47,7 @@ async function main() {
         visitorId: visitor,
         device: "mobile",
         time: Date.now(),
-        quiz: { version: QUIZ_VERSION, attempt, sequence, action, ...extra },
+        quiz: { version: "scent-quiz-v1", attempt, sequence, action, ...extra },
       },
     });
   }
@@ -94,6 +94,56 @@ async function main() {
   event(active, "start");
   event(active, "step_view", { step: 1, question: "gender" });
   event(partial, "complete", { elapsedMs: 99999, products: [] });
+  const photo = randomUUID();
+  event(photo, "start", { version: "pick-perfume-v2" });
+  event(photo, "step_view", {
+    version: "pick-perfume-v2",
+    step: 3,
+    question: "notes",
+  });
+  event(photo, "answer", {
+    version: "pick-perfume-v2",
+    step: 3,
+    question: "notes",
+    answer: "Vanilla & tonka",
+    answers: ["Vanilla & tonka", "Coffee & spice"],
+  });
+  event(photo, "answer", {
+    version: "pick-perfume-v2",
+    step: 3,
+    question: "notes",
+    answer: "Vanilla & tonka",
+    answers: ["Coffee & spice"],
+  });
+  event(photo, "complete", {
+    version: "pick-perfume-v2",
+    elapsedMs: 30000,
+    products: [],
+  });
+  const simplified = randomUUID();
+  event(simplified, "start", { version: QUIZ_VERSION });
+  event(simplified, "step_view", {
+    version: QUIZ_VERSION,
+    step: 3,
+    question: "occasion",
+  });
+  event(simplified, "answer", {
+    version: QUIZ_VERSION,
+    step: 3,
+    question: "occasion",
+    answer: "Everyday & Office",
+  });
+  event(simplified, "next", {
+    version: QUIZ_VERSION,
+    step: 3,
+    question: "occasion",
+    elapsedMs: 1000,
+  });
+  event(simplified, "complete", {
+    version: QUIZ_VERSION,
+    elapsedMs: 10000,
+    products: [],
+  });
   try {
     try {
       await db.transaction(async (tx) => {
@@ -108,6 +158,7 @@ async function main() {
         const report = await getQuizAnalytics(
           sql`payload->>'visitorId'=${visitor}`,
           tx,
+          "scent-quiz-v1",
         );
 
         assert.equal(report.summary.starts, 3);
@@ -134,6 +185,36 @@ async function main() {
         assert.equal(report.recommendations[0].shown, 1);
         assert.equal(report.recommendations[0].clicks, 1);
         assert.equal(report.recommendations[0].adds, 1);
+        const photoReport = await getQuizAnalytics(
+          sql`payload->>'visitorId'=${visitor}`,
+          tx,
+          "pick-perfume-v2",
+        );
+        assert.equal(photoReport.summary.starts, 1);
+        assert.equal(photoReport.summary.completed, 1);
+        assert.equal(
+          photoReport.answers.find((a) => a.answer === "Coffee & spice")
+            ?.attempts,
+          1,
+        );
+        assert.equal(
+          photoReport.answers.some((a) => a.answer === "Vanilla & tonka"),
+          false,
+        );
+        assert.equal(photoReport.versions.length, 3);
+        const current = await getQuizAnalytics(
+          sql`payload->>'visitorId'=${visitor}`,
+          tx,
+          QUIZ_VERSION,
+        );
+        assert.equal(current.funnel.length, 3);
+        assert.equal(current.funnel[2].answered, 1);
+        assert.equal(current.funnel[2].advanced, 1);
+        assert.equal(current.summary.completed, 1);
+        assert.equal(
+          current.answers.some((a) => a.question === "notes"),
+          false,
+        );
         throw new Error("ROLLBACK_VERIFIED");
       });
     } catch (e) {

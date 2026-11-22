@@ -62,9 +62,9 @@ test("event batches reject unbounded or malformed input and strip extra fields",
     false,
   );
 });
-import { quizEventSchema, QUIZ_VERSION } from "../lib/quiz-analytics";
+import { quizEventSchema } from "../lib/quiz-analytics";
 test("quiz analytics validates fixed answers and contextual event metadata", () => {
-  const base = { version: QUIZ_VERSION, attempt: randomUUID(), sequence: 1 };
+  const base = { version: "scent-quiz-v1", attempt: randomUUID(), sequence: 1 };
   const quiz = quizEventSchema.parse({
     ...base,
     action: "answer",

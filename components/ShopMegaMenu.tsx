@@ -42,7 +42,7 @@ const shopSections: ShopSection[] = [
         href: DISCOVERY_SET_PATH,
       },
       {
-        label: "Scent Quiz (60s)",
+        label: "Pick Your Perfume",
         description: "Find your fragrance in one minute",
         filterType: "occasion",
         href: "/scent-quiz",

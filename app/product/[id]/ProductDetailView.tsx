@@ -1,4 +1,5 @@
 "use client";
+import mobileDetails from "./ProductDetailMobile.module.css";
 
 import { motion } from "framer-motion";
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
@@ -182,7 +183,7 @@ export default function ProductDetailView({
           ? "Signature body"
           : "Lasting dry-down";
     return (
-      <article className="group relative overflow-hidden rounded-[1.25rem] border border-[#e8dfd4] bg-[#fbfaf8] shadow-[0_14px_42px_rgba(22,18,14,0.06)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_56px_rgba(22,18,14,0.09)]">
+      <article className={`${mobileDetails.noteGroup} group relative overflow-hidden rounded-[1.25rem] border border-[#e8dfd4] bg-[#fbfaf8] shadow-[0_14px_42px_rgba(22,18,14,0.06)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_56px_rgba(22,18,14,0.09)]`}>
         <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#9b7a4a]/45 to-transparent" />
         <div className="pointer-events-none absolute -right-20 -top-24 h-48 w-48 rounded-full bg-[#e7d1aa]/35 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 left-1/4 h-44 w-44 rounded-full bg-[#f7eee1]/80 blur-3xl" />
@@ -203,7 +204,7 @@ export default function ProductDetailView({
           </div>
 
           <div
-            className="grid grid-cols-[repeat(var(--note-count),minmax(5.75rem,6.75rem))] justify-center gap-2 sm:grid-cols-[repeat(var(--note-count),minmax(8.75rem,8.75rem))] sm:justify-start sm:gap-4 lg:grid-cols-[repeat(var(--note-count),minmax(9.25rem,9.25rem))] lg:gap-5"
+            className={`${mobileDetails.noteGrid} grid grid-cols-[repeat(var(--note-count),minmax(5.75rem,6.75rem))] justify-center gap-2 sm:grid-cols-[repeat(var(--note-count),minmax(8.75rem,8.75rem))] sm:justify-start sm:gap-4 lg:grid-cols-[repeat(var(--note-count),minmax(9.25rem,9.25rem))] lg:gap-5`}
             style={{ "--note-count": notes.length } as CSSProperties}
           >
           {notes.map((note) => {
@@ -325,7 +326,7 @@ export default function ProductDetailView({
               <p className="text-body text-muted-foreground leading-relaxed mb-5">{isHumePersonalPerfume(perfume) ? perfume.description.replace(HUME_CONCENTRATION_DESCRIPTION, "").trim() : perfume.description}</p>
               {isHumePersonalPerfume(perfume) && <div className="mb-8 rounded-2xl border border-[#b69a65]/25 bg-[#f8f5ee] p-4">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#897044]">{HUME_PERFUME_TYPE} · {HUME_PERFUME_OIL_RANGE} perfume oil</p>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Crafted for a rich, concentrated fragrance experience. The exact perfume-oil percentage varies by scent.</p>
+                <p className="mt-2 hidden text-sm leading-relaxed text-muted-foreground md:block">Crafted for a rich, concentrated fragrance experience. The exact perfume-oil percentage varies by scent.</p>
               </div>}
 
               <ProductDetailClient perfume={perfume} priceLabel={priceLabel} />
@@ -337,7 +338,7 @@ export default function ProductDetailView({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-120px" }}
             transition={{ duration: 0.55 }}
-            className="mx-auto mt-6 max-w-5xl md:mt-14 lg:mt-20"
+            className={`${mobileDetails.details} mx-auto mt-6 max-w-5xl md:mt-14 lg:mt-20`}
           >
               {showFragranceNotes ? (
                 <div className="border-t border-border pt-8 mb-12">
@@ -600,12 +601,12 @@ export default function ProductDetailView({
         </div>
       </section>
 
-      <ProductReviews
+      <div className={mobileDetails.reviews}><ProductReviews
         productId={perfume.id}
         reviews={perfume.reviews}
         productName={perfume.name}
         inspiration={productSubtitle}
-      />
+      /></div>
       {relatedJournal}
       {relatedBlogs.length > 0 && (
         <section className="pb-16 md:pb-24">
