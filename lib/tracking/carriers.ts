@@ -130,6 +130,8 @@ export type TrackingResult = {
   source: "api" | "official_link" | "manual" | "setup";
   officialUrl: string;
   checkedAt: string;
+  /** Explicit current delivery confirmation with a matching carrier AWB. */
+  deliveryConfirmed?: boolean;
   lastScan?: string | null;
   location?: string | null;
   destination?: TrackingDestination | null;

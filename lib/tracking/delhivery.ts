@@ -177,6 +177,7 @@ function toTrackingResult(trackingNumber: string, payload: unknown, checkedAt: s
     trackingNumber: awb,
     status,
     statusLabel: TRACKING_STATUS_META[status].label,
+    deliveryConfirmed: status === "delivered" && statusType !== "RT" && /^delivered$/i.test(statusText.trim()) && cleanTrackingNumber(deepPickString(shipment, ["awb", "waybill", "trackingnumber"]) || "") === trackingNumber,
     source: "api",
     officialUrl: getOfficialTrackingUrl("delhivery"),
     checkedAt,

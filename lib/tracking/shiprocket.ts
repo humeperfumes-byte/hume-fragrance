@@ -27,6 +27,11 @@ function normalizeKey(key: string): string {
 function pickString(value: unknown, keyHints: string[]): string | null {
   if (!isRecord(value)) return null;
 
+  // Prefer exact keys in requested priority (current_status must beat current_status_id).
+  for (const hint of keyHints.map(normalizeKey)) {
+    const exact = Object.entries(value).find(([key, child]) => normalizeKey(key) === hint && (typeof child === "string" || typeof child === "number"));
+    if (exact && String(exact[1]).trim()) return String(exact[1]).trim();
+  }
   const normalizedHints = keyHints.map(normalizeKey);
   for (const [key, childValue] of Object.entries(value)) {
     const normalizedKey = normalizeKey(key);
@@ -295,6 +300,7 @@ function toTrackingResult(trackingNumber: string, payload: unknown, checkedAt: s
       deepPickString(summary, ["currentlocation", "statuslocation", "deliveredto", "destination"]) ??
       timeline[0]?.location ??
       null,
+    deliveryConfirmed: status === "delivered" && /^delivered$/i.test((deepPickString(summary, ["currentstatus"]) || "").trim()) && cleanTrackingNumber(deepPickString(summary, ["awbcode", "awb", "trackingnumber", "waybill"]) || "") === trackingNumber,
     destination: getCarrierDestination(summary),
     expectedDelivery: deepPickString(summary, ["edd", "expecteddelivery", "promiseddelivery", "deliverydate"]),
     timeline,

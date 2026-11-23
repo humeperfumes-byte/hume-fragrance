@@ -38,7 +38,9 @@
     "test:analytics:integration": "node --import tsx scripts/verify-visitor-analytics.ts",
     "test:quiz-analytics:integration": "node --import tsx scripts/verify-quiz-analytics.ts",
     "test:perfume-finder": "node --import tsx --test tests/perfume-finder.test.ts tests/visitor-analytics.test.ts",
-    "test:perfume-finder:catalog": "node --import tsx scripts/verify-perfume-finder-catalog.ts"
+    "test:perfume-finder:catalog": "node --import tsx scripts/verify-perfume-finder-catalog.ts",
+    "test:delivery-sync": "node --import tsx --test tests/delivery-sync.test.ts tests/shiprocket-delivery-sync.test.ts tests/delhivery-tracking.test.ts",
+    "test:delivery-sync:integration": "node --import tsx scripts/verify-delivery-sync.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
