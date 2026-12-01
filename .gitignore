@@ -12,6 +12,7 @@
 
 # next.js
 /.next/
+/.next-magic-test/
 /localhost.stdout.log
 /localhost.stderr.log
 /release-build.log
@@ -57,3 +58,4 @@ next-env.d.ts
 
 # Local database permission snapshots
 /output/security/
+/output/magic-test-workspace/

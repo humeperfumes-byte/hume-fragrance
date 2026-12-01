@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowLeft, ArrowRight, Pause, Play, X } from "lucide-react";
-import { motionImage, motionVideo, type MotionMedia } from "@/lib/motion-media";
+import { motionImage, motionVideo, groupMotionItems, type MotionMedia } from "@/lib/motion-media";
 
 function PreviewFilm({ item, running }: { item: MotionMedia; running: boolean }) {
  const ref = useRef<HTMLVideoElement>(null);
@@ -16,14 +16,12 @@ function PreviewFilm({ item, running }: { item: MotionMedia; running: boolean })
  return <video ref={ref} src={motionVideo(item.url, 480)} poster={motionImage(item.poster, 480)} muted playsInline loop preload="none" className="h-full w-full object-cover"/>;
 }
 
-export default function HomeVideoCarouselSection() {
- const [items, setItems] = useState<MotionMedia[]>([]);
+function MotionOrbit({items, title, groupId}: {items:MotionMedia[]; title:string; groupId:string}) {
  const [visible, setVisible] = useState(false);
  const [paused, setPaused] = useState(false);
  const [restrained, setRestrained] = useState(true);
  const [pageVisible, setPageVisible] = useState(true);
  const [focused, setFocused] = useState(false);
- const [hovered, setHovered] = useState(false);
  const [front, setFront] = useState(0);
  const [modal, setModal] = useState<number | null>(null);
  const section = useRef<HTMLElement>(null);
@@ -34,17 +32,7 @@ export default function HomeVideoCarouselSection() {
  const suppressClick = useRef(false);
  const opener = useRef<HTMLButtonElement | null>(null);
  const count = items.length > 1 ? Math.max(6, items.length) : 1;
- const running = visible && pageVisible && !paused && !restrained && !focused && !hovered && modal === null;
-
- useEffect(() => {
-  const controller = new AbortController();
-  fetch("/api/motion", { signal: controller.signal, cache: "no-store" }).then(async response => {
-   if (!response.ok) return;
-   const data = await response.json();
-   if (Array.isArray(data.items)) { setItems(data.items); setFront(0); }
-  }).catch(() => undefined);
-  return () => controller.abort();
- }, []);
+ const running = visible && pageVisible && !paused && !restrained && !focused && modal === null;
 
  useEffect(() => {
   const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -120,22 +108,21 @@ export default function HomeVideoCarouselSection() {
  const selected = modal === null ? null : items[modal];
 
  return (
-  <section ref={section} id="hume-in-motion" aria-labelledby="hume-motion-title" className="scroll-mt-24 overflow-hidden bg-white py-9 text-[#29251f] md:py-14">
-   <h2 id="hume-motion-title" className="px-5 text-center font-serif text-[clamp(38px,5vw,56px)] font-light tracking-[-0.035em]">HUME <em className="font-light text-[#8c7758]">live feed</em></h2>
-   <div ref={stage} role="region" aria-label="Images and films from HUME" tabIndex={0}
-    onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
+  <section ref={section} aria-label={title} className="scroll-mt-24 overflow-hidden bg-white py-3 text-[#29251f]">
+   <h3 className="text-center font-serif text-2xl font-light">{title}</h3>
+   <div ref={stage} role="region" aria-label={`${title} images and films from HUME`} data-orbit={groupId} tabIndex={0}
     onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false); }}
     onKeyDown={event => { if (restrained || event.target !== event.currentTarget) return; if (["ArrowLeft", "ArrowRight"].includes(event.key)) { event.preventDefault(); rotate(event.key === "ArrowRight" ? 1 : -1); } }}
     onPointerDown={event => { if (restrained) return; drag.current = { x: event.clientX, phase: phase.current, moved: false }; suppressClick.current = false; }}
     onPointerMove={event => { const start = drag.current; if (!start) return; const delta = event.clientX - start.x; if (Math.abs(delta) > 8) { start.moved = true; suppressClick.current = true; phase.current = start.phase + delta * 0.007; } }}
     onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }} onPointerLeave={() => { drag.current = null; }}
-    className={restrained ? "mx-auto mt-8 flex max-w-6xl gap-4 overflow-x-auto px-5 pb-5 scrollbar-none" : "relative isolate mt-4 h-[380px] w-full overflow-hidden touch-pan-y sm:mt-6 sm:h-[480px] lg:h-[clamp(480px,38vw,680px)]"}>
+    className={restrained ? "mx-auto mt-8 flex max-w-6xl gap-4 overflow-x-auto px-5 pb-5 scrollbar-none" : "relative isolate mt-4 h-[300px] w-full overflow-hidden touch-pan-y sm:mt-6 sm:h-[340px] lg:h-[360px]"}>
     {Array.from({length: restrained ? items.length : count}, (_,index) => {
      const item = items[index % items.length]; const image = item.kind === "image" ? item.url : item.poster;
      return <button key={`${item.id}-${index}`} ref={node => { cards.current[index] = node; }} type="button" tabIndex={index >= items.length ? -1 : 0} aria-hidden={index >= items.length ? true : undefined}
       aria-label={`Open ${item.title}${item.kind === "video" ? ", video" : ""}`} onClick={event => open(index, event.currentTarget)}
-      className={`group overflow-hidden bg-[#ddd9d1] outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8c7758] ${restrained ? "relative w-[28vw] max-w-[150px] shrink-0 aspect-[3/4]" : "absolute left-1/2 top-1/2 aspect-[3/4] w-[84px] cursor-grab active:cursor-grabbing sm:w-[145px] lg:w-[165px]"}`}
-      style={restrained ? undefined : {transform:"translate3d(-50%,-50%,0)",willChange:visible?"transform":"auto"}}>
+      className={`group overflow-hidden rounded-md bg-[#ddd9d1] outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8c7758] ${restrained ? "relative w-[28vw] max-w-[150px] shrink-0 aspect-[3/4]" : "absolute left-1/2 top-1/2 aspect-[3/4] w-[84px] cursor-grab active:cursor-grabbing sm:w-[145px] lg:w-[165px]"}`}
+      style={{borderRadius:6,clipPath:"inset(0 round 6px)",...(restrained ? {} : {transform:"translate3d(-50%,-50%,0)",willChange:visible?"transform":"auto"})}}>
       {item.kind === "video" && index === front && visible && !restrained ? <PreviewFilm item={item} running={running}/> : image ?
       // eslint-disable-next-line @next/next/no-img-element
       <img src={motionImage(image,480)} alt={item.title} loading="lazy" decoding="async" draggable={false} className="h-full w-full select-none object-cover"/> : <span className="flex h-full items-center justify-center"><Play size={24} strokeWidth={1}/></span>}
@@ -159,4 +146,12 @@ export default function HomeVideoCarouselSection() {
    </Dialog.Root>
   </section>
  );
+}
+
+export default function HomeVideoCarouselSection(){
+ const [items,setItems]=useState<MotionMedia[]>([]);
+ useEffect(()=>{const controller=new AbortController();fetch('/api/motion',{signal:controller.signal,cache:'no-store'}).then(async r=>{if(r.ok){const data=await r.json();if(Array.isArray(data.items))setItems(data.items);}}).catch(()=>undefined);return()=>controller.abort();},[]);
+ if(!items.length)return null;
+ const groups=groupMotionItems(items).filter(g=>g.items.length);
+ return <section id="hume-in-motion" aria-labelledby="hume-motion-title" className="scroll-mt-24 bg-white py-9 md:py-14"><h2 id="hume-motion-title" className="text-center font-serif text-[clamp(38px,5vw,56px)] font-light tracking-[-0.035em]">HUME <em className="font-light text-[#8c7758]">live feed</em></h2><div className="mx-auto mt-5 grid max-w-[1600px] grid-cols-1 gap-3 md:grid-cols-3">{groups.map(g=><MotionOrbit key={g.id} items={g.items} title={g.label} groupId={g.id}/>)}</div></section>;
 }

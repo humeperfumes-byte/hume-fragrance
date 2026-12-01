@@ -31,3 +31,7 @@ Webhooks are not needed for this admin upload workflow. The admin saves complete
 ## Checks
 
 Run `npm run test:motion` for ImageKit validation, delivery transforms, batch failure isolation, ordering, and safe retry checks. Run `npm run test:admin-session` for session authentication and timeout checks.
+
+## Three live-feed ovals
+
+Media now has a gallery_group (production, perfumes, shipping). Existing rows default to production. In Admin → HUME in Motion, choose Upload to oval before uploading, or select saved items and use Move to oval. Public groups are ordered independently by the existing position and display their first 20 visible items (60 total). Hide surplus items or move them to another oval. Empty groups stay hidden. Desktop shows populated groups side by side; mobile stacks them. Each has independent orbit, drag, pause, viewer and reduced-motion behaviour. Apply sql/motion_media.sql before deploying the new code.

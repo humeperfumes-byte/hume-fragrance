@@ -1,0 +1,48 @@
+Subject: HUME Fragrance — custom-site Partial COD support and complete Magic Checkout pricing
+
+Hello Razorpay Magic Checkout team,
+
+We already use Razorpay Payment Gateway for HUME Fragrance and have integrated Magic Checkout on our custom Next.js website. A full prepaid Magic Checkout purchase has succeeded in Test Mode. Before enabling Partial COD or taking Magic Checkout live, please provide written confirmation of the following for our merchant account.
+
+Registered business email: humeperfumes@gmail.com
+Websites: https://www.humefragrance.com and https://www.humefragrance.in
+Platform: Custom e-commerce integration, not Shopify or WooCommerce.
+
+1. Our exact Partial COD arrangement
+
+- The customer chooses COD inside Magic Checkout, opened directly from our cart.
+- Add a flat INR 50 COD fee once per order, only when COD is selected. Prepaid orders have no COD fee.
+- Calculate the advance as 20% of the final payable total, after discounts and including applicable shipping and the INR 50 COD fee. Our existing checkout rounds the advance to the nearest whole rupee; the delivery balance is the exact total minus that advance.
+- Example: INR 799 payable before the COD fee becomes INR 849 total; collect INR 170 online and INR 679 on delivery. Another example: INR 1,000 becomes INR 1,050; collect INR 210 online and INR 840 on delivery.
+- Keep COD eligibility limited to orders up to INR 1,500 before adding the COD fee, with our own admin control to enable/disable COD.
+
+Please confirm explicitly whether this is supported for OUR custom integration, whether it requires merchant-specific enablement, and whether the exact percentage and rounding can be configured. Please distinguish a merchant-defined policy for eligible orders from a risk-based partial-payment prompt shown only to selected customers.
+
+2. Implementation and order/payment records
+
+Please supply the supported API/SDK contract, dashboard settings and a custom-platform example for the arrangement above. We need to know:
+- How to pass the full order total, COD fee, required online advance and delivery balance without double charging the fee.
+- Which order/payment fields and signed webhook events identify the advance paid, remaining balance and Partial COD selection.
+- How HUME should distinguish a paid advance from a fully paid order, and how delivery collection is recorded or remains our courier's responsibility.
+- How cancellations, failed advances, duplicate notifications, partial/full refunds and later prepaid conversion behave.
+- Whether this can be enabled and fully tested in Test Mode before separate Live activation.
+
+3. Full merchant-specific pricing
+
+Please send an itemised written quote showing applicable taxes, charging basis and billing timing for:
+- Our existing gateway payment fee and any additional Magic Checkout fee. Is Magic included, or added to the gateway fee? Please do not quote only the gateway rate.
+- Full prepaid orders, Partial COD orders and fully COD orders, if supported.
+- For Partial COD: is each fee calculated on the online advance, full order value, delivery balance, or another base?
+- Any setup, subscription, minimum monthly, per-order or volume-tier charges.
+- RTO protection, COD risk tools and any other mandatory or optional add-ons; please identify which can be disabled.
+- OTP/SMS, WhatsApp recovery, abandoned-checkout data/webhook access and any related usage charges.
+- Cancelled/abandoned orders, refunds, chargebacks and settlement services, including which original fees are retained after a refund.
+
+4. Live enablement
+
+Please confirm which features are enabled for our account, any required terms/activation steps, and the settings that must be configured separately in Test and Live modes. We will keep test callback URLs and credentials separate from production and complete payment/refund webhook testing before accepting live Magic Checkout payments.
+
+Please reply with explicit confirmation of the custom-site Partial COD policy, the implementation documentation, and the complete pricing schedule before we activate Live Mode.
+
+Thank you,
+HUME Fragrance

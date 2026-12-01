@@ -31,7 +31,7 @@ const ROUTE_LABELS: Record<string, string> = {
   naturals: "Naturals",
   product: "Product",
   search: "Search",
-  "scent-quiz": "Pick Your Perfume",
+  "scent-quiz": "Find Your Perfume",
   shop: "Shop",
   spaces: "Spaces",
   "track-order": "Track Order",

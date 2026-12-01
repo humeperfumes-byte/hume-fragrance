@@ -442,6 +442,9 @@
   .container-luxury {
     @apply max-w-7xl mx-auto px-6 lg:px-12;
   }
+  .checkout-page .container-luxury {
+    @apply px-2 sm:px-6 lg:px-12;
+  }
   .home-mobile-tight .container-luxury,
   .shop-mobile-tight .container-luxury {
     @apply px-4 sm:px-6 lg:px-12;
@@ -955,4 +958,9 @@ a, button, select, input[type="submit"], input[type="button"], [role="button"], 
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   text-shadow: 0 1px 14px rgba(255, 191, 87, .18);
+}
+
+/* Scale dense operations pages uniformly; retain their existing layouts. */
+@media (max-width: 767px) {
+  .admin-shell .admin-page-frame[data-mobile-compact="true"] { zoom: 0.68; }
 }

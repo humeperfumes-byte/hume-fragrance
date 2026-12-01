@@ -1,5 +1,6 @@
 import { secureCheckoutConfigured } from "@/lib/checkout-settings";
 import crypto from "crypto";
+import { isMagicCheckoutOrder } from "@/lib/magic-checkout";
 import { secureCheckoutSessions } from "@/db/schema";
 import { storedPaymentMinor } from "@/lib/secure-checkout-pricing";
 import { reportServerError } from "@/lib/server-error-monitoring";
@@ -653,7 +654,7 @@ export async function POST(request: NextRequest) {
       }
     }
     const isPartialCodOrder = existingOrder.paymentMethod?.includes("Cash on Delivery");
-    const nextPaymentMethod = isPartialCodOrder
+    const nextPaymentMethod = isPartialCodOrder || isMagicCheckoutOrder(existingOrder)
       ? existingOrder.paymentMethod
       :
       event === "payment.failed"

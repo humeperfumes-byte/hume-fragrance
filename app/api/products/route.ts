@@ -1,3 +1,4 @@
+import { getDiscoverySampleOptions } from "@/lib/discovery-set";
 export const dynamic = "force-dynamic";
 
 import { NextRequest, NextResponse } from "next/server";
@@ -43,11 +44,7 @@ export async function GET(request: NextRequest) {
       allProducts = await getAllProducts();
     } else if (forDiscoverySet) {
       const rawProducts = await getAllProducts();
-      allProducts = rawProducts.filter(
-        (product) =>
-          product.visibility === "public" ||
-          product.badges?.showInDiscoverySet === true,
-      );
+      allProducts = getDiscoverySampleOptions(rawProducts);
     } else {
       allProducts = await getAllPublicProducts();
     }

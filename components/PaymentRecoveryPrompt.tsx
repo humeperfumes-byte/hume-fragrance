@@ -26,6 +26,7 @@ export default function PaymentRecoveryPrompt() {
   const [recovery, setRecovery] = useState<PaymentRecovery | null>(null);
   const [open, setOpen] = useState(false);
   const [badgeHiddenUntilRefresh, setBadgeHiddenUntilRefresh] = useState(false);
+  const [dismissedCheckoutSessionId, setDismissedCheckoutSessionId] = useState<string | null>(null);
   const [catalogImages, setCatalogImages] = useState<Record<string, string>>({});
 
   useEffect(() => {
@@ -86,11 +87,39 @@ export default function PaymentRecoveryPrompt() {
   )
     return null;
 
-  if (checkout && !shouldBlockAnotherPayment(recovery)) return (
-    <button type="button" onClick={() => router.push(checkout.path + "?resume=1")} aria-label="Complete pending order" className="fixed bottom-24 right-3 z-[60] flex items-center gap-3 rounded-2xl border border-[#d9b866]/80 bg-[#10533b] px-4 py-3 text-left text-white shadow-xl sm:bottom-8 sm:right-6">
-      <ShoppingBag className="h-5 w-5 text-[#e7c47e]" /><span><span className="block text-[9px] uppercase tracking-widest text-[#e7c47e]">{checkout.status === "draft" ? "Checkout saved" : "Payment incomplete"}</span><span className="block font-serif text-lg">{checkout.status === "draft" ? "Continue checkout" : "Complete payment"}</span></span><ChevronRight className="h-4 w-4" />
-    </button>
-  );
+  if (checkout && !shouldBlockAnotherPayment(recovery)) return checkout.sessionId !== dismissedCheckoutSessionId ? (
+    <div className="fixed bottom-[150px] right-0 z-[60] w-[180px] max-w-[calc(100vw_-_16px)] md:bottom-[98px]">
+      <button
+        type="button"
+        onClick={() => router.push(checkout.path + "?resume=1")}
+        aria-label={checkout.status === "draft" ? "Continue saved checkout" : "Complete pending payment"}
+        className="group relative flex h-[58px] w-full items-center gap-2.5 overflow-hidden rounded-l-[19px] border border-r-0 border-[#aa8a50]/25 bg-[linear-gradient(115deg,rgba(255,253,248,.98),rgba(244,237,224,.96))] px-3 text-left text-[#191713] shadow-[-9px_10px_30px_rgba(50,39,20,.15)] backdrop-blur-xl backdrop-saturate-150 transition-[padding,box-shadow] duration-200 hover:pl-3.5 hover:shadow-[-11px_13px_34px_rgba(50,39,20,.2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a77b2f]"
+      >
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#191713] shadow-[0_4px_12px_rgba(25,23,19,.2)]">
+          <ShoppingBag className="h-4 w-4 text-[#e8c878]" />
+        </span>
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="text-[7px] font-bold uppercase leading-none tracking-[.14em] text-[#876b39]">
+            Details saved
+          </span>
+          <span className="mt-1 truncate font-serif text-[17px] font-semibold leading-none tracking-[-.02em]">
+            Place Order
+          </span>
+        </span>
+        <ChevronRight className="h-4 w-4 shrink-0 text-[#876b39] transition-transform group-hover:translate-x-0.5" />
+        <span aria-hidden="true" className="absolute inset-x-2 top-0 h-px bg-gradient-to-r from-transparent via-white to-white/20" />
+      </button>
+      <button
+        type="button"
+        onClick={() => setDismissedCheckoutSessionId(checkout.sessionId)}
+        aria-label="Dismiss saved checkout reminder"
+        title="Dismiss"
+        className="absolute -left-2 -top-2 flex h-[18px] w-[18px] items-center justify-center rounded-full border border-[#aa8a50]/35 bg-[#fffdf8] text-[#6f644f] shadow-sm transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#a77b2f]"
+      >
+        <X className="h-2.5 w-2.5" />
+      </button>
+    </div>
+  ) : null;
   if (!recovery) return null;
 
   const continueWith = (mode: RecoveryPaymentMode) => {

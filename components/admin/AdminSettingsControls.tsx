@@ -2,6 +2,7 @@
 
 import SiteLoading from "@/components/SiteLoading";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Save, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -87,12 +88,13 @@ export function AdminSettingsControls() {
         body: JSON.stringify(settings),
       });
 
-      if (!response.ok) throw new Error("Failed to save settings");
-      setSettings(normalizeAdminControls(await response.json()));
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Failed to save settings");
+      setSettings(normalizeAdminControls(result));
       toast({ title: "Settings saved" });
     } catch (error) {
       console.error(error);
-      toast({ title: "Failed to save settings", variant: "destructive" });
+      toast({ title: error instanceof Error ? error.message : "Failed to save settings", variant: "destructive" });
     } finally {
       setSaving(false);
     }
@@ -193,6 +195,10 @@ export function AdminSettingsControls() {
         <SettingRow title="Razorpay checkout" description="Hide online payment entry points without removing WhatsApp checkout.">
           <Switch checked={settings.razorpayEnabled} onCheckedChange={(value) => update("razorpayEnabled", value)} />
         </SettingRow>
+        <div className="flex items-center justify-between gap-4 border-b border-white/10 py-4">
+          <label htmlFor="magic-checkout-switch" className="text-sm font-semibold text-white">Magic Checkout <span className="ml-2 text-xs font-normal text-white/45">Paused</span></label>
+          <Switch id="magic-checkout-switch" checked={false} disabled aria-label="Magic Checkout paused" />
+        </div>
         <SettingRow title="WhatsApp checkout" description="Show or hide WhatsApp checkout actions.">
           <Switch checked={settings.whatsappCheckoutEnabled} onCheckedChange={(value) => update("whatsappCheckoutEnabled", value)} />
         </SettingRow>
@@ -210,7 +216,7 @@ export function AdminSettingsControls() {
         <p className="mt-1 text-sm text-white/45">Admin defaults and database-cost controls.</p>
 
         <SettingRow title="Visitor analytics" description="Manage visitor collection and detailed history retention in Analytics.">
-          <a href="/admin/analytics" className="text-sm text-[#c9b3ff] underline">Open Analytics</a>
+          <Link href="/admin/analytics" className="text-sm text-[#c9b3ff] underline">Open Analytics</Link>
         </SettingRow>
         <SettingRow title="Analytics retention" description="Cart, coupon, behavioral, and intelligence analytics older than 30 days are deleted daily.">
           <Button

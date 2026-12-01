@@ -21,13 +21,10 @@ import {
   DISCOVERY_SET_SIZE,
   DISCOVERY_SET_STATUS,
   isDiscoverySetProductId,
-  isEligibleDiscoverySample,
+  getDiscoverySampleOptions,
 } from "@/lib/discovery-set";
 import { useCart } from "@/context/CartContext";
 
-function isEligibleSamplePerfume(perfume: PerfumeData) {
-  return isEligibleDiscoverySample(perfume);
-}
 
 const DISCOVERY_SET_HERO_GALLERY = DISCOVERY_SET_IMAGES.map((src, index) => ({
   src,
@@ -174,7 +171,7 @@ export default function DiscoverySetBuilder({ customH1, initialPerfumes }: { cus
   }, [selected.length, sampleCount]);
 
   const eligiblePerfumes = useMemo(
-    () => allPerfumes.filter(isEligibleSamplePerfume),
+    () => getDiscoverySampleOptions(allPerfumes),
     [allPerfumes],
   );
 

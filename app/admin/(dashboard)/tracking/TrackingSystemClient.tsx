@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import {
   AlertCircle,
@@ -88,6 +89,7 @@ function formatDateTime(value?: string | null) {
   return new Intl.DateTimeFormat("en-IN", {
     dateStyle: "medium",
     timeStyle: "short",
+    timeZone: "Asia/Kolkata",
   }).format(date);
 }
 
@@ -171,6 +173,21 @@ function CarrierMark({ carrier }: { carrier: TrackingCarrier }) {
 }
 
 export default function TrackingSystemClient({ initialTrackedOrders = [] }: TrackingSystemClientProps) {
+  const router = useRouter();
+  const [shipmentSearch, setShipmentSearch] = useState("");
+  const [shipmentFilter, setShipmentFilter] = useState("active");
+  const [carrierFilter, setCarrierFilter] = useState("all");
+  const [shipmentPage, setShipmentPage] = useState(0);
+  const filteredShipments = useMemo(() => initialTrackedOrders.filter(order => {
+    const query = shipmentSearch.trim().toLowerCase();
+    const active = ["packed", "shipped"].includes(order.status);
+    const attention = active && (!order.fulfillmentCarrier || !order.trackingLastCheckedAt || Date.now()-new Date(order.trackingLastCheckedAt).getTime()>48*3600000 || /exception|return|failed|undelivered/i.test(order.trackingStatus || ""));
+    return (!query || [order.orderNumber,order.fullName,order.phone,order.trackingNumber,order.city].some(v=>v?.toLowerCase().includes(query))) &&
+      (carrierFilter === "all" || order.fulfillmentCarrier === carrierFilter) &&
+      (shipmentFilter === "all" || (shipmentFilter === "today" ? Boolean(order.deliveredAt && new Date(order.deliveredAt).toLocaleDateString("en-CA", {timeZone:"Asia/Kolkata"}) === new Date().toLocaleDateString("en-CA", {timeZone:"Asia/Kolkata"})) : shipmentFilter === "active" ? active : shipmentFilter === "attention" ? attention : order.status === shipmentFilter));
+  }), [initialTrackedOrders, shipmentSearch, shipmentFilter, carrierFilter]);
+  const pageCount = Math.max(1,Math.ceil(filteredShipments.length/20));
+  const visibleShipments = filteredShipments.slice(Math.min(shipmentPage,pageCount-1)*20,(Math.min(shipmentPage,pageCount-1)+1)*20);
   const [carrier, setCarrier] = useState<TrackingCarrier>("delhivery");
   const [trackingNumber, setTrackingNumber] = useState("");
   const [bulkText, setBulkText] = useState("");
@@ -186,7 +203,7 @@ export default function TrackingSystemClient({ initialTrackedOrders = [] }: Trac
     return bulkCount || (trackingNumber.trim() ? 1 : 0);
   }, [bulkText, trackingNumber]);
   const deliveryStats = useMemo(() => {
-    const active = initialTrackedOrders.filter((order) => !order.deliveredAt && order.status !== "delivered").length;
+    const active = initialTrackedOrders.filter((order) => ["packed", "shipped"].includes(order.status)).length;
     const delivered = initialTrackedOrders.filter((order) => order.deliveredAt || order.status === "delivered").length;
     const needsCheck = initialTrackedOrders.filter((order) => !order.trackingLastCheckedAt).length;
 
@@ -300,9 +317,9 @@ export default function TrackingSystemClient({ initialTrackedOrders = [] }: Trac
               Orders + carrier lookup
             </Badge>
           </div>
-          <h1 className="text-2xl">Shipment Tracking System</h1>
+          <h1 className="text-2xl">Shipment operations</h1>
           <p className="mt-2 text-sm text-white/45">
-            Track Shadowfax, Delhivery, Shiprocket, Speed Post, and Blue Dart shipments from one admin desk.
+            Carrier tracking · Saved order stages · Scan history
           </p>
         </div>
         <div className="grid grid-cols-2 gap-2 rounded-2xl border border-white/10 bg-white/[0.03] p-2 sm:grid-cols-3">
@@ -325,9 +342,9 @@ export default function TrackingSystemClient({ initialTrackedOrders = [] }: Trac
       <section className="rounded-3xl border border-white/10 bg-white/[0.03]">
         <div className="flex flex-col justify-between gap-4 border-b border-white/10 p-4 sm:flex-row sm:items-end sm:p-5">
           <div>
-            <h2 className="text-lg font-semibold text-white">Active Delivery Tracking</h2>
+            <h2 className="text-lg font-semibold text-white">Shipment queue</h2>
             <p className="mt-1 text-sm text-white/40">
-              Orders where a tracking ID has been saved from the order panel.
+              Latest 200 tracked orders · Times in IST
             </p>
           </div>
           <div className="grid grid-cols-3 gap-2 text-center">
@@ -346,14 +363,23 @@ export default function TrackingSystemClient({ initialTrackedOrders = [] }: Trac
           </div>
         </div>
 
-        {initialTrackedOrders.length ? (
+        <div className="flex flex-wrap items-center gap-2 border-b border-white/10 p-3">
+          <Input aria-label="Search shipments" placeholder="Order, customer, phone, AWB or city" value={shipmentSearch} onChange={e=>{setShipmentSearch(e.target.value);setShipmentPage(0);}} className="h-9 max-w-sm text-xs" />
+          <select aria-label="Shipment status filter" value={shipmentFilter} onChange={e=>{setShipmentFilter(e.target.value);setShipmentPage(0);}} className="h-9 rounded-lg border border-white/15 bg-[#171717] px-3 text-xs text-white">
+            <option value="active">Active: packed / shipped</option><option value="attention">Needs attention</option><option value="today">Delivered today</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option><option value="all">All stages</option>
+          </select>
+          <select aria-label="Carrier filter" value={carrierFilter} onChange={e=>{setCarrierFilter(e.target.value);setShipmentPage(0);}} className="h-9 rounded-lg border border-white/15 bg-[#171717] px-3 text-xs text-white"><option value="all">All carriers</option>{carrierEntries.map(([key,c])=><option key={key} value={key}>{c.shortLabel}</option>)}</select>
+          <Button type="button" variant="outline" className="h-9 text-xs" onClick={()=>router.refresh()}><RefreshCw className="h-3 w-3"/>Reload orders</Button>
+          <span className="text-[11px] text-white/40">{filteredShipments.length} matching</span>
+        </div>
+        {filteredShipments.length ? (
           <div className="divide-y divide-white/8">
-            {initialTrackedOrders.map((order) => {
+            {visibleShipments.map((order) => {
               const orderCarrier = normalizeOrderCarrier(order.fulfillmentCarrier);
               const carrierConfig = TRACKING_CARRIERS[orderCarrier];
 
               return (
-                <div key={order.id} className="grid gap-4 p-4 sm:p-5 lg:grid-cols-[1.1fr_0.9fr_1fr_auto] lg:items-center">
+                <div key={order.id} className="grid gap-3 p-3 text-xs lg:grid-cols-[1.1fr_0.65fr_1fr_auto] lg:items-center">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="font-semibold text-white">{order.orderNumber}</p>
@@ -371,8 +397,8 @@ export default function TrackingSystemClient({ initialTrackedOrders = [] }: Trac
 
                   <div className="min-w-0">
                     <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/30">Carrier</p>
-                    <p className="mt-1 text-sm font-medium text-white">{carrierConfig.shortLabel}</p>
-                    <p className="mt-1 truncate text-xs text-white/35">{order.checkoutChannel}</p>
+                    <p className="mt-1 text-sm font-medium text-white">{isTrackingCarrier(order.fulfillmentCarrier) ? carrierConfig.shortLabel : order.fulfillmentCarrier || "Unassigned"}</p>
+                    <p className="mt-1 truncate text-[11px] text-white/45">Carrier: {order.trackingStatus || "Not checked"}</p>
                   </div>
 
                   <div className="min-w-0">
@@ -386,6 +412,7 @@ export default function TrackingSystemClient({ initialTrackedOrders = [] }: Trac
                   <div className="flex flex-wrap gap-2 lg:justify-end">
                     <Button
                       type="button"
+                      disabled={isChecking || !isTrackingCarrier(order.fulfillmentCarrier)}
                       onClick={() => checkTrackedOrder(order)}
                       className="h-9 rounded-xl bg-white text-black hover:bg-white/90"
                     >
@@ -434,12 +461,13 @@ export default function TrackingSystemClient({ initialTrackedOrders = [] }: Trac
         ) : (
           <div className="px-6 py-12 text-center">
             <Truck className="mx-auto h-8 w-8 text-white/25" />
-            <h3 className="mt-4 text-lg font-semibold text-white">No tracked deliveries yet</h3>
+            <h3 className="mt-4 text-lg font-semibold text-white">No matching shipments</h3>
             <p className="mx-auto mt-2 max-w-md text-sm text-white/40">
-              Add a tracking ID inside an order first. It will then appear here automatically.
+              Change the filters or add a carrier and tracking ID in the order panel.
             </p>
           </div>
         )}
+        <div className="flex items-center justify-between border-t border-white/10 px-3 py-2 text-[11px] text-white/45"><span>Page {Math.min(shipmentPage,pageCount-1)+1} / {pageCount} · 20 per page</span><div className="flex gap-2"><Button className="h-8 text-xs" disabled={shipmentPage===0} onClick={()=>setShipmentPage(p=>Math.max(0,p-1))}>Previous</Button><Button className="h-8 text-xs" disabled={shipmentPage>=pageCount-1} onClick={()=>setShipmentPage(p=>p+1)}>Next</Button></div></div>
       </section>
 
       <div className="grid gap-5 xl:grid-cols-[420px_minmax(0,1fr)]">

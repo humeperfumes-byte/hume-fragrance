@@ -44,7 +44,7 @@ export default async function Footer() {
     { href: "/perfume-beginners", label: "Your First Perfume" },
     { href: "/fragrance-guides", label: "Fragrance Guides Hub" },
     { href: "/blog", label: "Journal" },
-    { href: "/scent-quiz", label: "Pick Your Perfume" },
+    { href: "/scent-quiz", label: "Find Your Perfume" },
     { href: "/alternatives/creed-aventus", label: "Perfume Alternatives" },
     { href: "/alternatives/ombre-nomade", label: "Oud Alternatives" },
   ];

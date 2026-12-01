@@ -1,3 +1,4 @@
+import OrderProductFilter from "@/components/admin/OrderProductFilter";
 import { db } from "@/db";
 import { orders, products, razorpayWebhookEvents, type Order, type Product } from "@/db/schema";
 import { and, asc, desc, gte, inArray, lte, sql } from "drizzle-orm";
@@ -15,7 +16,7 @@ export const revalidate = 0;
 export const fetchCache = "force-no-store";
 
 type AdminPageProps = {
-  searchParams?: Promise<{ hours?: string; market?: string; from?: string; to?: string }>;
+  searchParams?: Promise<{ hours?: string; market?: string; from?: string; to?: string; product?: string }>;
 };
 
 export default async function OrdersPage({ searchParams }: AdminPageProps) {
@@ -34,7 +35,7 @@ export default async function OrdersPage({ searchParams }: AdminPageProps) {
     allOrders = await db
       .select()
       .from(orders)
-      .where(orderWindow)
+      .where(and(orderWindow, params?.product ? sql`exists (select 1 from jsonb_array_elements(${orders.cartSnapshot}) as item where coalesce(item->>'isGift','false') <> 'true' and (item->>'id' = ${params.product} or (${params.product} = 'hume-discovery-set' and (item->>'id' = 'hume-discovery-set' or item->>'id' like 'discovery-set-%'))))` : undefined))
       .orderBy(desc(orders.createdAt), desc(orders.id))
       .limit(200);
     allOrders = filterExcludedAdminRows(allOrders, collectExcludedSessionIds(allOrders));
@@ -90,6 +91,7 @@ export default async function OrdersPage({ searchParams }: AdminPageProps) {
         </div>
       </div>
 
+      {tableExists && <OrderProductFilter products={productOptions} />}
       {tableExists && <CustomerWorkspace products={productOptions} />}
       {tableExists && <ManualOrderCreator products={productOptions} />}
       {!tableExists ? (

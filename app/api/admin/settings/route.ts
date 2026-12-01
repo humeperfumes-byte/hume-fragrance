@@ -4,6 +4,7 @@ import { siteSettings } from "@/db/schema";
 import { requireAdminToken } from "@/lib/admin-auth";
 import { ADMIN_CONTROLS_KEY, defaultAdminControls, normalizeAdminControls } from "@/lib/admin-settings";
 import { eq } from "drizzle-orm";
+import { magicCheckoutReadiness } from "@/lib/magic-checkout";
 
 export async function GET(request: NextRequest) {
   const unauthorized = requireAdminToken(request);
@@ -30,6 +31,9 @@ export async function PATCH(request: NextRequest) {
   try {
     const body = await request.json();
     const settings = normalizeAdminControls(body);
+    if (settings.magicCheckoutEnabled && (!settings.razorpayEnabled || magicCheckoutReadiness())) {
+      return NextResponse.json({ error: !settings.razorpayEnabled ? "Enable Razorpay checkout first" : magicCheckoutReadiness() }, { status: 409 });
+    }
 
     await db
       .insert(siteSettings)

@@ -61,6 +61,7 @@ export default function MotionBatchUploader({ configured, busy, nextPosition, on
   configured: boolean | null; busy: boolean; nextPosition: number; onBusyChange: (value: boolean) => void; onSaved: (item: Item) => void;
 }) {
   const [entries, setEntries] = useState<MotionUploadEntry[]>([]);
+  const [galleryGroup,setGalleryGroup] = useState("production");
   const [featured, setFeatured] = useState(false);
   const [error, setError] = useState(""); const [notice, setNotice] = useState("");
   const controller = useRef<AbortController | null>(null);
@@ -88,7 +89,7 @@ export default function MotionBatchUploader({ configured, busy, nextPosition, on
       const result = await runMotionUploadQueue<Item>(entries, {
         startPosition: nextPosition, signal: abort.signal,
         upload: async (file, progress) => uploadFile(file, await request("/api/admin/motion/auth", abort.signal, { method: "POST" }), progress, abort.signal),
-        save: async (entry, fileId, position) => (await request("/api/admin/motion", abort.signal, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fileId, title: entry.title, caption: entry.caption, featured: entry.featured, position }) })).item,
+        save: async (entry, fileId, position) => (await request("/api/admin/motion", abort.signal, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fileId, title: entry.title, caption: entry.caption, featured: entry.featured, galleryGroup, position }) })).item,
         update: (id, changes) => { if (!abort.signal.aborted) update(id, changes); },
         saved: item => { if (!abort.signal.aborted) onSaved(item); },
       });
@@ -102,7 +103,7 @@ export default function MotionBatchUploader({ configured, busy, nextPosition, on
   };
 
   const completed = entries.filter(item => item.status === "saved").length;
-  return <section className="space-y-3 rounded-xl border border-white/10 bg-white/[.03] p-3 sm:p-4">
+  return <section className="space-y-3 rounded-xl border border-white/10 bg-white/[.03] p-3 sm:p-4"><label className="flex items-center gap-2 text-xs">Upload to oval<select aria-label="Upload to oval" value={galleryGroup} disabled={busy} onChange={e=>setGalleryGroup(e.target.value)} className="min-h-11 rounded-lg bg-[#222] px-3"><option value="production">Production</option><option value="perfumes">Perfumes &amp; Aesthetics</option><option value="shipping">Shipping &amp; More</option></select></label>
     <div className="flex items-center justify-between gap-3"><h2 className="text-sm font-medium">Add photos & videos</h2>{entries.length > 0 && <span aria-live="polite" className="text-xs text-white/50">{completed ? `${completed}/${entries.length} saved` : `${entries.length} selected`}</span>}</div>
     {error && <p role="alert" className="rounded-lg bg-red-400/10 p-2 text-xs text-red-200">{error}</p>}
     {notice && <p role="status" className="rounded-lg bg-green-400/10 p-2 text-xs text-green-200">{notice}</p>}

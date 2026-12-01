@@ -8,15 +8,19 @@ export default function GenderPerfumeSection({
   perfumes: HomepagePerfumeCardData[];
   gender: "Men" | "Women";
 }) {
-  const products = perfumes.filter(
-    product => product.gender === gender && !product.badges?.soldOut && !product.badges?.comingSoon,
+  const availablePerfumes = perfumes.filter(
+    product => !product.badges?.soldOut && !product.badges?.comingSoon,
   );
+  const products = [
+    ...availablePerfumes.filter(product => product.gender === gender),
+    ...availablePerfumes.filter(product => product.gender === "Unisex"),
+  ];
   return (
     <PerfumeSlider
       perfumes={products}
       title={`Perfumes for ${gender}`}
       id={`home-perfumes-for-${gender.toLowerCase()}`}
-      href={`/shop?filter=gender&value=${gender}`}
+      href={`/shop?filter=gender&value=${gender},Unisex`}
     />
   );
 }

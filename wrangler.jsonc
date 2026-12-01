@@ -2,6 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "hume-fragrance",
   "workers_dev": true,
+  "keep_names": false,
   "limits": {
     "cpu_ms": 30000
   },

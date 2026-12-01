@@ -89,7 +89,7 @@ export function CustomerWorkspace({ products }: { products: Product[] }) {
   }
 
   return <section className="space-y-4 rounded-2xl border border-purple-300/20 bg-gradient-to-br from-purple-300/[0.07] to-transparent p-4 sm:p-5">
-    <div className="flex items-center gap-3"><UserRound className="h-5 w-5 text-purple-200" /><div><h2 className="font-semibold text-white">Find a customer · Repeat an order</h2><p className="mt-1 text-xs text-white/50">Search all history, beyond the date range below. Mobile, name, email, order or tracking number.</p></div></div>
+    <div className="flex items-center gap-3"><UserRound className="h-5 w-5 text-purple-200" /><div><h2 className="font-semibold text-white">Find a customer · Repeat an order</h2></div></div>
     <div className="relative"><Search className="absolute left-3 top-3 h-4 w-4 text-white/40" /><input aria-label="Search all customers and orders" value={query} maxLength={120} onChange={event => { setQuery(event.target.value); setPage(0); }} placeholder="Mobile, name, email, order or tracking number…" className={`${inputClass} w-full pl-10 pr-10`} />{loading && <Loader2 aria-label="Searching" className="absolute right-3 top-3 h-4 w-4 animate-spin text-purple-200" />}</div>
     {query.trim().length >= 2 && <div aria-busy={loading} className="space-y-2">
       {loading ? <p role="status" className="text-sm text-purple-200">Searching customer and order history…</p> : !error && !matches.length ? <p className="text-sm text-white/50">No matches found.</p> : null}
@@ -100,7 +100,6 @@ export function CustomerWorkspace({ products }: { products: Product[] }) {
       <select aria-label="Export data type" value={exportType} onChange={event => setExportType(event.target.value)} className={inputClass}><option value="customers">Customers with mobile numbers</option><option value="incomplete">Incomplete leads with mobile numbers</option><option value="orders">Orders</option></select>
       <label className="flex items-center gap-2 text-xs text-white/60"><input type="checkbox" checked={exportMatches} onChange={event => setExportMatches(event.target.checked)} />Only search matches</label>
       <button type="button" onClick={download} disabled={downloading} className="inline-flex items-center gap-2 rounded-xl bg-purple-200 px-4 py-2 text-sm font-semibold text-black disabled:opacity-50">{downloading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}{downloading ? 'Preparing CSV…' : 'Download CSV'}</button>
-      <p className="w-full text-xs text-white/40">All history by default. One customer per valid Indian mobile number; incomplete profiles included. Incomplete leads have no saved order. Order exports include unpaid and cancelled orders.</p>
     </div>
     {error && <p role="alert" className="text-sm text-amber-200">{error}</p>}
     <Sheet open={!!selected} onOpenChange={open => { if (!open && !creatingBusy && (!creating || window.confirm("Close customer history? Unsaved order changes will be lost."))) { setSelected(null); setCreating(null); } }}><SheetContent side="right" className="w-full overflow-y-auto border-white/10 bg-[#080808] text-white sm:max-w-3xl">

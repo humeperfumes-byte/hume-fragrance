@@ -270,10 +270,12 @@ export default function AccountClient() {
     router.push("/checkout");
   };
 
-  const loadAccount = useCallback(async () => {
+  const loadAccount = useCallback(async (silent = false) => {
     if (typeof window === "undefined") return;
-    setError(null);
-    setIsLoading(true);
+    if (!silent) {
+      setError(null);
+      setIsLoading(true);
+    }
 
     try {
       const storage = window.localStorage;
@@ -353,16 +355,36 @@ export default function AccountClient() {
           city: serverProfile.city || "", state: serverProfile.state || "", pincode: serverProfile.pincode || "", notes: serverProfile.notes || "",
         }));
       }
-      setOrders(data.orders ?? []);
+      const nextOrders = data.orders ?? [];
+      setOrders(nextOrders);
+      setSelectedOrder((current) =>
+        current
+          ? nextOrders.find((order) => order.id === current.id) ?? current
+          : current,
+      );
     } catch (loadError) {
-      setError(loadError instanceof Error ? loadError.message : "Unable to load account.");
+      if (!silent) {
+        setError(loadError instanceof Error ? loadError.message : "Unable to load account.");
+      }
     } finally {
-      setIsLoading(false);
+      if (!silent) setIsLoading(false);
     }
   }, []);
 
   useEffect(() => {
     void loadAccount();
+  }, [loadAccount]);
+
+  useEffect(() => {
+    const refreshWhenVisible = () => {
+      if (document.visibilityState === "visible") void loadAccount(true);
+    };
+    window.addEventListener("focus", refreshWhenVisible);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
+    return () => {
+      window.removeEventListener("focus", refreshWhenVisible);
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
+    };
   }, [loadAccount]);
 
   useEffect(() => {

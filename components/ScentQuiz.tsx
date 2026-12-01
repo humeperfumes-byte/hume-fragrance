@@ -279,7 +279,7 @@ export default function ScentQuiz({ perfumes }: { perfumes: PerfumeData[] }) {
             HUME · The fragrance edit
           </p>
           <h1 className="font-serif text-[36px] font-light leading-tight tracking-tight md:text-[52px]">
-            Pick your perfume<span className="text-[#a08659]">.</span>
+            Find your perfume<span className="text-[#a08659]">.</span>
           </h1>
           <p className="mt-2 text-xs font-light text-[#8d8375]">
             A little instinct. A scent that feels like you.

@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { HiOutlineShoppingBag } from "react-icons/hi2";
 import { useCart } from "@/context/CartContext";
-import ShopMegaMenu from "./ShopMegaMenu";
+import DesktopNavigation from "./DesktopNavigation";
 import type { FilterType } from "./ShopMegaMenu";
 import SearchOverlay from "./SearchOverlay";
 import { celebrityFavorites } from "@/lib/celebrity-favorites";
@@ -47,7 +47,6 @@ const RAKSHA_BANDHAN_MENU_END_AT = new Date(
 
 const Header = ({ compact = false }: { compact?: boolean }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isShopOpen, setIsShopOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileGiftingOpen, setIsMobileGiftingOpen] = useState(false);
   const [showRakshaBandhanMenuLink, setShowRakshaBandhanMenuLink] = useState(
@@ -192,7 +191,7 @@ const Header = ({ compact = false }: { compact?: boolean }) => {
           onClose={() => setIsAnnouncementVisible(false)}
         />
         <div className="container-luxury">
-          <div className={`grid grid-cols-[1fr_auto_1fr] items-center md:flex md:justify-between ${compact ? "py-2.5" : "py-5"}`}>
+          <div className={`grid grid-cols-[1fr_auto_1fr] items-center md:flex md:justify-between ${compact ? "py-2.5" : "py-4 md:py-5"}`}>
             <div className="flex items-center justify-self-start gap-1.5 md:gap-6">
               <button
                 onClick={() => {
@@ -205,27 +204,7 @@ const Header = ({ compact = false }: { compact?: boolean }) => {
               >
                 {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
               </button>
-              <div className="hidden md:block">
-                <ShopMegaMenu
-                  isOpen={isShopOpen}
-                  onOpen={() => setIsShopOpen(true)}
-                  onClose={() => setIsShopOpen(false)}
-                />
-              </div>
-              <nav className="hidden md:flex items-center gap-5">
-                <Link
-                  href="/hume-special"
-                  className="relative text-[11px] uppercase tracking-[0.22em] text-muted-foreground hover:text-foreground transition-colors after:absolute after:left-0 after:-bottom-1 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100"
-                >
-                  Hume Special
-                </Link>
-                <Link
-                  href="/bestseller"
-                  className="relative text-[11px] uppercase tracking-[0.22em] text-muted-foreground hover:text-foreground transition-colors after:absolute after:left-0 after:-bottom-1 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100"
-                >
-                  Best Seller
-                </Link>
-              </nav>
+              <DesktopNavigation />
             </div>
 
             <Link
@@ -240,21 +219,12 @@ const Header = ({ compact = false }: { compact?: boolean }) => {
               </span>
             </Link>
 
-            <div className="flex items-center justify-self-end gap-1.5 md:gap-5">
-              <nav className="hidden md:flex items-center gap-5">
-                <Link
-                  href={DISCOVERY_SET_PATH}
-                  className="relative text-[11px] font-semibold uppercase tracking-[0.22em] text-black/80 transition-colors hover:text-black after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-[40%] after:bg-current after:transition-all after:duration-300 hover:after:w-full"
-                >
-                  DISCOVERY SET
-                </Link>
-                <Link
-                  href="/spaces"
-                  className="relative text-[11px] font-semibold uppercase tracking-[0.22em] text-black/80 transition-colors hover:text-black after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-[40%] after:bg-current after:transition-all after:duration-300 hover:after:w-full"
-                >
-                  SPACES
-                </Link>
+            <div className="flex items-center justify-self-end gap-1.5 md:gap-2 lg:gap-5">
+              <nav aria-label="Featured collections" className="hidden items-center gap-3 md:flex lg:gap-5">
+                <Link href={DISCOVERY_SET_PATH} className="whitespace-nowrap border-b border-transparent py-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-black/80 transition-colors hover:border-[#9c8158] hover:text-foreground">Discovery Set</Link>
+                <Link href="/spaces" className="whitespace-nowrap border-b border-transparent py-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-black/80 transition-colors hover:border-[#9c8158] hover:text-foreground lg:text-[10px]">HUME Spaces</Link>
               </nav>
+
               <button
                 onClick={() => {
                   setIsMenuOpen(false);
@@ -517,7 +487,7 @@ const Header = ({ compact = false }: { compact?: boolean }) => {
                                   <Sparkles size={13} />
                                 </span>
                                 <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em]">
-                                  Pick Your Perfume
+                                  Find Your Perfume
                                 </p>
                                 <span className="rounded-full border border-[#e1d7c8] bg-white/70 px-2 py-0.5 text-[10px] font-medium lowercase tracking-normal text-muted-foreground">
                                   60s

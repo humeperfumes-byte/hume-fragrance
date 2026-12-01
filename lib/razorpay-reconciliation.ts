@@ -6,6 +6,7 @@ import { desc, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { orderEditAudits, orders, razorpayWebhookEvents, secureCheckoutSessions, type Order } from "@/db/schema";
 import { storedPaymentMinor } from "./secure-checkout-pricing";
+import { isMagicCheckoutOrder } from "./magic-checkout";
 
 type ProviderOrder = {
   id: string;
@@ -96,6 +97,10 @@ export async function reconcileOrderPayment(orderId: string, actor = "admin") {
         ? "amount_mismatch"
         : "captured";
   const primaryPayment = captured.at(-1) ?? null;
+  if (syncStatus === "captured" && primaryPayment && isMagicCheckoutOrder(current)) {
+    const { syncMagicCheckoutDetails } = await import("./magic-checkout-server");
+    await syncMagicCheckoutDetails(current.id, primaryPayment.order_id);
+  }
   const paidProviderOrder = primaryPayment
     ? providerOrders.find((providerOrder) => providerOrder.id === primaryPayment.order_id) ?? null
     : null;

@@ -17,11 +17,11 @@ export async function POST(request: NextRequest) {
   const denied = requireAdminToken(request); if (denied) return denied;
   let stage: "validation" | "verification" | "database" = "validation";
   try {
-    const data = details.extend({ fileId: z.string().min(1).max(200) }).parse(await request.json());
+    const data = details.extend({ fileId: z.string().min(1).max(200), galleryGroup: z.enum(["production","perfumes","shipping"]).default("production") }).parse(await request.json());
     stage = "verification";
     const verified = await verifiedImagekitFile(data.fileId);
     stage = "database";
-    const [created] = await db.insert(motionMedia).values({ id: randomUUID(), title: data.title, caption: data.caption, featured: data.featured, position: data.position, providerFileId: data.fileId, ...verified }).onConflictDoNothing({ target: motionMedia.providerFileId }).returning();
+    const [created] = await db.insert(motionMedia).values({ id: randomUUID(), title: data.title, caption: data.caption, featured: data.featured, position: data.position, galleryGroup: data.galleryGroup, providerFileId: data.fileId, ...verified }).onConflictDoNothing({ target: motionMedia.providerFileId }).returning();
     // A retry after a lost response must not duplicate the file or fail its unique constraint.
     const item = created || (await db.select().from(motionMedia).where(eq(motionMedia.providerFileId, data.fileId)).limit(1))[0];
     if (!item) throw new Error("Gallery record unavailable");

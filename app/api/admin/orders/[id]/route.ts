@@ -14,6 +14,7 @@ import { calculateCouponDiscount } from "@/lib/cart-discounts";
 import { displayPhoneNumber } from "@/lib/phone";
 import { MANUAL_LINK_CHANNEL, readManualPayment } from "@/lib/manual-order";
 import { cancelManualLink } from "@/lib/manual-order-payment";
+import { isMagicCheckoutOrder, magicOrderReadyForFulfillment } from "@/lib/magic-checkout";
 
 const itemSchema = z.object({
   id: z.string().min(1), name: z.string().min(1), image: z.string().optional(), inspiration: z.string().optional(), size: z.string().optional(),
@@ -59,6 +60,10 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
       || (input.appliedCouponCode !== undefined && input.appliedCouponCode.trim().toUpperCase() !== (current.appliedCouponCode || "").trim().toUpperCase())
       || (input.shippingFee !== undefined && money(input.shippingFee) !== money(current.shippingFee))
       || (input.manualAdjustment !== undefined && money(input.manualAdjustment) !== money(current.manualAdjustment));
+    if (isMagicCheckoutOrder(current)) {
+      if (input.status && paidStatuses.has(input.status) && !magicOrderReadyForFulfillment(current)) return NextResponse.json({ error: "Verify the Magic Checkout payment and delivery details first" }, { status: 409 });
+      if (financialChange && (current.razorpayOrderId || current.paymentSyncStatus === "creating")) return NextResponse.json({ error: "Magic Checkout totals are locked after payment preparation" }, { status: 409 });
+    }
     if(isExternallySettled(current)&&(financialChange||(input.paymentMethod!==undefined&&input.paymentMethod!==current.paymentMethod)))return NextResponse.json({error:'The fully paid receipt and total are locked. Record any correction through a separate accounting adjustment.'},{status:409});
     if (current.checkoutChannel === MANUAL_LINK_CHANNEL) {
       if (financialChange || (input.paymentMethod !== undefined && input.paymentMethod !== current.paymentMethod)) return NextResponse.json({ error: "Payment-link totals and payment mode are locked. Cancel the unpaid order and create a corrected order." }, { status: 400 });

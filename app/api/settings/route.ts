@@ -5,6 +5,7 @@ import { ADMIN_CONTROLS_KEY, defaultAdminControls, normalizeAdminControls } from
 import { eq } from "drizzle-orm";
 
 export async function GET() {
+  const magicCheckoutPreview = false;
   try {
     const [row] = await db
       .select({ value: siteSettings.value })
@@ -12,9 +13,10 @@ export async function GET() {
       .where(eq(siteSettings.key, ADMIN_CONTROLS_KEY))
       .limit(1);
 
-    return NextResponse.json(normalizeAdminControls(row?.value ?? defaultAdminControls));
+    const settings = normalizeAdminControls(row?.value ?? defaultAdminControls);
+    return NextResponse.json({ ...settings, magicCheckoutPreview }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     console.error("Failed to load public settings:", error);
-    return NextResponse.json(defaultAdminControls);
+    return NextResponse.json({ ...defaultAdminControls, magicCheckoutEnabled: magicCheckoutPreview, magicCheckoutPreview }, { headers: { "Cache-Control": "no-store" } });
   }
 }

@@ -7,6 +7,7 @@ import { requireAdminToken } from "@/lib/admin-auth";
 import { MANUAL_LINK_CHANNEL, readManualPayment } from "@/lib/manual-order";
 import { cancelManualLink } from "@/lib/manual-order-payment";
 import {isExternallySettled} from '@/lib/external-order-payment';
+import { isMagicCheckoutOrder, magicOrderReadyForFulfillment } from "@/lib/magic-checkout";
 
 export async function PATCH(
   req: NextRequest,
@@ -60,6 +61,7 @@ export async function PATCH(
 
     const [current] = await db.select().from(orders).where(eq(orders.id, orderId)).limit(1);
     if (!current) return NextResponse.json({ error: "Order not found" }, { status: 404 });
+    if (isMagicCheckoutOrder(current) && ["processing", "packed", "shipped", "delivered"].includes(status) && !magicOrderReadyForFulfillment(current)) return NextResponse.json({ error: "Verify the Magic Checkout payment and delivery details before processing this order" }, { status: 409 });
     if (current.checkoutChannel === MANUAL_LINK_CHANNEL) {
       const payment = readManualPayment(current.whatsappMessage);
       if (!isExternallySettled(current) && ["payment_authorized", "processing", "packed", "shipped", "delivered"].includes(status) && (!payment || Math.round(Number(current.capturedPaymentAmount || 0) * 100) < payment.advanceMinor)) return NextResponse.json({ error: "Check Razorpay payment or record the external receipt before processing or shipping this order" }, { status: 400 });

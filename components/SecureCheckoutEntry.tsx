@@ -23,7 +23,7 @@ export default function SecureCheckoutEntry() {
     const reward = readWelcomeBackReward(window.localStorage);
     const appliedOfferCodes = [appliedCouponCode, reward?.code].filter(Boolean).join(" + ");
     void fetch("/api/checkout-session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cart: items, appliedCouponCode: appliedOfferCodes || undefined, acquisitionSource: source.source, acquisitionCategory: source.category, acquisitionReferrerHost: source.referrerHost, utmSource: source.utmSource, utmMedium: source.utmMedium, utmCampaign: source.utmCampaign, utmTerm: source.utmTerm, utmContent: source.utmContent }), signal: AbortSignal.timeout(process.env.NODE_ENV === "development" ? 60000 : 20000) })
-      .then(async response => { const result = await response.json(); if (!response.ok || !result.path) throw new Error(result.error || "Could not open checkout"); router.replace(result.path); })
+      .then(async response => { const result = await response.json(); if (!response.ok || !result.path) throw new Error(result.error || "Could not open checkout"); router.replace(result.path + (new URLSearchParams(window.location.search).get("checkout") === "standard" ? "?checkout=standard" : "")); })
       .catch(error => { setError(error instanceof Error && ["TimeoutError", "AbortError"].includes(error.name) ? "Opening checkout took too long. Your bag is preserved. Please retry safely." : error instanceof Error ? error.message : "Could not open checkout"); });
   }, [hydrated, items, router, attempt, appliedCouponCode]);
   const empty = hydrated && !items.some(item => !item.isGift);

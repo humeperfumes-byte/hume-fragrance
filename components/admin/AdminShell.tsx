@@ -30,18 +30,21 @@ import {
   Warehouse,
   Users,
   QrCode,
+  Wallet,
 } from "lucide-react";
 import { logoutAdmin } from "@/app/admin/actions";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { toast } from "@/hooks/use-toast";
 import { parseAdminMarket } from "@/lib/admin-market";
+import { useAdminActivitySignals, type AdminActivity } from "@/components/admin/AdminActivitySignals";
 import { AdminDateWindowControl } from "@/components/admin/AdminDateWindowControl";
 import { AdminAiInsightDock } from "@/components/admin/AdminAiInsights";
 
 const navItems = [
   { title: "Dashboard", url: "/admin/dashboard", icon: LayoutDashboard },
   { title: "Analytics", url: "/admin/analytics", icon: BarChart3 },
+  { title: "Finance", url: "/admin/finance", icon: Wallet },
   { title: "QR Codes", url: "/admin/qr-generator", icon: QrCode },
   { title: "AI Visibility", url: "/admin/ai-visibility", icon: Sparkles },
   { title: "Catalog", url: "/admin/products", icon: Package },
@@ -82,7 +85,7 @@ function orderedNavItems(titles: string[]) {
 const navGroups = [
   {
     label: "Daily operations",
-    items: orderedNavItems(["Dashboard", "Analytics", "Orders", "Cart", "Checkouts"]),
+    items: orderedNavItems(["Dashboard", "Analytics", "Finance", "Orders", "Cart", "Checkouts"]),
   },
   {
     label: "Customers & fulfillment",
@@ -106,7 +109,7 @@ const navGroups = [
   },
 ];
 
-function AdminNav({ onNavigate }: { onNavigate?: () => void }) {
+function AdminNav({ onNavigate, activity }: { onNavigate?: () => void; activity: AdminActivity }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -151,7 +154,7 @@ function AdminNav({ onNavigate }: { onNavigate?: () => void }) {
                       key={item.url}
                       href={`${item.url}${marketQuery}`}
                       prefetch={false}
-                      onClick={onNavigate}
+                      onClick={() => { activity.markSeen(item.url); onNavigate?.(); }}
                       className={`group relative flex h-11 items-center gap-3 overflow-hidden rounded-[13px] border px-2.5 text-sm font-medium transition duration-300 ${
                         active
                           ? "border-white bg-white text-[#111114] shadow-[0_8px_24px_rgba(0,0,0,.22)]"
@@ -160,6 +163,7 @@ function AdminNav({ onNavigate }: { onNavigate?: () => void }) {
                     >
                       <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] border transition ${active ? "border-black/[0.07] bg-black/[0.045] text-[#17131e]" : "border-white/[0.06] bg-white/[0.025] text-white/30 group-hover:border-[#c9b3ff]/15 group-hover:bg-[#c9b3ff]/[0.07] group-hover:text-[#d3c2ff]"}`}><item.icon className="h-3.5 w-3.5" /></span>
                       <span className="min-w-0 flex-1 truncate">{item.title}</span>
+                      {activity.data && ((item.url === "/admin/orders" && (activity.data.orders > 0 || activity.data.updates > 0)) || (item.url === "/admin/tracking" && activity.data.tracking > 0) || (item.url === "/admin/reviews" && activity.data.reviews > 0)) && <span role="img" aria-label="New activity" title={item.url === "/admin/orders" ? `${activity.data.orders} new orders · ${activity.data.updates} updates` : item.url === "/admin/tracking" ? `${activity.data.tracking} new deliveries · ${activity.data.delivered} delivered today` : `${activity.data.reviews} new reviews`} className="relative flex h-3 w-3 shrink-0"><span className="absolute inset-0 animate-ping rounded-full bg-emerald-400/50 motion-reduce:animate-none"/><span className="relative m-auto h-2 w-2 rounded-full bg-emerald-400"/></span>}
                       {active ? <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-[#9d80ee] shadow-[0_0_8px_rgba(157,128,238,.7)]" /><ChevronRight className="h-3.5 w-3.5 text-black/35" /></span> : <ChevronRight className="h-3.5 w-3.5 translate-x-1 text-white/0 transition group-hover:translate-x-0 group-hover:text-white/30" />}
                     </Link>
                   );
@@ -185,6 +189,7 @@ function AdminNav({ onNavigate }: { onNavigate?: () => void }) {
 }
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
+  const activity = useAdminActivitySignals();
   const [mobileOpen, setMobileOpen] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
@@ -211,7 +216,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     <div className="admin-shell dark h-dvh overflow-hidden bg-[#0e0e10] text-foreground">
       <div className="flex h-full min-w-0">
         <aside className="hidden h-full min-h-0 w-[17rem] shrink-0 border-r border-white/[0.08] bg-[#111113] md:block">
-          <AdminNav />
+          <AdminNav activity={activity} />
         </aside>
 
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
@@ -267,7 +272,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           </header>
 
           <main ref={mainRef} className={`custom-scrollbar min-h-0 min-w-0 max-w-full flex-1 bg-[#0e0e10] ${chatWorkspace ? "overflow-hidden" : "overflow-x-hidden overflow-y-auto p-3 sm:p-4 md:p-5 xl:p-6"}`}>
-            <div className={chatWorkspace ? "h-full min-h-0" : "admin-page-frame"}>{children}</div>
+            <div data-mobile-compact={["/admin/orders", "/admin/cart", "/admin/tracking", "/admin/reviews"].some(route => pathname === route || pathname.startsWith(`${route}/`)) ? "true" : undefined} className={chatWorkspace ? "h-full min-h-0" : "admin-page-frame"}>{children}</div>
           </main>
         </div>
       </div>
@@ -275,7 +280,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
         <SheetContent side="left" className="w-[290px] border-white/10 bg-[#111113] p-0 text-white">
           <SheetTitle className="sr-only">Admin navigation</SheetTitle>
-          <AdminNav onNavigate={() => setMobileOpen(false)} />
+          <AdminNav activity={activity} onNavigate={() => setMobileOpen(false)} />
         </SheetContent>
       </Sheet>
     </div>

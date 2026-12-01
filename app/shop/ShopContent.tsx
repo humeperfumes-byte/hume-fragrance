@@ -54,9 +54,15 @@ function filterPerfumes(
     case "nature":
       return allPerfumes.filter((p) => matchesProductCategory(p, filterValue));
     case "gender":
-      return allPerfumes.filter(
-        (p) => p.gender.toLowerCase() === filterValue.toLowerCase(),
-      );
+      {
+        const selectedGenders = filterValue
+          .split(",")
+          .map((gender) => gender.trim().toLowerCase())
+          .filter(Boolean);
+        return allPerfumes.filter((p) =>
+          selectedGenders.includes(p.gender.toLowerCase()),
+        );
+      }
     case "selection":
       if (filterValue.toLowerCase() === "best seller") {
         return allPerfumes.filter((p) => Boolean(p.badges?.bestSeller));
@@ -105,13 +111,19 @@ export default function ShopContent({
   );
 
   const displayPerfumes = useMemo(
-    () =>
-      [...filteredPerfumes].sort(
-        (a, b) =>
-          Number(Boolean(a.badges?.soldOut)) -
-          Number(Boolean(b.badges?.soldOut)),
-      ),
-    [filteredPerfumes],
+    () => {
+      const selectedGenders =
+        activeFilterType === "gender" && activeFilterValue
+          ? activeFilterValue.split(",").map((gender) => gender.trim().toLowerCase())
+          : [];
+      return [...filteredPerfumes].sort((a, b) => {
+        const genderOrder = selectedGenders.indexOf(a.gender.toLowerCase()) -
+          selectedGenders.indexOf(b.gender.toLowerCase());
+        if (genderOrder !== 0) return genderOrder;
+        return Number(Boolean(a.badges?.soldOut)) - Number(Boolean(b.badges?.soldOut));
+      });
+    },
+    [filteredPerfumes, activeFilterType, activeFilterValue],
   );
 
   const natureOptions = useMemo(() => categoryOptions(perfumes), [perfumes]);
@@ -161,7 +173,9 @@ export default function ShopContent({
       ? natureOptions.find(
           (c) => c.id === normalizeCategoryId(activeFilterValue || ""),
         )?.label || activeFilterValue
-      : activeFilterValue;
+      : activeFilterType === "gender" && activeFilterValue?.includes(",")
+        ? activeFilterValue.split(",").join(" + ")
+        : activeFilterValue;
 
   const setFilter = (type: FilterType, value: string) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -251,8 +265,13 @@ export default function ShopContent({
                     {config.options.map((option) => {
                       const isActive =
                         activeFilterType === config.type &&
-                        normalizeCategoryId(activeFilterValue || "") ===
-                          normalizeCategoryId(option.value);
+                        (activeFilterValue || "")
+                          .split(",")
+                          .some(
+                            (value) =>
+                              normalizeCategoryId(value) ===
+                              normalizeCategoryId(option.value),
+                          );
                       const isSelection = config.type === "selection";
                       return (
                         <li key={option.value}>
@@ -324,8 +343,13 @@ export default function ShopContent({
                       {config.options.map((option) => {
                         const active =
                           activeFilterType === config.type &&
-                          normalizeCategoryId(activeFilterValue || "") ===
-                            normalizeCategoryId(option.value);
+                          (activeFilterValue || "")
+                            .split(",")
+                            .some(
+                              (value) =>
+                                normalizeCategoryId(value) ===
+                                normalizeCategoryId(option.value),
+                            );
                         return (
                           <button
                             key={option.value}

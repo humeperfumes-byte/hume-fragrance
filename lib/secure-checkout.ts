@@ -72,6 +72,7 @@ import {
   hasCheckoutContact,
 } from "./checkout-continuation";
 import { isExternallySettled } from "./external-order-payment";
+import { MAGIC_PAYMENT_METHOD, isMagicCheckoutOrder, magicCheckoutReadiness, magicCheckoutLineItems, magicCartSelectionKey } from "./magic-checkout";
 import { sendAdminCheckoutDraftAlert } from "./notifications/admin-order-alert";
 import { displayPhoneNumber } from "./phone";
 import { resolveIndiaAwareCountry } from "./admin-market";
@@ -484,11 +485,20 @@ async function persistJourneyDraft(
         sql`SELECT pg_advisory_xact_lock(hashtext(${session.id}))`,
       );
       const [order] = await tx
-        .select({ id: orders.id })
+        .select()
         .from(orders)
         .where(eq(orders.id, session.orderId))
         .limit(1);
-      if (order) return null;
+      if (order) {
+        const [draft] = await tx.select().from(checkoutDrafts).where(eq(checkoutDrafts.sessionId, session.id)).limit(1);
+        // An unpaid fallback still needs the original delivery form's autosave.
+        // Never change its frozen prices, items, or a prepared/paid order.
+        if (!isMagicCheckoutOrder(order) && !order.paymentCapturedAt && !order.razorpayOrderId && order.paymentSyncStatus === "unpaid" && draft?.pricingBreakdown?.standardCheckoutFallback === true) {
+          await tx.update(secureCheckoutSessions).set({ details: normalizedDetails, updatedAt: new Date() }).where(eq(secureCheckoutSessions.id, session.id));
+          await tx.update(checkoutDrafts).set({ ...normalizedDetails, status: Object.values(normalizedDetails).some(value => value.trim()) ? "partial" : "started", updatedAt: new Date() }).where(eq(checkoutDrafts.id, draft.id));
+        }
+        return null;
+      }
     }
     const previous = create
       ? undefined
@@ -589,7 +599,7 @@ export async function startSecureCheckout(request: NextRequest) {
     if (request.headers.get("origin") !== request.nextUrl.origin)
       throw new CheckoutRequestError("Invalid request origin", 403);
     const raw = journeyMetadataSchema
-      .extend({ cart: z.unknown() })
+      .extend({ cart: z.unknown(), resumePaymentOrderId: z.string().min(1).max(100).optional() })
       .parse(await readBoundedJson(request, 64000));
     const existingToken = request.cookies.get(CHECKOUT_ACTIVE_COOKIE)?.value;
     const previous = existingToken
@@ -602,6 +612,12 @@ export async function startSecureCheckout(request: NextRequest) {
         .from(orders)
         .where(eq(orders.id, previous.orderId))
         .limit(1);
+      if (raw.resumePaymentOrderId) {
+        if (order?.id !== raw.resumePaymentOrderId) throw new CheckoutRequestError("Please review your previous payment from your saved checkout or account before starting again.", 409);
+        const confirmed = isExternallySettled(order) || (order.paymentCapturedAt && Math.round(Number(order.capturedPaymentAmount) * 100) === storedPaymentMinor(previous.expectedPaymentMinor, Number(order.grandTotal), /Prepaid.*Cash on Delivery/i.test(order.paymentMethod || "")));
+        if (confirmed && !/refund|disput|cancel/i.test(order.status)) return timing.finish(NextResponse.json({ confirmed: true, orderPath: `/order/${deriveOrderToken(existingToken!)}` }, { headers: privateHeaders }));
+        if (!checkoutCanContinue(order)) throw new CheckoutRequestError("Please check your saved order before starting another payment.", 409);
+      }
       if (!checkoutCanContinue(order || null)) {
         /* A completed order must not capture a new purchase. */
       } else {
@@ -626,6 +642,7 @@ export async function startSecureCheckout(request: NextRequest) {
         );
       }
     }
+    if (raw.resumePaymentOrderId) throw new CheckoutRequestError("Please review your previous payment from your saved checkout or account before starting again.", 409);
     timing.mark("prepare");
     const cart = await canonicalCart(raw.cart);
     const capability = createCustomerToken();
@@ -733,6 +750,7 @@ export async function saveSecureOrder(
   request: NextRequest,
   access?: Awaited<ReturnType<typeof requireCheckoutSession>>,
   suppliedBody?: unknown,
+  magicCheckout = false,
 ) {
   const timing = checkoutRequestTiming("order");
   try {
@@ -852,6 +870,8 @@ export async function saveSecureOrder(
       if (existing) {
         if (existing.sessionId !== session.id)
           throw new CheckoutRequestError("Order ownership mismatch", 403);
+        if (magicCheckout && magicCartSelectionKey(existing.cartSnapshot) !== magicCartSelectionKey(cartSchema.parse(body.cartSnapshot)))
+          throw new CheckoutRequestError("Your saved checkout contains a different selection. Continue its saved link to review it before paying.", 409);
         if (
           Math.round(Number(existing.grandTotal) * 100) !==
             Math.round(body.grandTotal * 100) ||
@@ -875,6 +895,18 @@ export async function saveSecureOrder(
             "An online payment already exists. Please confirm it before switching payment method.",
             409,
           );
+        if (!magicCheckout && !existing.razorpayOrderId && !existing.paymentCapturedAt && existing.paymentSyncStatus === "unpaid") {
+          const [draft] = await tx.select().from(checkoutDrafts).where(eq(checkoutDrafts.sessionId, session.id)).limit(1);
+          if (draft?.pricingBreakdown?.standardCheckoutFallback === true) {
+            const d = body.details, phone = normalizeIndianMobile(d.phone);
+            if (!d.fullName.trim() || !/^[6-9]\d{9}$/.test(phone) || !d.addressLine1.trim() || !d.city.trim() || !d.state.trim() || !/^[1-9]\d{5}$/.test(d.pincode)) throw new CheckoutRequestError("Please complete your name, mobile number and delivery address");
+            const details = { ...d, phone, alternatePhone: normalizeIndianMobile(d.alternatePhone) };
+            await tx.update(orders).set({ ...details, updatedAt: new Date() }).where(eq(orders.id, existing.id));
+            await tx.update(secureCheckoutSessions).set({ details, updatedAt: new Date() }).where(eq(secureCheckoutSessions.id, session.id));
+            await tx.update(checkoutDrafts).set({ ...details, updatedAt: new Date() }).where(eq(checkoutDrafts.id, draft.id));
+            return { ...existing, ...details };
+          }
+        }
         return existing;
       }
       if (!prepared)
@@ -992,12 +1024,13 @@ export async function saveSecureOrder(
       const d = body.details;
       const phone = normalizeIndianMobile(d.phone);
       if (
+        !magicCheckout && (
         !d.fullName.trim() ||
         !/^[6-9]\d{9}$/.test(phone) ||
         !d.addressLine1.trim() ||
         !d.city.trim() ||
         !d.state.trim() ||
-        !/^\d{6}$/.test(d.pincode)
+        !/^\d{6}$/.test(d.pincode))
       )
         throw new CheckoutRequestError(
           "Please complete your name, mobile number and delivery address",
@@ -1084,7 +1117,7 @@ export async function saveSecureOrder(
           paymentMethod:
             body.checkoutChannel === "whatsapp"
               ? "WhatsApp order"
-              : partial
+              : magicCheckout ? MAGIC_PAYMENT_METHOD : partial
                 ? COD_PAYMENT_METHOD
                 : "Razorpay Online Payment",
           ...d,
@@ -1153,7 +1186,7 @@ export async function saveSecureOrder(
         .onConflictDoNothing({ target: customerAccessLinks.tokenHash });
       return order;
     });
-    if (created)
+    if (created && !magicCheckout)
       scheduleOrderNotification(result, result.checkoutChannel === "whatsapp");
     timing.mark("response");
     return timing.finish(
@@ -1281,6 +1314,7 @@ async function checkEarlierPayments(sessionId: string, orderId: string) {
 export async function switchSecurePaymentMode(
   sessionId: string,
   mode: "full" | "partial_cod",
+  magicFallback = false,
 ) {
   const snapshot = await db.transaction(async (tx) => {
     await tx.execute(
@@ -1301,12 +1335,14 @@ export async function switchSecurePaymentMode(
       : [];
     if (!order || !checkoutCanContinue(order))
       throw new CheckoutRequestError("This order no longer needs payment", 409);
+    if (isMagicCheckoutOrder(order) && mode === "partial_cod")
+      throw new CheckoutRequestError("This order uses Magic Checkout. Contact HUME before changing its payment option.", 409);
     const savedMode = /Prepaid.*Cash on Delivery/i.test(
       order.paymentMethod || "",
     )
       ? "partial_cod"
       : "full";
-    if (mode === savedMode) return null;
+    if (mode === savedMode && !(magicFallback && isMagicCheckoutOrder(order) && mode === "full")) return null;
     if (
       mode === "partial_cod" &&
       !isCodEligible(
@@ -1414,6 +1450,11 @@ export async function switchSecurePaymentMode(
           })
           .where(eq(checkoutDrafts.id, draft.id));
       }
+      if (magicFallback && isMagicCheckoutOrder(snapshot)) {
+        const [draft] = await tx.select().from(checkoutDrafts).where(eq(checkoutDrafts.sessionId, sessionId)).limit(1);
+        if (!draft) throw new CheckoutRequestError("Saved checkout unavailable", 503);
+        await tx.update(checkoutDrafts).set({ pricingBreakdown: { ...draft.pricingBreakdown, standardCheckoutFallback: true } }).where(eq(checkoutDrafts.id, draft.id));
+      }
       const baseTotal =
         Number(snapshot.grandTotal) -
         savedCodFee(snapshot.paymentMethod, snapshot.codFee);
@@ -1459,6 +1500,15 @@ export async function switchSecurePaymentMode(
     throw error;
   }
 }
+/** Owner-authorized escape from an unpaid Magic window; never creates a payment. */
+export async function fallbackMagicCheckout(request: NextRequest) {
+  try {
+    const { session, token } = await requireCheckoutSession(request);
+    const [order] = await db.select().from(orders).where(eq(orders.id, session.orderId)).limit(1);
+    if (order && isMagicCheckoutOrder(order)) await switchSecurePaymentMode(session.id, "full", true);
+    return NextResponse.json({ path: `/checkout/${token}?checkout=standard` }, { headers: privateHeaders });
+  } catch (error) { return checkoutFailure(error, "PAYMENT_PROVIDER_FAILED"); }
+}
 class RejectedProviderRequest extends CheckoutRequestError {}
 async function razorpay<T>(path: string, body?: unknown): Promise<T> {
   const key = process.env.RAZORPAY_KEY_ID,
@@ -1493,10 +1543,18 @@ async function razorpay<T>(path: string, body?: unknown): Promise<T> {
   }
   return response.json();
 }
-export async function createSecurePayment(request: NextRequest) {
+export async function createSecurePayment(request: NextRequest, magicCheckout = false) {
   try {
     const access = await requireCheckoutSession(request);
     const { session, token } = access;
+    const [existingMode] = await db.select({ paymentMethod: orders.paymentMethod }).from(orders).where(eq(orders.id, session.orderId)).limit(1);
+    if (existingMode && isMagicCheckoutOrder(existingMode) !== magicCheckout)
+      throw new CheckoutRequestError("Reopen this saved checkout to continue with its original payment window.", 409);
+    if (magicCheckout && !existingMode) {
+      const config = await controls();
+      if (!config.magicCheckoutEnabled || !config.razorpayEnabled || magicCheckoutReadiness())
+        return NextResponse.json({ error: "Magic Checkout is unavailable. Continue with your delivery details below.", safeToUseStandard: true }, { status: 409, headers: privateHeaders });
+    }
     const input = z
       .object({
         checkout: secureOrderInputSchema
@@ -1509,7 +1567,9 @@ export async function createSecurePayment(request: NextRequest) {
       .passthrough()
       .parse(await readBoundedJson(request, 64000));
     if (input.checkout) {
-      const saved = await saveSecureOrder(request, access, input.checkout);
+      if (magicCheckout && (/Cash on Delivery/i.test(input.checkout.paymentMethod) || input.checkout.coinsUsed > 0))
+        throw new CheckoutRequestError("Use standard checkout for advance COD or coin redemption.", 409);
+      const saved = await saveSecureOrder(request, access, input.checkout, magicCheckout);
       if (!saved.ok) return saved;
     }
     const [review] = await db
@@ -1542,6 +1602,8 @@ export async function createSecurePayment(request: NextRequest) {
           "Please complete your checkout details before paying.",
           409,
         );
+      if (isMagicCheckoutOrder(stored) !== magicCheckout)
+        throw new CheckoutRequestError("This checkout already uses a different payment window. Reopen its saved link.", 409);
       const [paymentSession] = await tx
         .select({ expectedMinor: secureCheckoutSessions.expectedPaymentMinor })
         .from(secureCheckoutSessions)
@@ -1606,6 +1668,7 @@ export async function createSecurePayment(request: NextRequest) {
       return { ...stored, amount, confirmed: false, recovering: false };
     });
     const orderPath = `/order/${deriveOrderToken(token)}`;
+    const magicContext = magicCheckout ? { key: process.env.RAZORPAY_KEY_ID, checkoutSessionId: session.id, orderId: order.id, orderNumber: order.orderNumber } : {};
     if (order.confirmed)
       return NextResponse.json(
         { confirmed: true, orderPath },
@@ -1620,6 +1683,8 @@ export async function createSecurePayment(request: NextRequest) {
           amount: order.amount,
           currency: "INR",
           orderPath,
+          magicCheckout,
+          ...magicContext,
         },
         { headers: privateHeaders },
       );
@@ -1678,10 +1743,12 @@ export async function createSecurePayment(request: NextRequest) {
         amount: order.amount,
         currency: "INR",
         receipt: order.orderNumber.slice(0, 40),
+        ...(magicCheckout ? magicCheckoutLineItems(order, request.nextUrl.origin) : {}),
         notes: {
           humeOrderId: order.id,
           humeOrderNumber: order.orderNumber,
           checkoutSessionId: session.id,
+          ...(magicCheckout ? { humeCheckout: "magic" } : {}),
         },
       });
     } catch (error) {
@@ -1742,6 +1809,8 @@ export async function createSecurePayment(request: NextRequest) {
         amount: order.amount,
         currency: "INR",
         orderPath,
+        magicCheckout,
+        ...magicContext,
       },
       { headers: privateHeaders },
     );
@@ -1819,6 +1888,11 @@ export async function finalizeSecurePayment(
   payment: ProviderPayment,
 ) {
   await checkEarlierPayments(sessionId, orderId);
+  const [checkoutKind] = await db.select({ paymentMethod: orders.paymentMethod }).from(orders).where(eq(orders.id, orderId)).limit(1);
+  if (checkoutKind && isMagicCheckoutOrder(checkoutKind)) {
+    const { syncMagicCheckoutDetails } = await import("./magic-checkout-server");
+    await syncMagicCheckoutDetails(orderId, payment.order_id);
+  }
   const notification = await db.transaction(async (tx) => {
     await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${sessionId}))`);
     const [latest] = await tx

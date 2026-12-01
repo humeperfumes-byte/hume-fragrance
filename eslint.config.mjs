@@ -13,6 +13,11 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    ".next-magic-test/**",
+    "output/**",
+    "outputs/**",
+    "scratch/**",
+    ".wrangler/**",
     "out/**",
     "build/**",
     "next-env.d.ts",

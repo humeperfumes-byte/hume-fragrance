@@ -1,3 +1,4 @@
+import { PRODUCT_ID_ALIASES } from "./product-route-aliases";
 import { HUME_CONCENTRATION_DESCRIPTION } from "@/lib/fragrance-concentration";
 export const DISCOVERY_SET_PRODUCT_ID = "hume-discovery-set";
 export const DISCOVERY_SET_CART_ITEM_PREFIX = "discovery-set-";
@@ -100,4 +101,10 @@ export function isDiscoverySetCartItem(item: {
         Array.isArray(item.sampleSelections) &&
         item.sampleSelections.length > 0),
   );
+}
+
+export function getDiscoverySampleOptions<T extends Parameters<typeof isEligibleDiscoverySample>[0]>(products:T[]):T[]{
+ const canonical = new Map<string,T>();
+ for(const product of products){const id=PRODUCT_ID_ALIASES[product.id]||product.id;if(!canonical.has(id)||product.id===id)canonical.set(id,product);}
+ return [...canonical.values()].filter(isEligibleDiscoverySample);
 }

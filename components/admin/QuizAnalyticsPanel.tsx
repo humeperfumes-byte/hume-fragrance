@@ -85,7 +85,7 @@ export function QuizAnalyticsPanel({
           id="quiz-analytics-title"
           className="text-xs font-semibold text-white"
         >
-          Pick Your Perfume
+          Find Your Perfume
         </h2>
         <select
           aria-label="Quiz report version"

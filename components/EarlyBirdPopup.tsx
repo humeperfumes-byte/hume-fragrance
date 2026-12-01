@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, BadgePercent, MessageCircle, Sparkles } from "lucide-react";
+import { useCart } from "@/context/CartContext";
+import { PAYMENT_RECOVERY_EVENT, readPaymentRecovery } from "@/lib/payment-recovery";
 import {
   Sheet,
   SheetContent,
@@ -41,6 +43,7 @@ type CouponSendResponse = {
 };
 
 const EarlyBirdPopup = () => {
+  const { isCartOpen } = useCart();
   const [open, setOpen] = useState(false);
   const [phone, setPhone] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -52,9 +55,20 @@ const EarlyBirdPopup = () => {
     const isDevelopmentPreview =
       process.env.NODE_ENV === "development" &&
       new URLSearchParams(window.location.search).has("previewEarlyBird");
-    if (!isDevelopmentPreview && window.localStorage.getItem(STORAGE_KEY)) return;
-    const timer = window.setTimeout(() => setOpen(true), isDevelopmentPreview ? 200 : 10000);
-    return () => window.clearTimeout(timer);
+    if (!isDevelopmentPreview && (window.localStorage.getItem(STORAGE_KEY) || readPaymentRecovery(window.localStorage))) return;
+    const timer = window.setTimeout(() => {
+      if (!readPaymentRecovery(window.localStorage)) setOpen(true);
+    }, isDevelopmentPreview ? 200 : 10000);
+    const paymentStarted = () => {
+      if (!readPaymentRecovery(window.localStorage)) return;
+      window.clearTimeout(timer);
+      setOpen(false);
+    };
+    window.addEventListener(PAYMENT_RECOVERY_EVENT, paymentStarted);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener(PAYMENT_RECOVERY_EVENT, paymentStarted);
+    };
   }, []);
 
   const handleClose = () => {
@@ -117,7 +131,7 @@ const EarlyBirdPopup = () => {
   };
 
   return (
-    <Sheet open={open} onOpenChange={(value) => (value ? setOpen(true) : handleClose())}>
+    <Sheet open={open && !isCartOpen} onOpenChange={(value) => (value ? setOpen(true) : handleClose())}>
       <SheetContent
         side="bottom"
         className="mx-auto w-full overflow-hidden rounded-t-[30px] border-x-0 border-b-0 border-black/5 bg-[#fbfaf7] px-0 pb-0 pt-0 text-[#171713] shadow-[0_-24px_80px_rgba(18,16,12,0.2)] data-[state=closed]:duration-300 data-[state=open]:duration-500 sm:bottom-5 sm:left-1/2 sm:max-w-[520px] sm:-translate-x-1/2 sm:rounded-[30px] sm:border"

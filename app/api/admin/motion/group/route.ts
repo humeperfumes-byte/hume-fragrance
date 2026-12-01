@@ -1,0 +1,3 @@
+import {NextRequest,NextResponse} from 'next/server';
+import {z} from 'zod';import {db} from '@/db';import {motionMedia} from '@/db/schema';import {inArray} from 'drizzle-orm';import {requireAdminToken} from '@/lib/admin-auth';
+export async function PATCH(request:NextRequest){const denied=requireAdminToken(request);if(denied)return denied;try{const {ids,galleryGroup}=z.object({ids:z.array(z.string().min(1)).min(1).max(1000),galleryGroup:z.enum(['production','perfumes','shipping'])}).parse(await request.json());const items=await db.update(motionMedia).set({galleryGroup}).where(inArray(motionMedia.id,ids)).returning();return NextResponse.json({items});}catch{return NextResponse.json({error:'Could not move media to this oval.'},{status:400});}}

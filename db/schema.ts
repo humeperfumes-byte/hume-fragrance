@@ -796,6 +796,7 @@ export * from './growth-schema';
 
 // ImageKit gallery only; independent of the Cloudinary image library.
 export const motionMedia = pgTable("motion_media", {
+ galleryGroup: varchar("gallery_group", {length:20}).notNull().default("production"),
  id: varchar("id", {length:100}).primaryKey(), title: varchar("title", {length:180}).notNull(),
  caption: text("caption").notNull().default(""), kind: varchar("kind", {length:10}).notNull(),
  url: text("url").notNull(), poster: text("poster").notNull().default(""),

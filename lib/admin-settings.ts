@@ -18,12 +18,21 @@ export type AdminControls = {
   giftTwoThreshold: number;
   welcomeBackEnabled: boolean;
   razorpayEnabled: boolean;
+  magicCheckoutEnabled: boolean;
   whatsappCheckoutEnabled: boolean;
   whatsappNumber: string;
   defaultAdminWindowHours: number;
 };
 
 export const ADMIN_CONTROLS_KEY = "admin_controls";
+
+// Keep Magic Checkout dormant until its pricing, COD behavior, and Live setup
+// are confirmed. Re-enable it deliberately after those checks are complete.
+const MAGIC_CHECKOUT_ROLLOUT_ENABLED = false;
+const magicCheckoutRolloutEnabled = () =>
+  MAGIC_CHECKOUT_ROLLOUT_ENABLED ||
+  (process.env.NODE_ENV === "test" &&
+    process.env.HUME_MAGIC_CHECKOUT_TEST_ENABLED === "true");
 
 export const defaultAdminControls: AdminControls = {
   behavioralIntelligenceEnabled: false,
@@ -37,6 +46,7 @@ export const defaultAdminControls: AdminControls = {
   giftTwoThreshold: 2499,
   welcomeBackEnabled: true,
   razorpayEnabled: true,
+  magicCheckoutEnabled: false,
   whatsappCheckoutEnabled: true,
   whatsappNumber: "919559024822",
   defaultAdminWindowHours: 24,
@@ -88,6 +98,7 @@ export function normalizeAdminControls(value: unknown): AdminControls {
     giftTwoThreshold: numberOrDefault(raw.giftTwoThreshold, defaultAdminControls.giftTwoThreshold),
     welcomeBackEnabled: raw.welcomeBackEnabled !== false,
     razorpayEnabled: raw.razorpayEnabled !== false,
+    magicCheckoutEnabled: magicCheckoutRolloutEnabled() && raw.magicCheckoutEnabled === true,
     whatsappCheckoutEnabled: raw.whatsappCheckoutEnabled !== false,
     whatsappNumber: stringOrDefault(raw.whatsappNumber, defaultAdminControls.whatsappNumber).replace(/\D/g, ""),
     defaultAdminWindowHours: numberOrDefault(

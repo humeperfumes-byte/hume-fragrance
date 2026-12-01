@@ -1,0 +1,34 @@
+HUME Magic Checkout — Live readiness
+Updated: 29 November 2026 (Asia/Calcutta)
+Status: NOT READY FOR LIVE ACTIVATION
+
+Commercial and feature prerequisites
+[ ] Receive merchant-specific written Magic Checkout pricing, taxes, fee bases and optional add-ons.
+[ ] Confirm custom-site INR 50 fee + 20% advance + delivery balance, including rounding and API/webhook contract.
+[ ] Implement and verify the confirmed Partial COD contract in Test Mode. Native Magic COD is currently disabled; the original HUME checkout retains its existing COD policy.
+
+Environment correction and remaining tests
+[ ] Disable the Live payment webhook pointing to magic-test.humefragrance.com/api/razorpay/webhook (observed webhook U5IGS1jBLvRAjf); preserve unrelated production webhooks.
+[ ] Disable the abandoned-checkout webhook pointing to the test host in Live view; do not publish its secret URL.
+[ ] Configure test webhooks only while the dashboard explicitly shows the green TEST indicator. A sidebar label saying Test Mode is not proof that Test Mode is active.
+[ ] Recheck shipping configuration after each Magic platform-settings save; earlier saves were followed by a blank shipping field and hosted shipping failures.
+[ ] Verify real Razorpay payment webhooks record the test order when the customer browser cannot send its success callback.
+[ ] Verify actual refund events update HUME for partial and full/cumulative refunds, including duplicate/out-of-order deliveries.
+[ ] Receive a real abandoned-checkout delivery and compare actual customer/cart fields with the importer. Earlier synthetic imports do not prove provider delivery.
+
+Production preparation after prerequisites pass
+[ ] Confirm the intended production storefront domains and Worker/database, independently from the isolated test Worker and approved old test database.
+[ ] Configure production-only callbacks, live keys, and distinct payment/abandonment secrets; retain reconciliation for outstanding orders.
+[ ] Keep RAZORPAY_MAGIC_CHECKOUT_LIVE_CONFIRMED unset/false until written terms and technical acceptance checks pass. Readiness also requires READY=true, MODE=live and matching live keys.
+[ ] Review totals, coupons, shipping, gifts, returning-customer prefills, dismissal/retry and original-checkout fallback on the production build.
+[ ] Agree the exact amount and customer details for a small real order. The user completes any required live payment/OTP step. Check capture, order/contact/address, webhook, refund and settlement/fee records before expanding.
+
+Known results
+- A prepaid Magic purchase of INR 799 succeeded in the isolated Test Mode setup, with verified captured payment and delivery address.
+- Direct-cart launch and guarded original-checkout fallback passed browser checks.
+- Eighteen payment tests and the isolated production build passed during that implementation.
+- The previously submitted INR 100 test refund had not produced a matched provider webhook in the recorded check. It is not an acceptance pass.
+- Live connection cleanup and provider-delivered payment/refund/abandonment verification remain open until independently observed.
+
+Prepared commercial request: docs/razorpay-magic-cod-pricing-request.txt
+No provider message has been sent by the assistant.

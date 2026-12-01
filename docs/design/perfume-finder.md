@@ -1,4 +1,4 @@
-# Pick Your Perfume
+# Find Your Perfume
 
 Current version: pick-perfume-v5. Public URL: /scent-quiz.
 

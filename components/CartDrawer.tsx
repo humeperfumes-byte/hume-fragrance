@@ -22,6 +22,7 @@ import { withCloudinaryTransforms } from "@/lib/cloudinary";
 import { stripRegionPrefix } from "@/lib/region-routing";
 import { showNavigationLoadingToast } from "@/lib/navigation-loading";
 import { useSiteControls } from "@/hooks/use-site-controls";
+import { useCartMagicCheckout, type CartCheckoutInput } from "@/hooks/use-cart-magic-checkout";
 import { prepareOverlayNavigation } from "@/hooks/use-overlay-history";
 import {
   calculateCouponDiscount,
@@ -44,7 +45,6 @@ import {
   isDiscoverySetCartItem,
 } from "@/lib/discovery-set";
 import { coupons as fallbackCoupons } from "@/data/coupons";
-import { clearPaymentRecovery } from "@/lib/payment-recovery";
 
 interface Coupon {
   id: string;
@@ -191,8 +191,10 @@ const CartDrawer = () => {
     totalPrice,
     isCartOpen,
     setIsCartOpen,
+    clearCart,
   } = useCart();
   const settings = useSiteControls();
+  const magicCheckout = useCartMagicCheckout();
 
   const freeDeliveryThreshold = settings.freeDeliveryThreshold;
   const deliveryChargeBelowThreshold = settings.shippingChargeBelowThreshold;
@@ -666,12 +668,33 @@ const CartDrawer = () => {
     try{const response=await fetch('/api/coupons?code='+encodeURIComponent(code),{headers:growthHeaders()});const data=await response.json();if(!response.ok)throw new Error(data.error||'This offer is unavailable.');const coupon=(data as Coupon[]).find(c=>c.code===code);if(!coupon)throw new Error('This code is unavailable.');setAllCoupons(previous=>[...previous.filter(c=>c.code!==code),coupon]);setAppliedCouponCode(code);setCouponInput('');setExpandedCouponCode(null);toast({title:'Offer applied'});}catch(e){toast({title:(e as Error).message,variant:'destructive'});}
   };
 
+  const magicCheckoutInput = (): CartCheckoutInput => ({
+        items: items.map(item => ({ ...item })),
+        appliedCouponCode: pricingBreakdown.appliedOfferCodes || undefined,
+        grandTotal,
+        shippingFee,
+        preview: settings.magicCheckoutPreview,
+        onOpened: () => { prepareOverlayNavigation(); setIsCartOpen(false); },
+        onClosed: () => setIsCartOpen(true),
+        onConfirmed: (path, clearBag = true) => { if (clearBag) clearCart(); showNavigationLoadingToast(); router.push(path); },
+        onStandardCheckout: path => { showNavigationLoadingToast("Opening checkout"); window.location.assign(path); },
+  });
+
   const handleContinueCheckout = () => {
+    if (magicCheckout.busy || isEmptyCart || growthQuotePending || growthQuoteError) return;
+    if (settings.magicCheckoutEnabled && settings.razorpayEnabled && isIndiaRootStorefront && !growthQuote?.coins) {
+      if (!growthQuote) return;
+      prepareOverlayNavigation();
+      setIsCartOpen(false);
+      void magicCheckout.start(magicCheckoutInput());
+      return;
+    }
     prepareOverlayNavigation();
     setIsCartOpen(false);
     showNavigationLoadingToast("Opening checkout");
     if (typeof window !== "undefined") {
-      clearPaymentRecovery(window.localStorage);
+      // Preserve any verified-payment recovery when continuing a saved order.
+      // The checkout page decides whether another payment is safe.
       window.location.href = "/checkout";
     } else {
       router.push("/checkout");
@@ -1318,7 +1341,7 @@ const CartDrawer = () => {
               type="button"
               onClick={handleContinueCheckout}
               aria-label="Checkout"
-              disabled={isEmptyCart||growthQuotePending||Boolean(growthQuoteError)}
+              disabled={isEmptyCart||growthQuotePending||Boolean(growthQuoteError)||magicCheckout.busy||(settings.magicCheckoutEnabled&&!growthQuote)}
               whileHover={{ scale: isEmptyCart ? 1 : 1.015 }}
               whileTap={{ scale: isEmptyCart ? 1 : 0.98 }}
               className="group relative flex min-h-14 w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-black px-4 text-base font-bold tracking-normal text-white transition-all duration-300 disabled:opacity-50"
@@ -1339,22 +1362,24 @@ const CartDrawer = () => {
               )}
 
               {/* Label */}
-              <span className="relative z-10 font-bold uppercase text-white">Checkout</span>
+              <span className="relative z-10 font-bold uppercase text-white">{magicCheckout.busy ? "Opening checkout…" : "Checkout"}</span>
 
-              <span className="relative z-10 flex shrink-0 items-center -space-x-1.5" aria-hidden="true">
+              <span className="relative z-10 flex shrink-0 items-center gap-0" aria-hidden="true">
                 {[
                   { id: "google-pay", name: "Google Pay" },
                   { id: "phonepe", name: "PhonePe" },
                   { id: "paytm", name: "Paytm" },
-                  { id: "amazon-pay", name: "Amazon Pay" },
                 ].map(app => (
-                  <span key={app.id} title={app.name} className="relative flex h-7 w-7 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-white p-0.5 shadow-sm">
-                    <Image src={`/images/payments/${app.id}.svg`} alt="" width={24} height={24} unoptimized className="h-full w-full object-contain" />
+                  <span key={app.id} title={app.name} className="relative flex h-7 w-7 items-center justify-center overflow-hidden rounded-full bg-white p-0">
+                    <Image src={app.id === "google-pay" ? "/images/payments/google-pay-real.png" : app.id === "paytm" ? "/images/payments/paytm-real.png" : "/images/payments/phonepe.svg"} alt="" width={24} height={24} unoptimized className="h-full w-full object-contain" />
                   </span>
                 ))}
               </span>
             </motion.button>
           </div>
+          {magicCheckout.problem && <p role="alert" className="mt-3 text-sm text-red-700">{magicCheckout.problem}</p>}
+          {magicCheckout.problem && magicCheckout.resumePath && <button type="button" onClick={() => { prepareOverlayNavigation(); setIsCartOpen(false); router.push(magicCheckout.resumePath); }} className="mt-2 text-sm font-medium underline underline-offset-4">Continue saved checkout</button>}
+          {settings.magicCheckoutEnabled && !/do not pay again/i.test(magicCheckout.problem) && <button type="button" disabled={magicCheckout.busy} onClick={() => { prepareOverlayNavigation(); setIsCartOpen(false); void magicCheckout.openStandardCheckout(magicCheckoutInput()); }} className="mt-3 w-full text-center text-xs font-medium text-black/60 underline underline-offset-4">Use HUME checkout</button>}
         </footer>
     </>
   );
@@ -1532,8 +1557,11 @@ const CartDrawer = () => {
             transition={{ type: "tween", duration: 0.3 }}
             className="fixed right-0 top-0 z-50 flex h-dvh max-h-dvh min-h-0 w-full max-w-[430px] flex-col border-l border-black/10 bg-[#fbfaf8] text-[#171717] shadow-[0_24px_90px_rgba(0,0,0,0.18)]"
           >
-            {renderSidebarCartLayout()}
-            {renderSpecialUnlockOverlay()}
+            <fieldset disabled={magicCheckout.busy} className="contents">
+              <legend className="sr-only">Your bag</legend>
+              {renderSidebarCartLayout()}
+              {renderSpecialUnlockOverlay()}
+            </fieldset>
           </motion.div>
         </>
       )}

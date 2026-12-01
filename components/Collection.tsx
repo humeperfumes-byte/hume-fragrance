@@ -24,7 +24,7 @@ const Collection = ({ perfumes }: { perfumes: HomepagePerfumeCardData[] }) => {
     activeCategory === "all"
       ? perfumes
       : perfumes.filter((p) => matchesProductCategory(p, activeCategory));
-  const visiblePerfumes = filteredPerfumes.slice(0, 8);
+  const visiblePerfumes = filteredPerfumes.slice(0, 10);
   const visibleCategories = showAllCategories
     ? categories
     : categories.slice(0, 9);
@@ -98,7 +98,6 @@ const Collection = ({ perfumes }: { perfumes: HomepagePerfumeCardData[] }) => {
           {visiblePerfumes.map((perfume, index) => (
             <div
               key={perfume.id}
-              className={index >= 6 ? "hidden md:block" : ""}
             >
               <PerfumeCard
                 id={perfume.id}
