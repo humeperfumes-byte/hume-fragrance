@@ -55,6 +55,7 @@ const Header = ({ compact = false }: { compact?: boolean }) => {
   const settings = useSiteControls();
   const [isAnnouncementVisible, setIsAnnouncementVisible] = useState(true);
   const [topOffset, setTopOffset] = useState(0);
+  const [isMobileNavVisible, setIsMobileNavVisible] = useState(true);
   const { totalItems, isCartOpen, setIsCartOpen } = useCart();
   const router = useRouter();
   const pathname = usePathname();
@@ -95,10 +96,43 @@ const Header = ({ compact = false }: { compact?: boolean }) => {
   };
 
   useEffect(() => {
+    let previousScrollY = window.scrollY;
+    let downwardDistance = 0;
+    let upwardDistance = 0;
+
     const handleScroll = () => {
-      // 30px matches the height of the announcement bar
+      const currentScrollY = Math.max(0, window.scrollY);
+      const delta = currentScrollY - previousScrollY;
+      const isMobile = window.matchMedia("(max-width: 767px)").matches;
+
+      if (!isMobile || isMenuOpen || isSearchOpen || isCartOpen) {
+        setIsMobileNavVisible(true);
+        downwardDistance = 0;
+        upwardDistance = 0;
+      } else if (currentScrollY <= 48) {
+        setIsMobileNavVisible(true);
+        downwardDistance = 0;
+        upwardDistance = 0;
+      } else if (delta > 0) {
+        downwardDistance += delta;
+        upwardDistance = 0;
+        if (downwardDistance >= 12 && currentScrollY > 80) {
+          setIsMobileNavVisible(false);
+          downwardDistance = 0;
+        }
+      } else if (delta < 0) {
+        upwardDistance -= delta;
+        downwardDistance = 0;
+        if (upwardDistance >= 8) {
+          setIsMobileNavVisible(true);
+          upwardDistance = 0;
+        }
+      }
+
+      previousScrollY = currentScrollY;
+      // 30px matches the height of the announcement bar.
       const height = isShown ? 30 : 0;
-      setTopOffset(Math.max(-window.scrollY, -height));
+      setTopOffset(Math.max(-currentScrollY, -height));
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -107,7 +141,7 @@ const Header = ({ compact = false }: { compact?: boolean }) => {
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
-  }, [isShown]);
+  }, [isShown, isMenuOpen, isSearchOpen, isCartOpen]);
 
   useEffect(() => {
     if (!isMenuOpen) {
@@ -173,7 +207,7 @@ const Header = ({ compact = false }: { compact?: boolean }) => {
     <>
       <header
         data-finder-header={compact ? "true" : undefined}
-        className="fixed left-0 right-0 z-50 bg-background/95 backdrop-blur-sm transition-[top] duration-100 ease-out"
+        className={`fixed left-0 right-0 z-50 bg-background/95 backdrop-blur-sm transition-[top,transform] duration-200 ease-out motion-reduce:transition-none md:translate-y-0 ${isMobileNavVisible ? "translate-y-0" : "-translate-y-full"}`}
         style={{ top: `${topOffset}px` }}
       >
         <style
@@ -259,41 +293,21 @@ const Header = ({ compact = false }: { compact?: boolean }) => {
                   setIsSearchOpen(false);
                   setIsCartOpen(true);
                 }}
-                className="relative inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/25"
-                aria-label="Open cart"
+                className="relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#bca36c] bg-[#171714] text-[#f3e9d3] shadow-[0_3px_12px_rgba(17,17,14,0.18)] transition-[background-color,border-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-[#d4bb83] hover:bg-[#25251f] hover:shadow-[0_5px_16px_rgba(17,17,14,0.24)] active:translate-y-0 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#bca36c]/70 focus-visible:ring-offset-2"
+                aria-label={
+                  totalItems > 0
+                    ? `Open cart, ${totalItems} ${totalItems === 1 ? "item" : "items"}`
+                    : "Open cart"
+                }
               >
-                <motion.span
-                  initial={{ x: 0, rotate: 0 }}
-                  animate={
-                    totalItems > 0
-                      ? {
-                          x: [0, 0, 0, -2, 2, -1, 1, 0],
-                          rotate: [0, 0, 0, -6, 6, -3, 3, 0],
-                        }
-                      : { x: 0, rotate: 0 }
-                  }
-                  transition={
-                    totalItems > 0
-                      ? {
-                          duration: 2.4,
-                          delay: 0.8,
-                          repeat: Infinity,
-                          repeatDelay: 0,
-                          times: [0, 0.62, 0.74, 0.82, 0.88, 0.93, 0.97, 1],
-                        }
-                      : { duration: 0.2 }
-                  }
-                  className="inline-flex"
-                >
-                  <HiOutlineShoppingBag size={18} />
-                </motion.span>
+                <HiOutlineShoppingBag size={20} strokeWidth={1.55} />
                 {totalItems > 0 && (
                   <motion.span
                     key={`badge-desktop-${totalItems}`}
-                    initial={{ scale: 0.85 }}
-                    animate={{ scale: [1, 1.24, 1] }}
-                    transition={{ duration: 0.25 }}
-                    className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 text-white text-[10px] font-semibold flex items-center justify-center shadow-[0_3px_10px_rgba(16,185,129,0.45)] ring-2 ring-background"
+                    initial={{ scale: 0.7, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ type: "spring", stiffness: 460, damping: 24 }}
+                    className="absolute right-0 top-0 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border border-white bg-[#087a53] px-1 text-[10px] font-semibold leading-none text-white shadow-[0_2px_6px_rgba(8,122,83,0.32)]"
                   >
                     {displayCartCount}
                   </motion.span>

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { and, desc, eq, gte, inArray, lte, or } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, lt, lte, or, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { orders, razorpayWebhookEvents } from "@/db/schema";
+import { orders, products, razorpayWebhookEvents } from "@/db/schema";
 import { requireAdminToken } from "@/lib/admin-auth";
 import { collectExcludedSessionIds, filterExcludedAdminRows } from "@/lib/admin-data-filters";
 import { isIndiaCheckoutSignal, parseAdminMarket } from "@/lib/admin-market";
@@ -22,6 +22,15 @@ const numberOrNull = (value: unknown) => Number.isFinite(Number(value)) && value
 const isCod = (method: string | null) => Boolean(method && /cash\s*on\s*delivery|\bcod\b/i.test(method));
 const toINR = (amountMinor: number) => amountMinor / 100;
 const dateKey = (value: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(value);
+const confirmedStatuses = new Set(["processing", "packed", "shipped", "delivered", "complete"]);
+const isGrowthOrder = (order: { status: string; capturedOnline: number; externalReceived: number }) =>
+  !["cancelled", "payment_failed", "refunded", "whatsapp_initiated", "payment_pending", "payment_authorized"].includes(order.status)
+  && (confirmedStatuses.has(order.status) || order.capturedOnline > 0 || order.externalReceived > 0);
+const normalizedPhone = (value: string | null | undefined) => String(value || "").replace(/\D/g, "");
+const normalizedEmail = (value: string | null | undefined) => String(value || "").trim().toLowerCase();
+const customerKey = (order: { customer: { phone: string | null; email: string | null } }) => normalizedPhone(order.customer.phone) || normalizedEmail(order.customer.email);
+const orderDiscount = (order: { subtotal: number; shippingFee: number; codFee: number; manualAdjustment: number; total: number }) =>
+  Math.max(0, order.subtotal + order.shippingFee + order.codFee + order.manualAdjustment - order.total);
 
 function paymentFee(payload: unknown) {
   const entity = getNested(payload, ["payload", "payment", "entity"]);
@@ -50,13 +59,25 @@ export async function GET(request: NextRequest) {
     if (market === "india") orderRows = orderRows.filter(isIndiaCheckoutSignal);
     if (market === "out_of_india") orderRows = orderRows.filter(order => !isIndiaCheckoutSignal(order));
 
-    const refundRows = orderRows.length ? await db.select({
+    const periodMs = Math.max(1, window.until.getTime() - window.since.getTime());
+    const previousSince = new Date(window.since.getTime() - periodMs);
+    let previousOrderRows = await db.select().from(orders)
+      .where(and(gte(orders.createdAt, previousSince), lt(orders.createdAt, window.since)))
+      .orderBy(desc(orders.createdAt), desc(orders.id)).limit(MAX_ROWS + 1);
+    const previousOrdersTruncated = previousOrderRows.length > MAX_ROWS;
+    previousOrderRows = previousOrderRows.slice(0, MAX_ROWS);
+    previousOrderRows = filterExcludedAdminRows(previousOrderRows, collectExcludedSessionIds(previousOrderRows));
+    if (market === "india") previousOrderRows = previousOrderRows.filter(isIndiaCheckoutSignal);
+    if (market === "out_of_india") previousOrderRows = previousOrderRows.filter(order => !isIndiaCheckoutSignal(order));
+
+    const refundOrderIds = [...orderRows, ...previousOrderRows].map(order => order.id);
+    const refundRows = refundOrderIds.length ? await db.select({
       id: razorpayWebhookEvents.id,
       localOrderId: razorpayWebhookEvents.localOrderId,
       razorpayRefundId: razorpayWebhookEvents.razorpayRefundId,
       amount: razorpayWebhookEvents.amount,
     }).from(razorpayWebhookEvents)
-      .where(and(inArray(razorpayWebhookEvents.localOrderId, orderRows.map(order => order.id)), or(eq(razorpayWebhookEvents.event, "refund.processed"), eq(razorpayWebhookEvents.status, "processed"))))
+      .where(and(inArray(razorpayWebhookEvents.localOrderId, refundOrderIds), or(eq(razorpayWebhookEvents.event, "refund.processed"), eq(razorpayWebhookEvents.status, "processed"))))
       .orderBy(desc(razorpayWebhookEvents.receivedAt)).limit(MAX_ROWS + 1) : [];
     const refundsTruncated = refundRows.length > MAX_ROWS;
 
@@ -108,7 +129,7 @@ export async function GET(request: NextRequest) {
       refundsByOrder.set(refund.localOrderId, orderRefunds);
     }
 
-    const rows = orderRows.map(order => {
+    const toFinanceRow = (order: typeof orders.$inferSelect) => {
       const totalMinor = minor(order.grandTotal);
       const capturedMinor = minor(order.capturedPaymentAmount);
       const externalMinor = Math.max(0, Number(order.externalPaymentReceipt?.amountMinor || 0));
@@ -146,12 +167,134 @@ export async function GET(request: NextRequest) {
         externalReceipt: order.externalPaymentReceipt,
         appliedCouponCode: order.appliedCouponCode,
         cart: order.cartSnapshot,
+        acquisitionSource: order.acquisitionSource,
+        acquisitionCategory: order.acquisitionCategory,
+        acquisitionReferrerHost: order.acquisitionReferrerHost,
+        utmSource: order.utmSource,
+        utmMedium: order.utmMedium,
+        utmCampaign: order.utmCampaign,
         trackingNumber: order.trackingNumber,
         fulfillmentCarrier: order.fulfillmentCarrier,
         deliveredAt: order.deliveredAt,
         capturedAt: order.paymentCapturedAt,
       };
-    });
+    };
+    const rows = orderRows.map(toFinanceRow);
+    const previousRows = previousOrderRows.map(toFinanceRow);
+    const growthRows = rows.filter(isGrowthOrder);
+    const previousGrowthRows = previousRows.filter(isGrowthOrder);
+    const summarizeGrowth = (source: typeof growthRows) => {
+      const units = source.reduce((sum, order) => sum + order.cart.reduce((lineSum, item) => lineSum + (!item.isGift ? Math.max(0, Number(item.quantity) || 0) : 0), 0), 0);
+      const sales = source.reduce((sum, order) => sum + order.total, 0);
+      const refunds = source.reduce((sum, order) => sum + order.refunded, 0);
+      const itemValue = source.reduce((sum, order) => sum + order.cart.reduce((lineSum, item) => lineSum + (!item.isGift ? Math.max(0, Number(item.quantity) || 0) * Math.max(0, Number(item.price) || 0) : 0), 0), 0);
+      return {
+        orderCount: source.length, units, sales, netSales: Math.max(0, sales - refunds), refunds,
+        itemValue, averageOrderValue: source.length ? sales / source.length : 0,
+        discounts: source.reduce((sum, order) => sum + orderDiscount(order), 0),
+        couponOrders: source.filter(order => Boolean(order.appliedCouponCode)).length,
+        codOrders: source.filter(order => order.cod).length,
+        prepaidOrders: source.filter(order => !order.cod).length,
+      };
+    };
+    const growth = summarizeGrowth(growthRows);
+    const previousGrowth = summarizeGrowth(previousGrowthRows);
+
+    const allProductIds = [...new Set([...growthRows, ...previousGrowthRows].flatMap(order => order.cart.map(item => item.id).filter(Boolean)))];
+    const productRows = allProductIds.length ? await db.select({ id: products.id, category: products.category, categoryId: products.categoryId }).from(products).where(inArray(products.id, allProductIds)) : [];
+    const categoryByProduct = new Map(productRows.map(product => [product.id, product.category || product.categoryId || "Uncategorized"]));
+    const productStats = new Map<string, { id: string; name: string; size: string; category: string; units: number; itemValue: number; orders: Set<string> }>();
+    const categoryStats = new Map<string, { category: string; units: number; itemValue: number; orders: Set<string> }>();
+    const collectProducts = (source: typeof growthRows) => {
+      for (const order of source) for (const item of order.cart) {
+        if (item.isGift) continue;
+        const units = Math.max(0, Number(item.quantity) || 0);
+        const itemValue = units * Math.max(0, Number(item.price) || 0);
+        const id = String(item.id || item.name || "Unknown product");
+        const size = String(item.size || "");
+        const key = `${id}::${size}`;
+        const category = categoryByProduct.get(id) || "Uncategorized";
+        const product = productStats.get(key) || { id, name: item.name || "Unknown product", size, category, units: 0, itemValue: 0, orders: new Set<string>() };
+        product.units += units; product.itemValue += itemValue; product.orders.add(order.id); productStats.set(key, product);
+        const categoryRow = categoryStats.get(category) || { category, units: 0, itemValue: 0, orders: new Set<string>() };
+        categoryRow.units += units; categoryRow.itemValue += itemValue; categoryRow.orders.add(order.id); categoryStats.set(category, categoryRow);
+      }
+    };
+    collectProducts(growthRows);
+    const currentProducts = [...productStats.values()];
+    const currentCategories = [...categoryStats.values()];
+    productStats.clear(); categoryStats.clear(); collectProducts(previousGrowthRows);
+    const previousProducts = new Map([...productStats.values()].map(product => [`${product.id}::${product.size}`, product]));
+    const previousCategories = new Map([...categoryStats.values()].map(category => [category.category, category]));
+    const currentProductMap = new Map(currentProducts.map(product => [`${product.id}::${product.size}`, product]));
+    const productPerformance = [...new Set([...currentProductMap.keys(), ...previousProducts.keys()])].map(key => {
+      const product = currentProductMap.get(key) || previousProducts.get(key)!;
+      const previous = previousProducts.get(key);
+      const current = currentProductMap.get(key);
+      return { id: product.id, name: product.name, size: product.size, category: product.category, units: current?.units || 0, itemValue: current?.itemValue || 0, orderCount: current?.orders.size || 0, previousUnits: previous?.units || 0, previousItemValue: previous?.itemValue || 0 };
+    }).sort((a, b) => b.units - a.units || b.itemValue - a.itemValue).slice(0, 100);
+    const currentCategoryMap = new Map(currentCategories.map(category => [category.category, category]));
+    const categoryPerformance = [...new Set([...currentCategoryMap.keys(), ...previousCategories.keys()])].map(key => {
+      const current = currentCategoryMap.get(key);
+      const previous = previousCategories.get(key);
+      return { category: key, units: current?.units || 0, itemValue: current?.itemValue || 0, orderCount: current?.orders.size || 0, previousUnits: previous?.units || 0, previousItemValue: previous?.itemValue || 0 };
+    }).sort((a, b) => b.itemValue - a.itemValue || b.units - a.units);
+
+    const currentPhones = [...new Set(growthRows.map(order => normalizedPhone(order.customer.phone)).filter(phone => phone.length >= 7))];
+    const currentEmails = [...new Set(growthRows.map(order => normalizedEmail(order.customer.email)).filter(email => email.includes("@")))];
+    const historyFilters = [
+      ...(currentPhones.length ? [inArray(sql`regexp_replace(coalesce(${orders.phone}, ''), '[^0-9]', '', 'g')`, currentPhones)] : []),
+      ...(currentEmails.length ? [inArray(sql`lower(trim(coalesce(${orders.email}, '')))`, currentEmails)] : []),
+    ];
+    const historyRows = historyFilters.length ? await db.select({ phone: orders.phone, email: orders.email })
+      .from(orders).where(and(lt(orders.createdAt, window.since), inArray(orders.status, [...confirmedStatuses]), or(...historyFilters))).limit(MAX_ROWS + 1) : [];
+    const historyTruncated = historyRows.length > MAX_ROWS;
+    const returningPhones = new Set(historyRows.map(row => normalizedPhone(row.phone)).filter(phone => phone.length >= 7));
+    const returningEmails = new Set(historyRows.map(row => normalizedEmail(row.email)).filter(email => email.includes("@")));
+    const customerStats = new Map<string, { orders: number; sales: number; units: number; returning: boolean }>();
+    for (const order of growthRows) {
+      const key = customerKey(order);
+      if (!key) continue;
+      const customer = customerStats.get(key) || { orders: 0, sales: 0, units: 0, returning: (normalizedPhone(order.customer.phone).length >= 7 && returningPhones.has(normalizedPhone(order.customer.phone))) || (Boolean(normalizedEmail(order.customer.email)) && returningEmails.has(normalizedEmail(order.customer.email))) };
+      customer.orders++; customer.sales += Math.max(0, order.total - order.refunded); customer.units += order.cart.reduce((sum, item) => sum + (!item.isGift ? Math.max(0, Number(item.quantity) || 0) : 0), 0);
+      if (customer.orders > 1) customer.returning = true;
+      customerStats.set(key, customer);
+    }
+    const customerRows = [...customerStats.values()];
+    const customerMix = {
+      customers: customerRows.length,
+      returningCustomers: customerRows.filter(customer => customer.returning).length,
+      newCustomers: customerRows.filter(customer => !customer.returning).length,
+      returningSales: customerRows.filter(customer => customer.returning).reduce((sum, customer) => sum + customer.sales, 0),
+      newCustomerSales: customerRows.filter(customer => !customer.returning).reduce((sum, customer) => sum + customer.sales, 0),
+      returningOrderCount: customerRows.filter(customer => customer.returning).reduce((sum, customer) => sum + customer.orders, 0),
+      newCustomerOrderCount: customerRows.filter(customer => !customer.returning).reduce((sum, customer) => sum + customer.orders, 0),
+      historyTruncated,
+    };
+
+    const groupOrders = (source: typeof growthRows, getLabel: (order: typeof growthRows[number]) => string) => {
+      const grouped = new Map<string, { label: string; orders: number; sales: number; units: number; discounts: number }>();
+      for (const order of source) {
+        const label = getLabel(order);
+        const row = grouped.get(label) || { label, orders: 0, sales: 0, units: 0, discounts: 0 };
+        row.orders++; row.sales += Math.max(0, order.total - order.refunded); row.discounts += orderDiscount(order);
+        row.units += order.cart.reduce((sum, item) => sum + (!item.isGift ? Math.max(0, Number(item.quantity) || 0) : 0), 0);
+        grouped.set(label, row);
+      }
+      return [...grouped.values()].sort((a, b) => b.sales - a.sales);
+    };
+    const sourcePerformance = groupOrders(growthRows, order => order.utmSource ? `${order.utmSource}${order.utmMedium ? ` / ${order.utmMedium}` : ""}` : order.acquisitionSource || order.acquisitionCategory || order.acquisitionReferrerHost || "Direct / unknown").slice(0, 30);
+    const campaignPerformance = groupOrders(growthRows.filter(order => Boolean(order.utmCampaign)), order => order.utmCampaign || "").slice(0, 30);
+    const couponPerformance = groupOrders(growthRows.filter(order => Boolean(order.appliedCouponCode)), order => order.appliedCouponCode || "").slice(0, 30);
+
+    const trend = new Map<string, { period: string; orders: number; units: number; sales: number; refunds: number }>();
+    for (const order of growthRows) {
+      const period = dateKey(new Date(order.createdAt));
+      const point = trend.get(period) || { period, orders: 0, units: 0, sales: 0, refunds: 0 };
+      point.orders++; point.sales += order.total; point.refunds += order.refunded;
+      point.units += order.cart.reduce((sum, item) => sum + (!item.isGift ? Math.max(0, Number(item.quantity) || 0) : 0), 0);
+      trend.set(period, point);
+    }
 
     const included = rows.filter(row => !["cancelled", "payment_failed"].includes(row.status));
     const openRows = rows.filter(row => !row.delivered && (["payment_authorized", "processing", "packed", "shipped"].includes(row.status) || Boolean(row.trackingNumber)));
@@ -188,7 +331,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({
       range: { from: window.since.toISOString(), to: window.until.toISOString(), label: window.label }, market,
-      limits: { ordersTruncated, eventsTruncated, refundsTruncated, maxRows: MAX_ROWS },
+      limits: { ordersTruncated, eventsTruncated, refundsTruncated, previousOrdersTruncated, historyTruncated, maxRows: MAX_ROWS },
       summary: {
         orderCount: rows.length, activeOrderValue: toINR(orderValueMinor), capturedOnline: toINR(capturedMinor), externalReceived: toINR(externalMinor), refundsProcessed: toINR(refundMinor), netCollected: toINR(capturedMinor + externalMinor - refundMinor),
         openBalance: toINR(sum(openRows.map(row => row.balance))), codAwaitingDelivery: toINR(codOpenMinor), deliveredCodUnverified: toINR(deliveredCodUnverifiedMinor),
@@ -196,6 +339,15 @@ export async function GET(request: NextRequest) {
         webhookCount: events.length, paymentEvents: paymentEvents.length, refundEvents: refundEvents.length, disputeEvents: disputeEvents.length,
         settlementProcessed: toINR(settlements), gatewayFeeRecorded: toINR(providerFees.feeMinor), gatewayTaxRecorded: toINR(providerFees.taxMinor), feePaymentsRecorded: feeByPayment.size,
       },
+      growth,
+      comparison: { from: previousSince.toISOString(), to: window.since.toISOString(), growth: previousGrowth },
+      trend: [...trend.values()].sort((a, b) => a.period.localeCompare(b.period)),
+      productPerformance,
+      categoryPerformance,
+      customerMix,
+      sourcePerformance,
+      campaignPerformance,
+      couponPerformance,
       methods: [...methodMap].map(([method, data]) => ({ method, orders: data.orders, orderValue: toINR(data.valueMinor), netCollected: toINR(data.collectedMinor), refunds: toINR(data.refundMinor) })).sort((a, b) => b.orderValue - a.orderValue),
       statuses: [...statusMap].map(([status, data]) => ({ status, orders: data.orders, orderValue: toINR(data.valueMinor) })).sort((a, b) => b.orders - a.orders),
       daily: [...dailyMap.values()].sort((a, b) => a.day.localeCompare(b.day)).map(row => ({ day: row.day, orders: row.orders, orderValue: toINR(row.orderValueMinor), netCollected: toINR(row.collectedMinor), refunds: toINR(row.refundsMinor) })),

@@ -46,7 +46,7 @@ interface CartContextType {
   appliedCouponCode: string | null;
   setAppliedCouponCode: (code: string | null) => void;
   items: CartItem[];
-  addItem: (item: Omit<CartItem, "quantity">) => void;
+  addItem: (item: Omit<CartItem, "quantity">, options?: { openCart?: boolean }) => void;
   removeItem: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
   clearCart: () => void;
@@ -231,7 +231,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     else window.localStorage.removeItem("hume_applied_coupon_code");
   }, [hydrated, appliedCouponCode]);
 
-  const addItem = (item: Omit<CartItem, "quantity">) => {
+  const addItem = (item: Omit<CartItem, "quantity">, options: { openCart?: boolean } = {}) => {
     setItems((prev) => {
       const existing = prev.find((i) => i.id === item.id);
       emitTracking("add_to_cart", {
@@ -248,6 +248,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       }
       return [...prev, { ...item, quantity: 1 }];
     });
+    if (options.openCart !== false) setIsCartOpen(true);
   };
 
   const removeItem = (id: string) => {

@@ -247,7 +247,7 @@ export default function AccountClient() {
         isGift: item.isGift,
         sampleSelections: item.sampleSelections,
         kitSelections: item.kitSelections,
-      });
+      }, { openCart: false });
     });
     window.localStorage.setItem(PAYMENT_RECOVERY_MODE_KEY, mode);
     savePaymentRecovery(window.localStorage, {

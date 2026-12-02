@@ -12,6 +12,7 @@ type FinanceOrder = {
   cod: boolean; delivered: boolean; razorpayOrderId: string | null; razorpayPaymentId: string | null;
   externalReceipt: { amountMinor: number; method: string; reference: string; recordedAt: string } | null;
   appliedCouponCode: string | null; cart: Array<{ id: string; name: string; size?: string; quantity: number; price: number; isGift?: boolean }>;
+  acquisitionSource: string | null; acquisitionCategory: string | null; acquisitionReferrerHost: string | null; utmSource: string | null; utmMedium: string | null; utmCampaign: string | null;
   trackingNumber: string | null; fulfillmentCarrier: string | null; deliveredAt: string | null; capturedAt: string | null;
 };
 type FinanceEvent = {
@@ -21,13 +22,24 @@ type FinanceEvent = {
   fee: number | null; tax: number | null; settlementUtr: string | null; disputeReason: string | null; refundSpeed: string | null;
 };
 type FinanceReport = {
-  range: { from: string; to: string; label: string }; market: string; limits: { ordersTruncated: boolean; eventsTruncated: boolean; refundsTruncated: boolean; maxRows: number };
+  range: { from: string; to: string; label: string }; market: string; limits: { ordersTruncated: boolean; eventsTruncated: boolean; refundsTruncated: boolean; previousOrdersTruncated: boolean; historyTruncated: boolean; maxRows: number };
   summary: { orderCount: number; activeOrderValue: number; capturedOnline: number; externalReceived: number; refundsProcessed: number; netCollected: number; openBalance: number; codAwaitingDelivery: number; deliveredCodUnverified: number; paymentExceptions: number; unmatchedWebhooks: number; webhookCount: number; paymentEvents: number; refundEvents: number; disputeEvents: number; settlementProcessed: number; gatewayFeeRecorded: number; gatewayTaxRecorded: number; feePaymentsRecorded: number };
+  growth: GrowthMetrics;
+  comparison: { from: string; to: string; growth: GrowthMetrics };
+  trend: Array<{ period: string; orders: number; units: number; sales: number; refunds: number }>;
+  productPerformance: Array<{ id: string; name: string; size: string; category: string; units: number; itemValue: number; orderCount: number; previousUnits: number; previousItemValue: number }>;
+  categoryPerformance: Array<{ category: string; units: number; itemValue: number; orderCount: number; previousUnits: number; previousItemValue: number }>;
+  customerMix: { customers: number; returningCustomers: number; newCustomers: number; returningSales: number; newCustomerSales: number; returningOrderCount: number; newCustomerOrderCount: number; historyTruncated: boolean };
+  sourcePerformance: Array<GrowthGroup>;
+  campaignPerformance: Array<GrowthGroup>;
+  couponPerformance: Array<GrowthGroup>;
   methods: Array<{ method: string; orders: number; orderValue: number; netCollected: number; refunds: number }>;
   statuses: Array<{ status: string; orders: number; orderValue: number }>;
   daily: Array<{ day: string; orders: number; orderValue: number; netCollected: number; refunds: number }>;
   orders: FinanceOrder[]; events: FinanceEvent[];
 };
+type GrowthMetrics = { orderCount: number; units: number; sales: number; netSales: number; refunds: number; itemValue: number; averageOrderValue: number; discounts: number; couponOrders: number; codOrders: number; prepaidOrders: number };
+type GrowthGroup = { label: string; orders: number; sales: number; units: number; discounts: number };
 
 const panel = "min-w-0 rounded-xl border border-white/10 bg-white/[0.025] p-3";
 const button = "inline-flex min-h-8 items-center justify-center gap-1.5 rounded-lg border border-white/12 px-3 py-1.5 text-[11px] font-medium text-white/75 hover:bg-white/[0.07] disabled:opacity-40";
@@ -39,6 +51,11 @@ const safeCsvCell = (value: unknown) => {
   const raw = String(value ?? "");
   return csvCell(/^[=+@\-\t\r]/.test(raw) ? `'${raw}` : raw);
 };
+const growthLabel = (current: number, previous: number) => previous > 0 ? `${current >= previous ? "+" : ""}${((current - previous) / previous * 100).toFixed(1)}%` : current > 0 ? "New" : "0%";
+const growthDelta = (current: number, previous: number, formatter: (value: number) => string) => {
+  const delta = current - previous;
+  return `${delta >= 0 ? "+" : "−"}${formatter(Math.abs(delta))} · ${growthLabel(current, previous)}`;
+};
 
 function DataTable({ headers, children, empty = "No records" }: { headers: string[]; children: React.ReactNode; empty?: string }) {
   return <div className="max-h-[620px] overflow-auto rounded-lg border border-white/[0.07]"><table className="w-full min-w-max text-left text-[11px]"><thead className="sticky top-0 z-[1] bg-[#171719] text-[9px] uppercase tracking-wide text-white/40"><tr>{headers.map((header) => <th key={header} className="whitespace-nowrap border-b border-white/10 px-3 py-2 font-semibold">{header}</th>)}</tr></thead><tbody>{Children.count(children) ? children : <tr><td colSpan={headers.length} className="px-3 py-8 text-center text-white/35">{empty}</td></tr>}</tbody></table></div>;
@@ -49,7 +66,8 @@ export default function FinancePage() {
   const [report, setReport] = useState<FinanceReport | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [tab, setTab] = useState<"summary" | "orders" | "events">("summary");
+  const [tab, setTab] = useState<"growth" | "products" | "customers" | "channels" | "payments" | "orders" | "events">("growth");
+  const [trendMode, setTrendMode] = useState<"week" | "month">("week");
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [paymentFilter, setPaymentFilter] = useState("all");
@@ -87,17 +105,45 @@ export default function FinancePage() {
     });
   }, [report, search, statusFilter, paymentFilter]);
 
+  const trendBuckets = useMemo(() => {
+    const buckets = new Map<string, { label: string; sales: number; units: number; orders: number }>();
+    for (const point of report?.trend || []) {
+      const day = new Date(`${point.period}T00:00:00Z`);
+      let key: string;
+      let label: string;
+      if (trendMode === "month") {
+        key = point.period.slice(0, 7);
+        label = new Intl.DateTimeFormat("en-IN", { month: "short", year: "2-digit", timeZone: "UTC" }).format(new Date(`${key}-01T00:00:00Z`));
+      } else {
+        const monday = new Date(day);
+        monday.setUTCDate(day.getUTCDate() - ((day.getUTCDay() + 6) % 7));
+        key = monday.toISOString().slice(0, 10);
+        label = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", timeZone: "UTC" }).format(monday);
+      }
+      const bucket = buckets.get(key) || { label, sales: 0, units: 0, orders: 0 };
+      bucket.sales += Math.max(0, point.sales - point.refunds); bucket.units += point.units; bucket.orders += point.orders;
+      buckets.set(key, bucket);
+    }
+    return [...buckets.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([, value]) => value);
+  }, [report?.trend, trendMode]);
+
   const exportOrders = () => {
     if (!report) return;
     const rows = tab === "events"
       ? [["Received (IST)", "Event", "Order", "Status", "Amount INR", "Fee INR", "Tax INR", "Payment ID", "Refund ID", "Settlement ID", "Settlement UTR", "Dispute ID", "Dispute reason", "Refund speed", "Matched"], ...report.events.map(event => [date(event.receivedAt), event.event, event.orderNumber || event.localOrderId, event.status, event.amount, event.fee, event.tax, event.razorpayPaymentId, event.razorpayRefundId, event.razorpaySettlementId, event.settlementUtr, event.razorpayDisputeId, event.disputeReason, event.refundSpeed, event.matched ? "yes" : "no"]) ]
+      : tab === "products"
+      ? [["Product", "Size", "Category", "Units", "Prior units", "Item value INR", "Prior item value INR", "Orders"], ...report.productPerformance.map(row => [row.name, row.size, row.category, row.units, row.previousUnits, row.itemValue, row.previousItemValue, row.orderCount])]
+      : tab === "channels"
+      ? [["Type", "Source / campaign / coupon", "Orders", "Sales INR", "Units", "Discount value INR"], ...[...report.sourcePerformance.map(row => ({ type: "Source", row })), ...report.campaignPerformance.map(row => ({ type: "Campaign", row })), ...report.couponPerformance.map(row => ({ type: "Coupon", row }))].map(({ type, row }) => [type, row.label, row.orders, row.sales, row.units, row.discounts])]
+      : tab === "growth"
+      ? [["Period", "Orders", "Units", "Sales INR", "Refunds INR"], ...report.trend.map(row => [row.period, row.orders, row.units, row.sales, row.refunds])]
       : [["Order", "Created (IST)", "Customer", "Phone", "Email", "Status", "Payment method", "Order total INR", "Razorpay captured INR", "External received INR", "Refunded INR", "Net collected INR", "Balance INR", "Payment sync", "Razorpay order ID", "Razorpay payment ID"], ...filteredOrders.map(order => [order.orderNumber, date(order.createdAt), order.customer.name, order.customer.phone, order.customer.email, order.status, order.paymentMethod, order.total, order.capturedOnline, order.externalReceived, order.refunded, order.netCollected, order.balance, order.paymentSyncStatus, order.razorpayOrderId, order.razorpayPaymentId])];
     const blob = new Blob([rows.map(row => row.map(safeCsvCell).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob); const anchor = document.createElement("a"); anchor.href = url; anchor.download = `hume-finance-${tab}-${new Date().toISOString().slice(0, 10)}.csv`; anchor.click(); URL.revokeObjectURL(url);
   };
 
   const summary = report?.summary;
-  const cards = [
+  const paymentCards = [
     ["Orders", count(summary?.orderCount || 0), "All statuses"],
     ["Order value", money(summary?.activeOrderValue || 0), "Excludes cancelled / failed"],
     ["Captured online", money(summary?.capturedOnline || 0), "Razorpay captured"],
@@ -111,23 +157,68 @@ export default function FinancePage() {
     ["Unmatched webhooks", count(summary?.unmatchedWebhooks || 0), "Needs order reconciliation"],
     ["Settlements processed", money(summary?.settlementProcessed || 0), "Events received in range"],
   ] as const;
+  const growthCards = [
+    ["Sales after refunds", money(report?.growth.netSales || 0), growthDelta(report?.growth.netSales || 0, report?.comparison.growth.netSales || 0, money)],
+    ["Confirmed orders", count(report?.growth.orderCount || 0), growthDelta(report?.growth.orderCount || 0, report?.comparison.growth.orderCount || 0, count)],
+    ["Units on orders", count(report?.growth.units || 0), growthDelta(report?.growth.units || 0, report?.comparison.growth.units || 0, count)],
+    ["Average order value", money(report?.growth.averageOrderValue || 0), growthDelta(report?.growth.averageOrderValue || 0, report?.comparison.growth.averageOrderValue || 0, money)],
+    ["Returning customers", `${count(report?.customerMix.returningCustomers || 0)} / ${count(report?.customerMix.customers || 0)}`, `${report?.customerMix.customers ? Math.round(report.customerMix.returningCustomers / report.customerMix.customers * 100) : 0}% of buyers`],
+    ["Estimated discounts", money(report?.growth.discounts || 0), `${count(report?.growth.couponOrders || 0)} coupon orders`],
+  ] as const;
 
   return <div className="mx-auto w-full max-w-[1800px] space-y-4 text-white">
     <div className="flex flex-wrap items-start justify-between gap-3">
-      <div><h1 className="text-xl font-semibold">Finance</h1><p className="mt-1 text-xs text-white/45">Orders placed {report?.range.label || "in selected range"} · events by receipt date · {report?.market === "out_of_india" ? "Out of India" : "India"} · IST</p></div>
+      <div><h1 className="text-xl font-semibold">Finance & Growth</h1><p className="mt-1 text-xs text-white/45">Order performance · {report?.range.label || "in selected range"} · IST</p></div>
       <div className="flex gap-2"><button type="button" className={button} onClick={exportOrders} disabled={!report || loading}><Download size={13} />Export CSV</button><button type="button" className={button} onClick={() => void load()} disabled={loading}><RefreshCw size={13} className={loading ? "animate-spin" : ""} />Refresh</button></div>
     </div>
 
     <div className="flex flex-wrap gap-1 border-b border-white/10">
-      {([ ["summary", "Summary"], ["orders", `Orders (${count(report?.orders.length || 0)})`], ["events", `Razorpay events (${count(report?.events.length || 0)})`] ] as const).map(([value, label]) => <button key={value} type="button" onClick={() => setTab(value)} className={`border-b-2 px-3 py-2 text-xs font-medium ${tab === value ? "border-[#c9b3ff] text-white" : "border-transparent text-white/45 hover:text-white"}`}>{label}</button>)}
+      {([ ["growth", "Growth"], ["products", "Products"], ["customers", "Customers"], ["channels", "Channels & offers"], ["payments", "Payments"], ["orders", `Orders (${count(report?.orders.length || 0)})`], ["events", `Razorpay events (${count(report?.events.length || 0)})`] ] as const).map(([value, label]) => <button key={value} type="button" onClick={() => setTab(value)} className={`border-b-2 px-3 py-2 text-xs font-medium ${tab === value ? "border-[#c9b3ff] text-white" : "border-transparent text-white/45 hover:text-white"}`}>{label}</button>)}
     </div>
 
     {error && <div role="alert" className="flex items-center justify-between rounded-lg border border-rose-400/25 bg-rose-400/10 px-3 py-2 text-xs text-rose-200">{error}<button type="button" className="underline" onClick={() => void load()}>Retry</button></div>}
-    {report?.limits.ordersTruncated || report?.limits.eventsTruncated || report?.limits.refundsTruncated ? <div role="status" className="rounded-lg border border-amber-300/20 bg-amber-300/[0.06] px-3 py-2 text-[11px] text-amber-100">Record limit reached ({count(report.limits.maxRows)} rows). Narrow the reporting period to see complete details.</div> : null}
+    {report?.limits.ordersTruncated || report?.limits.eventsTruncated || report?.limits.refundsTruncated || report?.limits.previousOrdersTruncated || report?.limits.historyTruncated ? <div role="status" className="rounded-lg border border-amber-300/20 bg-amber-300/[0.06] px-3 py-2 text-[11px] text-amber-100">Some rows reached the {count(report.limits.maxRows)} record limit. Growth comparisons may be incomplete.</div> : null}
 
-    {tab === "summary" && <>
+    {tab === "growth" && <>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
+        {growthCards.map(([label, value, change]) => <div key={label} className={panel}><p className="text-[9px] font-semibold uppercase tracking-[.13em] text-white/40">{label}</p><p className="mt-2 truncate text-lg font-semibold tabular-nums">{loading ? "—" : value}</p><p className="mt-1 text-[10px] text-[#d5c4ff]">{loading ? "Updating…" : `${change} vs prior`}</p></div>)}
+      </div>
+      <p className="text-[10px] text-white/40">Sales include shipping and COD fees, less recorded refunds. Product item value is before order-level discounts; discounts are estimated from order totals.</p>
+      <section className={panel}>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><h2 className="text-xs font-semibold">Sales and unit trend</h2><div className="flex gap-1">{([ ["week", "Week by week"], ["month", "Month by month"] ] as const).map(([value, label]) => <button key={value} type="button" aria-pressed={trendMode === value} className={`${button} ${trendMode === value ? "border-[#c9b3ff]/40 bg-[#c9b3ff]/10 text-[#ded2ff]" : ""}`} onClick={() => setTrendMode(value)}>{label}</button>)}</div></div>
+        <div className="grid gap-4 xl:grid-cols-2">
+          {([ ["Sales after refunds", "sales", money], ["Units on confirmed orders", "units", count] ] as const).map(([title, key, formatter]) => {
+            const max = Math.max(1, ...trendBuckets.map(bucket => bucket[key]));
+            return <div key={title}><div className="mb-2 flex justify-between text-[10px] text-white/40"><span>{title}</span><span>{trendMode === "week" ? "IST weeks" : "IST months"}</span></div><div className="flex h-40 items-end gap-1 overflow-x-auto border-b border-white/10 pb-2">{trendBuckets.map((bucket, index) => <div key={`${bucket.label}-${index}`} className="group relative flex h-full min-w-8 flex-1 flex-col justify-end" title={`${bucket.label} · ${formatter(bucket[key])} · ${count(bucket.orders)} orders`}><div className="w-full rounded-t bg-[#c9b3ff]/75 transition-colors group-hover:bg-[#e2d7ff]" style={{ height: `${Math.max(2, bucket[key] / max * 100)}%` }} /><span className="mt-1 truncate text-center text-[8px] text-white/35">{bucket.label}</span></div>)}{!trendBuckets.length && <span className="m-auto text-xs text-white/35">No confirmed sales in this period</span>}</div></div>;
+          })}
+        </div>
+      </section>
+      <div className="grid gap-3 xl:grid-cols-2">
+        <section className={panel}><h2 className="mb-2 text-xs font-semibold">Top perfumes by units</h2><DataTable headers={["Product", "Units", "Change", "Item value"]}>{report?.productPerformance.slice(0, 8).map(row => <tr key={`${row.id}-${row.size}`} className="border-t border-white/[0.06]"><td className="px-3 py-2"><span>{row.name}</span><span className="ml-2 text-[9px] text-white/35">{row.size}</span></td><td className="px-3 py-2 tabular-nums">{count(row.units)}</td><td className="px-3 py-2 text-[#d5c4ff]">{growthLabel(row.units, row.previousUnits)}</td><td className="px-3 py-2 tabular-nums">{money(row.itemValue)}</td></tr>)}</DataTable></section>
+        <section className={panel}><h2 className="mb-2 text-xs font-semibold">Top perfumes by item value</h2><DataTable headers={["Product", "Item value", "Value change", "Units"]}>{report?.productPerformance.slice().sort((a, b) => b.itemValue - a.itemValue).slice(0, 8).map(row => <tr key={`${row.id}-${row.size}`} className="border-t border-white/[0.06]"><td className="px-3 py-2">{row.name}<span className="ml-1 text-[9px] text-white/35">{row.size}</span></td><td className="px-3 py-2 tabular-nums">{money(row.itemValue)}</td><td className="px-3 py-2 text-[#d5c4ff]">{growthDelta(row.itemValue, row.previousItemValue, money)}</td><td className="px-3 py-2 tabular-nums">{count(row.units)}</td></tr>)}</DataTable></section>
+      </div>
+    </>}
+
+    {tab === "products" && <>
+      <section className={panel}><div className="mb-2 flex flex-wrap items-baseline justify-between gap-2"><h2 className="text-xs font-semibold">Product performance</h2><span className="text-[10px] text-white/40">Item value is before order-level discounts; gift lines excluded</span></div><DataTable headers={["Product", "Category", "Units", "Prior units", "Unit change", "Item value", "Value change", "Orders"]}>{report?.productPerformance.map(row => <tr key={`${row.id}-${row.size}`} className="border-t border-white/[0.06]"><td className="px-3 py-2">{row.name}{row.size && <span className="ml-1 text-white/40">· {row.size}</span>}</td><td className="px-3 py-2">{row.category}</td><td className="px-3 py-2 tabular-nums">{count(row.units)}</td><td className="px-3 py-2 tabular-nums">{count(row.previousUnits)}</td><td className="px-3 py-2 text-[#d5c4ff]">{growthLabel(row.units, row.previousUnits)}</td><td className="px-3 py-2 tabular-nums">{money(row.itemValue)}</td><td className="px-3 py-2 text-[#d5c4ff]">{growthDelta(row.itemValue, row.previousItemValue, money)}</td><td className="px-3 py-2 tabular-nums">{count(row.orderCount)}</td></tr>)}</DataTable></section>
+      <section className={panel}><h2 className="mb-2 text-xs font-semibold">Category performance</h2><DataTable headers={["Category", "Units", "Prior units", "Unit change", "Item value", "Orders"]}>{report?.categoryPerformance.map(row => <tr key={row.category} className="border-t border-white/[0.06]"><td className="px-3 py-2">{row.category}</td><td className="px-3 py-2 tabular-nums">{count(row.units)}</td><td className="px-3 py-2 tabular-nums">{count(row.previousUnits)}</td><td className="px-3 py-2 text-[#d5c4ff]">{growthLabel(row.units, row.previousUnits)}</td><td className="px-3 py-2 tabular-nums">{money(row.itemValue)}</td><td className="px-3 py-2 tabular-nums">{count(row.orderCount)}</td></tr>)}</DataTable></section>
+    </>}
+
+    {tab === "customers" && <>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{[["Buyers", count(report?.customerMix.customers || 0)], ["New buyers", count(report?.customerMix.newCustomers || 0)], ["Returning buyers", count(report?.customerMix.returningCustomers || 0)], ["Returning sales", money(report?.customerMix.returningSales || 0)]].map(([label, value]) => <div key={label} className={panel}><p className="text-[9px] uppercase tracking-wide text-white/40">{label}</p><p className="mt-2 text-lg font-semibold tabular-nums">{loading ? "—" : value}</p></div>)}</div>
+      <section className={panel}><h2 className="mb-3 text-xs font-semibold">First-time and repeat contribution</h2><DataTable headers={["Customer group", "Buyers", "Orders", "Sales", "Sales share"]}>{[["New buyers", report?.customerMix.newCustomers || 0, report?.customerMix.newCustomerOrderCount || 0, report?.customerMix.newCustomerSales || 0], ["Returning buyers", report?.customerMix.returningCustomers || 0, report?.customerMix.returningOrderCount || 0, report?.customerMix.returningSales || 0]].map(([label, buyers, ordersCount, sales]) => <tr key={String(label)} className="border-t border-white/[0.06]"><td className="px-3 py-2">{label}</td><td className="px-3 py-2 tabular-nums">{count(Number(buyers))}</td><td className="px-3 py-2 tabular-nums">{count(Number(ordersCount))}</td><td className="px-3 py-2 tabular-nums">{money(Number(sales))}</td><td className="px-3 py-2 tabular-nums">{report?.growth.netSales ? `${Math.round(Number(sales) / report.growth.netSales * 100)}%` : "—"}</td></tr>)}</DataTable></section>
+      {report?.customerMix.historyTruncated && <p className="text-[10px] text-amber-200">Buyer history reached the record limit; returning-customer counts may be understated.</p>}
+    </>}
+
+    {tab === "channels" && <div className="grid gap-3 xl:grid-cols-2">
+      <section className={panel}><h2 className="mb-2 text-xs font-semibold">Acquisition sources</h2><DataTable headers={["Source", "Orders", "Sales", "Units"]}>{report?.sourcePerformance.map(row => <tr key={row.label} className="border-t border-white/[0.06]"><td className="px-3 py-2">{row.label}</td><td className="px-3 py-2 tabular-nums">{count(row.orders)}</td><td className="px-3 py-2 tabular-nums">{money(row.sales)}</td><td className="px-3 py-2 tabular-nums">{count(row.units)}</td></tr>)}</DataTable></section>
+      <section className={panel}><h2 className="mb-2 text-xs font-semibold">Campaigns</h2><DataTable headers={["Campaign", "Orders", "Sales", "Units"]}>{report?.campaignPerformance.map(row => <tr key={row.label} className="border-t border-white/[0.06]"><td className="px-3 py-2">{row.label}</td><td className="px-3 py-2 tabular-nums">{count(row.orders)}</td><td className="px-3 py-2 tabular-nums">{money(row.sales)}</td><td className="px-3 py-2 tabular-nums">{count(row.units)}</td></tr>)}</DataTable></section>
+      <section className={`${panel} xl:col-span-2`}><h2 className="mb-2 text-xs font-semibold">Coupon performance</h2><DataTable headers={["Coupon", "Orders", "Sales", "Units", "Est. discount"]}>{report?.couponPerformance.map(row => <tr key={row.label} className="border-t border-white/[0.06]"><td className="px-3 py-2">{row.label}</td><td className="px-3 py-2 tabular-nums">{count(row.orders)}</td><td className="px-3 py-2 tabular-nums">{money(row.sales)}</td><td className="px-3 py-2 tabular-nums">{count(row.units)}</td><td className="px-3 py-2 tabular-nums">{money(row.discounts)}</td></tr>)}</DataTable></section>
+    </div>}
+
+    {tab === "payments" && <>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
-        {cards.map(([label, value, hint]) => <div key={label} className={`${panel} ${label === "Payment exceptions" || label === "Unmatched webhooks" ? "border-amber-300/15" : ""}`}><p className="text-[9px] font-semibold uppercase tracking-[.13em] text-white/40">{label}</p><p className="mt-2 truncate text-lg font-semibold tabular-nums">{loading ? "—" : value}</p><p className="mt-1 text-[10px] text-white/35">{hint}</p></div>)}
+        {paymentCards.map(([label, value, hint]) => <div key={label} className={`${panel} ${label === "Payment exceptions" || label === "Unmatched webhooks" ? "border-amber-300/15" : ""}`}><p className="text-[9px] font-semibold uppercase tracking-[.13em] text-white/40">{label}</p><p className="mt-2 truncate text-lg font-semibold tabular-nums">{loading ? "—" : value}</p><p className="mt-1 text-[10px] text-white/35">{hint}</p></div>)}
       </div>
 
       <div className="grid gap-3 xl:grid-cols-[1.15fr_.85fr]">

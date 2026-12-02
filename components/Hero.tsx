@@ -84,7 +84,7 @@ const Hero = ({
   }, [rotatingOffers.length]);
 
   return (
-    <section className="min-h-screen flex items-center pt-20 md:pt-36">
+    <section className="min-h-screen flex items-center pt-[60px] md:pt-36">
       <div className="container-luxury w-full">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
           <motion.div

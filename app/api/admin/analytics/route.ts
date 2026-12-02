@@ -7,6 +7,7 @@ import { COLLECTION_KEY, normalizeCollection } from "@/lib/visitor-analytics";
 import { getCollectionSettings } from "@/lib/visitor-analytics-server";
 import { QUIZ_VERSION, quizVersions } from "@/lib/quiz-analytics";
 import { getQuizAnalytics } from "@/lib/quiz-analytics-server";
+import { parseAdminTimeWindow } from "@/lib/admin-time-window";
 export const dynamic = "force-dynamic";
 const rows = <T>(result: unknown) =>
   (Array.isArray(result) ? result : (result as { rows: T[] }).rows) as T[];
@@ -22,18 +23,29 @@ export async function GET(req: NextRequest) {
         { error: "Invalid quiz version" },
         { status: 400 },
       );
-    const rawDays = Number(params.get("days") || 7);
-    const days = [1, 7, 14, 30].includes(rawDays) ? rawDays : 7;
+    const window = parseAdminTimeWindow(
+      params.get("hours"),
+      params.get("from"),
+      params.get("to"),
+    );
+    const rangeMs = window.until.getTime() - window.since.getTime();
+    if (!Number.isFinite(rangeMs) || rangeMs < 0 || rangeMs > 366 * 86400000)
+      return NextResponse.json(
+        { error: "Choose a date range of one year or less" },
+        { status: 400 },
+      );
+    const days = Math.max(1, Math.ceil(rangeMs / 86400000));
     const page = Math.max(
       0,
       Math.min(10000, Math.floor(Number(params.get("page")) || 0)),
     );
     const session = params.get("session");
-    const since = new Date(Date.now() - days * 86400000).toISOString();
+    const since = window.since.toISOString();
+    const until = window.until.toISOString();
     const visitor = params.get("visitor");
     if (visitor && !/^[0-9a-f-]{36}$/i.test(visitor))
       return NextResponse.json({ error: "Invalid visitor" }, { status: 400 });
-    const filter = sql`payload->>'v' = '2' and created_at >= ${since}::timestamp and created_at <= now() ${visitor ? sql`and payload->>'visitorId' = ${visitor}` : sql``}`;
+    const filter = sql`payload->>'v' = '2' and created_at >= ${since}::timestamp and created_at <= ${until}::timestamp ${visitor ? sql`and payload->>'visitorId' = ${visitor}` : sql``}`;
     if (session) {
       if (!/^[0-9a-f-]{36}$/i.test(session))
         return NextResponse.json({ error: "Invalid session" }, { status: 400 });

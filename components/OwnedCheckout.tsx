@@ -67,7 +67,7 @@ export default function OwnedCheckout({ session, standardCheckout = false }: { s
   const paymentOptions = (baseTotal: number) => allowPaymentChoice && isCodEligible(baseTotal) ? <aside className="rounded-[1.15rem] border border-[#ececf2] bg-white p-3 shadow-[0_10px_30px_rgba(20,20,30,0.045)] sm:p-4" aria-label="Choose payment option" aria-live="polite">
       <h2 className="text-sm font-semibold tracking-tight text-[#171717]">Choose how to pay</h2>
       {message && <p role="alert" className="mt-2 text-sm text-[#8b4b35]">{message}</p>}
-      <div className="mt-3 grid gap-2 sm:grid-cols-2">
+      <div className="mt-3 grid gap-2 md:grid-cols-2">
         {(["full", "partial_cod"] as const).filter(option => (option === "full" || mode === "partial_cod" || isCodEligible(baseTotal))).map(option => {
           const selected = mode === option;
           return <button
@@ -76,17 +76,17 @@ export default function OwnedCheckout({ session, standardCheckout = false }: { s
             aria-pressed={selected}
             disabled={switching}
             onClick={() => void chooseMode(option)}
-            className={`flex min-h-[4.5rem] items-start gap-3 rounded-xl border px-3 py-3 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#173e30] disabled:cursor-wait disabled:opacity-60 ${selected ? "border-[#547a68] bg-[#f3f8f5] shadow-[inset_0_0_0_1px_rgba(84,122,104,0.12)]" : "border-[#e7e7e8] bg-[#fbfbfc] hover:border-[#cdd8d1] hover:bg-white"}`}
+            className={`flex min-h-[7rem] flex-col items-stretch rounded-xl border px-3 py-3 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#173e30] disabled:cursor-wait disabled:opacity-60 ${selected ? "border-[#547a68] bg-[#f3f8f5] shadow-[inset_0_0_0_1px_rgba(84,122,104,0.12)]" : "border-[#e7e7e8] bg-[#fbfbfc] hover:border-[#cdd8d1] hover:bg-white"}`}
           >
-            <span aria-hidden="true" className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border ${selected ? "border-[#315b47]" : "border-[#c7c9cc] bg-white"}`}>
-              {selected && <span className="h-2.5 w-2.5 rounded-full bg-[#315b47]" />}
+            <span className="flex w-full items-center justify-between gap-2">
+              <span aria-hidden="true" className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border ${selected ? "border-[#315b47]" : "border-[#c7c9cc] bg-white"}`}>
+                {selected && <span className="h-2.5 w-2.5 rounded-full bg-[#315b47]" />}
+              </span>
+              {selected && <span className="rounded-full bg-[#e4eee8] px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.08em] text-[#315b47]">Selected</span>}
             </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-[13px] font-semibold leading-5 text-[#202321]">{option === "full" ? "Pay in full" : "20% advance + COD"}</span>
-              <span className="mt-0.5 block text-[11px] leading-4 text-[#777c78]">{option === "full" ? "UPI, cards & netbanking" : "20% now · 80% on delivery"}</span>
-              {option === "partial_cod" && <span className="mt-1 block text-[10px] font-medium text-[#8b7652]">₹50 COD fee applies</span>}
-            </span>
-            {selected && <span className="shrink-0 rounded-full bg-[#e4eee8] px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.08em] text-[#315b47]">Selected</span>}
+            <span className="mt-2 block text-[13px] font-semibold leading-5 text-[#202321]">{option === "full" ? "Pay in full" : "20% advance + COD"}</span>
+            <span className="mt-0.5 block text-[11px] leading-4 text-[#777c78]">{option === "full" ? "UPI, cards & netbanking" : "20% now · 80% on delivery"}</span>
+            {option === "partial_cod" && <span className="mt-1 block text-[10px] font-medium text-[#8b7652]">₹50 COD fee applies</span>}
           </button>;
         })}
       </div>

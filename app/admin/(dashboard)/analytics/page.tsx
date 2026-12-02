@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   Activity,
   ArrowDown,
@@ -154,9 +155,9 @@ function Heading({ title }: { title: string }) {
   return <h2 className="mb-2 text-[10px] font-semibold text-white">{title}</h2>;
 }
 export default function AnalyticsPage() {
+  const searchParams = useSearchParams();
   const [quizVersion, setQuizVersion] = useState<string>(QUIZ_VERSION);
   const [report, setReport] = useState<Report | null>(null),
-    [days, setDays] = useState(7),
     [page, setPage] = useState(0),
     [loading, setLoading] = useState(true),
     [saving, setSaving] = useState(false),
@@ -169,13 +170,23 @@ export default function AnalyticsPage() {
     [visitor, setVisitor] = useState("");
   const requestId = useRef(0),
     journeyRequest = useRef(0);
+  const timeWindowParams = new URLSearchParams();
+  for (const key of ["hours", "from", "to"]) {
+    const value = searchParams.get(key);
+    if (value) timeWindowParams.set(key, value);
+  }
+  const timeWindowQuery = timeWindowParams.toString();
   const load = useCallback(async () => {
     const id = ++requestId.current;
     setLoading(true);
     setError("");
     try {
+      const query = new URLSearchParams(timeWindowQuery);
+      query.set("page", String(page));
+      query.set("quizVersion", quizVersion);
+      if (visitor) query.set("visitor", visitor);
       const r = await fetch(
-        `/api/admin/analytics?days=${days}&page=${page}&quizVersion=${quizVersion}&visitor=${encodeURIComponent(visitor)}`,
+        `/api/admin/analytics?${query.toString()}`,
         { cache: "no-store" },
       );
       const data = await r.json();
@@ -187,10 +198,13 @@ export default function AnalyticsPage() {
     } finally {
       if (id === requestId.current) setLoading(false);
     }
-  }, [days, page, visitor, quizVersion]);
+  }, [timeWindowQuery, page, visitor, quizVersion]);
   useEffect(() => {
     void load();
   }, [load]);
+  useEffect(() => {
+    setPage(0);
+  }, [timeWindowQuery]);
   async function save(settings: CollectionSettings) {
     setSaving(true);
     setError("");
@@ -218,7 +232,7 @@ export default function AnalyticsPage() {
     setTruncated(false);
     try {
       const r = await fetch(
-        `/api/admin/analytics?days=${days}&session=${selected.id}`,
+        `/api/admin/analytics?${timeWindowQuery}&session=${selected.id}`,
         { cache: "no-store" },
       );
       const data = await r.json();
@@ -244,7 +258,7 @@ export default function AnalyticsPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `hume-analytics-${days}days-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `hume-analytics-${report.days}days-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -364,26 +378,7 @@ export default function AnalyticsPage() {
           </button>
         </div>
       )}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap gap-2">
-          {[1, 7, 14, 30].map((d) => (
-            <button
-              key={d}
-              onClick={() => {
-                setDays(d);
-                setPage(0);
-              }}
-              aria-pressed={days === d}
-              className={`${button} ${days === d ? "border-[#c9b3ff]/50 bg-[#c9b3ff]/15 text-[#dfd3ff]" : ""}`}
-            >
-              Last {d === 1 ? "24 hours" : `${d} days`}
-            </button>
-          ))}
-        </div>
-        <span className="text-[10px] text-white/40">
-          IST · {loading ? "Updating…" : ""}
-        </span>
-      </div>
+      <div className="text-[10px] text-white/40">IST{loading ? " · Updating…" : ""}</div>
       {visitor && (
         <div className="flex flex-wrap items-center gap-2 rounded-xl bg-[#c9b3ff]/10 p-3 text-[10px]">
           Filtering anonymous visitor:{" "}
