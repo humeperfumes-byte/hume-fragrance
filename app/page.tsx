@@ -164,7 +164,7 @@ export default async function Home() {
       </div>
       <div data-analytics-section="reviews">
         <Suspense fallback={null}>
-          <HomeReviewsSection products={perfumes.map(({ id, name }) => ({ id, name }))} />
+          <HomeReviewsSection products={perfumes.map(({ id, name, inspiration, images }) => ({ id, name, inspiration, image: images?.[0] || "/images/logo.png" }))} />
         </Suspense>
       </div>
       <div data-analytics-section="hume_spaces">

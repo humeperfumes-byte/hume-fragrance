@@ -21,18 +21,15 @@ function MotionOrbit({items, title, groupId}: {items:MotionMedia[]; title:string
  const [paused, setPaused] = useState(false);
  const [restrained, setRestrained] = useState(true);
  const [pageVisible, setPageVisible] = useState(true);
- const [focused, setFocused] = useState(false);
  const [front, setFront] = useState(0);
  const [modal, setModal] = useState<number | null>(null);
  const section = useRef<HTMLElement>(null);
  const stage = useRef<HTMLDivElement>(null);
  const cards = useRef<(HTMLButtonElement | null)[]>([]);
  const phase = useRef(0);
- const drag = useRef<{ x: number; phase: number; moved: boolean } | null>(null);
- const suppressClick = useRef(false);
  const opener = useRef<HTMLButtonElement | null>(null);
  const count = items.length > 1 ? Math.max(6, items.length) : 1;
- const running = visible && pageVisible && !paused && !restrained && !focused && modal === null;
+ const running = pageVisible && !paused && !restrained && modal === null;
 
  useEffect(() => {
   const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -56,8 +53,9 @@ function MotionOrbit({items, title, groupId}: {items:MotionMedia[]; title:string
   const resize = new ResizeObserver(entries => { width = entries[0].contentRect.width; height = entries[0].contentRect.height; });
   resize.observe(element);
   const draw = (now: number) => {
-   if (last && running && !drag.current) phase.current += Math.min(now - last, 40) * 0.00012;
+   if (last && running) phase.current += Math.min(now - last, 40) * 0.00012;
    last = now;
+   if (visible) {
    // Keep the complete ellipse inside the stage, including the largest front card.
    const cardWidth = Math.min(width < 640 ? 98 : width < 1024 ? 190 : 165, width * (width < 640 ? 0.22 : width < 1024 ? 0.145 : 0.125));
    const maxScale = 1.04;
@@ -93,7 +91,8 @@ function MotionOrbit({items, title, groupId}: {items:MotionMedia[]; title:string
     if (depth > bestDepth) { bestDepth = depth; nearest = index; }
    });
    setFront(current => current === nearest ? current : nearest);
-   if (visible && pageVisible) frame = requestAnimationFrame(draw);
+   }
+   if (pageVisible && running) frame = requestAnimationFrame(draw);
   };
   frame = requestAnimationFrame(draw);
   return () => { cancelAnimationFrame(frame); resize.disconnect(); };
@@ -101,7 +100,6 @@ function MotionOrbit({items, title, groupId}: {items:MotionMedia[]; title:string
 
  const rotate = (direction: number) => { phase.current -= direction * Math.PI * 2 / count; };
  const open = (index: number, button: HTMLButtonElement) => {
-  if (suppressClick.current) { suppressClick.current = false; return; }
   opener.current = button; setModal(index % items.length);
  };
  if (!items.length) return null;
@@ -111,17 +109,13 @@ function MotionOrbit({items, title, groupId}: {items:MotionMedia[]; title:string
   <section ref={section} aria-label={title} className="scroll-mt-24 overflow-hidden bg-white py-3 text-[#29251f]">
    <h3 className="text-center font-serif text-2xl font-light">{title}</h3>
    <div ref={stage} role="region" aria-label={`${title} images and films from HUME`} data-orbit={groupId} tabIndex={0}
-    onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false); }}
     onKeyDown={event => { if (restrained || event.target !== event.currentTarget) return; if (["ArrowLeft", "ArrowRight"].includes(event.key)) { event.preventDefault(); rotate(event.key === "ArrowRight" ? 1 : -1); } }}
-    onPointerDown={event => { if (restrained) return; drag.current = { x: event.clientX, phase: phase.current, moved: false }; suppressClick.current = false; }}
-    onPointerMove={event => { const start = drag.current; if (!start) return; const delta = event.clientX - start.x; if (Math.abs(delta) > 8) { start.moved = true; suppressClick.current = true; phase.current = start.phase + delta * 0.007; } }}
-    onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }} onPointerLeave={() => { drag.current = null; }}
     className={restrained ? "mx-auto mt-8 flex max-w-6xl gap-4 overflow-x-auto px-5 pb-5 scrollbar-none" : "relative isolate mt-4 h-[300px] w-full overflow-hidden touch-pan-y sm:mt-6 sm:h-[340px] lg:h-[360px]"}>
     {Array.from({length: restrained ? items.length : count}, (_,index) => {
      const item = items[index % items.length]; const image = item.kind === "image" ? item.url : item.poster;
      return <button key={`${item.id}-${index}`} ref={node => { cards.current[index] = node; }} type="button" tabIndex={index >= items.length ? -1 : 0} aria-hidden={index >= items.length ? true : undefined}
       aria-label={`Open ${item.title}${item.kind === "video" ? ", video" : ""}`} onClick={event => open(index, event.currentTarget)}
-      className={`group overflow-hidden rounded-md bg-[#ddd9d1] outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8c7758] ${restrained ? "relative w-[28vw] max-w-[150px] shrink-0 aspect-[3/4]" : "absolute left-1/2 top-1/2 aspect-[3/4] w-[84px] cursor-grab active:cursor-grabbing sm:w-[145px] lg:w-[165px]"}`}
+      className={`group overflow-hidden rounded-md bg-[#ddd9d1] outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8c7758] ${restrained ? "relative w-[28vw] max-w-[150px] shrink-0 aspect-[3/4]" : "absolute left-1/2 top-1/2 aspect-[3/4] w-[84px] sm:w-[145px] lg:w-[165px]"}`}
       style={{borderRadius:6,clipPath:"inset(0 round 6px)",...(restrained ? {} : {transform:"translate3d(-50%,-50%,0)",willChange:visible?"transform":"auto"})}}>
       {item.kind === "video" && index === front && visible && !restrained ? <PreviewFilm item={item} running={running}/> : image ?
       // eslint-disable-next-line @next/next/no-img-element

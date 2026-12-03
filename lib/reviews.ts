@@ -34,7 +34,7 @@ export const generalReviewSchema = z.object({
   author: z.string().trim().min(2).max(80),
   rating: z.number().int().min(1).max(5),
   content: z.string().trim().min(5).max(1200),
-  images: z.array(z.string().min(1).max(2048)).max(5).default([]),
+  images: z.array(z.string().min(1).max(2048)).max(4).default([]),
 });
 
 export type HomeReview = {

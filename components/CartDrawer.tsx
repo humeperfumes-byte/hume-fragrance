@@ -11,6 +11,8 @@ import {
   Gift,
   ChevronDown,
   Sparkles,
+  Truck,
+  ArrowRight,
 } from "lucide-react";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
@@ -1255,7 +1257,7 @@ const CartDrawer = () => {
         </>
       </div>
 
-      <footer className="shrink-0 border-t border-black/10 bg-[#fbfaf8] px-5 py-4">
+      <footer className="shrink-0 border-t border-black/10 bg-[#fbfaf8] px-5 pt-4 pb-2">
           <CheckoutOfferStatus />
           <div className="text-sm">
             <button
@@ -1323,59 +1325,35 @@ const CartDrawer = () => {
             )}
           </div>
 
-          <div className="relative mt-4 overflow-hidden rounded-full p-[1.5px] shadow-[0_14px_36px_rgba(0,0,0,0.5)]">
-            {/* Revolving Border Beam */}
-            {!isEmptyCart && (
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{
-                  repeat: Infinity,
-                  duration: 3,
-                  ease: "linear",
-                }}
-                className="pointer-events-none absolute -inset-[300%] origin-center bg-[conic-gradient(from_0deg,transparent_0_300deg,rgba(255,255,255,0.95)_340deg,rgba(255,255,255,1)_360deg)]"
-              />
-            )}
-
-            <motion.button
+          <button
               type="button"
               onClick={handleContinueCheckout}
               aria-label="Checkout"
               disabled={isEmptyCart||growthQuotePending||Boolean(growthQuoteError)||magicCheckout.busy||(settings.magicCheckoutEnabled&&!growthQuote)}
-              whileHover={{ scale: isEmptyCart ? 1 : 1.015 }}
-              whileTap={{ scale: isEmptyCart ? 1 : 0.98 }}
-              className="group relative flex min-h-14 w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-black px-4 text-base font-bold tracking-normal text-white transition-all duration-300 disabled:opacity-50"
+              className="group flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-[#b7a278]/35 bg-[#173b2e] px-4 text-[13px] font-semibold uppercase tracking-[0.11em] text-[#fffdf8] shadow-[0_8px_18px_rgba(17,52,40,0.14)] transition duration-200 hover:bg-[#204a3a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a58c60] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {/* Surface Light Sweep */}
-              {!isEmptyCart && (
-                <motion.div
-                  initial={{ x: "-120%" }}
-                  animate={{ x: "220%" }}
-                  transition={{
-                    repeat: Infinity,
-                    duration: 2.2,
-                    ease: "easeInOut",
-                    repeatDelay: 0.6,
-                  }}
-                  className="pointer-events-none absolute inset-y-0 w-32 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent"
-                />
-              )}
-
-              {/* Label */}
-              <span className="relative z-10 font-bold uppercase text-white">{magicCheckout.busy ? "Opening checkout…" : "Checkout"}</span>
-
-              <span className="relative z-10 flex shrink-0 items-center gap-0" aria-hidden="true">
-                {[
-                  { id: "google-pay", name: "Google Pay" },
-                  { id: "phonepe", name: "PhonePe" },
-                  { id: "paytm", name: "Paytm" },
-                ].map(app => (
-                  <span key={app.id} title={app.name} className="relative flex h-7 w-7 items-center justify-center overflow-hidden rounded-full bg-white p-0">
-                    <Image src={app.id === "google-pay" ? "/images/payments/google-pay-real.png" : app.id === "paytm" ? "/images/payments/paytm-real.png" : "/images/payments/phonepe.svg"} alt="" width={24} height={24} unoptimized className="h-full w-full object-contain" />
-                  </span>
-                ))}
+              <span>{magicCheckout.busy ? "Opening checkout…" : "Continue to checkout"}</span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#e4d2ad] text-[#173b2e] transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
+                <ArrowRight className="h-3.5 w-3.5" />
               </span>
-            </motion.button>
+          </button>
+          {!isEmptyCart && (
+            <div className="flex min-h-4 items-center justify-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#0f6b46]">
+              <Truck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Free Delivery</span>
+              {shippingFee > 0 && subtotal < freeDeliveryThreshold ? (
+                <span className="font-medium tracking-[0.04em] text-black/45">· Add {formatINR(freeDeliveryThreshold - subtotal)} more</span>
+              ) : shippingFee > 0 ? (
+                <span className="font-medium tracking-[0.04em] text-black/45">· {formatINR(shippingFee)} delivery charge</span>
+              ) : null}
+            </div>
+          )}
+          <div aria-label="Accepted payment methods: COD, UPI, credit cards" className="flex min-h-4 items-center justify-center gap-2.5 text-[9px] font-medium uppercase tracking-[0.13em] leading-4 text-black/45">
+            <span>COD</span>
+            <span aria-hidden="true" className="h-2.5 w-px bg-black/15" />
+            <span>UPI</span>
+            <span aria-hidden="true" className="h-2.5 w-px bg-black/15" />
+            <span>Credit Cards</span>
           </div>
           {magicCheckout.problem && <p role="alert" className="mt-3 text-sm text-red-700">{magicCheckout.problem}</p>}
           {magicCheckout.problem && magicCheckout.resumePath && <button type="button" onClick={() => { prepareOverlayNavigation(); setIsCartOpen(false); router.push(magicCheckout.resumePath); }} className="mt-2 text-sm font-medium underline underline-offset-4">Continue saved checkout</button>}

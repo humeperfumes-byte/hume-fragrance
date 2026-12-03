@@ -8,7 +8,7 @@ function ReviewRow({ children, duplicates, reverse, paused }: {
 }) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const groupRef = useRef<HTMLDivElement>(null);
-  const interaction = useRef({ touching: false, hovering: false, focused: false, resumeAt: 0 });
+  const interaction = useRef({ dragging: false, pointerId: null as number | null, startX: 0 });
   useEffect(() => {
     const viewport = viewportRef.current, group = groupRef.current;
     if (!viewport || !group || children.length < 2) return;
@@ -21,7 +21,7 @@ function ReviewRow({ children, duplicates, reverse, paused }: {
       previousTime = time;
       const state = interaction.current;
       const width = group!.offsetWidth;
-      if (visible && !document.hidden && !paused && !state.touching && !state.hovering && !state.focused && time >= state.resumeAt && width > 0) {
+      if (visible && !document.hidden && !paused && !state.dragging && width > 0) {
         position = ((position + elapsed * (reverse ? -0.025 : 0.025)) % width + width) % width;
         viewport!.scrollLeft = position;
       } else position = viewport!.scrollLeft;
@@ -31,24 +31,29 @@ function ReviewRow({ children, duplicates, reverse, paused }: {
       cancelAnimationFrame(frame); previousTime = 0; position = viewport!.scrollLeft;
       if (!reducedMotion.matches) frame = requestAnimationFrame(tick);
     }
-    const endTouch = () => {
-      if (!interaction.current.touching) return;
-      interaction.current.touching = false;
-      interaction.current.resumeAt = performance.now() + 4000;
+    const trackManualScroll = () => {
+      position = viewport!.scrollLeft;
+    };
+    const trackDrag = (event: PointerEvent) => {
+      const state = interaction.current;
+      if (state.pointerId === event.pointerId && Math.abs(event.clientX - state.startX) > 8) state.dragging = true;
+    };
+    const endDrag = (event: PointerEvent) => {
+      if (interaction.current.pointerId !== event.pointerId) return;
+      interaction.current.dragging = false;
+      interaction.current.pointerId = null;
+      position = viewport!.scrollLeft;
     };
     reducedMotion.addEventListener("change", updateAnimation);
-    window.addEventListener("pointerup", endTouch);
-    window.addEventListener("pointercancel", endTouch);
+    viewport.addEventListener("scroll", trackManualScroll, { passive: true });
+    window.addEventListener("pointermove", trackDrag, { passive: true });
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
     updateAnimation();
-    return () => { cancelAnimationFrame(frame); observer.disconnect(); reducedMotion.removeEventListener("change", updateAnimation); window.removeEventListener("pointerup", endTouch); window.removeEventListener("pointercancel", endTouch); };
+    return () => { cancelAnimationFrame(frame); observer.disconnect(); reducedMotion.removeEventListener("change", updateAnimation); viewport.removeEventListener("scroll", trackManualScroll); window.removeEventListener("pointermove", trackDrag); window.removeEventListener("pointerup", endDrag); window.removeEventListener("pointercancel", endDrag); };
   }, [paused, reverse, children.length]);
   return <div ref={viewportRef} className="home-review-viewport overflow-x-auto overscroll-x-contain" role="region" aria-label={reverse ? "Customer reviews, second row" : "Customer reviews, first row"}
-    onPointerDown={() => { interaction.current.touching = true; }}
-    onMouseEnter={() => { interaction.current.hovering = window.matchMedia("(hover: hover)").matches; }}
-    onMouseLeave={() => { interaction.current.hovering = false; }}
-    onFocusCapture={() => { interaction.current.focused = true; }}
-    onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) interaction.current.focused = false; }}
-    onWheel={() => { interaction.current.resumeAt = performance.now() + 4000; }}>
+    onPointerDown={event => { interaction.current.pointerId = event.pointerId; interaction.current.startX = event.clientX; interaction.current.dragging = false; }}>
     <div className="flex w-max">
       <div ref={groupRef} className="flex gap-3 pr-3">{children}</div>
       {children.length > 1 && <div aria-hidden="true" className="home-review-duplicates flex gap-3 pr-3">{duplicates}</div>}

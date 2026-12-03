@@ -1,23 +1,30 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
+import Image from "next/image";
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowUpRight, Camera, Check, Loader2, PenLine, Star, X } from "lucide-react";
 import type { Review } from "@/data/perfumes";
+import { withCloudinaryTransforms } from "@/lib/cloudinary";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 type Photo = { file: File; preview: string };
+const MAX_PHOTOS = 4;
+const MAX_FILE_SIZE = 5 * 1024 * 1024;
+const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
 
 export default function ReviewComposer({ products, productId, onPosted, triggerClassName }: {
-  products: { id: string; name: string }[];
+  products: { id: string; name: string; inspiration?: string; image?: string }[];
   productId?: string;
   onPosted?: (review: Review) => void;
   triggerClassName?: string;
 }) {
   const router = useRouter();
   const formId = useId();
+  const fragranceId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
-  const uploadedPhoto = useRef<{ file: File; url: string } | null>(null);
+  const uploadedPhotos = useRef(new Map<File, string>());
   const [open, setOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -26,10 +33,11 @@ export default function ReviewComposer({ products, productId, onPosted, triggerC
   const [author, setAuthor] = useState("");
   const [rating, setRating] = useState(5);
   const [content, setContent] = useState("");
-  const [photo, setPhoto] = useState<Photo | null>(null);
+  const [photos, setPhotos] = useState<Photo[]>([]);
+  const selectedProductOption = products.find(product => product.id === selectedProduct);
   const fieldClass = "mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-black/10 bg-white px-3 text-base text-zinc-900 outline-none transition focus:border-[#a58c60] focus:ring-2 focus:ring-[#a58c60]/10";
 
-  useEffect(() => () => { if (photo) URL.revokeObjectURL(photo.preview); }, [photo]);
+  useEffect(() => () => { photos.forEach(photo => URL.revokeObjectURL(photo.preview)); }, [photos]);
 
   useEffect(() => {
     if (!open) return;
@@ -55,16 +63,22 @@ export default function ReviewComposer({ products, productId, onPosted, triggerC
   }, [open]);
 
   function selectPhoto(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
+    const files = Array.from(event.target.files || []);
     event.target.value = "";
-    if (!file) return;
-    if (!["image/jpeg", "image/png", "image/webp", "image/gif"].includes(file.type) || file.size > 5 * 1024 * 1024) {
-      setError("Choose a JPG, PNG, WebP or GIF photo under 5 MB.");
+    if (files.length === 0) return;
+    const remaining = MAX_PHOTOS - photos.length;
+    const validFiles = files.filter(file => ALLOWED_TYPES.has(file.type) && file.size <= MAX_FILE_SIZE).slice(0, remaining);
+    if (validFiles.length < files.length) {
+      if (remaining === 0 || files.length > remaining) setError("You can add up to 4 photos.");
+      else setError("Choose JPG, PNG, WebP or GIF photos under 5 MB each.");
+    } else {
+      setError("");
+    }
+    if (validFiles.length === 0) {
       return;
     }
-    setError("");
-    uploadedPhoto.current = null;
-    setPhoto({ file, preview: URL.createObjectURL(file) });
+    const addedPhotos = validFiles.map(file => ({ file, preview: URL.createObjectURL(file) }));
+    setPhotos(current => [...current, ...addedPhotos]);
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -74,19 +88,18 @@ export default function ReviewComposer({ products, productId, onPosted, triggerC
     setError("");
     setSuccess(false);
     try {
-      const images: string[] = [];
-      if (photo) {
-        let url = uploadedPhoto.current?.file === photo.file ? uploadedPhoto.current.url : "";
-        if (!url) {
-          const upload = new FormData();
-          upload.append("file", photo.file);
-          const response = await fetch("/api/reviews/upload", { method: "POST", body: upload });
-          const result = await response.json();
-          if (!response.ok || !result.urls?.[0]) throw new Error(result.error || "Your photo could not be uploaded. Please try again.");
-          url = result.urls[0];
-          uploadedPhoto.current = { file: photo.file, url };
+      let images = photos.map(photo => uploadedPhotos.current.get(photo.file) || "");
+      const missingPhotos = photos.filter(photo => !uploadedPhotos.current.has(photo.file));
+      if (missingPhotos.length > 0) {
+        const upload = new FormData();
+        missingPhotos.forEach(photo => upload.append("file", photo.file));
+        const response = await fetch("/api/reviews/upload", { method: "POST", body: upload });
+        const result = await response.json();
+        if (!response.ok || !Array.isArray(result.urls) || result.urls.length !== missingPhotos.length) {
+          throw new Error(result.error || "Your photos could not be uploaded. Please try again.");
         }
-        images.push(url);
+        missingPhotos.forEach((photo, index) => uploadedPhotos.current.set(photo.file, result.urls[index]));
+        images = photos.map(photo => uploadedPhotos.current.get(photo.file) || "");
       }
       const fragrance = productId || selectedProduct;
       const response = await fetch(fragrance ? `/api/products/${encodeURIComponent(fragrance)}/reviews` : "/api/reviews", {
@@ -102,8 +115,8 @@ export default function ReviewComposer({ products, productId, onPosted, triggerC
       setAuthor("");
       setRating(5);
       setContent("");
-      setPhoto(null);
-      uploadedPhoto.current = null;
+      setPhotos([]);
+      uploadedPhotos.current.clear();
       if (!productId) setSelectedProduct("");
       router.refresh();
     } catch (err) {
@@ -135,25 +148,40 @@ export default function ReviewComposer({ products, productId, onPosted, triggerC
           <form id={formId} onSubmit={submit} className="min-h-0 space-y-4 overflow-y-auto overscroll-contain px-5 py-4 sm:px-6">
             <fieldset disabled={saving} className="min-w-0 space-y-4 disabled:opacity-60">
               <legend className="sr-only">Write your review</legend>
-              {!productId && <label className="block text-xs font-medium">Fragrance <span className="font-normal text-zinc-400">(optional)</span>
-                <select value={selectedProduct} onChange={event => setSelectedProduct(event.target.value)} name="productId" className={fieldClass}>
-                  <option value="">General HUME review</option>
-                  {products.map(product => <option key={product.id} value={product.id}>{product.name}</option>)}
-                </select>
-              </label>}
-              <div className="flex min-w-0 items-end gap-3">
-                <label className="min-w-0 flex-1 text-xs font-medium">Your name
+              {!productId && <div className="block text-xs font-medium">
+                <label id={`${fragranceId}-label`} htmlFor={fragranceId}>Fragrance <span className="font-normal text-zinc-400">(optional)</span></label>
+                <Select value={selectedProduct || "general"} onValueChange={value => setSelectedProduct(value === "general" ? "" : value)}>
+                  <SelectTrigger id={fragranceId} aria-labelledby={`${fragranceId}-label`} className={`${fieldClass} mt-1.5 h-auto min-h-14 rounded-xl py-1.5 text-left`}>
+                    <SelectValue placeholder="Choose a fragrance">
+                      {selectedProductOption && <ReviewProductOption product={selectedProductOption} compact />}
+                    </SelectValue>
+                  </SelectTrigger>
+                  <SelectContent position="popper" align="start" className="z-[220] max-h-[min(60dvh,400px)] w-[var(--radix-select-trigger-width)] rounded-2xl border border-black/10 bg-white p-1.5 shadow-2xl">
+                    <SelectItem value="general" textValue="General HUME review" className="min-h-11 rounded-xl py-2 pr-3 pl-8 text-sm">General HUME review</SelectItem>
+                    {products.map(product => <SelectItem key={product.id} value={product.id} textValue={`${product.name} Inspired by ${product.inspiration || product.name}`} className="min-h-16 rounded-xl py-2 pr-3 pl-8 text-sm focus:bg-[#f7f3ec] focus:text-zinc-900">
+                      <ReviewProductOption product={product} />
+                    </SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </div>}
+              <label className="block min-w-0 text-xs font-medium">Your name
                   <input name="author" value={author} onChange={event => setAuthor(event.target.value)} required minLength={2} maxLength={80} autoComplete="name" placeholder="e.g. Aditi" className={fieldClass} />
-                </label>
-                <div className="relative shrink-0">
-                  <label className="flex h-[66px] w-[70px] cursor-pointer flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-dashed border-[#bda987]/60 bg-white text-[9px] text-zinc-500 focus-within:ring-2 focus-within:ring-[#a58c60]">
-                    {photo ? <>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={photo.preview} alt="Your selected review photo" className="absolute inset-0 h-full w-full object-cover" />
-                    </> : <><Camera size={20} /><span>Add photo</span></>}
-                    <input type="file" aria-label="Add a review photo (optional)" accept="image/jpeg,image/png,image/webp,image/gif" onChange={selectPhoto} className="sr-only" />
-                  </label>
-                  {photo && <button type="button" aria-label="Remove review photo" onClick={() => { setPhoto(null); uploadedPhoto.current = null; }} className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full border border-black/10 bg-white shadow-sm"><X size={13} /></button>}
+              </label>
+              <div>
+                <div className="mb-2 flex items-center justify-between text-xs font-medium">
+                  <span>Photos <span className="font-normal text-zinc-400">(optional)</span></span>
+                  <span className="text-[10px] text-zinc-400">{photos.length}/{MAX_PHOTOS}</span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {photos.map((photo, index) => <div key={`${photo.file.name}-${index}`} className="relative h-16 w-16 overflow-hidden rounded-xl border border-black/10 bg-white">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={photo.preview} alt={`Selected review photo ${index + 1}`} className="h-full w-full object-cover" />
+                    <button type="button" aria-label={`Remove photo ${index + 1}`} onClick={() => { uploadedPhotos.current.delete(photo.file); setPhotos(current => current.filter((_, photoIndex) => photoIndex !== index)); }} className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full border border-black/10 bg-white/95 shadow-sm"><X size={13} /></button>
+                  </div>)}
+                  {photos.length < MAX_PHOTOS && <label className="flex h-16 w-20 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-[#bda987]/60 bg-white text-[10px] text-zinc-500 focus-within:ring-2 focus-within:ring-[#a58c60]">
+                    <Camera size={18} /><span>Add photo</span>
+                    <input type="file" aria-label="Add review photos (up to 4)" accept="image/jpeg,image/png,image/webp,image/gif" multiple onChange={selectPhoto} className="sr-only" />
+                  </label>}
                 </div>
               </div>
               <fieldset>
@@ -182,4 +210,17 @@ export default function ReviewComposer({ products, productId, onPosted, triggerC
       </Dialog.Portal>
     </Dialog.Root>
   );
+}
+
+function ReviewProductOption({ product, compact = false }: {
+  product: { name: string; inspiration?: string; image?: string };
+  compact?: boolean;
+}) {
+  return <span className={`flex min-w-0 items-center ${compact ? "gap-2.5" : "gap-3"}`}>
+    <Image src={withCloudinaryTransforms(product.image || "/images/logo.png", { width: 120 })} alt="" width={compact ? 42 : 48} height={compact ? 42 : 48} unoptimized className={`shrink-0 rounded-lg bg-[#f7f4ee] object-cover ${compact ? "h-[42px] w-[42px]" : "h-12 w-12"}`} />
+    <span className="flex min-w-0 flex-col text-left">
+      <span className="truncate text-sm font-medium text-zinc-900">{product.name}</span>
+      <span className="mt-0.5 truncate text-[11px] font-normal leading-4 text-zinc-500">Inspired by {product.inspiration || product.name}</span>
+    </span>
+  </span>;
 }

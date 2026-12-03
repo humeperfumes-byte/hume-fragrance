@@ -100,7 +100,7 @@ export async function POST(
       date: z.string().optional(),
       title: z.string().trim().min(3).max(120).optional(),
       content: z.string().trim().min(5).max(1200),
-      images: z.array(z.string()).optional().default([]),
+      images: z.array(z.string().min(1).max(2048)).max(4).optional().default([]),
       replyTo: z.string().trim().min(1).max(200).optional(),
     });
 

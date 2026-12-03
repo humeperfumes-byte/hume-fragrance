@@ -18,14 +18,16 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "No image file provided" }, { status: 400 });
     }
 
-    if (files.length > 5) {
-      return NextResponse.json({ error: "Maximum 5 photos allowed per review" }, { status: 400 });
+    if (files.length > 4) {
+      return NextResponse.json({ error: "Maximum 4 photos allowed per review" }, { status: 400 });
     }
 
-    const uploadedUrls: string[] = [];
+    const assets: Array<typeof images.$inferInsert> = [];
 
     for (const file of files) {
-      if (!(file instanceof File)) continue;
+      if (!(file instanceof File)) {
+        return NextResponse.json({ error: "Invalid image file" }, { status: 400 });
+      }
 
       if (!ALLOWED_TYPES.has(file.type.toLowerCase())) {
         return NextResponse.json(
@@ -44,8 +46,7 @@ export async function POST(request: NextRequest) {
       const id = `review-img-${Date.now()}-${randomUUID().slice(0, 8)}`;
       const bytes = Buffer.from(await file.arrayBuffer());
 
-      // Save into DB image assets table
-      await db.insert(images).values({
+      assets.push({
         id,
         label: `Review Photo - ${file.name}`,
         url: `/api/image-assets/${id}`,
@@ -54,12 +55,11 @@ export async function POST(request: NextRequest) {
         sizeBytes: file.size,
         dataBase64: bytes.toString("base64"),
         updatedAt: new Date(),
-      }).onConflictDoNothing();
-
-      uploadedUrls.push(`/api/image-assets/${id}`);
+      });
     }
 
-    return NextResponse.json({ urls: uploadedUrls }, { status: 201 });
+    await db.insert(images).values(assets).onConflictDoNothing();
+    return NextResponse.json({ urls: assets.map(asset => asset.url) }, { status: 201 });
   } catch (error) {
     console.error("Review photo upload error:", error);
     return NextResponse.json({ error: "Failed to upload review photos" }, { status: 500 });

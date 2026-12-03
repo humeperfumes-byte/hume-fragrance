@@ -9,7 +9,7 @@ import HomeReviewForm from "@/components/HomeReviewForm";
 import HomeReviewsCarousel from "@/components/HomeReviewsCarousel";
 import ReviewAvatar from "@/components/ReviewAvatar";
 
-export default async function HomeReviewsSection({ products }: { products: { id: string; name: string }[] }) {
+export default async function HomeReviewsSection({ products }: { products: { id: string; name: string; inspiration: string; image: string }[] }) {
   let reviewCards: HomeReview[] = [];
   try {
     reviewCards = await getHomeReviews();
