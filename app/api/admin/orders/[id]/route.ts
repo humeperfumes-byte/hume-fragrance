@@ -138,7 +138,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
       ? updated.trackingNumber
         ? await sendShippingUpdateEmail({
             orderNumber: updated.orderNumber,
-            fullName: updated.fullName,
+            fullName: updated.fullName || "",
             email: updated.email,
             fulfillmentCarrier: updated.fulfillmentCarrier || "",
             trackingNumber: updated.trackingNumber,
