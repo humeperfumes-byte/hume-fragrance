@@ -74,19 +74,19 @@ export default async function OrdersPage({ searchParams }: AdminPageProps) {
     .join("|");
 
   return (
-    <div className="admin-page-layout mx-auto max-w-7xl space-y-6">
-      <div className="admin-page-intro-copy flex flex-col justify-between gap-5 md:flex-row md:items-center">
-        <div className="flex items-center gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#c5a9ff]/25 bg-[#c5a9ff]/10 shadow-[inset_0_1px_rgba(255,255,255,.08)]">
-            <PackageCheck className="h-5 w-5 text-[#d5c1ff]" />
+    <div className="admin-page-layout mx-auto max-w-7xl space-y-6 md:space-y-4">
+      <div className="admin-page-intro-copy flex flex-col justify-between gap-5 md:flex-row md:items-center md:gap-3">
+        <div className="flex items-center gap-4 md:gap-3">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#c5a9ff]/25 bg-[#c5a9ff]/10 shadow-[inset_0_1px_rgba(255,255,255,.08)] md:h-10 md:w-10 md:rounded-xl">
+            <PackageCheck className="h-5 w-5 text-[#d5c1ff] md:h-4 md:w-4" />
           </div>
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#c9b0ff]/65">Sales operations</p>
-            <h1 className="mt-1 text-2xl font-semibold text-white">Order Management</h1>
-          <p className="mt-1 text-sm text-white/45">
+            <h1 className="mt-1 text-2xl font-semibold text-white md:text-xl">Order Management</h1>
+          <p className="mt-1 text-sm text-white/45 md:text-xs">
             Master list of all checkout attempts and successful purchases.
           </p>
-          <p className="mt-1 text-xs text-white/35">Showing orders from {timeWindow.label.toLowerCase()}.</p>
+          <p className="mt-1 text-xs text-white/35 md:text-[11px]">Showing orders from {timeWindow.label.toLowerCase()}.</p>
           </div>
         </div>
       </div>

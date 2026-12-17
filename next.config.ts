@@ -1,4 +1,13 @@
 import type { NextConfig } from "next";
+import { PRODUCT_ROUTE_REDIRECTS } from "./lib/product-route-aliases";
+
+const productRouteRedirects = Object.entries(PRODUCT_ROUTE_REDIRECTS).map(
+  ([source, destination]) => ({
+    source: `/product/${source}`,
+    destination: `/product/${destination}`,
+    permanent: true,
+  }),
+);
 
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: { "/api/admin/invoices/pdf": ["./public/fonts/*.ttf", "./public/images/logo/invoice-hume-black.png"] },
@@ -108,6 +117,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...productRouteRedirects,
       {
         source: "/discovery-set/build-your-own-perfume-trial-kit-choose-10-3ml-samples",
         destination: "/discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples",

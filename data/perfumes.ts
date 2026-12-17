@@ -854,7 +854,7 @@ export const perfumes: PerfumeData[] = [
   },
   {
     id: "stronger-with-you-intensely",
-    name: "Intense You",
+    name: "Strong with you",
     inspiration: "Emporio Armani Stronger With You Intensely",
     inspirationBrand: "Giorgio Armani",
     category: "Sweet",
@@ -865,7 +865,7 @@ export const perfumes: PerfumeData[] = [
     description:
       "A rich sweet-spicy fragrance inspired by Stronger With You Intensely with warm toffee, cinnamon, and amber woods.",
     seoDescription:
-      "Buy Intense You by HUME - inspired by Stronger With You Intensely. Sweet spicy amber fragrance with powerful evening performance.",
+      "Buy Strong with you by HUME - inspired by Stronger With You Intensely. Sweet spicy amber fragrance with powerful evening performance.",
     seoKeywords: [
       "stronger with you intensely inspired",
       "armani stronger with you alternative",

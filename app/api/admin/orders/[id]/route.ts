@@ -15,6 +15,7 @@ import { displayPhoneNumber } from "@/lib/phone";
 import { MANUAL_LINK_CHANNEL, readManualPayment } from "@/lib/manual-order";
 import { cancelManualLink } from "@/lib/manual-order-payment";
 import { isMagicCheckoutOrder, magicOrderReadyForFulfillment } from "@/lib/magic-checkout";
+import { sendShippingUpdateEmail } from "@/lib/email/send-shipping-update";
 
 const itemSchema = z.object({
   id: z.string().min(1), name: z.string().min(1), image: z.string().optional(), inspiration: z.string().optional(), size: z.string().optional(),
@@ -25,6 +26,7 @@ const itemSchema = z.object({
 
 const patchSchema = z.object({
   expectedUpdatedAt: z.string().datetime().optional(),
+  sendTrackingEmail: z.boolean().optional(),
   fullName: z.string().trim().max(255).optional(), phone: z.string().trim().max(50).optional(), alternatePhone: z.string().trim().max(50).optional(),
   email: z.union([z.string().trim().email(), z.literal("")]).optional(), addressLine1: z.string().trim().max(1000).optional(), addressLine2: z.string().trim().max(1000).optional(),
   city: z.string().trim().max(255).optional(), state: z.string().trim().max(255).optional(), pincode: z.union([z.string().regex(/^\d{6}$/, "Pincode must contain 6 digits"), z.literal("")]).optional(),
@@ -49,6 +51,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   const unauthorized = requireAdminToken(req); if (unauthorized) return unauthorized;
   try {
     const { id } = await params; const input = patchSchema.parse(await req.json());
+    const { sendTrackingEmail, ...orderInput } = input;
     for (const field of ["fullName", "phone", "addressLine1", "city", "state", "pincode"] as const) {
       if (input[field] !== undefined && !input[field]?.trim()) return NextResponse.json({ error: `${field} cannot be empty` }, { status: 400 });
     }
@@ -111,7 +114,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     if (financialChange && manualAdjustment !== 0 && !(input.adjustmentReason ?? current.adjustmentReason)?.trim()) return NextResponse.json({ error: "Manual adjustments require a reason" }, { status: 400 });
     const grandTotal = financialChange ? Math.max(0, subtotal - Math.min(subtotal, couponDiscount) + shippingFee + money(current.codFee) + manualAdjustment) : money(current.grandTotal);
     const patch = {
-      ...input, cartSnapshot: financialChange ? repricedItems : undefined, appliedCouponCode: itemsOrCouponChanged ? couponCode || null : undefined, subtotal: financialChange ? subtotal.toFixed(2) : undefined, shippingFee: financialChange ? shippingFee.toFixed(2) : undefined, manualAdjustment: financialChange ? manualAdjustment.toFixed(2) : undefined, grandTotal: financialChange ? grandTotal.toFixed(2) : undefined, updatedAt: new Date(),
+      ...orderInput, cartSnapshot: financialChange ? repricedItems : undefined, appliedCouponCode: itemsOrCouponChanged ? couponCode || null : undefined, subtotal: financialChange ? subtotal.toFixed(2) : undefined, shippingFee: financialChange ? shippingFee.toFixed(2) : undefined, manualAdjustment: financialChange ? manualAdjustment.toFixed(2) : undefined, grandTotal: financialChange ? grandTotal.toFixed(2) : undefined, updatedAt: new Date(),
       phone: input.phone === undefined ? undefined : (displayPhoneNumber(input.phone) || null), alternatePhone: input.alternatePhone === undefined ? undefined : (displayPhoneNumber(input.alternatePhone) || null), email: input.email === undefined ? undefined : (input.email || null),
       expectedUpdatedAt: undefined, editReason: undefined, shippedAt: input.shippedAt ? new Date(input.shippedAt) : undefined, deliveredAt: input.deliveredAt ? new Date(input.deliveredAt) : undefined, trackingLastCheckedAt: input.trackingLastCheckedAt ? new Date(input.trackingLastCheckedAt) : undefined,
     };
@@ -131,7 +134,18 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
       return order;
     });
     const capturedAmount = await getCapturedAmount(id);
-    return NextResponse.json({ ok: true, order: updated, reconciliation: { capturedAmount, revisedTotal: grandTotal, difference: grandTotal - capturedAmount } });
+    const trackingEmailStatus = sendTrackingEmail
+      ? updated.trackingNumber
+        ? await sendShippingUpdateEmail({
+            orderNumber: updated.orderNumber,
+            fullName: updated.fullName,
+            email: updated.email,
+            fulfillmentCarrier: updated.fulfillmentCarrier || "",
+            trackingNumber: updated.trackingNumber,
+          })
+        : "no_tracking"
+      : undefined;
+    return NextResponse.json({ ok: true, order: updated, trackingEmailStatus, reconciliation: { capturedAmount, revisedTotal: grandTotal, difference: grandTotal - capturedAmount } });
   } catch (error) {
     if (error instanceof z.ZodError) return NextResponse.json({ error: error.issues[0]?.message || "Invalid order details" }, { status: 400 });
     console.error("Failed to update order:", error); return NextResponse.json({ error: error instanceof Error ? error.message : "Internal server error" }, { status: 500 });

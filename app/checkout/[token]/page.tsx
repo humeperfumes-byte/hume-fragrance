@@ -19,6 +19,8 @@ import SharedCheckoutSelection from "@/components/SharedCheckoutSelection";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
+import { CHECKOUT_ACTIVE_COOKIE } from "@/lib/secure-checkout-capability";
 import { storedPaymentMinor } from "@/lib/secure-checkout-pricing";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Continue your HUME checkout", robots: { index: false, follow: false }, referrer: "no-referrer" };
@@ -29,7 +31,17 @@ export default async function ResumeCheckoutPage({ params, searchParams }: { par
   const standardCheckout = query.checkout === "standard";
   const automatic = await secureSessionByToken(token).catch(() => { reportServerError("CHECKOUT_RESUME_FAILED"); return null; });
   if (automatic) {
-    if (await ownsPageSession(automatic.ownerHash)) {
+    const ownsCurrentSession = await ownsPageSession(automatic.ownerHash);
+    if (ownsCurrentSession) {
+      const activeToken = (await cookies()).get(CHECKOUT_ACTIVE_COOKIE)?.value;
+      if (activeToken && activeToken !== token && query.resume !== "1") {
+        const activeSession = await secureSessionByToken(activeToken).catch(() => null);
+        if (activeSession?.ownerHash === automatic.ownerHash) {
+          redirect(`/checkout/${activeToken}`);
+        }
+      }
+    }
+    if (ownsCurrentSession) {
       const [savedOrder] = await db.select().from(orders).where(eq(orders.id, automatic.orderId)).limit(1);
       const captured = savedOrder?.paymentCapturedAt && Math.round(Number(savedOrder.capturedPaymentAmount) * 100) === storedPaymentMinor(automatic.expectedPaymentMinor, Number(savedOrder.grandTotal), /Prepaid.*Cash on Delivery/i.test(savedOrder.paymentMethod || ""));
       if (savedOrder && (captured || savedOrder.checkoutChannel === "whatsapp")) redirect(`/order/${deriveOrderToken(token)}`);

@@ -215,6 +215,19 @@ function buildTrackingMessage(order: Order) {
     .join("\n");
 }
 
+function getTrackingSaveNotice(emailStatus?: string) {
+  switch (emailStatus) {
+    case "sent": return "Tracking saved and customer email sent.";
+    case "already_sent": return "Tracking saved. The customer email was already sent for this tracking ID.";
+    case "pending": return "Tracking saved. The customer email is already being processed.";
+    case "no_email": return "Tracking saved, but this order has no customer email address.";
+    case "dry_run": return "Tracking saved. Email is in dry-run mode, so nothing was sent.";
+    case "no_tracking": return "Tracking saved without an ID. No email was sent.";
+    case "failed": return "Tracking saved, but the email failed. Save again to retry.";
+    default: return "Tracking saved.";
+  }
+}
+
 function buildPackedMessage(order: Order) {
   return [
     `Hi ${order.fullName || "there"},`,
@@ -274,7 +287,7 @@ export function OrdersTable({
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [isUpdating, setIsUpdating] = useState(false);
   const [isSavingTracking, setIsSavingTracking] = useState(false);
-  const [trackingSaved, setTrackingSaved] = useState(false);
+  const [trackingSaveNotice, setTrackingSaveNotice] = useState<string | null>(null);
   const [isEditing, setIsEditing] = useState(false);
   const [editForm, setEditForm] = useState<OrderEditForm>({});
 
@@ -458,7 +471,7 @@ export function OrdersTable({
   };
 
   const openOrderDetails = (order: Order) => {
-    setTrackingSaved(false);
+    setTrackingSaveNotice(null);
     setIsEditing(false);
 
     setSelectedOrder(order);
@@ -588,6 +601,7 @@ export function OrdersTable({
       fulfillmentCarrier,
       trackingNumber,
       trackingUrl,
+      sendTrackingEmail: true,
       expectedUpdatedAt: new Date(selectedOrder.updatedAt).toISOString(),
     };
 
@@ -598,7 +612,7 @@ export function OrdersTable({
 
     setIsUpdating(true);
     setIsSavingTracking(true);
-    setTrackingSaved(false);
+    setTrackingSaveNotice(null);
     try {
       const res = await fetch(`/api/admin/orders/${selectedOrder.id}`, {
         method: "PATCH",
@@ -611,8 +625,9 @@ export function OrdersTable({
       setSelectedOrder(data.order);
       setOrderRows(current => current.map(order => order.id === data.order.id ? data.order : order));
       setEditForm(current => ({ ...current, ...data.order, fulfillmentCarrier: data.order.fulfillmentCarrier || "shiprocket" }));
-      setTrackingSaved(true);
-      toast({ title: "Tracking saved", description: "Your order is still open. You can now copy or share the tracking link." });
+      const notice = getTrackingSaveNotice(data.trackingEmailStatus);
+      setTrackingSaveNotice(notice);
+      toast({ title: "Tracking saved", description: notice, ...(data.trackingEmailStatus === "failed" ? { variant: "destructive" as const } : {}) });
       void loadCustomerActivity(data.order.id);
     } catch (error) {
       console.error(error);
@@ -680,52 +695,52 @@ export function OrdersTable({
     : null;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 md:space-y-4">
       {/* Top Stats Cards */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-2.5 lg:grid-cols-5">
         {/* Total Earnings */}
-        <div className="relative overflow-hidden rounded-[20px] border border-[#b9f6ce]/15 bg-[#19191c] p-4 shadow-[inset_0_1px_rgba(255,255,255,.04)] sm:p-5">
+        <div className="relative overflow-hidden rounded-[20px] border border-[#b9f6ce]/15 bg-[#19191c] p-4 shadow-[inset_0_1px_rgba(255,255,255,.04)] sm:p-5 md:rounded-2xl md:p-4 lg:p-3.5">
           <div className="absolute -right-5 -top-8 h-24 w-24 rounded-full bg-emerald-400/10 blur-2xl" />
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/30">Total Earnings</p>
-          <p className="mt-2 text-xl sm:text-2xl font-semibold text-white">{formatINR(totalEarnings)}</p>
-          <p className="mt-1 text-xs text-emerald-400 font-medium">From {totalCount} paid orders</p>
+          <p className="mt-2 text-xl font-semibold text-white sm:text-2xl md:mt-1.5 md:text-xl">{formatINR(totalEarnings)}</p>
+          <p className="mt-1 text-xs font-medium text-emerald-400 md:text-[11px]">From {totalCount} paid orders</p>
         </div>
 
-        <div className="relative overflow-hidden rounded-[20px] border border-emerald-400/15 bg-[#19191c] p-4 shadow-[inset_0_1px_rgba(255,255,255,.04)] sm:p-5">
+        <div className="relative overflow-hidden rounded-[20px] border border-emerald-400/15 bg-[#19191c] p-4 shadow-[inset_0_1px_rgba(255,255,255,.04)] sm:p-5 md:rounded-2xl md:p-4 lg:p-3.5">
           <div className="absolute -right-5 -top-8 h-24 w-24 rounded-full bg-emerald-400/10 blur-2xl" />
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-200/45">Partial COD</p>
-          <p className="mt-2 text-xl font-semibold text-white sm:text-2xl">{partialCodOrders.length}</p>
-          <p className="mt-1 text-xs font-medium text-amber-300/90">{formatINR(outstandingCod)} COD outstanding</p>
+          <p className="mt-2 text-xl font-semibold text-white sm:text-2xl md:mt-1.5 md:text-xl">{partialCodOrders.length}</p>
+          <p className="mt-1 text-xs font-medium text-amber-300/90 md:text-[11px]">{formatINR(outstandingCod)} COD outstanding</p>
         </div>
 
         {/* Paid Orders */}
-        <div className="relative overflow-hidden rounded-[20px] border border-[#c5a9ff]/15 bg-[#19191c] p-4 shadow-[inset_0_1px_rgba(255,255,255,.04)] sm:p-5">
+        <div className="relative overflow-hidden rounded-[20px] border border-[#c5a9ff]/15 bg-[#19191c] p-4 shadow-[inset_0_1px_rgba(255,255,255,.04)] sm:p-5 md:rounded-2xl md:p-4 lg:p-3.5">
           <div className="absolute -right-5 -top-8 h-24 w-24 rounded-full bg-[#c5a9ff]/10 blur-2xl" />
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/30">Paid Orders</p>
-          <p className="mt-2 text-xl sm:text-2xl font-semibold text-white">{totalCount}</p>
-          <p className="mt-1 text-xs text-white/35">Successfully processed</p>
+          <p className="mt-2 text-xl font-semibold text-white sm:text-2xl md:mt-1.5 md:text-xl">{totalCount}</p>
+          <p className="mt-1 text-xs text-white/35 md:text-[11px]">Successfully processed</p>
         </div>
 
         {/* Average Order Value */}
-        <div className="relative overflow-hidden rounded-[20px] border border-[#70d6ff]/15 bg-[#19191c] p-4 shadow-[inset_0_1px_rgba(255,255,255,.04)] sm:p-5">
+        <div className="relative overflow-hidden rounded-[20px] border border-[#70d6ff]/15 bg-[#19191c] p-4 shadow-[inset_0_1px_rgba(255,255,255,.04)] sm:p-5 md:rounded-2xl md:p-4 lg:p-3.5">
           <div className="absolute -right-5 -top-8 h-24 w-24 rounded-full bg-sky-400/10 blur-2xl" />
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/30">Avg. Order Value</p>
-          <p className="mt-2 text-xl sm:text-2xl font-semibold text-white">{formatINR(aov)}</p>
-          <p className="mt-1 text-xs text-white/35">Average basket size</p>
+          <p className="mt-2 text-xl font-semibold text-white sm:text-2xl md:mt-1.5 md:text-xl">{formatINR(aov)}</p>
+          <p className="mt-1 text-xs text-white/35 md:text-[11px]">Average basket size</p>
         </div>
 
         {/* Pending Checkout */}
-        <div className="relative overflow-hidden rounded-[20px] border border-[#f2d56b]/15 bg-[#19191c] p-4 shadow-[inset_0_1px_rgba(255,255,255,.04)] sm:p-5">
+        <div className="relative overflow-hidden rounded-[20px] border border-[#f2d56b]/15 bg-[#19191c] p-4 shadow-[inset_0_1px_rgba(255,255,255,.04)] sm:p-5 md:rounded-2xl md:p-4 lg:p-3.5">
           <div className="absolute -right-5 -top-8 h-24 w-24 rounded-full bg-amber-400/10 blur-2xl" />
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/30">Pending Checkout</p>
-          <p className="mt-2 text-xl sm:text-2xl font-semibold text-white">{pendingCount}</p>
-          <p className="mt-1 text-xs text-amber-400/90 font-medium">Abandoned/Initiated intents</p>
+          <p className="mt-2 text-xl font-semibold text-white sm:text-2xl md:mt-1.5 md:text-xl">{pendingCount}</p>
+          <p className="mt-1 text-xs font-medium text-amber-400/90 md:text-[11px]">Abandoned/Initiated intents</p>
         </div>
       </div>
 
       <div className="overflow-hidden rounded-[22px] border border-white/10 bg-[#19191c] shadow-[inset_0_1px_rgba(255,255,255,.04),0_24px_55px_rgba(0,0,0,.16)]">
       {isSelectionMode ? (
-        <div className="flex flex-col gap-3 border-b border-white/10 bg-white/[0.04] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="flex flex-col gap-3 border-b border-white/10 bg-white/[0.04] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 md:gap-2 md:px-4 md:py-2.5">
           <div>
             <p className="text-sm font-semibold text-white">{selectedOrderIds.length} selected</p>
             <p className="text-xs text-white/35">Tap more rows to add or remove them from this batch.</p>
@@ -822,22 +837,22 @@ export function OrdersTable({
         })}
       </div>
 
-      <div className="hidden overflow-x-auto bg-[#121214] px-3 pb-3 md:block">
-        <Table className="border-separate border-spacing-y-3">
+      <div className="hidden overflow-x-auto bg-[#121214] px-3 pb-3 md:block md:px-2 md:pb-2">
+        <Table className="min-w-[900px] border-separate border-spacing-y-2">
           <TableHeader className="bg-transparent">
             <TableRow className="border-0 bg-[#202023] shadow-[inset_0_1px_rgba(255,255,255,.035)] hover:bg-[#202023] [&>th:first-child]:rounded-l-xl [&>th:last-child]:rounded-r-xl">
               {isSelectionMode ? (
-                <TableHead className="w-12 px-6 py-5">
+                <TableHead className="w-12 px-6 py-5 md:px-2 md:py-3">
                   <span className="sr-only">Selected</span>
                 </TableHead>
               ) : null}
-              <TableHead className="w-[120px] px-6 py-5 text-[10px] font-bold uppercase tracking-[0.18em] text-white/55">Order ID</TableHead>
-              <TableHead className="py-5 text-[10px] font-bold uppercase tracking-[0.18em] text-white/55">Date</TableHead>
-              <TableHead className="py-5 text-[10px] font-bold uppercase tracking-[0.18em] text-white/55">Customer</TableHead>
-              <TableHead className="py-5 text-[10px] font-bold uppercase tracking-[0.18em] text-white/55">Tracking</TableHead>
-              <TableHead className="px-6 py-5 text-right text-[10px] font-bold uppercase tracking-[0.18em] text-white/55">Total</TableHead>
-              <TableHead className="py-5 text-[10px] font-bold uppercase tracking-[0.18em] text-white/55">Payment</TableHead>
-              <TableHead className="px-6 py-5 text-center text-[10px] font-bold uppercase tracking-[0.18em] text-white/55">Status</TableHead>
+              <TableHead className="w-[120px] px-6 py-5 text-[10px] font-bold uppercase tracking-[0.18em] text-white/55 md:px-2 md:py-3">Order ID</TableHead>
+              <TableHead className="px-4 py-5 text-[10px] font-bold uppercase tracking-[0.18em] text-white/55 md:px-2 md:py-3">Date</TableHead>
+              <TableHead className="px-4 py-5 text-[10px] font-bold uppercase tracking-[0.18em] text-white/55 md:px-2 md:py-3">Customer</TableHead>
+              <TableHead className="px-4 py-5 text-[10px] font-bold uppercase tracking-[0.18em] text-white/55 md:px-2 md:py-3">Tracking</TableHead>
+              <TableHead className="px-6 py-5 text-right text-[10px] font-bold uppercase tracking-[0.18em] text-white/55 md:px-2 md:py-3">Total</TableHead>
+              <TableHead className="px-4 py-5 text-[10px] font-bold uppercase tracking-[0.18em] text-white/55 md:px-2 md:py-3">Payment</TableHead>
+              <TableHead className="px-6 py-5 text-center text-[10px] font-bold uppercase tracking-[0.18em] text-white/55 md:px-2 md:py-3">Status</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -882,7 +897,7 @@ export function OrdersTable({
                     onClick={() => handleOrderRowClick(order)}
                   >
                     {isSelectionMode ? (
-                      <TableCell className="px-6 py-5">
+                      <TableCell className="px-6 py-5 md:px-2 md:py-3">
                         <span
                           className={`flex h-5 w-5 items-center justify-center rounded-md border text-[11px] font-bold ${
                             isSelected
@@ -894,17 +909,17 @@ export function OrdersTable({
                         </span>
                       </TableCell>
                     ) : null}
-                    <TableCell className="px-6 py-6"><span className="inline-flex rounded-lg border border-white/10 bg-black/20 px-2.5 py-1.5 font-mono text-[10px] font-bold tracking-wider text-white/65">{order.orderNumber}</span></TableCell>
-                    <TableCell className="text-[12px] font-medium text-white/55">
+                    <TableCell className="px-6 py-6 md:px-2 md:py-3"><span className="inline-flex rounded-lg border border-white/10 bg-black/20 px-2.5 py-1.5 font-mono text-[10px] font-bold tracking-wider text-white/65 md:px-1.5 md:py-1 md:text-[9px]">{order.orderNumber}</span></TableCell>
+                    <TableCell className="px-4 py-3 text-[11px] font-medium text-white/55 md:px-2 md:text-[10px]">
                       {format(new Date(order.createdAt), "MMM d, h:mm a")}
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="px-4 py-3 md:px-2">
                       <div className="flex flex-col gap-0.5">
-                        <span className="text-base font-semibold text-white transition-colors group-hover:text-[#d9c8ff]">{order.fullName || "Guest"}</span>
-                        <span className="text-[11px] font-medium tracking-tight text-white/45">{displayPhoneNumber(order.phone) || order.email || "No contact"}</span>
+                        <span className="text-sm font-semibold text-white transition-colors group-hover:text-[#d9c8ff] md:text-xs">{order.fullName || "Guest"}</span>
+                        <span className="text-[11px] font-medium tracking-tight text-white/45 md:text-[10px]">{displayPhoneNumber(order.phone) || order.email || "No contact"}</span>
                       </div>
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="px-4 py-3 md:px-2">
                       {order.trackingNumber ? (
                         <span className="inline-flex items-center gap-1 rounded-full border border-blue-400/20 bg-blue-400/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-blue-200">
                           <Truck className="h-3 w-3" />
@@ -914,20 +929,20 @@ export function OrdersTable({
                         <span className="text-[11px] text-white/40">Not added</span>
                       )}
                     </TableCell>
-                    <TableCell className="px-6 text-right text-lg font-semibold tracking-tight text-white">
+                    <TableCell className="px-6 py-3 text-right text-base font-semibold tracking-tight text-white md:px-2 md:text-sm">
                       {formatINR(Number(order.grandTotal))}
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="px-4 py-3 md:px-2">
                       {partialCod ? (
-                        <div className="min-w-[125px] text-[10px] leading-5">
+                        <div className="min-w-[125px] text-[10px] leading-5 md:min-w-[108px] md:leading-4">
                           <p className={partialCod.advanceReceived ? "font-semibold text-emerald-300" : "font-semibold text-amber-300"}>{partialCod.advanceReceived ? `${formatINR(partialCod.prepaid)} received` : `${formatINR(partialCod.prepaid)} pending`}</p>
                           <p className="text-white/35">{formatINR(partialCod.codBalance)} on delivery</p>
                         </div>
                       ) : (
-                        <span className="text-[11px] font-medium text-white/50">{order.paymentMethod || "Not selected"}</span>
+                        <span className="text-[11px] font-medium text-white/50 md:text-[10px]">{order.paymentMethod || "Not selected"}</span>
                       )}
                     </TableCell>
-                    <TableCell className="text-center px-6">
+                    <TableCell className="px-6 py-3 text-center md:px-2">
                       {getOrderStatusBadge(order)}
                     </TableCell>
                   </TableRow>
@@ -950,34 +965,45 @@ export function OrdersTable({
           setIsActivityLoading(false);
         }
       }}>
-        <SheetContent className="admin-shell w-full overflow-y-auto border-l border-white/[0.08] bg-[radial-gradient(circle_at_top_right,rgba(139,92,246,.10),transparent_28%),linear-gradient(180deg,#17171a_0%,#111113_100%)] p-0 text-white shadow-[-36px_0_100px_rgba(0,0,0,.58)] sm:max-w-2xl lg:max-w-3xl [&>button]:right-5 [&>button]:top-5 [&>button]:z-30 [&>button]:rounded-full [&>button]:border [&>button]:border-white/25 [&>button]:bg-[#29292e] [&>button]:p-3 [&>button]:text-white [&>button]:opacity-100 [&>button]:shadow-[0_8px_24px_rgba(0,0,0,.45)] [&>button]:backdrop-blur-xl [&>button]:transition [&>button]:hover:border-[#c5a9ff]/45 [&>button]:hover:bg-[#3a3545] [&>button]:hover:text-white [&>button>svg]:h-5 [&>button>svg]:w-5 [&>button>svg]:stroke-[2.5]">
+        <SheetContent className="admin-shell w-full overflow-y-auto border-l border-white/[0.08] bg-[radial-gradient(circle_at_top_right,rgba(139,92,246,.10),transparent_28%),linear-gradient(180deg,#17171a_0%,#111113_100%)] p-0 text-white shadow-[-36px_0_100px_rgba(0,0,0,.58)] sm:max-w-2xl md:max-w-2xl [&>button]:right-5 [&>button]:top-5 [&>button]:z-30 [&>button]:rounded-full [&>button]:border [&>button]:border-white/25 [&>button]:bg-[#29292e] [&>button]:p-3 [&>button]:text-white [&>button]:opacity-100 [&>button]:shadow-[0_8px_24px_rgba(0,0,0,.45)] [&>button]:backdrop-blur-xl [&>button]:transition [&>button]:hover:border-[#c5a9ff]/45 [&>button]:hover:bg-[#3a3545] [&>button]:hover:text-white [&>button>svg]:h-5 [&>button>svg]:w-5 [&>button>svg]:stroke-[2.5] md:[&>button]:right-4 md:[&>button]:top-4 md:[&>button]:p-2.5 md:[&>button>svg]:h-4 md:[&>button>svg]:w-4">
           {selectedOrder && (
             <>
-              <SheetHeader className="sticky top-0 z-20 border-b border-white/[0.07] bg-[#151518]/90 px-4 py-4 pr-16 text-left sm:px-6 sm:py-5 sm:pr-20">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <SheetHeader className="sticky top-0 z-20 border-b border-white/[0.07] bg-[#151518]/90 px-4 py-4 pr-16 text-left sm:px-6 sm:py-5 sm:pr-20 md:px-5 md:py-3 md:pr-16">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between md:gap-2">
                   <div className="min-w-0">
-                    <div className="mb-2 flex items-center gap-2 text-[8px] font-bold uppercase tracking-[0.22em] text-[#c9b3ff]/65">
+                    <div className="mb-2 flex items-center gap-2 text-[8px] font-bold uppercase tracking-[0.22em] text-[#c9b3ff]/65 md:mb-1.5">
                       <span className="h-1.5 w-1.5 rounded-full bg-[#b99cff] shadow-[0_0_12px_rgba(185,156,255,.8)]" />
                       Order workspace
                     </div>
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <SheetTitle className="font-sans text-xl font-semibold tracking-[-0.025em] text-white sm:text-2xl">#{selectedOrder.orderNumber}</SheetTitle>
+                    <div className="flex flex-wrap items-center gap-2.5 md:gap-2">
+                      <SheetTitle className="font-sans text-xl font-semibold tracking-[-0.025em] text-white sm:text-2xl md:text-xl">
+                        <button
+                          type="button"
+                          onClick={() => void copyText(selectedOrder.orderNumber, "Order ID copied")}
+                          title="Copy order ID"
+                          aria-label={`Copy order ID ${selectedOrder.orderNumber}`}
+                          className="group inline-flex items-center gap-2 rounded-md text-left transition hover:text-[#ddceff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9b3ff]/60"
+                        >
+                          #{selectedOrder.orderNumber}
+                          <Copy className="h-3.5 w-3.5 text-white/30 transition group-hover:text-[#ddceff]" />
+                        </button>
+                      </SheetTitle>
                       {getOrderStatusBadge(selectedOrder)}
                     </div>
-                    <SheetDescription className="mt-1.5 text-[11px] font-medium text-white/35">
+                    <SheetDescription className="mt-1.5 text-[11px] font-medium text-white/35 md:mt-1 md:text-[10px]">
                       Placed {format(new Date(selectedOrder.createdAt), "MMMM d, yyyy 'at' h:mm a")}
                     </SheetDescription>
                   </div>
                   <div className="flex items-center gap-2">
-                    <div className="rounded-lg border border-white/[0.07] bg-white/[0.035] px-3 py-1.5 text-right">
+                    <div className="rounded-lg border border-white/[0.07] bg-white/[0.035] px-3 py-1.5 text-right md:px-2.5 md:py-1">
                       <p className="text-[8px] font-bold uppercase tracking-[0.18em] text-white/30">Order value</p>
-                      <p className="text-sm font-semibold text-white">{formatINR(Number(selectedOrder.grandTotal || 0))}</p>
+                      <p className="text-sm font-semibold text-white md:text-xs">{formatINR(Number(selectedOrder.grandTotal || 0))}</p>
                     </div>
                     <Button
                       variant="outline"
                       size="sm"
                       disabled={isUpdating} onClick={() => { setEditForm({ ...selectedOrder, fulfillmentCarrier: selectedOrder.fulfillmentCarrier || "shiprocket" });  setIsEditing(!isEditing); }}
-                      className={`h-10 rounded-lg px-3.5 text-[9px] font-bold uppercase tracking-[0.15em] transition ${isEditing ? "border-white/10 bg-white/[0.04] text-white/60 hover:bg-white/[0.08] hover:text-white" : "border-[#c9b3ff]/25 bg-[#c9b3ff]/10 text-[#ddceff] hover:bg-[#c9b3ff]/15 hover:text-white"}`}
+                      className={`h-10 rounded-lg px-3.5 text-[9px] font-bold uppercase tracking-[0.15em] transition md:h-9 md:px-3 ${isEditing ? "border-white/10 bg-white/[0.04] text-white/60 hover:bg-white/[0.08] hover:text-white" : "border-[#c9b3ff]/25 bg-[#c9b3ff]/10 text-[#ddceff] hover:bg-[#c9b3ff]/15 hover:text-white"}`}
                     >
                       {isEditing ? "Cancel edit" : "Edit order"}
                     </Button>
@@ -985,32 +1011,36 @@ export function OrdersTable({
                 </div>
               </SheetHeader>
 
-              <div className="space-y-5 px-4 py-5 sm:px-7 sm:py-7">
-                <CustomerLinkButton key={selectedOrder.id} scope="order" resourceId={selectedOrder.id} />
-                <RepeatOrderAction key={`repeat:${selectedOrder.id}`} order={selectedOrder} products={productOptions} />
-              <ExternalPaymentPanel key={`${selectedOrder.id}:${selectedOrder.updatedAt}`} order={selectedOrder} onUpdate={order=>{setSelectedOrder(order);setOrderRows(rows=>rows.map(row=>row.id===order.id?order:row));setEditForm({...order});void loadCustomerActivity(order.id);}}/>
-                <ManualPaymentPanel order={selectedOrder} onUpdate={(order) => { setSelectedOrder(order); setOrderRows(rows => rows.map(row => row.id === order.id ? order : row)); }} />
+              <div className="space-y-3 px-4 py-3 sm:px-6 sm:py-4 md:space-y-2.5 md:px-5 md:py-3">
+                <div className="flex flex-wrap items-start gap-2 md:gap-1.5 md:[&_button]:px-2.5 md:[&_button]:py-1.5 md:[&_button]:text-xs">
+                  <CustomerLinkButton key={selectedOrder.id} scope="order" resourceId={selectedOrder.id} />
+                  <RepeatOrderAction key={`repeat:${selectedOrder.id}`} order={selectedOrder} products={productOptions} />
+                </div>
+                <ExternalPaymentPanel key={`${selectedOrder.id}:${selectedOrder.updatedAt}`} order={selectedOrder} onUpdate={order=>{setSelectedOrder(order);setOrderRows(rows=>rows.map(row=>row.id===order.id?order:row));setEditForm({...order});void loadCustomerActivity(order.id);}}/>
+                <div className="md:[&_button]:px-2.5 md:[&_button]:py-1.5 md:[&_button]:text-xs md:[&_input]:px-3 md:[&_input]:py-2 md:[&_input]:text-xs">
+                  <ManualPaymentPanel order={selectedOrder} onUpdate={(order) => { setSelectedOrder(order); setOrderRows(rows => rows.map(row => row.id === order.id ? order : row)); }} />
+                </div>
                 {(() => {
                   const partialCod = getPartialCodBreakdown(selectedOrder);
                   if (!partialCod) return null;
                   return (
-                    <div className="rounded-3xl border border-emerald-400/20 bg-[linear-gradient(135deg,rgba(16,185,129,.10),rgba(245,158,11,.05))] p-5">
+                    <div className="rounded-3xl border border-emerald-400/20 bg-[linear-gradient(135deg,rgba(16,185,129,.10),rgba(245,158,11,.05))] p-5 md:rounded-2xl md:p-4">
                       <div className="flex items-center justify-between gap-3">
                         <div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-200/55">{partialCod.prepaidPercent}% Prepaid + {partialCod.codPercent}% COD</p><p className="mt-1 text-xs text-white/40">{partialCod.advanceReceived ? "Advance payment confirmed" : "Advance payment is still pending"}</p></div>
                         <WalletCards className="h-5 w-5 text-emerald-300" />
                       </div>
-                      <div className="mt-4 grid grid-cols-3 gap-2">
-                        <div className="rounded-xl bg-black/20 p-3"><p className="text-[9px] uppercase tracking-wider text-white/30">Order total</p><p className="mt-1 text-sm font-semibold text-white">{formatINR(partialCod.total)}</p></div>
-                        <div className="rounded-xl bg-black/20 p-3"><p className="text-[9px] uppercase tracking-wider text-white/30">{partialCod.prepaidPercent}% prepaid</p><p className={`mt-1 text-sm font-semibold ${partialCod.advanceReceived ? "text-emerald-300" : "text-amber-300"}`}>{formatINR(partialCod.prepaid)}</p></div>
-                        <div className="rounded-xl bg-black/20 p-3"><p className="text-[9px] uppercase tracking-wider text-white/30">COD balance</p><p className="mt-1 text-sm font-semibold text-amber-200">{partialCod.codCollected ? "Collected" : formatINR(partialCod.codBalance)}</p></div>
+                      <div className="mt-4 grid grid-cols-3 gap-2 md:mt-3">
+                        <div className="rounded-xl bg-black/20 p-3 md:p-2.5"><p className="text-[9px] uppercase tracking-wider text-white/30">Order total</p><p className="mt-1 text-sm font-semibold text-white md:text-xs">{formatINR(partialCod.total)}</p></div>
+                        <div className="rounded-xl bg-black/20 p-3 md:p-2.5"><p className="text-[9px] uppercase tracking-wider text-white/30">{partialCod.prepaidPercent}% prepaid</p><p className={`mt-1 text-sm font-semibold md:text-xs ${partialCod.advanceReceived ? "text-emerald-300" : "text-amber-300"}`}>{formatINR(partialCod.prepaid)}</p></div>
+                        <div className="rounded-xl bg-black/20 p-3 md:p-2.5"><p className="text-[9px] uppercase tracking-wider text-white/30">COD balance</p><p className="mt-1 text-sm font-semibold text-amber-200 md:text-xs">{partialCod.codCollected ? "Collected" : formatINR(partialCod.codBalance)}</p></div>
                       </div>
                     </div>
                   );
                 })()}
 
-                <div className="space-y-3 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4 sm:p-5">
+                <div className="space-y-3 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4 sm:p-5 md:space-y-2 md:p-4">
                   <h4 className="font-bold text-[10px] uppercase tracking-[0.2em] text-white/30">Checkout Origin</h4>
-                  <div className="text-sm space-y-2">
+                  <div className="space-y-2 text-sm md:space-y-1.5 md:text-xs">
                     <div className="flex justify-between gap-4">
                       <span className="text-white/40">Site</span>
                       <span className="font-medium text-white">{getOrderHost(selectedOrder)}</span>
@@ -1020,10 +1050,10 @@ export function OrdersTable({
                 </div>
 
                 {isEditing ? (
-                  <form onSubmit={(event) => { event.preventDefault(); void handleSaveEdit(); }} className="space-y-6 animate-in fade-in slide-in-from-top-2 duration-300"><fieldset disabled={isUpdating} className="min-w-0">
-                    <div className="space-y-5 rounded-2xl border border-primary/20 bg-primary/[0.03] p-4 sm:rounded-3xl sm:p-6">
+                  <form onSubmit={(event) => { event.preventDefault(); void handleSaveEdit(); }} className="space-y-6 animate-in fade-in slide-in-from-top-2 duration-300 md:space-y-4"><fieldset disabled={isUpdating} className="min-w-0">
+                    <div className="space-y-5 rounded-2xl border border-primary/20 bg-primary/[0.03] p-4 sm:rounded-3xl sm:p-6 md:space-y-4 md:rounded-2xl md:p-4 md:[&_input]:px-3 md:[&_input]:py-2.5 md:[&_input]:text-xs md:[&_select]:px-3 md:[&_select]:py-2.5 md:[&_select]:text-xs md:[&_textarea]:px-3 md:[&_textarea]:py-2.5 md:[&_textarea]:text-xs">
                       <h4 className="font-bold text-[10px] uppercase tracking-[0.2em] text-primary/60">Edit customer & delivery</h4>
-                      <div className="grid gap-4 sm:grid-cols-2 [&>div]:sm:col-span-2 [&>label]:sm:col-span-2 [&>fieldset]:sm:col-span-2">
+                      <div className="grid gap-4 sm:grid-cols-2 md:gap-3 [&>div]:sm:col-span-2 [&>label]:sm:col-span-2 [&>fieldset]:sm:col-span-2">
                         <div className="space-y-2">
                           <label htmlFor="order-edit-1" className="text-[9px] uppercase font-bold text-white/60 ml-1 tracking-widest">Full Name</label>
                           <input id="order-edit-1"
@@ -1143,52 +1173,106 @@ export function OrdersTable({
                   </fieldset></form>
                 ) : (
                   <>
-                    <div className="space-y-5 rounded-2xl border border-white/5 bg-white/[0.02] p-4 sm:rounded-3xl sm:p-6">
-                      <h4 className="font-bold text-[10px] uppercase tracking-[0.2em] text-white/30">Customer Profile</h4>
-                      <div className="text-sm space-y-3">
-                        <div className="flex items-center justify-between gap-4">
-                          <span className="text-white/40">Full Name</span>
-                          <CopyableOrderValue label="name" value={selectedOrder.fullName} onCopy={copyText} className="font-medium text-white" />
-                        </div>
-                        <div className="flex items-center justify-between gap-4">
-                          <span className="text-white/40">Email</span>
-                          <CopyableOrderValue label="email" value={selectedOrder.email} onCopy={copyText} className="font-medium text-white" />
-                        </div>
-                        <div className="flex items-center justify-between gap-4">
-                          <span className="text-white/40">WhatsApp</span>
-                          <CopyableOrderValue
-                            label="WhatsApp"
-                            value={displayPhoneNumber(selectedOrder.phone)}
-                            copyValue={onlyDigits(selectedOrder.phone)}
-                            onCopy={copyText}
-                            className="font-medium text-white"
-                          />
-                        </div>
-                        {selectedOrder.alternatePhone ? (
-                          <div className="flex items-center justify-between gap-4">
-                            <span className="text-white/40">Alternate</span>
-                            <CopyableOrderValue
-                              label="alternate phone"
-                              value={displayPhoneNumber(selectedOrder.alternatePhone)}
-                              copyValue={onlyDigits(selectedOrder.alternatePhone)}
-                              onCopy={copyText}
-                              className="font-medium text-white"
-                            />
+                    {(() => {
+                      const fullAddressParts = [
+                        selectedOrder.addressLine1?.trim(),
+                        selectedOrder.addressLine2?.trim(),
+                        [selectedOrder.city?.trim(), selectedOrder.state?.trim(), selectedOrder.pincode?.trim()].filter(Boolean).join(", "),
+                      ].filter(Boolean);
+                      const fullAddress = fullAddressParts.join("\n");
+                      const copyCustomerDeliveryDetails = [
+                        selectedOrder.fullName?.trim(),
+                        displayPhoneNumber(selectedOrder.phone).trim(),
+                        fullAddressParts.join(" "),
+                      ].filter(Boolean).join(" ");
+
+                      return (
+                        <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-3 sm:p-4 md:p-3">
+                          <div className="mb-2 flex items-center justify-between gap-3">
+                            <h4 className="font-bold text-[10px] uppercase tracking-[0.16em] text-white/35">Customer & Delivery</h4>
+                            {fullAddressParts.length > 0 ? (
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => copyText(copyCustomerDeliveryDetails, "Customer details copied")}
+                                className="h-7 px-2 text-[9px] font-bold uppercase tracking-wider text-emerald-300 hover:bg-white/5 hover:text-emerald-200"
+                              >
+                                <Copy className="mr-1.5 h-3 w-3" />
+                                Copy
+                              </Button>
+                            ) : null}
                           </div>
-                        ) : null}
-                      </div>
-                    </div>
+
+                          <div className="grid gap-x-4 gap-y-2 sm:grid-cols-2 md:gap-y-1.5">
+                            <div className="min-w-0">
+                              <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-white/35">Name</p>
+                              <CopyableOrderValue label="name" value={selectedOrder.fullName} onCopy={copyText} className="mt-0.5 block max-w-full truncate text-left text-xs font-medium text-white" />
+                            </div>
+                            <div className="min-w-0">
+                              <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-white/35">Email</p>
+                              <CopyableOrderValue label="email" value={selectedOrder.email} onCopy={copyText} className="mt-0.5 block max-w-full truncate text-left text-xs font-medium text-white" />
+                            </div>
+                            <div className="min-w-0">
+                              <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-white/35">WhatsApp</p>
+                              <CopyableOrderValue
+                                label="WhatsApp"
+                                value={displayPhoneNumber(selectedOrder.phone)}
+                                copyValue={onlyDigits(selectedOrder.phone)}
+                                onCopy={copyText}
+                                className="mt-0.5 block max-w-full text-left text-xs font-medium text-white"
+                              />
+                            </div>
+                            {selectedOrder.alternatePhone ? (
+                              <div className="min-w-0">
+                                <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-white/35">Alternate phone</p>
+                                <CopyableOrderValue
+                                  label="alternate phone"
+                                  value={displayPhoneNumber(selectedOrder.alternatePhone)}
+                                  copyValue={onlyDigits(selectedOrder.alternatePhone)}
+                                  onCopy={copyText}
+                                  className="mt-0.5 block max-w-full text-left text-xs font-medium text-white"
+                                />
+                              </div>
+                            ) : null}
+
+                            <div className="border-t border-white/[0.06] pt-2 sm:col-span-2">
+                              <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-white/35">Address</p>
+                              {fullAddressParts.length > 0 ? (
+                                <button
+                                  type="button"
+                                  onClick={() => copyText(fullAddress, "Full address copied")}
+                                  className="mt-0.5 block w-full whitespace-pre-wrap break-words rounded-md text-left text-xs leading-5 text-white/80 transition hover:text-white focus:outline-none focus:ring-1 focus:ring-emerald-300/40"
+                                  title="Click to copy full address"
+                                >
+                                  {fullAddress}
+                                </button>
+                              ) : (
+                                <p className="mt-0.5 text-xs italic text-white/40">No destination address added</p>
+                              )}
+                            </div>
+
+                            {selectedOrder.notes ? (
+                              <div className="border-t border-white/[0.06] pt-2 sm:col-span-2">
+                                <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-amber-200/65">Order notes</p>
+                                <p className="mt-0.5 whitespace-pre-wrap break-words text-xs leading-5 text-white/80">{selectedOrder.notes}</p>
+                              </div>
+                            ) : null}
+                          </div>
+                        </div>
+                      );
+                    })()}
 
                     {isActivityLoading || activityError || customerActivity.length > 0 ? (
-                    <div className="overflow-hidden rounded-2xl border border-[#c5a9ff]/15 bg-[linear-gradient(145deg,rgba(197,169,255,.075),rgba(255,255,255,.018))] sm:rounded-3xl">
-                      <div className="flex items-start justify-between gap-4 border-b border-white/[0.06] p-4 sm:p-5">
-                        <div className="flex items-center gap-3">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#c5a9ff]/20 bg-[#c5a9ff]/10 text-[#d7c5ff]">
+                    <div className="overflow-hidden rounded-2xl border border-[#c5a9ff]/15 bg-[linear-gradient(145deg,rgba(197,169,255,.075),rgba(255,255,255,.018))] sm:rounded-3xl md:rounded-2xl">
+                      <div className="flex items-start justify-between gap-4 border-b border-white/[0.06] p-4 sm:p-5 md:gap-3 md:p-4">
+                        <div className="flex items-center gap-3 md:gap-2.5">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#c5a9ff]/20 bg-[#c5a9ff]/10 text-[#d7c5ff] md:h-9 md:w-9">
                             <History className="h-4 w-4" />
                           </div>
                           <div>
                             <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#d7c5ff]/75">Recent customer activity</h4>
-                            <p className="mt-1 text-xs text-white/35">Previous checkout attempts and orders from this customer.</p>
+                            <p className="mt-1 text-xs text-white/35 md:text-[11px]">Previous checkout attempts and orders from this customer.</p>
                           </div>
                         </div>
                         {!isActivityLoading && !activityError ? (
@@ -1198,9 +1282,9 @@ export function OrdersTable({
                         ) : null}
                       </div>
 
-                      <div className="p-3 sm:p-4">
+                      <div className="p-3 sm:p-4 md:p-3">
                         {isActivityLoading ? (
-                          <div className="space-y-2">
+                          <div className="space-y-2 md:space-y-1.5">
                             {[0, 1, 2].map((item) => (
                               <div key={item} className="h-20 animate-pulse rounded-2xl border border-white/[0.05] bg-white/[0.035]" />
                             ))}
@@ -1220,15 +1304,15 @@ export function OrdersTable({
                                 : "No products captured";
 
                               return (
-                                <div key={`${activity.type}-${activity.id}`} className="group rounded-2xl border border-white/[0.065] bg-black/15 p-3.5 transition hover:border-[#c5a9ff]/20 hover:bg-white/[0.035]">
-                                  <div className="flex items-start gap-3">
-                                    <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${isOrder ? "border-emerald-400/15 bg-emerald-400/[0.07] text-emerald-200" : "border-sky-400/15 bg-sky-400/[0.07] text-sky-200"}`}>
+                                <div key={`${activity.type}-${activity.id}`} className="group rounded-2xl border border-white/[0.065] bg-black/15 p-3.5 transition hover:border-[#c5a9ff]/20 hover:bg-white/[0.035] md:rounded-xl md:p-3">
+                                  <div className="flex items-start gap-3 md:gap-2.5">
+                                    <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border md:h-8 md:w-8 ${isOrder ? "border-emerald-400/15 bg-emerald-400/[0.07] text-emerald-200" : "border-sky-400/15 bg-sky-400/[0.07] text-sky-200"}`}>
                                       <ActivityIcon className="h-4 w-4" />
                                     </div>
                                     <div className="min-w-0 flex-1">
                                       <div className="flex items-start justify-between gap-3">
                                         <div className="min-w-0">
-                                          <p className="truncate text-sm font-semibold text-white">{activity.reference}</p>
+                                          <p className="truncate text-sm font-semibold text-white md:text-xs">{activity.reference}</p>
                                           <div className="mt-1 flex items-center gap-1.5 text-[10px] text-white/35">
                                             <Clock3 className="h-3 w-3" />
                                             {format(new Date(activity.occurredAt), "dd MMM yyyy, h:mm a")}
@@ -1257,60 +1341,7 @@ export function OrdersTable({
                     </div>
                     ) : null}
 
-                    {(() => {
-                      const fullAddressParts = [
-                        selectedOrder.addressLine1?.trim(),
-                        selectedOrder.addressLine2?.trim(),
-                        [selectedOrder.city?.trim(), selectedOrder.state?.trim(), selectedOrder.pincode?.trim()].filter(Boolean).join(", ")
-                      ].filter(Boolean);
-                      const fullAddress = fullAddressParts.join("\n");
-
-                      return (
-                        <div className="space-y-4 rounded-2xl border border-white/5 bg-white/[0.02] p-4 sm:rounded-3xl sm:p-6">
-                          <div className="flex items-center justify-between">
-                            <h4 className="font-bold text-[10px] uppercase tracking-[0.2em] text-white/30">Logistics Destination</h4>
-                            {fullAddressParts.length > 0 && (
-                              <Button
-                                type="button"
-                                variant="ghost"
-                                size="sm"
-                                onClick={() => copyText(fullAddress, "Full address copied")}
-                                className="h-7 px-2 text-[10px] font-bold text-emerald-400 hover:text-emerald-300 hover:bg-white/5 flex items-center gap-1.5"
-                              >
-                                <Copy className="h-3 w-3" />
-                                COPY FULL ADDRESS
-                              </Button>
-                            )}
-                          </div>
-                          {fullAddressParts.length > 0 ? (
-                            <button
-                              type="button"
-                              onClick={() => copyText(fullAddress, "Full address copied")}
-                              className="group w-full text-left rounded-xl bg-black/20 hover:bg-white/5 border border-white/5 p-4 transition-all duration-300 focus:outline-none focus:ring-1 focus:ring-emerald-500/30"
-                              title="Click to copy full address"
-                            >
-                              <div className="text-sm font-medium text-white whitespace-pre-wrap leading-relaxed text-left">
-                                {fullAddress}
-                              </div>
-                              <div className="mt-3 flex items-center gap-1.5 text-[10px] text-white/20 group-hover:text-emerald-400 transition-colors">
-                                <Copy className="h-3 w-3" />
-                                <span>Click anywhere in this block to copy address</span>
-                              </div>
-                            </button>
-                          ) : (
-                            <p className="text-sm text-white/40 italic">No destination address added</p>
-                          )}
-                          {selectedOrder.notes ? (
-                            <div className="mt-4 rounded-xl border border-amber-300/25 bg-amber-300/10 p-4 text-sm text-white/90">
-                              <span className="font-bold text-[9px] uppercase tracking-widest text-amber-300/80 block mb-1">Order Notes:</span>
-                              <p className="whitespace-pre-wrap break-words leading-7">{selectedOrder.notes}</p>
-                            </div>
-                          ) : null}
-                        </div>
-                      );
-                    })()}
-
-                    <div className="space-y-4 rounded-2xl border border-emerald-400/10 bg-emerald-400/[0.035] p-4 sm:rounded-3xl sm:p-6">
+                    <div className="space-y-4 rounded-2xl border border-emerald-400/10 bg-emerald-400/[0.035] p-4 sm:rounded-3xl sm:p-6 md:space-y-3 md:rounded-2xl md:p-4">
                       <div className="flex items-center justify-between gap-3">
                         <div>
                           <h4 className="font-bold text-[10px] uppercase tracking-[0.2em] text-emerald-200/55">Shipping Desk</h4>
@@ -1333,7 +1364,7 @@ export function OrdersTable({
                             onChange={(event) =>
                               setEditForm({ ...editForm, fulfillmentCarrier: event.target.value })
                             }
-                            className="h-11 w-full rounded-xl border border-white/10 bg-white/5 px-3 text-sm text-white outline-none focus:border-emerald-300/50"
+                            className="h-11 w-full rounded-xl border border-white/10 bg-white/5 px-3 text-sm text-white outline-none focus:border-emerald-300/50 md:h-9 md:text-xs"
                           >
                             <option className="bg-[#111]" value="shiprocket">Shiprocket</option>
                             <option className="bg-[#111]" value="speed_post">Speed Post</option>
@@ -1347,7 +1378,7 @@ export function OrdersTable({
                             Tracking ID
                           </label>
                           <input
-                            className="h-11 w-full rounded-xl border border-white/10 bg-white/5 px-4 text-sm uppercase text-white placeholder:text-white/20 outline-none focus:border-emerald-300/50"
+                            className="h-11 w-full rounded-xl border border-white/10 bg-white/5 px-4 text-sm uppercase text-white placeholder:text-white/20 outline-none focus:border-emerald-300/50 md:h-9 md:px-3 md:text-xs"
                             value={editForm.trackingNumber || ""}
                             placeholder="EU916101205IN"
                             onChange={(event) =>
@@ -1362,7 +1393,7 @@ export function OrdersTable({
                           type="button"
                           onClick={handleSaveTracking}
                           disabled={isUpdating}
-                          className="rounded-xl bg-emerald-500 text-black hover:bg-emerald-400"
+                          className="rounded-xl bg-emerald-500 text-black hover:bg-emerald-400 md:h-9 md:text-xs"
                         >
                           {isSavingTracking && <RefreshCw className="mr-2 h-4 w-4 animate-spin" />}
                           {isSavingTracking ? "Saving tracking…" : "Save Tracking"}
@@ -1379,13 +1410,13 @@ export function OrdersTable({
                               ),
                             )
                           }
-                          className="rounded-xl border-white/10 bg-white/[0.03] text-white hover:bg-white/[0.07]"
+                          className="rounded-xl border-white/10 bg-white/[0.03] text-white hover:bg-white/[0.07] md:h-9 md:text-xs"
                         >
                           <Copy className="mr-2 h-4 w-4" /> Copy Link
                         </Button>
                       </div>
 
-                      {trackingSaved && <p role="status" className="rounded-xl border border-emerald-400/20 bg-emerald-400/10 p-3 text-sm text-emerald-200">Tracking saved. Copy or share the link below.</p>}
+                      {trackingSaveNotice && <p role="status" className={`rounded-xl border p-3 text-sm md:p-2.5 md:text-xs ${trackingSaveNotice.includes("but") || trackingSaveNotice.includes("dry-run") ? "border-amber-400/20 bg-amber-400/10 text-amber-200" : "border-emerald-400/20 bg-emerald-400/10 text-emerald-200"}`}>{trackingSaveNotice}</p>}
                       {selectedOrder.trackingNumber && (
                         <div className="grid gap-2 sm:grid-cols-2">
                           <Button
@@ -1409,26 +1440,26 @@ export function OrdersTable({
                     </div>
 
                     {getPaymentTrail(selectedOrder.whatsappMessage) && (
-                      <div className="space-y-4 rounded-2xl border border-emerald-400/10 bg-emerald-400/[0.03] p-4 sm:rounded-3xl sm:p-6">
+                      <div className="space-y-4 rounded-2xl border border-emerald-400/10 bg-emerald-400/[0.03] p-4 sm:rounded-3xl sm:p-6 md:space-y-3 md:rounded-2xl md:p-4">
                         <h4 className="font-bold text-[10px] uppercase tracking-[0.2em] text-emerald-200/45">Payment Timeline</h4>
-                        <pre className="max-h-56 overflow-y-auto whitespace-pre-wrap break-words rounded-2xl bg-black/25 p-4 text-[11px] leading-relaxed text-white/65">
+                        <pre className="max-h-56 overflow-y-auto whitespace-pre-wrap break-words rounded-2xl bg-black/25 p-4 text-[11px] leading-relaxed text-white/65 md:max-h-48 md:p-3 md:text-[10px]">
                           {getPaymentTrail(selectedOrder.whatsappMessage)}
                         </pre>
                       </div>
                     )}
                     {selectedOrder.checkoutChannel === "razorpay" ? (
-                      <div className="space-y-4 rounded-2xl border border-sky-400/15 bg-sky-400/[0.035] p-4 sm:rounded-3xl sm:p-6">
+                      <div className="space-y-4 rounded-2xl border border-sky-400/15 bg-sky-400/[0.035] p-4 sm:rounded-3xl sm:p-6 md:space-y-3 md:rounded-2xl md:p-4">
                         <div className="flex items-start justify-between gap-4">
                           <div><h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-sky-200/65">Razorpay reconciliation</h4><p className="mt-1 text-xs text-white/35">Provider payment status is checked independently of the customer browser.</p></div>
                           <span className={`rounded-full border px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider ${selectedOrder.paymentSyncStatus === "captured" ? "border-emerald-400/25 bg-emerald-400/10 text-emerald-200" : selectedOrder.paymentSyncStatus?.includes("mismatch") || selectedOrder.paymentSyncStatus === "multiple_captures" ? "border-rose-400/25 bg-rose-400/10 text-rose-200" : "border-amber-400/20 bg-amber-400/10 text-amber-200"}`}>{selectedOrder.paymentSyncStatus?.replaceAll("_", " ") || "Not checked"}</span>
                         </div>
                         <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
-                          <div className="rounded-xl bg-black/20 p-3"><p className="text-[8px] uppercase tracking-wider text-white/25">Captured</p><p className="mt-1 font-semibold text-white">{selectedOrder.capturedPaymentAmount ? formatINR(Number(selectedOrder.capturedPaymentAmount)) : "—"}</p></div>
-                          <div className="rounded-xl bg-black/20 p-3"><p className="text-[8px] uppercase tracking-wider text-white/25">Attempts</p><p className="mt-1 font-semibold text-white">{selectedOrder.paymentAttemptCount ?? "—"}</p></div>
-                          <div className="rounded-xl bg-black/20 p-3"><p className="text-[8px] uppercase tracking-wider text-white/25">Order ID</p><p className="mt-1 truncate font-mono text-[10px] text-white/65">{selectedOrder.razorpayOrderId || "—"}</p></div>
-                          <div className="rounded-xl bg-black/20 p-3"><p className="text-[8px] uppercase tracking-wider text-white/25">Payment ID</p><p className="mt-1 truncate font-mono text-[10px] text-white/65">{selectedOrder.razorpayPaymentId || "—"}</p></div>
+                          <div className="rounded-xl bg-black/20 p-3 md:p-2.5"><p className="text-[8px] uppercase tracking-wider text-white/25">Captured</p><p className="mt-1 font-semibold text-white">{selectedOrder.capturedPaymentAmount ? formatINR(Number(selectedOrder.capturedPaymentAmount)) : "—"}</p></div>
+                          <div className="rounded-xl bg-black/20 p-3 md:p-2.5"><p className="text-[8px] uppercase tracking-wider text-white/25">Attempts</p><p className="mt-1 font-semibold text-white">{selectedOrder.paymentAttemptCount ?? "—"}</p></div>
+                          <div className="rounded-xl bg-black/20 p-3 md:p-2.5"><p className="text-[8px] uppercase tracking-wider text-white/25">Order ID</p><p className="mt-1 truncate font-mono text-[10px] text-white/65">{selectedOrder.razorpayOrderId || "—"}</p></div>
+                          <div className="rounded-xl bg-black/20 p-3 md:p-2.5"><p className="text-[8px] uppercase tracking-wider text-white/25">Payment ID</p><p className="mt-1 truncate font-mono text-[10px] text-white/65">{selectedOrder.razorpayPaymentId || "—"}</p></div>
                         </div>
-                        <Button type="button" variant="outline" disabled={isUpdating} onClick={() => void handleReconcilePayment(selectedOrder.id)} className="h-11 w-full rounded-xl border-sky-300/25 bg-sky-300/[0.07] text-[10px] font-bold uppercase tracking-[0.13em] text-sky-100 hover:bg-sky-300/[0.13]">
+                        <Button type="button" variant="outline" disabled={isUpdating} onClick={() => void handleReconcilePayment(selectedOrder.id)} className="h-11 w-full rounded-xl border-sky-300/25 bg-sky-300/[0.07] text-[10px] font-bold uppercase tracking-[0.13em] text-sky-100 hover:bg-sky-300/[0.13] md:h-9">
                           <RefreshCw className={`mr-2 h-4 w-4 ${isUpdating ? "animate-spin" : ""}`} /> Check Razorpay payment
                         </Button>
                         {selectedOrder.paymentReconciledAt ? <p className="text-center text-[9px] text-white/25">Last checked {format(new Date(selectedOrder.paymentReconciledAt), "dd MMM, h:mm a")}</p> : null}
@@ -1444,10 +1475,10 @@ export function OrdersTable({
                     : "Discount / offer adjustment";
 
                   return (
-                    <div className="space-y-5 rounded-2xl border border-white/[0.07] bg-[linear-gradient(145deg,rgba(197,169,255,.055),rgba(255,255,255,.018))] p-4 shadow-[inset_0_1px_rgba(255,255,255,.03)] sm:p-6">
+                    <div className="space-y-5 rounded-2xl border border-white/[0.07] bg-[linear-gradient(145deg,rgba(197,169,255,.055),rgba(255,255,255,.018))] p-4 shadow-[inset_0_1px_rgba(255,255,255,.03)] sm:p-6 md:space-y-4 md:rounded-2xl md:p-4">
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-3">
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#c5a9ff]/20 bg-[#c5a9ff]/10 text-[#d8c8ff]"><ShoppingCart className="h-4 w-4" /></span>
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#c5a9ff]/20 bg-[#c5a9ff]/10 text-[#d8c8ff] md:h-9 md:w-9"><ShoppingCart className="h-4 w-4" /></span>
                           <div>
                           <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#d7c5ff]/75">Order items</h4>
                           </div>
@@ -1459,20 +1490,20 @@ export function OrdersTable({
                         ) : null}
                       </div>
 
-                      <div className="space-y-3">
+                      <div className="space-y-3 md:space-y-2">
                         {priceBreakdown.items.length > 0 ? (
                           priceBreakdown.items.map((item, i) => (
-                            <div key={`${item.id}-${i}`} className="relative rounded-2xl border border-white/[0.065] bg-black/20 p-4">
+                            <div key={`${item.id}-${i}`} className="relative rounded-2xl border border-white/[0.065] bg-black/20 p-4 md:rounded-xl md:p-3">
                               <div>
                               <div className="min-w-0 w-full">
                                 {!item.sampleSelections?.length && !item.kitSelections?.length && !item.isGift ? (
-                                  <div className="grid grid-cols-[72px_minmax(0,1fr)] items-center gap-3 sm:grid-cols-[82px_minmax(0,1fr)] sm:gap-4">
-                                    <button type="button" disabled={!item.image && !productOptions.find((product) => product.id === item.id)?.images?.[0]} onClick={() => { const url = item.image || productOptions.find((product) => product.id === item.id)?.images?.[0]; if (url) setPreviewImage({ url, name: item.name }); }} className="group/image relative h-[72px] w-[72px] overflow-hidden rounded-xl border border-[#c5a9ff]/15 bg-[#c5a9ff]/[0.055] shadow-[inset_0_1px_rgba(255,255,255,.04)] transition hover:border-[#c5a9ff]/45 hover:shadow-[0_0_20px_rgba(197,169,255,.12)] disabled:cursor-default sm:h-[82px] sm:w-[82px]" aria-label={`View larger image of ${item.name}`}>
+                                  <div className="grid grid-cols-[72px_minmax(0,1fr)] items-center gap-3 sm:grid-cols-[82px_minmax(0,1fr)] sm:gap-4 md:grid-cols-[64px_minmax(0,1fr)] md:gap-3">
+                                    <button type="button" disabled={!item.image && !productOptions.find((product) => product.id === item.id)?.images?.[0]} onClick={() => { const url = item.image || productOptions.find((product) => product.id === item.id)?.images?.[0]; if (url) setPreviewImage({ url, name: item.name }); }} className="group/image relative h-[72px] w-[72px] overflow-hidden rounded-xl border border-[#c5a9ff]/15 bg-[#c5a9ff]/[0.055] shadow-[inset_0_1px_rgba(255,255,255,.04)] transition hover:border-[#c5a9ff]/45 hover:shadow-[0_0_20px_rgba(197,169,255,.12)] disabled:cursor-default sm:h-[82px] sm:w-[82px] md:h-16 md:w-16" aria-label={`View larger image of ${item.name}`}>
                                       {item.image || productOptions.find((product) => product.id === item.id)?.images?.[0] ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={withCloudinaryTransforms(item.image || productOptions.find((product) => product.id === item.id)!.images[0])} alt={item.name} loading="lazy" className="h-full w-full object-cover transition duration-300 group-hover/image:scale-105" /> : <div className="flex h-full w-full items-center justify-center text-[9px] font-bold uppercase tracking-wider text-[#d8c8ff]/35">No image</div>}
                                       {(item.image || productOptions.find((product) => product.id === item.id)?.images?.[0]) ? <span className="absolute inset-x-1.5 bottom-1.5 rounded-md bg-black/65 px-1 py-0.5 text-[7px] font-bold uppercase tracking-wider text-white/70 opacity-0 backdrop-blur-sm transition group-hover/image:opacity-100">View</span> : null}
                                     </button>
                                     <div className="min-w-0">
-                                      <div className="flex items-start justify-between gap-3"><p className="min-w-0 text-sm font-semibold leading-5 text-white sm:text-base">{item.name}</p><p className="shrink-0 text-sm font-semibold text-[#e3d8ff]">{formatINR(getOrderItemLineTotal(item))}</p></div>
+                                      <div className="flex items-start justify-between gap-3"><p className="min-w-0 text-sm font-semibold leading-5 text-white sm:text-base md:text-sm">{item.name}</p><p className="shrink-0 text-sm font-semibold text-[#e3d8ff] md:text-xs">{formatINR(getOrderItemLineTotal(item))}</p></div>
                                       {item.inspiration ? <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-[#c5a9ff]/50">Inspired by {item.inspiration}</p> : null}
                                       <div className="mt-2 flex flex-wrap gap-1.5"><span className="rounded-md border border-white/[0.07] bg-white/[0.035] px-2 py-1 text-[9px] font-semibold text-white/35">Qty {getOrderItemQuantity(item)}</span>{item.size ? <span className="rounded-md border border-white/[0.07] bg-white/[0.035] px-2 py-1 text-[9px] font-semibold text-white/35">{item.size}</span> : null}</div>
                                     </div>
@@ -1514,7 +1545,7 @@ export function OrdersTable({
                         )}
                       </div>
 
-                      <div className="space-y-2 rounded-2xl border border-white/[0.065] bg-black/20 p-4 sm:p-5">
+                      <div className="space-y-2 rounded-2xl border border-white/[0.065] bg-black/20 p-4 sm:p-5 md:p-4">
                         {priceBreakdown.itemTotal > 0 && priceBreakdown.itemTotal !== priceBreakdown.subtotal ? (
                           <div className="flex justify-between text-xs text-white/40">
                             <span>Item line total</span>
@@ -1535,25 +1566,25 @@ export function OrdersTable({
                             {priceBreakdown.discount > 0 ? `-${formatINR(priceBreakdown.discount)}` : formatINR(0)}
                           </span>
                         </div>
-                        <div className="mt-3 flex items-end justify-between border-t border-white/[0.08] pt-4">
+                        <div className="mt-3 flex items-end justify-between border-t border-white/[0.08] pt-4 md:mt-2 md:pt-3">
                           <div><p className="text-[9px] font-bold uppercase tracking-[0.18em] text-white/30">Grand total</p><p className="mt-1 text-[10px] text-white/20">Final saved order value</p></div>
-                          <span className="text-xl font-semibold tracking-tight text-[#e3d8ff]">{formatINR(priceBreakdown.grandTotal)}</span>
+                          <span className="text-xl font-semibold tracking-tight text-[#e3d8ff] md:text-lg">{formatINR(priceBreakdown.grandTotal)}</span>
                         </div>
                       </div>
                     </div>
                   );
                 })()}
 
-                {orderAudits.length ? <div className="rounded-2xl border border-[#c5a9ff]/15 bg-[linear-gradient(145deg,rgba(197,169,255,.065),rgba(255,255,255,.018))] p-5 sm:p-6"><div className="flex items-center gap-3"><div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#c5a9ff]/20 bg-[#c5a9ff]/10"><History className="h-4 w-4 text-[#d7c5ff]"/></div><div><h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#d7c5ff]/75">Admin edit history</h4><p className="mt-1 text-xs text-white/30">A permanent record of changes to this order.</p></div></div><div className="mt-4 space-y-2">{orderAudits.map((audit)=><div key={audit.id} className="rounded-xl border border-white/[0.06] bg-black/15 p-3.5"><div className="flex justify-between gap-3 text-[9px] font-bold uppercase tracking-[0.14em] text-white/28"><span>{audit.changeType.replaceAll("_"," ")}</span><span>{format(new Date(audit.createdAt), "dd MMM, h:mm a")}</span></div><p className="mt-1.5 text-xs leading-5 text-white/55">{audit.reason || "Operational update"}</p></div>)}</div></div> : null}
+                 {orderAudits.length ? <div className="rounded-2xl border border-[#c5a9ff]/15 bg-[linear-gradient(145deg,rgba(197,169,255,.065),rgba(255,255,255,.018))] p-5 sm:p-6 md:p-4"><div className="flex items-center gap-3"><div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#c5a9ff]/20 bg-[#c5a9ff]/10 md:h-8 md:w-8"><History className="h-4 w-4 text-[#d7c5ff]"/></div><div><h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#d7c5ff]/75">Admin edit history</h4><p className="mt-1 text-xs text-white/30">A permanent record of changes to this order.</p></div></div><div className="mt-4 space-y-2 md:mt-3 md:space-y-1.5">{orderAudits.map((audit)=><div key={audit.id} className="rounded-xl border border-white/[0.06] bg-black/15 p-3.5 md:p-3"><div className="flex justify-between gap-3 text-[9px] font-bold uppercase tracking-[0.14em] text-white/28"><span>{audit.changeType.replaceAll("_"," ")}</span><span>{format(new Date(audit.createdAt), "dd MMM, h:mm a")}</span></div><p className="mt-1.5 text-xs leading-5 text-white/55">{audit.reason || "Operational update"}</p></div>)}</div></div> : null}
 
-                <div className="space-y-4 rounded-2xl border border-white/[0.07] bg-[linear-gradient(145deg,rgba(197,169,255,.045),rgba(255,255,255,.018))] p-5 shadow-[inset_0_1px_rgba(255,255,255,.03)] sm:p-6">
+                 <div className="space-y-4 rounded-2xl border border-white/[0.07] bg-[linear-gradient(145deg,rgba(197,169,255,.045),rgba(255,255,255,.018))] p-5 shadow-[inset_0_1px_rgba(255,255,255,.03)] sm:p-6 md:space-y-3 md:rounded-2xl md:p-4">
                   <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#d7c5ff]/75">Order management</h4>
-                  <div className="grid gap-2.5 sm:grid-cols-2">
+                   <div className="grid gap-2 sm:grid-cols-2 md:gap-2">
                     {/* Confirm Order / Processing */}
                     <Button
                       onClick={() => handleUpdateStatus(selectedOrder.id, "processing")}
                       disabled={isUpdating || selectedOrder.status === "processing"}
-                      className={`h-11 w-full min-w-0 overflow-hidden whitespace-nowrap rounded-xl border px-2 text-[9px] font-bold uppercase tracking-[0.12em] transition sm:text-[10px] ${
+                       className={`h-11 w-full min-w-0 overflow-hidden whitespace-nowrap rounded-xl border px-2 text-[9px] font-bold uppercase tracking-[0.12em] transition sm:text-[10px] md:h-9 ${
                         selectedOrder.status === "processing"
                           ? "cursor-default border-[#c5a9ff]/20 bg-[#c5a9ff]/10 text-[#d7c5ff]/65"
                           : "border-[#c5a9ff]/25 bg-[#c5a9ff]/[0.07] text-[#ddceff] hover:border-[#c5a9ff]/45 hover:bg-[#c5a9ff]/[0.13]"
@@ -1567,7 +1598,7 @@ export function OrdersTable({
                     <Button
                       onClick={() => handleUpdateStatus(selectedOrder.id, "shipped")}
                       disabled={isUpdating || selectedOrder.status === "shipped"}
-                      className={`h-11 w-full min-w-0 overflow-hidden whitespace-nowrap rounded-xl border px-2 text-[9px] font-bold uppercase tracking-[0.12em] transition sm:text-[10px] ${
+                       className={`h-11 w-full min-w-0 overflow-hidden whitespace-nowrap rounded-xl border px-2 text-[9px] font-bold uppercase tracking-[0.12em] transition sm:text-[10px] md:h-9 ${
                         selectedOrder.status === "shipped"
                           ? "cursor-default border-sky-400/20 bg-sky-400/10 text-sky-200/65"
                           : "border-sky-400/20 bg-sky-400/[0.06] text-sky-200 hover:border-sky-400/40 hover:bg-sky-400/[0.12]"
@@ -1581,7 +1612,7 @@ export function OrdersTable({
                     <Button
                       onClick={() => handleUpdateStatus(selectedOrder.id, "delivered")}
                       disabled={isUpdating || selectedOrder.status === "delivered"}
-                      className={`h-11 w-full min-w-0 overflow-hidden whitespace-nowrap rounded-xl border px-2 text-[9px] font-bold uppercase tracking-[0.12em] transition sm:text-[10px] ${
+                       className={`h-11 w-full min-w-0 overflow-hidden whitespace-nowrap rounded-xl border px-2 text-[9px] font-bold uppercase tracking-[0.12em] transition sm:text-[10px] md:h-9 ${
                         selectedOrder.status === "delivered"
                           ? "cursor-default border-emerald-400/20 bg-emerald-400/10 text-emerald-200/65"
                           : "border-emerald-400/20 bg-emerald-400/[0.06] text-emerald-200 hover:border-emerald-400/40 hover:bg-emerald-400/[0.12]"
@@ -1609,7 +1640,7 @@ export function OrdersTable({
                       type="button"
                       onClick={() => handleUpdateStatus(selectedOrder.id, "packed")}
                       disabled={isUpdating || selectedOrder.status === "packed"}
-                      className={`h-11 w-full min-w-0 overflow-hidden whitespace-nowrap rounded-xl border px-2 text-[9px] font-bold uppercase tracking-[0.12em] transition sm:text-[10px] ${selectedOrder.status === "packed" ? "cursor-default border-violet-400/20 bg-violet-400/10 text-violet-200/65" : "border-violet-400/20 bg-violet-400/[0.055] text-violet-200 hover:border-violet-400/40 hover:bg-violet-400/[0.12]"}`}
+                       className={`h-11 w-full min-w-0 overflow-hidden whitespace-nowrap rounded-xl border px-2 text-[9px] font-bold uppercase tracking-[0.12em] transition sm:text-[10px] md:h-9 ${selectedOrder.status === "packed" ? "cursor-default border-violet-400/20 bg-violet-400/10 text-violet-200/65" : "border-violet-400/20 bg-violet-400/[0.055] text-violet-200 hover:border-violet-400/40 hover:bg-violet-400/[0.12]"}`}
                     >
                       {selectedOrder.status === "packed" ? <span className="mr-2 h-1.5 w-1.5 rounded-full bg-violet-200 shadow-[0_0_8px_rgba(221,214,254,.8)]" /> : null}
                       {selectedOrder.status === "packed" ? "Packed" : "MARK PACKED"}
@@ -1620,7 +1651,7 @@ export function OrdersTable({
                       onClick={handleRemoveOrder}
                       disabled={isUpdating}
                       variant="outline"
-                      className="h-11 w-full min-w-0 overflow-hidden whitespace-nowrap rounded-xl border-rose-400/20 bg-transparent px-2 text-[9px] font-bold uppercase tracking-[0.12em] text-rose-200/70 hover:border-rose-400/40 hover:bg-rose-400/[0.07] hover:text-rose-100 sm:text-[10px]"
+                       className="h-11 w-full min-w-0 overflow-hidden whitespace-nowrap rounded-xl border-rose-400/20 bg-transparent px-2 text-[9px] font-bold uppercase tracking-[0.12em] text-rose-200/70 hover:border-rose-400/40 hover:bg-rose-400/[0.07] hover:text-rose-100 sm:text-[10px] md:h-9"
                     >
                       REMOVE TEST ORDER
                     </Button>
@@ -1636,14 +1667,14 @@ export function OrdersTable({
                         if (!window.confirm(`Revert this order from ${currentLabel} back to ${previousLabel}?`)) return;
                         void handleUpdateStatus(selectedOrder.id, previousOrderStatus, `Reverted accidental status change from ${selectedOrder.status} to ${previousOrderStatus}`);
                       }}
-                      className="h-11 w-full rounded-xl border-amber-300/25 bg-amber-300/[0.06] text-[9px] font-bold uppercase tracking-[0.12em] text-amber-100 hover:border-amber-300/45 hover:bg-amber-300/[0.12] sm:text-[10px]"
+                       className="h-11 w-full rounded-xl border-amber-300/25 bg-amber-300/[0.06] text-[9px] font-bold uppercase tracking-[0.12em] text-amber-100 hover:border-amber-300/45 hover:bg-amber-300/[0.12] sm:text-[10px] md:h-9"
                     >
                       <Undo2 className="mr-2 h-4 w-4" /> Revert to {previousOrderStatus.replaceAll("_", " ")}
                     </Button>
                   ) : null}
                 </div>
 
-                <div className="space-y-4 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-5 sm:p-6">
+                 <div className="space-y-4 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-5 sm:p-6 md:space-y-3 md:rounded-2xl md:p-4">
                   <CheckoutActivityTimeline sessionId={selectedOrder.sessionId} />
                   <div><h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/45">Customer updates</h4><p className="mt-1 text-xs text-white/30">Copy a ready-to-send update for this customer.</p></div>
                   <div className="grid gap-2 sm:grid-cols-2">
@@ -1651,7 +1682,7 @@ export function OrdersTable({
                       type="button"
                       variant="outline"
                       onClick={() => copyText(buildOrderSuccessMessage(selectedOrder))}
-                      className="rounded-xl border-emerald-400/20 bg-emerald-400/[0.06] text-emerald-100 hover:bg-emerald-400/[0.1]"
+                       className="rounded-xl border-emerald-400/20 bg-emerald-400/[0.06] text-emerald-100 hover:bg-emerald-400/[0.1] md:h-9 md:text-xs"
                     >
                       <Copy className="mr-2 h-4 w-4" /> Order Success
                     </Button>
@@ -1659,7 +1690,7 @@ export function OrdersTable({
                       type="button"
                       variant="outline"
                       onClick={() => copyText(buildPackedMessage(selectedOrder))}
-                      className="rounded-xl border-white/10 bg-white/[0.03] text-white hover:bg-white/[0.07]"
+                       className="rounded-xl border-white/10 bg-white/[0.03] text-white hover:bg-white/[0.07] md:h-9 md:text-xs"
                     >
                       <Copy className="mr-2 h-4 w-4" /> Packed
                     </Button>
@@ -1667,7 +1698,7 @@ export function OrdersTable({
                       type="button"
                       variant="outline"
                       onClick={() => copyText(buildTrackingMessage(selectedOrder))}
-                      className="rounded-xl border-white/10 bg-white/[0.03] text-white hover:bg-white/[0.07]"
+                       className="rounded-xl border-white/10 bg-white/[0.03] text-white hover:bg-white/[0.07] md:h-9 md:text-xs"
                     >
                       <Copy className="mr-2 h-4 w-4" /> Shipped
                     </Button>
@@ -1675,7 +1706,7 @@ export function OrdersTable({
                       type="button"
                       variant="outline"
                       onClick={() => copyText(buildDeliveredMessage(selectedOrder))}
-                      className="rounded-xl border-white/10 bg-white/[0.03] text-white hover:bg-white/[0.07]"
+                       className="rounded-xl border-white/10 bg-white/[0.03] text-white hover:bg-white/[0.07] md:h-9 md:text-xs"
                     >
                       <Copy className="mr-2 h-4 w-4" /> Delivered
                     </Button>
@@ -1683,8 +1714,8 @@ export function OrdersTable({
                 </div>
 
                 {selectedOrder.phone && (
-                  <Button onClick={() => openWhatsApp(selectedOrder)} className="h-13 w-full rounded-2xl border border-emerald-300/20 bg-[linear-gradient(135deg,#25D366,#17a653)] font-semibold text-white shadow-[0_14px_32px_rgba(37,211,102,.16)] hover:brightness-105">
-                    <MessageCircle className="mr-2 h-5 w-5" /> Message via WhatsApp
+                   <Button onClick={() => openWhatsApp(selectedOrder)} className="h-13 w-full rounded-2xl border border-emerald-300/20 bg-[linear-gradient(135deg,#25D366,#17a653)] font-semibold text-white shadow-[0_14px_32px_rgba(37,211,102,.16)] hover:brightness-105 md:h-10 md:text-sm">
+                     <MessageCircle className="mr-2 h-5 w-5 md:h-4 md:w-4" /> Message via WhatsApp
                   </Button>
                 )}
               </div>

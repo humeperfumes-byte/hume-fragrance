@@ -1853,7 +1853,7 @@ export default function CheckoutClient({ secureSession, paymentBlocked = false, 
         ) : null}
 
         <div className="mx-auto mb-4 max-w-3xl overflow-hidden rounded-2xl border border-border bg-secondary/20 shadow-[0_14px_38px_rgba(0,0,0,0.05)] md:mb-6">
-          <div className="relative aspect-[16/7] w-full sm:aspect-[16/6]">
+          <div className="relative aspect-[16/5] w-full sm:aspect-[16/4]">
             <Image
               src="/images/perfume-packaging.png"
               alt="HUME Fragrance perfume packaging"

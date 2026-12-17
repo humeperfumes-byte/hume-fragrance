@@ -67,6 +67,10 @@ export function useCartMagicCheckout() {
       const previous = readPaymentRecovery(window.localStorage);
       const sessionResponse = await checkoutFetch("/api/checkout-session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cart: input.items, appliedCouponCode: input.appliedCouponCode, resumePaymentOrderId: previous?.orderId, ...attribution() }) });
       const session = await sessionResponse.json();
+      if (sessionResponse.status === 409 && session.cartMismatch?.savedCheckoutPath) {
+        input.onStandardCheckout("/checkout");
+        return;
+      }
       if (sessionResponse.ok && session.confirmed && localPath(session.orderPath, "order")) {
         clearPaymentRecovery(window.localStorage);
         input.onConfirmed(session.orderPath, !!previous?.items && magicCartSelectionKey(previous.items) === magicCartSelectionKey(input.items));
@@ -122,6 +126,11 @@ export function useCartMagicCheckout() {
       const sessionResponse = sessionResult.value;
       const session = await sessionResponse.json();
       if (disposed.current) { finish("", false); return; }
+      if (sessionResponse.status === 409 && session.cartMismatch?.savedCheckoutPath) {
+        finish("", false);
+        if (!disposed.current) input.onStandardCheckout("/checkout");
+        return;
+      }
       if (sessionResponse.ok && session.confirmed && localPath(session.orderPath, "order")) {
         clearPaymentRecovery(window.localStorage); setResumePath(""); finish("", false);
         input.onConfirmed(session.orderPath, !!previous?.items && magicCartSelectionKey(previous.items) === magicCartSelectionKey(input.items));

@@ -346,7 +346,11 @@ export const getProductById = cache(
   async (id: string): Promise<PerfumeData | null> => {
     const all = await getAllProducts();
     const canonicalId = PRODUCT_ID_ALIASES[id] ?? id;
-    return all.find((product) => product.id === canonicalId) ?? null;
+    return (
+      all.find((product) => product.id === canonicalId) ??
+      all.find((product) => product.id === id) ??
+      null
+    );
   },
 );
 
@@ -359,6 +363,7 @@ export const getProductByRouteSegment = cache(
       PRODUCT_ID_ALIASES[segment] ?? PRODUCT_ROUTE_ALIASES[segment] ?? segment;
     const match =
       all.find((product) => product.id === lookupId) ??
+      all.find((product) => product.id === segment) ??
       all.find((product) => getProductSeoSlug(product) === segment);
     if (!match) return null;
     const canonicalId = PRODUCT_ID_ALIASES[match.id];

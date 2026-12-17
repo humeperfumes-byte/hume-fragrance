@@ -340,7 +340,7 @@ export function calculateWelcomeBackDiscount(
   );
   if (effectivePercent <= 0) return 0;
   const remainingSubtotal = Math.max(0, subtotal - alreadyDiscountedAmount);
-  return Math.min(remainingSubtotal, (subtotal * effectivePercent) / 100);
+  return Math.min(remainingSubtotal, (remainingSubtotal * effectivePercent) / 100);
 }
 
 export function formatRewardTimeRemaining(ms: number) {

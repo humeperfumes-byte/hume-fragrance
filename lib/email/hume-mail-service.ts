@@ -10,6 +10,7 @@ export type HumeEmailMessageType =
   | "coupon_code"
   | "coupon_resend"
   | "order_confirmation"
+  | "shipping_update"
   | "account_otp"
   | "admin_message"
   | "partnership_pitch";
@@ -143,7 +144,7 @@ async function createEmailEvent(
             and coalesce(related_type, '') = ${input.relatedType ?? ""}
             and coalesce(related_id, '') = ${input.relatedId ?? ""}
             and (
-              status in ('sent', 'dry_run')
+              status = 'sent'
               or (status = 'pending' and created_at > now() - interval '15 minutes')
             )
           order by created_at desc

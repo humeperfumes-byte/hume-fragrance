@@ -599,52 +599,127 @@ export async function startSecureCheckout(request: NextRequest) {
     if (request.headers.get("origin") !== request.nextUrl.origin)
       throw new CheckoutRequestError("Invalid request origin", 403);
     const raw = journeyMetadataSchema
-      .extend({ cart: z.unknown(), resumePaymentOrderId: z.string().min(1).max(100).optional() })
+      .extend({
+        cart: z.unknown(),
+        resumePaymentOrderId: z.string().min(1).max(100).optional(),
+        checkoutDetails: detailsSchema.optional(),
+      })
       .parse(await readBoundedJson(request, 64000));
     const existingToken = request.cookies.get(CHECKOUT_ACTIVE_COOKIE)?.value;
     const previous = existingToken
       ? await secureSessionByToken(existingToken)
       : null;
     const owner = request.cookies.get(CHECKOUT_OWNER_COOKIE)?.value;
+    let cartUpdated = false;
+    let carriedDetails = detailsSchema.parse({});
+    let requestedCart: CartItem[] | null = null;
     if (previous && ownsCheckout(owner, previous.ownerHash)) {
       const [order] = await db
         .select()
         .from(orders)
         .where(eq(orders.id, previous.orderId))
         .limit(1);
-      if (raw.resumePaymentOrderId) {
-        if (order?.id !== raw.resumePaymentOrderId) throw new CheckoutRequestError("Please review your previous payment from your saved checkout or account before starting again.", 409);
-        const confirmed = isExternallySettled(order) || (order.paymentCapturedAt && Math.round(Number(order.capturedPaymentAmount) * 100) === storedPaymentMinor(previous.expectedPaymentMinor, Number(order.grandTotal), /Prepaid.*Cash on Delivery/i.test(order.paymentMethod || "")));
-        if (confirmed && !/refund|disput|cancel/i.test(order.status)) return timing.finish(NextResponse.json({ confirmed: true, orderPath: `/order/${deriveOrderToken(existingToken!)}` }, { headers: privateHeaders }));
-        if (!checkoutCanContinue(order)) throw new CheckoutRequestError("Please check your saved order before starting another payment.", 409);
+      requestedCart = await canonicalCart(raw.cart);
+      const cartDiffers =
+        magicCartSelectionKey(previous.cart) !==
+          magicCartSelectionKey(requestedCart) ||
+        JSON.stringify(
+          previous.cart
+            .filter((item) => !item.isGift)
+            .map((item) => ({ id: item.id, price: item.price, size: item.size }))
+            .sort((a, b) => a.id.localeCompare(b.id)),
+        ) !==
+          JSON.stringify(
+            requestedCart
+              .filter((item) => !item.isGift)
+              .map((item) => ({ id: item.id, price: item.price, size: item.size }))
+              .sort((a, b) => a.id.localeCompare(b.id)),
+          );
+      const [previousDraft] = await db
+        .select({ pricingBreakdown: checkoutDrafts.pricingBreakdown })
+        .from(checkoutDrafts)
+        .where(eq(checkoutDrafts.sessionId, previous.id))
+        .limit(1);
+      const oldCouponCode = String(
+        previousDraft?.pricingBreakdown?.appliedCouponCode || "",
+      ).toUpperCase();
+      const currentCouponCode = String(raw.appliedCouponCode || "")
+        .split(/\s*\+\s*/)
+        .find((code) => code && !/^WELCOME-BACK-(5|10)$/i.test(code))
+        ?.trim()
+        .toUpperCase() || "";
+      const oldWelcomePercent = Number(
+        previousDraft?.pricingBreakdown?.welcomeBackPercent || 0,
+      );
+      const currentWelcomeCode = String(raw.appliedCouponCode || "")
+        .split(/\s*\+\s*/)
+        .find((code) => /^WELCOME-BACK-(5|10)$/i.test(code))
+        ?.trim()
+        .toUpperCase();
+      const currentWelcomePercent = currentWelcomeCode?.endsWith("10")
+        ? 10
+        : currentWelcomeCode?.endsWith("5")
+          ? 5
+          : 0;
+      const offersDiffer =
+        oldCouponCode !== currentCouponCode ||
+        oldWelcomePercent !== currentWelcomePercent;
+      cartUpdated = cartDiffers || offersDiffer;
+
+      if (cartUpdated) {
+        const clientDetails = raw.checkoutDetails || {};
+        carriedDetails = detailsSchema.parse({
+          fullName: order?.fullName || "",
+          phone: order?.phone || "",
+          alternatePhone: order?.alternatePhone || "",
+          email: order?.email || "",
+          addressLine1: order?.addressLine1 || "",
+          addressLine2: order?.addressLine2 || "",
+          city: order?.city || "",
+          state: order?.state || "",
+          pincode: order?.pincode || "",
+          notes: order?.notes || "",
+          ...previous.details,
+          ...clientDetails,
+        });
       }
-      if (!checkoutCanContinue(order || null)) {
-        /* A completed order must not capture a new purchase. */
-      } else {
-        // Reusing the same identity protects an unresolved payment from a second order.
-        timing.mark("prepare");
-        if (!order) {
-          const cart = await canonicalCart(raw.cart);
-          timing.mark("persist");
+
+      if (!order) {
+        if (cartUpdated) {
           await persistJourneyDraft(
             request,
             previous,
-            cart,
-            detailsSchema.parse(previous.details),
+            requestedCart,
+            carriedDetails,
             raw,
           );
         }
         return timing.finish(
           NextResponse.json(
-            { path: `/checkout/${existingToken}` },
+            { path: `/checkout/${existingToken}`, cartUpdated },
             { headers: privateHeaders },
           ),
         );
       }
+
+      if (order && checkoutCanContinue(order) && !cartUpdated) {
+        if (raw.resumePaymentOrderId) {
+          if (order.id !== raw.resumePaymentOrderId) throw new CheckoutRequestError("Please review your previous payment from your saved checkout or account before starting again.", 409);
+          const confirmed = isExternallySettled(order) || (order.paymentCapturedAt && Math.round(Number(order.capturedPaymentAmount) * 100) === storedPaymentMinor(previous.expectedPaymentMinor, Number(order.grandTotal), /Prepaid.*Cash on Delivery/i.test(order.paymentMethod || "")));
+          if (confirmed && !/refund|disput|cancel/i.test(order.status)) return timing.finish(NextResponse.json({ confirmed: true, orderPath: `/order/${deriveOrderToken(existingToken!)}` }, { headers: privateHeaders }));
+        }
+          // Keep the active saved order intact when the shopper is reviewing the same selection.
+          return timing.finish(
+            NextResponse.json(
+              { path: `/checkout/${existingToken}` },
+              { headers: privateHeaders },
+            ),
+          );
+      }
     }
-    if (raw.resumePaymentOrderId) throw new CheckoutRequestError("Please review your previous payment from your saved checkout or account before starting again.", 409);
+    if (raw.resumePaymentOrderId && !cartUpdated) throw new CheckoutRequestError("Please review your previous payment from your saved checkout or account before starting again.", 409);
     timing.mark("prepare");
-    const cart = await canonicalCart(raw.cart);
+    const cart = requestedCart || (await canonicalCart(raw.cart));
     const capability = createCustomerToken();
     const ownerCapability =
       owner && hashCustomerToken(owner)
@@ -661,19 +736,19 @@ export async function startSecureCheckout(request: NextRequest) {
         orderId: randomUUID(),
         orderNumber: `HF-${new Date().getUTCFullYear()}-${randomUUID().slice(0, 12).toUpperCase()}`,
         expectedPaymentMinor: null,
-        details: {},
+        details: carriedDetails,
         cart,
         expiresAt: new Date(Date.now() + 7 * 86400000),
         createdAt: new Date(),
         updatedAt: new Date(),
       },
       cart,
-      detailsSchema.parse({}),
+      carriedDetails,
       raw,
       true,
     );
     const response = NextResponse.json(
-      { path: `/checkout/${capability.token}` },
+        { path: `/checkout/${capability.token}`, cartUpdated },
       { headers: privateHeaders },
     );
     const cookieOptions = {
