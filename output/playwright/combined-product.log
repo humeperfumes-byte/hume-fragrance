@@ -1,0 +1,474 @@
+### Page
+- Page URL: http://localhost:3002/product/hume-acqua-di-gio-inspired-by-giorgio-armani-acqua-di-gio-profondo
+- Page Title: Acqua di Gio - Giorgio Armani Acqua di Gio Profondo Inspired Perfume | HUME Perfumes
+- Console: 2 errors, 0 warnings
+### Snapshot
+```yaml
+- generic [active] [ref=f3e1]:
+  - main [ref=f3e2]:
+    - generic [ref=f3e3]:
+      - generic [ref=f3e4]:
+        - 'link "Build your HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR) Build your HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR) Build your HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR) Build your HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR)" [ref=f3e5]':
+          - /url: /discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples
+          - generic [ref=f3e7]:
+            - generic [ref=f3e8]: "Build your HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR)"
+            - generic [ref=f3e10]: "Build your HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR)"
+            - generic [ref=f3e12]: "Build your HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR)"
+            - generic [ref=f3e14]: "Build your HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR)"
+        - button "Dismiss announcement" [ref=f3e16]
+      - generic [ref=f3e21]:
+        - button "Toggle menu" [ref=f3e23]
+        - link "HUME" [ref=f3e25]:
+          - /url: /
+        - generic [ref=f3e27]:
+          - button "Search" [ref=f3e28]
+          - button "Open cart" [ref=f3e32]
+    - navigation "Breadcrumb" [ref=f3e36]:
+      - generic [ref=f3e37]:
+        - button "Go back" [ref=f3e38]:
+          - generic [aria-hidden] [ref=f3e39]: ←
+        - list [ref=f3e41]:
+          - listitem [ref=f3e42]:
+            - link "Home" [ref=f3e43]:
+              - /url: /
+          - listitem [ref=f3e44]:
+            - link "Shop" [ref=f3e47]:
+              - /url: /shop
+          - listitem [ref=f3e48]:
+            - generic [ref=f3e51]: Acqua Di Gio
+    - generic [ref=f3e53]:
+      - generic [ref=f3e54]:
+        - generic [ref=f3e56]:
+          - region [ref=f3e57]:
+            - generic [ref=f3e59]:
+              - group [ref=f3e60]:
+                - button "Open Acqua di Gio image 1" [ref=f3e62]:
+                  - img "Acqua di Gio - Image 1" [ref=f3e63]
+              - group [ref=f3e64]:
+                - button "Open Acqua di Gio image 2" [ref=f3e66]:
+                  - img "Acqua di Gio - Image 2" [ref=f3e67]
+              - group [ref=f3e68]:
+                - button "Open Acqua di Gio image 3" [ref=f3e70]:
+                  - img "Acqua di Gio - Image 3" [ref=f3e71]
+              - group [ref=f3e72]:
+                - button "Open Acqua di Gio image 4" [ref=f3e74]:
+                  - img "Acqua di Gio - Image 4" [ref=f3e75]
+              - group [ref=f3e76]:
+                - button "Open Acqua di Gio image 5" [ref=f3e78]:
+                  - img "Acqua di Gio - Image 5" [ref=f3e79]
+          - generic [ref=f3e80]:
+            - button [ref=f3e81]:
+              - img "Acqua di Gio thumbnail 1" [ref=f3e83]
+            - button [ref=f3e84]:
+              - img "Acqua di Gio thumbnail 2" [ref=f3e86]
+            - button [ref=f3e87]:
+              - img "Acqua di Gio thumbnail 3" [ref=f3e89]
+            - button [ref=f3e90]:
+              - img "Acqua di Gio thumbnail 4" [ref=f3e92]
+            - button [ref=f3e93]:
+              - img "Acqua di Gio thumbnail 5" [ref=f3e95]
+        - generic [ref=f3e96]:
+          - generic [ref=f3e97]:
+            - generic [ref=f3e98]: Men
+            - generic [ref=f3e99]: Fresh
+            - generic [ref=f3e100]: Best Seller
+          - generic [ref=f3e101]:
+            - paragraph [ref=f3e102]: HUME 50ML
+            - heading "Acqua di Gio" [level=1] [ref=f3e103]
+            - paragraph [ref=f3e104]: Inspired by Giorgio Armani Acqua di Gio Profondo
+            - generic [ref=f3e105]: 4.8 (4 reviews)
+            - paragraph [ref=f3e118]: ₹799 INR
+          - paragraph [ref=f3e119]: A deep marine freshness fused with aromatic herbs and mineral amber. Clean, masculine, and effortlessly sophisticated.
+          - paragraph [ref=f3e121]: Extrait de Parfum · 30–40% perfume oil
+          - generic [ref=f3e122]:
+            - button "Add to Bag" [ref=f3e123]
+            - link "Buy 3, Get 1 FREE Pick your four fragrances" [ref=f3e124]:
+              - /url: /buy-3-get-1
+              - generic [ref=f3e131]:
+                - generic [ref=f3e132]:
+                  - text: Buy 3, Get
+                  - generic [ref=f3e133]: 1 FREE
+                - generic [ref=f3e134]: Pick your four fragrances
+            - link "Order or ask on WhatsApp" [ref=f3e137]:
+              - /url: https://wa.me/919559024822?text=Hello%20HUME%20Fragrance%2C%20I%20am%20interested%20in%20Acqua%20di%20Gio%20(50ml)%20inspired%20by%20Giorgio%20Armani%20Acqua%20di%20Gio%20Profondo.%20Please%20help%20me%20order%20it.
+            - generic [ref=f3e144]:
+              - paragraph [ref=f3e151]: 24h dispatch
+              - paragraph [ref=f3e156]: IFRA safe
+              - paragraph [ref=f3e162]: UPI / cards
+            - generic [ref=f3e164]:
+              - generic [ref=f3e165]:
+                - paragraph [ref=f3e166]: Price
+                - paragraph [ref=f3e167]: ₹799 INR
+              - button "Add to Bag" [ref=f3e168]
+      - generic [ref=f3e169]:
+        - generic [ref=f3e170]:
+          - generic [ref=f3e172]:
+            - paragraph [ref=f3e173]: Fragrance Notes
+            - heading "A layered composition" [level=2] [ref=f3e174]
+          - generic [ref=f3e175]:
+            - article [ref=f3e176]:
+              - generic [ref=f3e177]:
+                - generic [ref=f3e178]:
+                  - generic [ref=f3e179]:
+                    - paragraph [ref=f3e180]: Opening impression
+                    - heading "Top" [level=3] [ref=f3e181]
+                  - generic [ref=f3e182]: 3 notes
+                - generic [ref=f3e183]:
+                  - generic [ref=f3e184]:
+                    - img "Marine Notes note" [ref=f3e676]
+                    - paragraph [ref=f3e187]: Marine Notes
+                  - generic [ref=f3e188]:
+                    - img "Green Mandarin note" [ref=f3e677]
+                    - paragraph [ref=f3e191]: Green Mandarin
+                  - generic [ref=f3e192]:
+                    - img "Bergamot note" [ref=f3e678]
+                    - paragraph [ref=f3e195]: Bergamot
+            - article [ref=f3e196]:
+              - generic [ref=f3e197]:
+                - generic [ref=f3e198]:
+                  - generic [ref=f3e199]:
+                    - paragraph [ref=f3e200]: Signature body
+                    - heading "Heart" [level=3] [ref=f3e201]
+                  - generic [ref=f3e202]: 3 notes
+                - generic [ref=f3e203]:
+                  - generic [ref=f3e204]:
+                    - img "Lavender note" [ref=f3e679]
+                    - paragraph [ref=f3e207]: Lavender
+                  - generic [ref=f3e208]:
+                    - img "Rosemary note" [ref=f3e680]
+                    - paragraph [ref=f3e211]: Rosemary
+                  - generic [ref=f3e212]:
+                    - img "Cypress note" [ref=f3e681]
+                    - paragraph [ref=f3e215]: Cypress
+            - article [ref=f3e216]:
+              - generic [ref=f3e217]:
+                - generic [ref=f3e218]:
+                  - generic [ref=f3e219]:
+                    - paragraph [ref=f3e220]: Lasting dry-down
+                    - heading "Base" [level=3] [ref=f3e221]
+                  - generic [ref=f3e222]: 4 notes
+                - generic [ref=f3e223]:
+                  - generic [ref=f3e224]:
+                    - img "Patchouli note" [ref=f3e682]
+                    - paragraph [ref=f3e227]: Patchouli
+                  - generic [ref=f3e228]:
+                    - img "Musk note" [ref=f3e683]
+                    - paragraph [ref=f3e231]: Musk
+                  - generic [ref=f3e232]:
+                    - img "Amber note" [ref=f3e684]
+                    - paragraph [ref=f3e235]: Amber
+                  - generic [ref=f3e236]:
+                    - generic [ref=f3e237]: Mineral Notes
+                    - paragraph [ref=f3e239]: Mineral Notes
+        - generic [ref=f3e244]:
+          - generic [ref=f3e245]:
+            - generic [ref=f3e246]:
+              - paragraph [ref=f3e247]: Performance & Character
+              - heading "A quiet, composed trail" [level=2] [ref=f3e248]
+            - generic [ref=f3e249]: HUME dossier
+          - generic [ref=f3e252]:
+            - generic [ref=f3e253]:
+              - generic [ref=f3e256]:
+                - text: "01"
+                - paragraph [ref=f3e257]: Longevity
+              - paragraph [ref=f3e262]: 7-9 hours
+            - generic [ref=f3e263]:
+              - generic [ref=f3e266]:
+                - text: "02"
+                - paragraph [ref=f3e267]: Projection
+              - paragraph [ref=f3e273]: Moderate
+            - generic [ref=f3e274]:
+              - generic [ref=f3e277]:
+                - text: "03"
+                - paragraph [ref=f3e278]: Best Season
+              - paragraph [ref=f3e286]: Spring, Summer
+            - generic [ref=f3e287]:
+              - generic [ref=f3e290]:
+                - text: "04"
+                - paragraph [ref=f3e291]: Occasion
+              - paragraph [ref=f3e295]: Daily Wear / Office / Gym / Casual
+        - generic [ref=f3e296]:
+          - generic [ref=f3e297]:
+            - paragraph [ref=f3e299]: Scent Story
+            - paragraph [ref=f3e300]: A modern interpretation of Giorgio Armani Acqua di Gio Profondo, opening with Marine Notes and settling into Patchouli. Crafted to feel polished, memorable, and effortlessly wearable.
+          - generic [ref=f3e301]:
+            - paragraph [ref=f3e302]: Pairing & Occasion Tips
+            - generic [ref=f3e303]:
+              - generic [ref=f3e304]:
+                - generic [ref=f3e305]: "01"
+                - paragraph [ref=f3e306]: Best worn during Spring, Summer for the most balanced projection.
+              - generic [ref=f3e307]:
+                - generic [ref=f3e308]: "02"
+                - paragraph [ref=f3e309]: Perfect for Daily Wear moments when you want to leave a refined trail.
+              - generic [ref=f3e310]:
+                - generic [ref=f3e311]: "03"
+                - paragraph [ref=f3e312]: Pairs beautifully with crisp shirts, tailored layers, or minimal evening looks.
+        - generic [ref=f3e313]:
+          - generic [ref=f3e315]:
+            - paragraph [ref=f3e316]: Why HUME?
+            - heading "Trust, care, and fulfilment" [level=3] [ref=f3e317]
+          - generic [ref=f3e318]:
+            - generic [ref=f3e319]: Secured Payment
+            - generic [ref=f3e324]: UPI
+            - generic [ref=f3e329]: Cards
+          - generic [ref=f3e334]:
+            - paragraph [ref=f3e340]: 100% authentic ingredients.
+            - paragraph [ref=f3e345]: Formulated following IFRA rules.
+            - paragraph [ref=f3e351]: Made in our own manufacturing facility.
+            - paragraph [ref=f3e359]: Dispatched within 24 hours on ready stock.
+          - generic [ref=f3e360]:
+            - link "Queries on WhatsApp" [ref=f3e361]:
+              - /url: https://wa.me/919559024822
+            - link "Follow on Instagram" [ref=f3e369]:
+              - /url: https://www.instagram.com/hume.perfume/
+        - generic [ref=f3e375]:
+          - generic [ref=f3e377]:
+            - paragraph [ref=f3e378]: FAQs
+            - heading "Questions before you order" [level=3] [ref=f3e379]
+          - generic [ref=f3e380]:
+            - group [ref=f3e381]:
+              - generic "What concentration is HUME Acqua di Gio? +" [ref=f3e382] [cursor=pointer]:
+                - generic [ref=f3e383]: What concentration is HUME Acqua di Gio?
+                - generic [ref=f3e384]: +
+            - group [ref=f3e385]:
+              - generic "How long does HUME Acqua di Gio last? +" [ref=f3e386] [cursor=pointer]:
+                - generic [ref=f3e387]: How long does HUME Acqua di Gio last?
+                - generic [ref=f3e388]: +
+            - group [ref=f3e389]:
+              - generic "What does Acqua di Gio smell like? +" [ref=f3e390] [cursor=pointer]:
+                - generic [ref=f3e391]: What does Acqua di Gio smell like?
+                - generic [ref=f3e392]: +
+            - group [ref=f3e393]:
+              - generic "Is this suitable for office wear? +" [ref=f3e394] [cursor=pointer]:
+                - generic [ref=f3e395]: Is this suitable for office wear?
+                - generic [ref=f3e396]: +
+            - group [ref=f3e397]:
+              - generic "What's the bottle size? +" [ref=f3e398] [cursor=pointer]:
+                - generic [ref=f3e399]: What's the bottle size?
+                - generic [ref=f3e400]: +
+            - group [ref=f3e401]:
+              - generic "Do you ship across India? +" [ref=f3e402] [cursor=pointer]:
+                - generic [ref=f3e403]: Do you ship across India?
+                - generic [ref=f3e404]: +
+    - generic [ref=f3e408]:
+      - generic [ref=f3e409]:
+        - paragraph [ref=f3e410]: Customer Reviews
+        - heading "Real Buyers, Real Feedback" [level=2] [ref=f3e411]
+        - paragraph [ref=f3e412]: 4.8 / 5 Rating based on 4 customer reviews
+      - generic [ref=f3e413]:
+        - generic [ref=f3e414]:
+          - generic [ref=f3e415]:
+            - generic [ref=f3e416]: Overall Rating
+            - generic [ref=f3e417]:
+              - generic [ref=f3e418]: "4.8"
+              - generic [ref=f3e419]: / 5
+            - img "5 out of 5 stars" [ref=f3e421]
+            - generic [ref=f3e437]: Based on 4 reviews
+          - generic [ref=f3e442]:
+            - generic [ref=f3e443]:
+              - generic [ref=f3e444]: 5 ★
+              - generic [ref=f3e447]: "3"
+            - generic [ref=f3e448]:
+              - generic [ref=f3e449]: 4 ★
+              - generic [ref=f3e452]: "1"
+            - generic [ref=f3e453]:
+              - generic [ref=f3e454]: 3 ★
+              - generic [ref=f3e456]: "0"
+            - generic [ref=f3e457]:
+              - generic [ref=f3e458]: 2 ★
+              - generic [ref=f3e460]: "0"
+            - generic [ref=f3e461]:
+              - generic [ref=f3e462]: 1 ★
+              - generic [ref=f3e464]: "0"
+        - generic [ref=f3e467]:
+          - button "Write a review" [ref=f3e469]
+          - button "Ask A Question" [ref=f3e472]
+      - generic [ref=f3e477]:
+        - article [ref=f3e478]:
+          - generic [ref=f3e479]:
+            - generic [ref=f3e480]:
+              - generic [ref=f3e481]: P
+              - generic [ref=f3e482]:
+                - paragraph [ref=f3e483]: Pallavi T
+                - img "4 out of 5 stars" [ref=f3e484]
+            - paragraph [ref=f3e500]: “Clean, aquatic, professional. My husband wears this to every formal event. It's safe in the best possible sense â€“ universally loved by everyone.”
+        - article [ref=f3e501]:
+          - generic [ref=f3e502]:
+            - generic [ref=f3e503]:
+              - generic [ref=f3e504]: H
+              - generic [ref=f3e505]:
+                - paragraph [ref=f3e506]: Harshit V
+                - img "5 out of 5 stars" [ref=f3e507]
+            - paragraph [ref=f3e523]: “Summer in Rajasthan is no joke. This was recommended to me specifically for hot weather and it delivers. Never wilts, never goes sharp. Just perfect freshness.”
+        - article [ref=f3e524]:
+          - generic [ref=f3e525]:
+            - generic [ref=f3e526]:
+              - generic [ref=f3e527]: "N"
+              - generic [ref=f3e528]:
+                - paragraph [ref=f3e529]: Nidhi S
+                - img "5 out of 5 stars" [ref=f3e530]
+            - paragraph [ref=f3e546]: “My brother has been wearing the original for years. Got him this and he genuinely could not tell the difference. He's reordered twice. Speaks for itself.”
+        - article [ref=f3e547]:
+          - generic [ref=f3e548]:
+            - generic [ref=f3e549]:
+              - generic [ref=f3e550]: S
+              - generic [ref=f3e551]:
+                - paragraph [ref=f3e552]: Sanjay M
+                - img "5 out of 5 stars" [ref=f3e553]
+            - paragraph [ref=f3e569]: “The most wearable aquatic I have ever tried. Mumbai humidity is brutal but this stays fresh without going sour. Beachside in a bottle.”
+    - article [ref=f3e573]:
+      - paragraph [ref=f3e574]: 10 min read • 2026-02-18
+      - 'heading "Discovering the Depths: Why the HUME Acqua di Gio Profondo Clone is the Scent of the Season" [level=3] [ref=f3e575]'
+      - paragraph [ref=f3e576]: "The fragrance world is often divided into two categories: the iconic designers that define generations, and the hidden gems that offer that same luxury without the luxury price tag."
+      - link "Read the guide" [ref=f3e577]:
+        - /url: /blog/discovering-the-depths-hume-acqua-di-gio-profondo-clone
+    - generic [ref=f3e578]:
+      - heading "Explore Acqua di Gio guides" [level=2] [ref=f3e579]
+      - paragraph [ref=f3e580]: Explore the Profondo inspiration, marine scent direction, everyday wear and buying comparisons.
+      - link "Read the Acqua di Gio buying guides and comparisons" [ref=f3e581]:
+        - /url: /guides#acqua-di-gio
+    - generic [ref=f3e583]:
+      - generic [ref=f3e584]:
+        - generic [ref=f3e585]:
+          - link "HUME FRAGRANCE" [ref=f3e586]:
+            - /url: /
+            - generic [ref=f3e587]: HUME
+            - generic [ref=f3e588]: FRAGRANCE
+          - paragraph [ref=f3e589]: Extrait de Parfum with 30–40% perfume oil. Inspired fragrances crafted for modern luxury and signature presence.
+          - generic [ref=f3e590]:
+            - paragraph [ref=f3e591]: hello@humefragrance.com
+            - paragraph [ref=f3e592]: "WhatsApp: 9559024822"
+            - paragraph [ref=f3e593]: Kannauj, India's City of Scent
+          - generic [ref=f3e594]:
+            - link "Queries on WhatsApp" [ref=f3e595]:
+              - /url: https://wa.me/919559024822
+            - link "Follow on Instagram" [ref=f3e596]:
+              - /url: https://www.instagram.com/hume.perfume/
+        - generic [ref=f3e597]:
+          - heading "Shop" [level=4] [ref=f3e598]
+          - navigation [ref=f3e599]:
+            - link "Shop All Perfumes" [ref=f3e600]:
+              - /url: /shop
+            - link "Discovery Set" [ref=f3e601]:
+              - /url: /discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples
+            - link "Celebrities' Favorites" [ref=f3e602]:
+              - /url: /celebrities-favorites
+        - generic [ref=f3e603]:
+          - heading "Gifting" [level=4] [ref=f3e604]
+          - navigation [ref=f3e605]:
+            - link "Corporate Gifting" [ref=f3e606]:
+              - /url: /corporate-gifting
+            - link "Wedding Gifts" [ref=f3e607]:
+              - /url: /wedding-gifts
+            - link "Raksha Bandhan Gifts" [ref=f3e608]:
+              - /url: /raksha-bandhan-gifts
+            - link "Diwali Gifts" [ref=f3e609]:
+              - /url: /diwali-gifts
+            - link "Holi Gifts" [ref=f3e610]:
+              - /url: /holi-gifts
+            - link "New Year's Gifts" [ref=f3e611]:
+              - /url: /new-years-gifts
+            - link "Christmas Gifts" [ref=f3e612]:
+              - /url: /christmas-gifts
+        - generic [ref=f3e613]:
+          - heading "Spaces" [level=4] [ref=f3e614]
+          - navigation [ref=f3e615]:
+            - link "HUME Spaces" [ref=f3e616]:
+              - /url: /spaces
+            - link "For the Home" [ref=f3e617]:
+              - /url: /spaces/home
+            - link "For Business" [ref=f3e618]:
+              - /url: /spaces/for-business
+            - link "Scent Machines" [ref=f3e619]:
+              - /url: /spaces/scent-machines
+            - link "Reed Diffusers" [ref=f3e620]:
+              - /url: /spaces/reed-diffusers
+            - link "Signature Scent Studio" [ref=f3e621]:
+              - /url: /spaces/signature-scent-studio
+            - link "Plan My Space" [ref=f3e622]:
+              - /url: /spaces/selector
+        - generic [ref=f3e623]:
+          - heading "Categories" [level=4] [ref=f3e624]
+          - navigation [ref=f3e625]:
+            - link "Fresh Fragrances" [ref=f3e626]:
+              - /url: /shop?filter=nature&value=fresh
+            - link "Citrus Fragrances" [ref=f3e627]:
+              - /url: /shop?filter=nature&value=citrus
+            - link "Aquatic Fragrances" [ref=f3e628]:
+              - /url: /shop?filter=nature&value=aquatic
+            - link "Floral Fragrances" [ref=f3e629]:
+              - /url: /shop?filter=nature&value=floral
+            - link "Fruity Fragrances" [ref=f3e630]:
+              - /url: /shop?filter=nature&value=fruity
+            - link "Woody Fragrances" [ref=f3e631]:
+              - /url: /shop?filter=nature&value=woody
+            - link "Amber Fragrances" [ref=f3e632]:
+              - /url: /shop?filter=nature&value=amber
+            - link "Spicy Fragrances" [ref=f3e633]:
+              - /url: /shop?filter=nature&value=spicy
+        - generic [ref=f3e634]:
+          - heading "Discover" [level=4] [ref=f3e635]
+          - navigation [ref=f3e636]:
+            - link "Your First Perfume" [ref=f3e637]:
+              - /url: /perfume-beginners
+            - link "Fragrance Guides Hub" [ref=f3e638]:
+              - /url: /fragrance-guides
+            - link "Journal" [ref=f3e639]:
+              - /url: /blog
+            - link "Pick Your Perfume" [ref=f3e640]:
+              - /url: /scent-quiz
+            - link "Perfume Alternatives" [ref=f3e641]:
+              - /url: /alternatives/creed-aventus
+            - link "Oud Alternatives" [ref=f3e642]:
+              - /url: /alternatives/ombre-nomade
+        - generic [ref=f3e643]:
+          - heading "Company" [level=4] [ref=f3e644]
+          - navigation [ref=f3e645]:
+            - link "About HUME" [ref=f3e646]:
+              - /url: /#about
+            - link "Our Craft" [ref=f3e647]:
+              - /url: /#craft
+            - link "Best Sellers" [ref=f3e648]:
+              - /url: /#collection
+            - link "My Account" [ref=f3e649]:
+              - /url: /account
+            - link "Track Order" [ref=f3e650]:
+              - /url: /track-order
+            - link "Shipping Policy" [ref=f3e651]:
+              - /url: /shipping-policy
+            - link "Returns & Refunds" [ref=f3e652]:
+              - /url: /return-refund-policy
+            - link "Privacy Policy" [ref=f3e653]:
+              - /url: /privacy-policy
+            - link "Terms" [ref=f3e654]:
+              - /url: /terms
+            - link "Contact" [ref=f3e655]:
+              - /url: /contact
+            - link "Sitemap" [ref=f3e656]:
+              - /url: /sitemap.xml
+      - generic [ref=f3e657]:
+        - paragraph [ref=f3e658]: © 2026 HUME Fragrance. All rights reserved.
+        - generic [ref=f3e659]:
+          - link "Shop" [ref=f3e660]:
+            - /url: /shop
+          - link "Blog" [ref=f3e661]:
+            - /url: /blog
+          - link "Track Order" [ref=f3e662]:
+            - /url: /track-order
+          - link "Account" [ref=f3e663]:
+            - /url: /account
+          - link "Shipping" [ref=f3e664]:
+            - /url: /shipping-policy
+          - link "Returns" [ref=f3e665]:
+            - /url: /return-refund-policy
+  - button "Chat to our team" [ref=f3e666]:
+    - generic [ref=f3e670]:
+      - generic [ref=f3e671]: Chat
+      - generic [ref=f3e672]: to our team
+  - region "Notifications (F8)":
+    - list
+  - region "Notifications alt+T"
+  - alert [ref=f3e675]
+```
+### Events
+- New console entries: .playwright-cli\console-2026-11-22T22-23-39-951Z.log#L1-L2

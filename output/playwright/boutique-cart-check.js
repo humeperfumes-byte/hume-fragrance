@@ -1,0 +1,31 @@
+async (page) => {
+  const requireValue = (value, message) => { if (!value) throw new Error(message); };
+  await page.getByRole('button', { name: 'Add to bag · ₹1,598', exact: true }).click();
+  await page.getByRole('dialog', { name: 'Your bag (2)', exact: true }).waitFor();
+  requireValue(await page.getByLabel('Cedar Ritual quantity', { exact: true }).textContent() === '2', 'Added quantity should be two');
+  requireValue(await page.getByRole('dialog').getByText('₹1,598', { exact: true }).count() === 2, 'Line total and subtotal should agree');
+  await page.getByRole('button', { name: 'Increase Cedar Ritual quantity' }).click();
+  await page.getByRole('dialog', { name: 'Your bag (3)', exact: true }).waitFor();
+  requireValue(await page.getByRole('dialog').getByText('₹2,397', { exact: true }).count() === 2, 'Increment should update subtotal');
+  await page.getByRole('button', { name: 'Decrease Cedar Ritual quantity' }).click();
+  await page.getByRole('dialog', { name: 'Your bag (2)', exact: true }).waitFor();
+  await page.screenshot({ path: 'output/playwright/boutique-cart.png', scale: 'css' });
+  await page.keyboard.press('Escape');
+  await page.getByRole('dialog').waitFor({ state: 'hidden' });
+  requireValue(await page.evaluate(() => document.activeElement !== document.body), 'Focus should return to the boutique');
+  const apiRequests = [];
+  const observe = (request) => { if (new URL(request.url()).pathname.startsWith('/api/')) apiRequests.push(request.url()); };
+  page.on('request', observe);
+  await page.reload();
+  await page.getByRole('button', { name: 'Open prototype bag, 2 items', exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Open prototype bag, 2 items', exact: true }).click();
+  await page.getByRole('dialog', { name: 'Your bag (2)', exact: true }).waitFor();
+  requireValue(await page.getByLabel('Cedar Ritual quantity', { exact: true }).textContent() === '2', 'Bag should survive a reload');
+  page.off('request', observe);
+  requireValue(apiRequests.length === 0, 'Standalone page must not call live shop APIs: ' + apiRequests.join(', '));
+  await page.getByRole('button', { name: 'Remove Cedar Ritual from bag' }).click();
+  await page.getByRole('heading', { name: 'Your bag (0)', exact: true }).waitFor();
+  requireValue(await page.getByText('Your bag is waiting for its first fragrance.', { exact: true }).isVisible(), 'Removing the last product should show an empty bag');
+  await page.getByRole('button', { name: 'Continue exploring' }).click();
+  return { add: 'passed', quantities: 'passed', subtotal: 'passed', persistence: 'passed', removal: 'passed', focusReturn: 'passed', liveApiCalls: apiRequests.length };
+}

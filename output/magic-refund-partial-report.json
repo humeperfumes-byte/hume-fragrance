@@ -1,0 +1,12 @@
+{
+  "testMode": true,
+  "refundId": "rfnd_U5IYdC8QksvLjz",
+  "amountPaise": 10000,
+  "expectedStatus": "partially_refunded",
+  "order": {
+    "status": "processing",
+    "payment_sync_status": "captured",
+    "captured_payment_amount": "799.00"
+  },
+  "events": []
+}

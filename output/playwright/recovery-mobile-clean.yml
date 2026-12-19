@@ -1,0 +1,124 @@
+- generic [active] [ref=f3e1]:
+  - generic [ref=f3e264]:
+    - banner [ref=f3e265]:
+      - button "Open admin navigation" [ref=f3e450]
+      - generic [ref=f3e266]:
+        - paragraph [ref=f3e267]: HUME fragrance
+        - paragraph [ref=f3e268]: Checkouts
+      - generic [ref=f3e269]:
+        - 'button "Date window: Last 24 Hours" [ref=f3e270]'
+        - button "Select a custom date range" [ref=f3e279]
+      - button "Open AI business brief" [ref=f3e282]
+      - generic [ref=f3e287]:
+        - button "India" [ref=f3e288]
+        - button "Out of India" [ref=f3e289]
+    - main [ref=f3e293]:
+      - generic [ref=f3e295]:
+        - generic [ref=f3e301]:
+          - paragraph [ref=f3e302]: A thoughtful follow-up
+          - heading "Checkout Recovery" [level=1] [ref=f3e303]
+          - paragraph [ref=f3e304]: See who needs help, prepare a personal message, and help them pick up where they left off.
+          - paragraph [ref=f3e305]: Last 24 Hours · Includes older overdue follow-ups.
+        - generic [ref=f3e306]:
+          - generic [ref=f3e307]:
+            - paragraph [ref=f3e308]: Needs follow-up
+            - paragraph [ref=f3e309]: "3"
+          - generic [ref=f3e310]:
+            - paragraph [ref=f3e311]: Follow-up overdue
+            - paragraph [ref=f3e312]: "0"
+          - generic [ref=f3e313]:
+            - paragraph [ref=f3e314]: Payment needs attention
+            - paragraph [ref=f3e315]: "3"
+          - generic [ref=f3e316]:
+            - paragraph [ref=f3e317]: Open checkout value
+            - paragraph [ref=f3e318]: ₹0 INR
+        - region "Checkout recovery filters" [ref=f3e319]:
+          - generic [ref=f3e320]:
+            - textbox "Search checkouts" [ref=f3e321]:
+              - /placeholder: Search name, mobile, email, product or order…
+            - combobox "Sort checkouts" [ref=f3e322]:
+              - option "Priority first" [selected]
+              - option "Recent customer activity"
+              - option "Next follow-up"
+              - option "Highest value"
+            - button "Refresh" [ref=f3e323]
+          - navigation "Recovery queues" [ref=f3e324]:
+            - button "All open3" [pressed] [ref=f3e325]
+            - button "Follow-up due0" [ref=f3e326]
+            - button "Payment issues3" [ref=f3e327]
+            - button "Active now0" [ref=f3e328]
+            - button "No contact details0" [ref=f3e329]
+            - button "Recovered0" [ref=f3e330]
+            - button "Lost0" [ref=f3e331]
+        - region "Checkout recovery queue" [ref=f3e332]:
+          - generic [ref=f3e333]:
+            - generic [ref=f3e334]: 3 checkouts · All open
+            - generic [ref=f3e335]: Customer activity · IST
+          - article [ref=f3e336]:
+            - generic [ref=f3e337]:
+              - button "Jdns" [ref=f3e338]
+              - paragraph [ref=f3e339]: "6499767649"
+              - paragraph [ref=f3e340]: Order saved · payment pending
+            - generic [ref=f3e341]:
+              - paragraph [ref=f3e342]: Strong with you
+              - paragraph [ref=f3e343]: 1 item · humefragrance.in
+              - link "HF-2026-491E651A-AAE ↗" [ref=f3e344]:
+                - /url: /admin/orders?hours=2160
+            - generic [ref=f3e345]:
+              - paragraph [ref=f3e346]: ₹799 INR
+              - paragraph [ref=f3e347]: new
+            - generic [ref=f3e348]:
+              - paragraph [ref=f3e349]: about 21 hours ago
+              - paragraph [ref=f3e350]: No follow-up scheduled
+            - generic [ref=f3e351]:
+              - button "Recovery" [ref=f3e352]
+              - button "Details" [ref=f3e353]
+          - article [ref=f3e354]:
+            - generic [ref=f3e355]:
+              - button "Dipika Jangir" [ref=f3e356]
+              - paragraph [ref=f3e357]: "8824634412"
+              - paragraph [ref=f3e358]: Order saved · payment pending
+            - generic [ref=f3e359]:
+              - paragraph [ref=f3e360]: No 5, Sauvage
+              - paragraph [ref=f3e361]: 4 items · humefragrance.com
+              - link "HF-2026-AA130B75-378 ↗" [ref=f3e362]:
+                - /url: /admin/orders?hours=2160
+            - generic [ref=f3e363]:
+              - paragraph [ref=f3e364]: ₹2,397 INR
+              - paragraph [ref=f3e365]: new
+            - generic [ref=f3e366]:
+              - paragraph [ref=f3e367]: about 21 hours ago
+              - paragraph [ref=f3e368]: No follow-up scheduled
+            - generic [ref=f3e369]:
+              - button "Recovery" [ref=f3e370]
+              - button "Details" [ref=f3e371]
+          - article [ref=f3e372]:
+            - generic [ref=f3e373]:
+              - button "Maya Suthar" [ref=f3e374]
+              - paragraph [ref=f3e375]: "9875143634"
+              - paragraph [ref=f3e376]: Order saved · payment pending
+            - generic [ref=f3e377]:
+              - paragraph [ref=f3e378]: No 5
+              - paragraph [ref=f3e379]: 2 items · humefragrance.com
+              - link "HF-2026-8D91987A-871 ↗" [ref=f3e380]:
+                - /url: /admin/orders?hours=2160
+            - generic [ref=f3e381]:
+              - paragraph [ref=f3e382]: ₹1,398 INR
+              - paragraph [ref=f3e383]: new
+            - generic [ref=f3e384]:
+              - paragraph [ref=f3e385]: about 21 hours ago
+              - paragraph [ref=f3e386]: No follow-up scheduled
+            - generic [ref=f3e387]:
+              - button "Recovery" [ref=f3e388]
+              - button "Details" [ref=f3e389]
+          - generic [ref=f3e390]:
+            - generic [ref=f3e391]: Page 1 of 1
+            - generic [ref=f3e392]:
+              - button "Previous" [disabled]
+              - button "Next" [disabled]
+        - paragraph [ref=f3e393]: Open checkout value is potential order value, not collected revenue. Recovered checkouts have a linked order; this does not establish that a reminder caused the order. Priority is a rule-based work queue, not a prediction of purchase.
+  - region "Notifications (F8)":
+    - list
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f3e408] [cursor=pointer]
+  - alert [ref=f3e407]

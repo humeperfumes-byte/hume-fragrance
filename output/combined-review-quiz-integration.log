@@ -1,0 +1,5 @@
+
+> nextjs@0.1.0 test:quiz-analytics:integration
+> node --import tsx scripts/verify-quiz-analytics.ts
+
+PASS: quiz funnel, latest answers, completed/active/drop-off cohorts, retakes, product impressions and clicks; fixtures and settings rolled back.

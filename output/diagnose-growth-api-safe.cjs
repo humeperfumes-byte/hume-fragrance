@@ -1,0 +1,1 @@
+const fs=require('fs');let p='app/api/admin/growth/route.ts',s=fs.readFileSync(p,'utf8');s='import {classifySafeFailure} from "@/lib/safe-error-monitoring";\n'+s;s=s.replace('    return json(\n      {\n        error:', '    return json(\n      {\n        diagnostic: classifySafeFailure(e),\n        error:');fs.writeFileSync(p,s);

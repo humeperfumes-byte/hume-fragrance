@@ -69,6 +69,13 @@ export default function SpaceSelector() {
         suggestedCategory: "Waterless Machines & Commercial Plan",
       };
     }
+    if (area > 1000 && area <= 2000) {
+      return {
+        title: "HUME Heavy-Duty Aroma Diffuser 800ml",
+        detail: "The heavy-duty diffuser offers coverage up to 2,000 sq ft with app control and scheduling. Final placement depends on airflow and room layout.",
+        suggestedCategory: "Commercial Scent Machines",
+      };
+    }
     return {
       title: "Verdant Courtyard 300ml Statement Reed + HUME Pro Compact",
       detail: "A hybrid scenting plan: 300ml statement reed vessels for foyer entryways, and a compact waterless machine for open living areas.",

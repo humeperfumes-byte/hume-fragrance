@@ -1,0 +1,48 @@
+### Page
+- Page URL: https://hume-fragrance-magic-test.humeperfumes.workers.dev/order/SZNACzYZE6uDJLgyQ0FnhPBSv87K_cbPekilbuDaLo4
+- Page Title: Your HUME order | HUME Perfumes
+- Console: 24 errors, 66 warnings
+### Snapshot
+```yaml
+- generic [active] [ref=f1e40]:
+  - main [ref=f1e858]:
+    - generic [ref=f1e859]:
+      - link "HUME FRAGRANCE" [ref=f1e860]:
+        - /url: /
+      - generic [ref=f1e861]:
+        - paragraph [ref=f1e862]: Your order
+        - heading "#HF-2026-162B2B9C-64E" [level=1] [ref=f1e863]
+        - generic [ref=f1e864]:
+          - generic [ref=f1e865]:
+            - paragraph [ref=f1e866]: Order progress
+            - paragraph [ref=f1e867]: Preparing your order
+          - generic [ref=f1e868]:
+            - paragraph [ref=f1e869]: Payment
+            - paragraph [ref=f1e870]: Payment received
+        - heading "Items" [level=2] [ref=f1e871]
+        - list [ref=f1e872]:
+          - listitem [ref=f1e873]:
+            - generic [ref=f1e874]:
+              - generic [ref=f1e875]:
+                - paragraph [ref=f1e876]: Althair
+                - paragraph [ref=f1e877]: 50ml · Quantity 1
+              - generic [ref=f1e878]: ₹799.00
+        - generic [ref=f1e879]:
+          - generic [ref=f1e880]: Order total
+          - generic [ref=f1e881]: ₹799.00
+        - paragraph [ref=f1e882]: "Online payment received: ₹799.00"
+        - paragraph [ref=f1e883]: "Delivery location: Kanpur Dehat"
+        - paragraph [ref=f1e884]: Tracking details will appear after dispatch.
+        - paragraph [ref=f1e885]: Your full address and contact details are kept private. Sign in to your account to view personal information.
+        - generic [ref=f1e886]:
+          - link "My account" [ref=f1e887]:
+            - /url: /account
+          - link "Contact HUME" [ref=f1e888]:
+            - /url: https://wa.me/919559024822
+  - region "Notifications (F8)":
+    - list
+  - region "Notifications alt+T"
+  - alert [ref=f1e854]: Your HUME order | HUME Perfumes
+```
+### Events
+- New console entries: .playwright-cli\console-2026-11-27T17-33-50-197Z.log#L89-L90

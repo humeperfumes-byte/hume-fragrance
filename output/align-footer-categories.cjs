@@ -1,0 +1,3 @@
+const fs=require('node:fs');const p='components/Footer.tsx';let s=fs.readFileSync(p,'utf8');s=s.replace('import { isVisibleNatureCategory } from "@/lib/nature-categories";','import {categoryOptions} from "@/lib/product-categories";');let a=s.indexOf('function prettyCategory('),b=s.indexOf('export default async function Footer()',a);s=s.slice(0,a)+s.slice(b);a=s.indexOf('  const categoryMap = ');b=s.indexOf('  const shopLinks = ',a);s=s.slice(0,a)+`  const displayCategoryLinks=categoryOptions(products).slice(0,8).map(category=>({href:'/shop?filter=nature&value='+encodeURIComponent(category.id),label:category.label+' Fragrances'}));
+
+`+s.slice(b);fs.writeFileSync(p,s);

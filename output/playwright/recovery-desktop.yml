@@ -1,0 +1,340 @@
+- generic:
+  - generic [aria-hidden]:
+    - generic:
+      - complementary:
+        - generic:
+          - generic:
+            - generic:
+              - generic: H
+              - generic:
+                - generic:
+                  - heading [level=2]: HUME
+                  - generic: Admin
+                - paragraph: Operations command system
+          - navigation:
+            - generic:
+              - generic:
+                - generic:
+                  - paragraph: Workspace
+                - generic:
+                  - link:
+                    - /url: /admin/dashboard?market=india
+                    - generic: Dashboard
+                  - link:
+                    - /url: /admin/flyer-campaigns?market=india
+                    - generic: QR Campaigns
+                  - link:
+                    - /url: /admin/qr-generator?market=india
+                    - generic: QR Studio
+                  - link:
+                    - /url: /admin/ai-visibility?market=india
+                    - generic: AI Visibility
+                  - link:
+                    - /url: /admin/products?market=india
+                    - generic: Catalog
+                  - link:
+                    - /url: /admin/blogs?market=india
+                    - generic: Content
+                  - link:
+                    - /url: /admin/images?market=india
+                    - generic: Images
+                  - link:
+                    - /url: /admin/reviews?market=india
+                    - generic: Reviews
+                  - link:
+                    - /url: /admin/live-chat?market=india
+                    - generic: Live Chat
+                  - link:
+                    - /url: /admin/templates?market=india
+                    - generic: Templates
+                  - link:
+                    - /url: /admin/partnerships?market=india
+                    - generic: Partnerships
+              - generic:
+                - generic:
+                  - paragraph: Sales
+                - generic:
+                  - link:
+                    - /url: /admin/orders?market=india
+                    - generic: Orders
+                  - link:
+                    - /url: /bill?market=india
+                    - generic: Invoice Engine
+                  - link:
+                    - /url: /admin/tracking?market=india
+                    - generic: Tracking
+                  - link:
+                    - /url: /admin/checkouts?market=india
+                    - generic: Checkouts
+                  - link:
+                    - /url: /admin/cart?market=india
+                    - generic: Cart Leads
+                  - link:
+                    - /url: /admin/coupon-leads?market=india
+                    - generic: Coupons
+              - generic:
+                - generic:
+                  - paragraph: Inventory
+                - generic:
+                  - link:
+                    - /url: /admin/stock-notify?market=india
+                    - generic: Stock Requests
+                  - link:
+                    - /url: /admin/stock?market=india
+                    - generic: Stock
+              - generic:
+                - generic:
+                  - paragraph: People & system
+                - generic:
+                  - link:
+                    - /url: /admin/feedback?market=india
+                    - generic: Feedback
+                  - link:
+                    - /url: /admin/diagnostics?market=india
+                    - generic: Diagnostics
+                  - link:
+                    - /url: /admin/customers?market=india
+                    - generic: Customers
+                  - link:
+                    - /url: /admin/login-activity?market=india
+                    - generic: Login Activity
+                  - link:
+                    - /url: /admin/settings?market=india
+                    - generic: Settings
+                  - link:
+                    - /url: /admin/data-export?market=india
+                    - generic: Data Export
+          - generic:
+            - button:
+              - generic: Log out
+      - generic:
+        - banner:
+          - generic:
+            - paragraph: HUME fragrance
+            - paragraph: Checkouts
+          - generic:
+            - button:
+              - generic:
+                - generic: Date window
+                - generic: Last 24 Hours
+            - button:
+              - generic: Custom
+          - button:
+            - generic: AI brief
+          - generic:
+            - button: India
+            - button: Out of India
+          - generic: Live
+        - main:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - paragraph: Active Drafts
+                  - generic:
+                    - paragraph: "3"
+                    - generic: Live
+                - generic:
+                  - paragraph: Recoverable Leads
+                  - generic:
+                    - paragraph: "3"
+                - generic:
+                  - paragraph: WhatsApp Pending
+                  - paragraph: "0"
+                - generic:
+                  - paragraph: Total Recovery Value
+                  - paragraph: ₹4,594 INR
+              - generic:
+                - generic:
+                  - generic: Priority
+                  - generic: Customer
+                  - generic: Cart
+                  - generic: Recovery Workflow
+                - generic:
+                  - button:
+                    - generic:
+                      - generic:
+                        - generic: Hot
+                        - generic:
+                          - paragraph: "100"
+                          - paragraph: Score
+                        - generic: new
+                    - generic:
+                      - generic:
+                        - generic:
+                          - paragraph: Dipika Jangir
+                      - generic:
+                        - generic: "8824634412"
+                        - generic: dipikajangir50@gmail.com
+                      - generic:
+                        - generic: about 21 hours ago
+                        - generic: /
+                        - generic: Oct 28, 5:27 PM
+                      - generic:
+                        - generic: .com site
+                        - generic: humefragrance.com
+                    - generic:
+                      - generic:
+                        - generic:
+                          - paragraph: ₹2,397 INR
+                          - paragraph: 4 items in abandoned cart
+                        - generic:
+                          - generic: partial
+                          - button: Details
+                      - generic:
+                        - generic: No 5 x2
+                        - generic: Sauvage x2
+                    - generic:
+                      - generic:
+                        - combobox
+                        - generic:
+                          - textbox:
+                            - /placeholder: Override Total (₹)
+                        - generic:
+                          - textbox
+                      - group:
+                        - generic:
+                          - generic: Add notes
+                          - generic: v
+                      - generic:
+                        - button: WhatsApp
+                        - link:
+                          - /url: https://mail.google.com/mail/?view=cm&fs=1&to=dipikajangir50%40gmail.com&su=Complete+your+HUME+Fragrance+order&body=Hi+Dipika+Jangir%2C%0AYour+HUME+order+is+still+saved+with+us.%0AYou+were+checking+out%3A+No+5%2C+Sauvage.%0AOrder+value%3A+%E2%82%B92%2C397+INR.%0AIt+looks+like+checkout+stopped+around%3A+addressLine1.%0AWe+can+help+you+complete+it+right+away.%0ATeam+HUME+Fragrance
+                          - text: Email
+                      - generic:
+                        - button
+                        - button: Contacted
+                        - button: Order
+                        - button
+                  - button:
+                    - generic:
+                      - generic:
+                        - generic: Hot
+                        - generic:
+                          - paragraph: "93"
+                          - paragraph: Score
+                        - generic: new
+                    - generic:
+                      - generic:
+                        - generic:
+                          - paragraph: Maya Suthar
+                      - generic:
+                        - generic: "9875143634"
+                        - generic: mayajangid1033@gmail.com
+                      - generic:
+                        - generic: about 23 hours ago
+                        - generic: /
+                        - generic: Oct 28, 4:06 PM
+                      - generic:
+                        - generic: .com site
+                        - generic: humefragrance.com
+                    - generic:
+                      - generic:
+                        - generic:
+                          - paragraph: ₹1,398 INR
+                          - paragraph: 2 items in abandoned cart
+                        - generic:
+                          - generic: partial
+                          - button: Details
+                      - generic: No 5 x2
+                    - generic:
+                      - generic:
+                        - combobox
+                        - generic:
+                          - textbox:
+                            - /placeholder: Override Total (₹)
+                        - generic:
+                          - textbox
+                      - group:
+                        - generic:
+                          - generic: Add notes
+                          - generic: v
+                      - generic:
+                        - button: WhatsApp
+                        - link:
+                          - /url: https://mail.google.com/mail/?view=cm&fs=1&to=mayajangid1033%40gmail.com&su=Complete+your+HUME+Fragrance+order&body=Hi+Maya+Suthar%2C%0AYour+HUME+order+is+still+saved+with+us.%0AYou+were+checking+out%3A+No+5.%0AOrder+value%3A+%E2%82%B91%2C398+INR.%0AIt+looks+like+checkout+stopped+around%3A+addressLine2.%0AWe+can+help+you+complete+it+right+away.%0ATeam+HUME+Fragrance
+                          - text: Email
+                      - generic:
+                        - button
+                        - button: Contacted
+                        - button: Order
+                        - button
+                  - button:
+                    - generic:
+                      - generic:
+                        - generic: Hot
+                        - generic:
+                          - paragraph: "83"
+                          - paragraph: Score
+                        - generic: new
+                    - generic:
+                      - generic:
+                        - generic:
+                          - paragraph: Jdns
+                      - generic:
+                        - generic: "6499767649"
+                        - generic: ushshbs@gmail.com
+                      - generic:
+                        - generic: about 21 hours ago
+                        - generic: /
+                        - generic: Oct 28, 5:53 PM
+                      - generic:
+                        - generic: .in site
+                        - generic: humefragrance.in
+                    - generic:
+                      - generic:
+                        - generic:
+                          - paragraph: ₹799 INR
+                          - paragraph: 1 item in abandoned cart
+                        - generic:
+                          - generic: partial
+                          - button: Details
+                      - generic: Strong with you
+                    - generic:
+                      - generic:
+                        - combobox
+                        - generic:
+                          - textbox:
+                            - /placeholder: Override Total (₹)
+                        - generic:
+                          - textbox
+                      - group:
+                        - generic:
+                          - generic: Add notes
+                          - generic: v
+                      - generic:
+                        - button: WhatsApp
+                        - link:
+                          - /url: https://mail.google.com/mail/?view=cm&fs=1&to=ushshbs%40gmail.com&su=Complete+your+HUME+Fragrance+order&body=Hi+Jdns%2C%0AYour+HUME+order+is+still+saved+with+us.%0AYou+were+checking+out%3A+Strong+with+you.%0AOrder+value%3A+%E2%82%B9799+INR.%0AIt+looks+like+checkout+stopped+around%3A+city.%0AWe+can+help+you+complete+it+right+away.%0ATeam+HUME+Fragrance
+                          - text: Email
+                      - generic:
+                        - button
+                        - button: Contacted
+                        - button: Order
+                        - button
+  - region "Notifications alt+T"
+  - alert
+  - dialog [ref=f2e2]:
+    - generic [ref=f2e4]:
+      - generic [ref=f2e5]: First-order offer
+      - generic [ref=f2e8]:
+        - heading "A little welcome, just for you." [level=2] [ref=f2e9]:
+          - text: A little welcome,
+          - generic [ref=f2e10]: just for you.
+        - paragraph [ref=f2e11]: Share your WhatsApp number to receive your personal 10% code.
+    - generic [ref=f2e12]:
+      - generic [ref=f2e13]:
+        - generic [ref=f2e14]: 10% welcome offer
+        - generic [ref=f2e19]: No spam
+      - generic [ref=f2e20]:
+        - generic [ref=f2e21]: WhatsApp number
+        - generic [ref=f2e22]:
+          - generic [ref=f2e23]: "+91"
+          - textbox "WhatsApp number" [active] [ref=f2e24]:
+            - /placeholder: 10-digit mobile number
+      - button "Unlock the code Sent personally on WhatsApp" [ref=f2e25]:
+        - generic [ref=f2e26]:
+          - generic [ref=f2e27]: Unlock the code
+          - generic [ref=f2e28]: Sent personally on WhatsApp
+      - button "Maybe later" [ref=f2e32]
+    - button "Close" [ref=f2e33]

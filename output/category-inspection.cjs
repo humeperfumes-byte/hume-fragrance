@@ -1,0 +1,3 @@
+const fs=require('node:fs'),dotenv=require('dotenv'),postgres=require('postgres');
+const env={...dotenv.parse(fs.readFileSync('.env')),...dotenv.parse(fs.readFileSync('.env.local'))};
+(async()=>{const sql=postgres(env.DATABASE_URL,{prepare:false,max:1,connect_timeout:10});try{console.log(JSON.stringify(await sql`select category_id,category,count(*)::int as products from products group by 1,2 order by 3 desc`));console.log(JSON.stringify(await sql`select category_id,array_agg(distinct category_label) labels,count(*)::int as assignments from product_categories group by 1 order by 1`));}finally{await sql.end();}})().catch(e=>{console.error(e.message);process.exitCode=1;});

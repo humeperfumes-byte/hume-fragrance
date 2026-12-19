@@ -1,0 +1,18 @@
+HTTP/1.1 200 OK
+Date: Thu, 05 Nov 2026 06:00:49 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: private, no-store
+Set-Cookie: hume_checkout_owner=p4a7WJohPxZzK6W8SXhnoft3ttoeWrjwzpe37UVCOeY; Path=/; Expires=Sat, 05 Dec 2026 06:00:48 GMT; Max-Age=2592000; Secure; HttpOnly; SameSite=lax
+Set-Cookie: hume_checkout_active=4oW06AjfDLJ8r1OzOmggsyx6R9SyTRb1JqJzVCBkO8s; Path=/; Expires=Thu, 12 Nov 2026 06:00:48 GMT; Max-Age=604800; Secure; HttpOnly; SameSite=lax
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+referrer-policy: no-referrer
+server-timing: session;dur=0, prepare;dur=153, persist;dur=561, total;dur=714
+x-opennext: 1
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=YOIFvxMsixcGURuQ36lOYebhiCqQLcRQgsM%2FIQey%2Bo6o8lNTvFiR3RFHnekPgNEKsV7JnolNLQE%2F8mdoIbi91P3f67T%2FhcYYn%2B18c4GxgyqA47mHKVFG9RIePYbjdMFCLgsUBmSkLhdi8eu9EpM9Ku9Uq6k%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a559a3e3aba08065-HKG
+alt-svc: h3=":443"; ma=86400
+

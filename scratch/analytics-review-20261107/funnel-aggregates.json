@@ -1,0 +1,710 @@
+{
+  "end": "2026-11-06T22:48:00Z",
+  "definitions": {
+    "scope": "Only stored session IDs with an explicit .com path and no .in path in30d. Relative paths linked by exact same ID included. Other/unknown domains excluded; standalone order counts separate.",
+    "classification": "Whole stored browser/session ID classified from any matching signal in30d. Browser-like does not prove human. Internal > local/preview/explicit test markers > automation/probe > browser-like > unclassified.",
+    "productView": "behavior page_view URL path /product/<slug>",
+    "checkout": "checkout pageview OR newly-created checkout draft",
+    "purchase": "Created-order cohort: positive captured_payment_amount and payment_captured_at before report end; no refund/dispute/cancel status, excluding manual orders; may be partial COD advance. Not payment-event time cohort.",
+    "fullyPaid": "stored captured amount meets grand total, payment_captured_at before report end",
+    "ordered": "Not calculated because session ID changes prevent a valid joined funnel.",
+    "country": "First stored country across event/cart/checkout/order; includes market/destination values not geolocation. Unknown stays unknown. Backfill across30d can cross windows.",
+    "source": "Earliest checkout/order acquisition_source, otherwise first consent source. Missing stays Unknown. Backfill across30d can cross windows.",
+    "payments": "Payment event windows use actual payment_captured_at; totals separate domains and internal/test classes; external admin receipts separate. Status is present-day stored status."
+  },
+  "classes": [
+    {
+      "days": 30,
+      "traffic_class": "automation_or_probe",
+      "browser_ids": 1001,
+      "viewing_browser_ids": 551,
+      "pageviews": 972,
+      "product_view_ids": 10,
+      "cart_add_ids": 0,
+      "checkout_ids": 2,
+      "captured_purchase_ids": 0,
+      "fully_paid_ids": 0,
+      "advanced_cod_ids": 0,
+      "cart_add_events": 0,
+      "draft_rows": 2,
+      "order_rows": 0
+    },
+    {
+      "days": 30,
+      "traffic_class": "browser_like_unverified",
+      "browser_ids": 11936,
+      "viewing_browser_ids": 6049,
+      "pageviews": 13749,
+      "product_view_ids": 613,
+      "cart_add_ids": 143,
+      "checkout_ids": 163,
+      "captured_purchase_ids": 15,
+      "fully_paid_ids": 13,
+      "advanced_cod_ids": 2,
+      "cart_add_events": 355,
+      "draft_rows": 82,
+      "order_rows": 37
+    },
+    {
+      "days": 30,
+      "traffic_class": "identified_internal",
+      "browser_ids": 7,
+      "viewing_browser_ids": 7,
+      "pageviews": 404,
+      "product_view_ids": 3,
+      "cart_add_ids": 3,
+      "checkout_ids": 5,
+      "captured_purchase_ids": 0,
+      "fully_paid_ids": 0,
+      "advanced_cod_ids": 0,
+      "cart_add_events": 6,
+      "draft_rows": 4,
+      "order_rows": 3
+    },
+    {
+      "days": 30,
+      "traffic_class": "unclassified",
+      "browser_ids": 4,
+      "viewing_browser_ids": 2,
+      "pageviews": 4,
+      "product_view_ids": 0,
+      "cart_add_ids": 0,
+      "checkout_ids": 0,
+      "captured_purchase_ids": 0,
+      "fully_paid_ids": 0,
+      "advanced_cod_ids": 0,
+      "cart_add_events": 0,
+      "draft_rows": 0,
+      "order_rows": 0
+    },
+    {
+      "days": 7,
+      "traffic_class": "automation_or_probe",
+      "browser_ids": 248,
+      "viewing_browser_ids": 176,
+      "pageviews": 293,
+      "product_view_ids": 6,
+      "cart_add_ids": 0,
+      "checkout_ids": 2,
+      "captured_purchase_ids": 0,
+      "fully_paid_ids": 0,
+      "advanced_cod_ids": 0,
+      "cart_add_events": 0,
+      "draft_rows": 2,
+      "order_rows": 0
+    },
+    {
+      "days": 7,
+      "traffic_class": "browser_like_unverified",
+      "browser_ids": 6547,
+      "viewing_browser_ids": 3355,
+      "pageviews": 6634,
+      "product_view_ids": 180,
+      "cart_add_ids": 44,
+      "checkout_ids": 53,
+      "captured_purchase_ids": 8,
+      "fully_paid_ids": 8,
+      "advanced_cod_ids": 0,
+      "cart_add_events": 116,
+      "draft_rows": 25,
+      "order_rows": 15
+    },
+    {
+      "days": 7,
+      "traffic_class": "identified_internal",
+      "browser_ids": 3,
+      "viewing_browser_ids": 3,
+      "pageviews": 99,
+      "product_view_ids": 1,
+      "cart_add_ids": 1,
+      "checkout_ids": 2,
+      "captured_purchase_ids": 0,
+      "fully_paid_ids": 0,
+      "advanced_cod_ids": 0,
+      "cart_add_events": 2,
+      "draft_rows": 1,
+      "order_rows": 1
+    },
+    {
+      "days": 1,
+      "traffic_class": "automation_or_probe",
+      "browser_ids": 22,
+      "viewing_browser_ids": 20,
+      "pageviews": 35,
+      "product_view_ids": 0,
+      "cart_add_ids": 0,
+      "checkout_ids": 0,
+      "captured_purchase_ids": 0,
+      "fully_paid_ids": 0,
+      "advanced_cod_ids": 0,
+      "cart_add_events": 0,
+      "draft_rows": 0,
+      "order_rows": 0
+    },
+    {
+      "days": 1,
+      "traffic_class": "browser_like_unverified",
+      "browser_ids": 1849,
+      "viewing_browser_ids": 947,
+      "pageviews": 1679,
+      "product_view_ids": 27,
+      "cart_add_ids": 5,
+      "checkout_ids": 0,
+      "captured_purchase_ids": 1,
+      "fully_paid_ids": 1,
+      "advanced_cod_ids": 0,
+      "cart_add_events": 18,
+      "draft_rows": 0,
+      "order_rows": 1
+    },
+    {
+      "days": 1,
+      "traffic_class": "identified_internal",
+      "browser_ids": 3,
+      "viewing_browser_ids": 3,
+      "pageviews": 29,
+      "product_view_ids": 0,
+      "cart_add_ids": 0,
+      "checkout_ids": 2,
+      "captured_purchase_ids": 0,
+      "fully_paid_ids": 0,
+      "advanced_cod_ids": 0,
+      "cart_add_events": 0,
+      "draft_rows": 1,
+      "order_rows": 0
+    }
+  ],
+  "ordered": [],
+  "country": [
+    {
+      "days": 30,
+      "country": "Unknown",
+      "view_ids": 5862,
+      "product_view_ids": 489,
+      "cart_add_ids": 0,
+      "checkout_ids": 2,
+      "captured_purchase_ids": 0,
+      "fully_paid_ids": 0,
+      "advanced_cod_ids": 0
+    },
+    {
+      "days": 30,
+      "country": "IN",
+      "view_ids": 182,
+      "product_view_ids": 122,
+      "cart_add_ids": 140,
+      "checkout_ids": 159,
+      "captured_purchase_ids": 15,
+      "fully_paid_ids": 13,
+      "advanced_cod_ids": 2
+    },
+    {
+      "days": 30,
+      "country": "KG",
+      "view_ids": 1,
+      "product_view_ids": 1,
+      "cart_add_ids": 1,
+      "checkout_ids": 1,
+      "captured_purchase_ids": 0,
+      "fully_paid_ids": 0,
+      "advanced_cod_ids": 0
+    },
+    {
+      "days": 30,
+      "country": "NL",
+      "view_ids": 1,
+      "product_view_ids": 0,
+      "cart_add_ids": 0,
+      "checkout_ids": 0,
+      "captured_purchase_ids": 0,
+      "fully_paid_ids": 0,
+      "advanced_cod_ids": 0
+    },
+    {
+      "days": 30,
+      "country": "QA",
+      "view_ids": 1,
+      "product_view_ids": 0,
+      "cart_add_ids": 1,
+      "checkout_ids": 0,
+      "captured_purchase_ids": 0,
+      "fully_paid_ids": 0,
+      "advanced_cod_ids": 0
+    },
+    {
+      "days": 30,
+      "country": "AE",
+      "view_ids": 1,
+      "product_view_ids": 0,
+      "cart_add_ids": 0,
+      "checkout_ids": 0,
+      "captured_purchase_ids": 0,
+      "fully_paid_ids": 0,
+      "advanced_cod_ids": 0
+    },
+    {
+      "days": 30,
+      "country": "IL",
+      "view_ids": 1,
+      "product_view_ids": 1,
+      "cart_add_ids": 1,
+      "checkout_ids": 1,
+      "captured_purchase_ids": 0,
+      "fully_paid_ids": 0,
+      "advanced_cod_ids": 0
+    },
+    {
+      "days": 7,
+      "country": "Unknown",
+      "view_ids": 3291,
+      "product_view_ids": 143,
+      "cart_add_ids": 0,
+      "checkout_ids": 0,
+      "captured_purchase_ids": 0,
+      "fully_paid_ids": 0,
+      "advanced_cod_ids": 0
+    },
+    {
+      "days": 7,
+      "country": "IN",
+      "view_ids": 62,
+      "product_view_ids": 37,
+      "cart_add_ids": 43,
+      "checkout_ids": 53,
+      "captured_purchase_ids": 8,
+      "fully_paid_ids": 8,
+      "advanced_cod_ids": 0
+    },
+    {
+      "days": 7,
+      "country": "AE",
+      "view_ids": 1,
+      "product_view_ids": 0,
+      "cart_add_ids": 0,
+      "checkout_ids": 0,
+      "captured_purchase_ids": 0,
+      "fully_paid_ids": 0,
+      "advanced_cod_ids": 0
+    },
+    {
+      "days": 7,
+      "country": "QA",
+      "view_ids": 1,
+      "product_view_ids": 0,
+      "cart_add_ids": 1,
+      "checkout_ids": 0,
+      "captured_purchase_ids": 0,
+      "fully_paid_ids": 0,
+      "advanced_cod_ids": 0
+    },
+    {
+      "days": 1,
+      "country": "Unknown",
+      "view_ids": 937,
+      "product_view_ids": 23,
+      "cart_add_ids": 0,
+      "checkout_ids": 0,
+      "captured_purchase_ids": 0,
+      "fully_paid_ids": 0,
+      "advanced_cod_ids": 0
+    },
+    {
+      "days": 1,
+      "country": "IN",
+      "view_ids": 10,
+      "product_view_ids": 4,
+      "cart_add_ids": 5,
+      "checkout_ids": 0,
+      "captured_purchase_ids": 1,
+      "fully_paid_ids": 1,
+      "advanced_cod_ids": 0
+    }
+  ],
+  "source": [
+    {
+      "days": 30,
+      "source": "Unknown",
+      "view_ids": 6000,
+      "product_view_ids": 590,
+      "cart_add_ids": 125,
+      "checkout_ids": 81,
+      "captured_purchase_ids": 0,
+      "fully_paid_ids": 0,
+      "advanced_cod_ids": 0
+    },
+    {
+      "days": 30,
+      "source": "Google",
+      "view_ids": 26,
+      "product_view_ids": 11,
+      "cart_add_ids": 10,
+      "checkout_ids": 40,
+      "captured_purchase_ids": 8,
+      "fully_paid_ids": 7,
+      "advanced_cod_ids": 1
+    },
+    {
+      "days": 30,
+      "source": "Direct",
+      "view_ids": 13,
+      "product_view_ids": 7,
+      "cart_add_ids": 6,
+      "checkout_ids": 24,
+      "captured_purchase_ids": 3,
+      "fully_paid_ids": 3,
+      "advanced_cod_ids": 0
+    },
+    {
+      "days": 30,
+      "source": "Other",
+      "view_ids": 9,
+      "product_view_ids": 5,
+      "cart_add_ids": 1,
+      "checkout_ids": 15,
+      "captured_purchase_ids": 4,
+      "fully_paid_ids": 3,
+      "advanced_cod_ids": 1
+    },
+    {
+      "days": 30,
+      "source": "Instagram",
+      "view_ids": 1,
+      "product_view_ids": 0,
+      "cart_add_ids": 1,
+      "checkout_ids": 3,
+      "captured_purchase_ids": 0,
+      "fully_paid_ids": 0,
+      "advanced_cod_ids": 0
+    },
+    {
+      "days": 7,
+      "source": "Unknown",
+      "view_ids": 3333,
+      "product_view_ids": 173,
+      "cart_add_ids": 39,
+      "checkout_ids": 23,
+      "captured_purchase_ids": 0,
+      "fully_paid_ids": 0,
+      "advanced_cod_ids": 0
+    },
+    {
+      "days": 7,
+      "source": "Google",
+      "view_ids": 9,
+      "product_view_ids": 3,
+      "cart_add_ids": 1,
+      "checkout_ids": 12,
+      "captured_purchase_ids": 5,
+      "fully_paid_ids": 5,
+      "advanced_cod_ids": 0
+    },
+    {
+      "days": 7,
+      "source": "Other",
+      "view_ids": 7,
+      "product_view_ids": 2,
+      "cart_add_ids": 1,
+      "checkout_ids": 9,
+      "captured_purchase_ids": 2,
+      "fully_paid_ids": 2,
+      "advanced_cod_ids": 0
+    },
+    {
+      "days": 7,
+      "source": "Direct",
+      "view_ids": 5,
+      "product_view_ids": 2,
+      "cart_add_ids": 2,
+      "checkout_ids": 6,
+      "captured_purchase_ids": 1,
+      "fully_paid_ids": 1,
+      "advanced_cod_ids": 0
+    },
+    {
+      "days": 7,
+      "source": "Instagram",
+      "view_ids": 1,
+      "product_view_ids": 0,
+      "cart_add_ids": 1,
+      "checkout_ids": 3,
+      "captured_purchase_ids": 0,
+      "fully_paid_ids": 0,
+      "advanced_cod_ids": 0
+    },
+    {
+      "days": 1,
+      "source": "Unknown",
+      "view_ids": 942,
+      "product_view_ids": 27,
+      "cart_add_ids": 5,
+      "checkout_ids": 0,
+      "captured_purchase_ids": 0,
+      "fully_paid_ids": 0,
+      "advanced_cod_ids": 0
+    },
+    {
+      "days": 1,
+      "source": "Google",
+      "view_ids": 3,
+      "product_view_ids": 0,
+      "cart_add_ids": 0,
+      "checkout_ids": 0,
+      "captured_purchase_ids": 1,
+      "fully_paid_ids": 1,
+      "advanced_cod_ids": 0
+    },
+    {
+      "days": 1,
+      "source": "Direct",
+      "view_ids": 1,
+      "product_view_ids": 0,
+      "cart_add_ids": 0,
+      "checkout_ids": 0,
+      "captured_purchase_ids": 0,
+      "fully_paid_ids": 0,
+      "advanced_cod_ids": 0
+    },
+    {
+      "days": 1,
+      "source": "Other",
+      "view_ids": 1,
+      "product_view_ids": 0,
+      "cart_add_ids": 0,
+      "checkout_ids": 0,
+      "captured_purchase_ids": 0,
+      "fully_paid_ids": 0,
+      "advanced_cod_ids": 0
+    }
+  ],
+  "botFamilies": [
+    {
+      "family": "Other",
+      "events": 23739,
+      "browser_ids": 12178
+    },
+    {
+      "family": "Crawler-labeled",
+      "events": 1033,
+      "browser_ids": 1011
+    },
+    {
+      "family": "Bot-labeled",
+      "events": 920,
+      "browser_ids": 588
+    },
+    {
+      "family": "Lightpanda",
+      "events": 267,
+      "browser_ids": 199
+    },
+    {
+      "family": "Headless",
+      "events": 47,
+      "browser_ids": 45
+    }
+  ],
+  "pageHost": [
+    {
+      "host_group": "production_com",
+      "pageviews": 15134,
+      "browser_ids": 6611
+    },
+    {
+      "host_group": "production_in",
+      "pageviews": 10821,
+      "browser_ids": 7370
+    },
+    {
+      "host_group": "other_host",
+      "pageviews": 49,
+      "browser_ids": 41
+    },
+    {
+      "host_group": "local",
+      "pageviews": 2,
+      "browser_ids": 1
+    }
+  ],
+  "payments": [
+    {
+      "days": 30,
+      "traffic_class": "browser_like_unverified",
+      "domain": "com_exact_session",
+      "capture_events": 15,
+      "fully_captured_events": 13,
+      "cod_advance_events": 2,
+      "external_receipt_events": 1,
+      "created_capture_time_unknown": 0,
+      "created_orders": 34
+    },
+    {
+      "days": 30,
+      "traffic_class": "browser_like_unverified",
+      "domain": "com_explicit",
+      "capture_events": 0,
+      "fully_captured_events": 0,
+      "cod_advance_events": 0,
+      "external_receipt_events": 0,
+      "created_capture_time_unknown": 0,
+      "created_orders": 3
+    },
+    {
+      "days": 30,
+      "traffic_class": "browser_like_unverified",
+      "domain": "in_exact_session",
+      "capture_events": 14,
+      "fully_captured_events": 8,
+      "cod_advance_events": 6,
+      "external_receipt_events": 0,
+      "created_capture_time_unknown": 0,
+      "created_orders": 32
+    },
+    {
+      "days": 30,
+      "traffic_class": "browser_like_unverified",
+      "domain": "in_explicit",
+      "capture_events": 0,
+      "fully_captured_events": 0,
+      "cod_advance_events": 0,
+      "external_receipt_events": 0,
+      "created_capture_time_unknown": 0,
+      "created_orders": 6
+    },
+    {
+      "days": 30,
+      "traffic_class": "browser_like_unverified",
+      "domain": "unknown_or_mixed",
+      "capture_events": 1,
+      "fully_captured_events": 1,
+      "cod_advance_events": 0,
+      "external_receipt_events": 0,
+      "created_capture_time_unknown": 0,
+      "created_orders": 1
+    },
+    {
+      "days": 30,
+      "traffic_class": "identified_internal",
+      "domain": "com_exact_session",
+      "capture_events": 0,
+      "fully_captured_events": 0,
+      "cod_advance_events": 0,
+      "external_receipt_events": 0,
+      "created_capture_time_unknown": 0,
+      "created_orders": 2
+    },
+    {
+      "days": 30,
+      "traffic_class": "identified_internal",
+      "domain": "com_explicit",
+      "capture_events": 0,
+      "fully_captured_events": 0,
+      "cod_advance_events": 0,
+      "external_receipt_events": 0,
+      "created_capture_time_unknown": 0,
+      "created_orders": 1
+    },
+    {
+      "days": 30,
+      "traffic_class": "identified_internal",
+      "domain": "in_explicit",
+      "capture_events": 0,
+      "fully_captured_events": 0,
+      "cod_advance_events": 0,
+      "external_receipt_events": 0,
+      "created_capture_time_unknown": 0,
+      "created_orders": 1
+    },
+    {
+      "days": 30,
+      "traffic_class": "identified_testing",
+      "domain": "unknown_or_mixed",
+      "capture_events": 0,
+      "fully_captured_events": 0,
+      "cod_advance_events": 0,
+      "external_receipt_events": 0,
+      "created_capture_time_unknown": 0,
+      "created_orders": 2
+    },
+    {
+      "days": 7,
+      "traffic_class": "browser_like_unverified",
+      "domain": "com_exact_session",
+      "capture_events": 8,
+      "fully_captured_events": 8,
+      "cod_advance_events": 0,
+      "external_receipt_events": 0,
+      "created_capture_time_unknown": 0,
+      "created_orders": 15
+    },
+    {
+      "days": 7,
+      "traffic_class": "browser_like_unverified",
+      "domain": "in_exact_session",
+      "capture_events": 5,
+      "fully_captured_events": 4,
+      "cod_advance_events": 1,
+      "external_receipt_events": 0,
+      "created_capture_time_unknown": 0,
+      "created_orders": 8
+    },
+    {
+      "days": 7,
+      "traffic_class": "identified_internal",
+      "domain": "com_exact_session",
+      "capture_events": 0,
+      "fully_captured_events": 0,
+      "cod_advance_events": 0,
+      "external_receipt_events": 0,
+      "created_capture_time_unknown": 0,
+      "created_orders": 1
+    },
+    {
+      "days": 1,
+      "traffic_class": "browser_like_unverified",
+      "domain": "com_exact_session",
+      "capture_events": 1,
+      "fully_captured_events": 1,
+      "cod_advance_events": 0,
+      "external_receipt_events": 0,
+      "created_capture_time_unknown": 0,
+      "created_orders": 1
+    },
+    {
+      "days": 1,
+      "traffic_class": "browser_like_unverified",
+      "domain": "in_exact_session",
+      "capture_events": 2,
+      "fully_captured_events": 1,
+      "cod_advance_events": 1,
+      "external_receipt_events": 0,
+      "created_capture_time_unknown": 0,
+      "created_orders": 2
+    }
+  ],
+  "paymentSources": [
+    {
+      "days": 30,
+      "traffic_class": "browser_like_unverified",
+      "source": "Unknown",
+      "capture_events": 30,
+      "fully_captured_events": 22,
+      "cod_advance_events": 8
+    },
+    {
+      "days": 7,
+      "traffic_class": "browser_like_unverified",
+      "source": "Unknown",
+      "capture_events": 13,
+      "fully_captured_events": 12,
+      "cod_advance_events": 1
+    },
+    {
+      "days": 1,
+      "traffic_class": "browser_like_unverified",
+      "source": "Unknown",
+      "capture_events": 3,
+      "fully_captured_events": 2,
+      "cod_advance_events": 1
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+### Page
+- Page URL: https://griffin-extra-bosnia-lip.trycloudflare.com/checkout/OJzvuo6-tokZ_CrPCxrJSVUamYfVfkUHNb9gDz15eI0
+- Page Title: Continue your HUME checkout | HUME Perfumes
+- Console: 12 errors, 10 warnings
+### Snapshot
+```yaml
+- generic [ref=f2e1]:
+  - main [ref=f2e162]:
+    - generic [ref=f2e163]:
+      - generic [ref=f2e164]:
+        - generic [ref=f2e166]:
+          - generic [ref=f2e167]: Free delivery over INR 500. Use HUME15 on your first order.
+          - generic [ref=f2e169]: Free delivery over INR 500. Use HUME15 on your first order.
+          - generic [ref=f2e171]: Free delivery over INR 500. Use HUME15 on your first order.
+          - generic [ref=f2e173]: Free delivery over INR 500. Use HUME15 on your first order.
+        - button "Dismiss announcement" [ref=f2e175]
+      - generic [ref=f2e180]:
+        - button "Toggle menu" [ref=f2e182]
+        - link "HUME" [ref=f2e184]:
+          - /url: /
+        - generic [ref=f2e186]:
+          - button "Search" [ref=f2e187]
+          - button "Open cart" [ref=f2e191]:
+            - generic [ref=f2e195]: "1"
+    - navigation "Breadcrumb" [ref=f2e196]:
+      - generic [ref=f2e197]:
+        - button "Go back" [ref=f2e198]:
+          - generic [aria-hidden] [ref=f2e199]: ←
+        - list [ref=f2e201]:
+          - listitem [ref=f2e202]:
+            - link "Home" [ref=f2e203]:
+              - /url: /
+          - listitem [ref=f2e204]:
+            - generic [ref=f2e207]: Checkout
+    - generic [ref=f2e209]:
+      - generic [ref=f2e210]:
+        - button "Go back" [ref=f2e211]: ←
+        - heading "Checkout" [level=1] [ref=f2e212]
+      - img "HUME Fragrance perfume packaging" [ref=f2e216]
+      - generic [ref=f2e217]:
+        - generic [ref=f2e218]:
+          - generic [ref=f2e219]:
+            - heading "Delivery & payment" [level=2] [ref=f2e393]
+            - paragraph [ref=f2e394]: Confirm your contact details and delivery address in Razorpay’s secure checkout.
+            - paragraph [ref=f2e395]: UPI, cards & netbanking · Pay in full
+          - generic [ref=f2e267]:
+            - button "Complete payment in secure window" [disabled]:
+              - status: Complete payment in secure window
+        - generic [ref=f2e268]:
+          - generic [ref=f2e269]:
+            - heading "Order" [level=2] [ref=f2e271]
+            - generic [ref=f2e272]: 1 item
+          - generic [ref=f2e274]:
+            - img "Omb Leather" [ref=f2e276]
+            - generic [ref=f2e277]:
+              - paragraph [ref=f2e278]: Omb Leather
+              - paragraph [ref=f2e279]: Inspired by Ombre Leather
+              - generic [ref=f2e280]:
+                - generic [ref=f2e281]: Qty 1 - 50ml
+                - generic [ref=f2e282]: ₹799 INR
+          - generic [ref=f2e283]:
+            - paragraph [ref=f2e284]: Billing Snapshot
+            - generic [ref=f2e285]:
+              - generic [ref=f2e286]:
+                - generic [ref=f2e287]: Subtotal
+                - generic [ref=f2e288]: ₹799 INR
+              - generic [ref=f2e289]:
+                - generic [ref=f2e290]: Delivery
+                - generic [ref=f2e291]: FREE
+          - generic [ref=f2e292]:
+            - generic [ref=f2e293]:
+              - generic [ref=f2e294]: Payment
+              - generic [ref=f2e295]: Online
+            - generic [ref=f2e296]:
+              - generic [ref=f2e297]: Total
+              - generic [ref=f2e298]: ₹799 INR
+    - generic [ref=f2e300]:
+      - generic [ref=f2e301]:
+        - generic [ref=f2e302]:
+          - link "HUME FRAGRANCE" [ref=f2e303]:
+            - /url: /
+            - generic [ref=f2e304]: HUME
+            - generic [ref=f2e305]: FRAGRANCE
+          - paragraph [ref=f2e306]: Extrait de Parfum with 30–40% perfume oil. Inspired fragrances crafted for modern luxury and signature presence.
+          - generic [ref=f2e307]:
+            - paragraph [ref=f2e308]: hello@humefragrance.com
+            - paragraph [ref=f2e309]: "WhatsApp: 9559024822"
+            - paragraph [ref=f2e310]: Kannauj, India's City of Scent
+          - generic [ref=f2e311]:
+            - link "Queries on WhatsApp" [ref=f2e312]:
+              - /url: https://wa.me/919559024822
+            - link "Follow on Instagram" [ref=f2e313]:
+              - /url: https://www.instagram.com/hume.perfume/
+        - generic [ref=f2e314]:
+          - heading "Shop" [level=4] [ref=f2e315]
+          - navigation [ref=f2e316]:
+            - link "Shop All Perfumes" [ref=f2e317]:
+              - /url: /shop
+            - link "Discovery Set" [ref=f2e318]:
+              - /url: /discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples
+            - link "Celebrities' Favorites" [ref=f2e319]:
+              - /url: /celebrities-favorites
+        - generic [ref=f2e320]:
+          - heading "Gifting" [level=4] [ref=f2e321]
+          - navigation [ref=f2e322]:
+            - link "Corporate Gifting" [ref=f2e323]:
+              - /url: /corporate-gifting
+            - link "Wedding Gifts" [ref=f2e324]:
+              - /url: /wedding-gifts
+            - link "Raksha Bandhan Gifts" [ref=f2e325]:
+              - /url: /raksha-bandhan-gifts
+            - link "Diwali Gifts" [ref=f2e326]:
+              - /url: /diwali-gifts
+            - link "Holi Gifts" [ref=f2e327]:
+              - /url: /holi-gifts
+            - link "New Year's Gifts" [ref=f2e328]:
+              - /url: /new-years-gifts
+            - link "Christmas Gifts" [ref=f2e329]:
+              - /url: /christmas-gifts
+        - generic [ref=f2e330]:
+          - heading "Spaces" [level=4] [ref=f2e331]
+          - navigation [ref=f2e332]:
+            - link "HUME Spaces" [ref=f2e333]:
+              - /url: /spaces
+            - link "For the Home" [ref=f2e334]:
+              - /url: /spaces/home
+            - link "For Business" [ref=f2e335]:
+              - /url: /spaces/for-business
+            - link "Scent Machines" [ref=f2e336]:
+              - /url: /spaces/scent-machines
+            - link "Reed Diffusers" [ref=f2e337]:
+              - /url: /spaces/reed-diffusers
+            - link "Signature Scent Studio" [ref=f2e338]:
+              - /url: /spaces/signature-scent-studio
+            - link "Plan My Space" [ref=f2e339]:
+              - /url: /spaces/selector
+        - generic [ref=f2e340]:
+          - heading "Categories" [level=4] [ref=f2e341]
+          - navigation [ref=f2e342]:
+            - link "Fresh Fragrances" [ref=f2e343]:
+              - /url: /shop?filter=nature&value=fresh
+            - link "Citrus Fragrances" [ref=f2e344]:
+              - /url: /shop?filter=nature&value=citrus
+            - link "Aquatic Fragrances" [ref=f2e345]:
+              - /url: /shop?filter=nature&value=aquatic
+            - link "Floral Fragrances" [ref=f2e346]:
+              - /url: /shop?filter=nature&value=floral
+            - link "Fruity Fragrances" [ref=f2e347]:
+              - /url: /shop?filter=nature&value=fruity
+            - link "Woody Fragrances" [ref=f2e348]:
+              - /url: /shop?filter=nature&value=woody
+            - link "Amber Fragrances" [ref=f2e349]:
+              - /url: /shop?filter=nature&value=amber
+            - link "Spicy Fragrances" [ref=f2e350]:
+              - /url: /shop?filter=nature&value=spicy
+        - generic [ref=f2e351]:
+          - heading "Discover" [level=4] [ref=f2e352]
+          - navigation [ref=f2e353]:
+            - link "Your First Perfume" [ref=f2e354]:
+              - /url: /perfume-beginners
+            - link "Fragrance Guides Hub" [ref=f2e355]:
+              - /url: /fragrance-guides
+            - link "Journal" [ref=f2e356]:
+              - /url: /blog
+            - link "Pick Your Perfume" [ref=f2e357]:
+              - /url: /scent-quiz
+            - link "Perfume Alternatives" [ref=f2e358]:
+              - /url: /alternatives/creed-aventus
+            - link "Oud Alternatives" [ref=f2e359]:
+              - /url: /alternatives/ombre-nomade
+        - generic [ref=f2e360]:
+          - heading "Company" [level=4] [ref=f2e361]
+          - navigation [ref=f2e362]:
+            - link "About HUME" [ref=f2e363]:
+              - /url: /#about
+            - link "Our Craft" [ref=f2e364]:
+              - /url: /#craft
+            - link "Best Sellers" [ref=f2e365]:
+              - /url: /#collection
+            - link "My Account" [ref=f2e366]:
+              - /url: /account
+            - link "Track Order" [ref=f2e367]:
+              - /url: /track-order
+            - link "Shipping Policy" [ref=f2e368]:
+              - /url: /shipping-policy
+            - link "Returns & Refunds" [ref=f2e369]:
+              - /url: /return-refund-policy
+            - link "Privacy Policy" [ref=f2e370]:
+              - /url: /privacy-policy
+            - link "Terms" [ref=f2e371]:
+              - /url: /terms
+            - link "Contact" [ref=f2e372]:
+              - /url: /contact
+            - link "Sitemap" [ref=f2e373]:
+              - /url: /sitemap.xml
+      - generic [ref=f2e374]:
+        - paragraph [ref=f2e375]: © 2026 HUME Fragrance. All rights reserved.
+        - generic [ref=f2e376]:
+          - link "Shop" [ref=f2e377]:
+            - /url: /shop
+          - link "Blog" [ref=f2e378]:
+            - /url: /blog
+          - link "Track Order" [ref=f2e379]:
+            - /url: /track-order
+          - link "Account" [ref=f2e380]:
+            - /url: /account
+          - link "Shipping" [ref=f2e381]:
+            - /url: /shipping-policy
+          - link "Returns" [ref=f2e382]:
+            - /url: /return-refund-policy
+  - region "Notifications (F8)":
+    - list
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f2e388] [cursor=pointer]
+  - alert [ref=f2e392]: Continue your HUME checkout | HUME Perfumes
+  - generic [ref=f2e410]:
+    - generic [ref=f2e411]: Test Mode
+    - iframe [active] [ref=f2e413]:
+      - generic [ref=f3e4]:
+        - generic [ref=f3e5]:
+          - generic [ref=f3e6]:
+            - button "Go back" [ref=f3e9] [cursor=pointer]
+            - generic [ref=f3e13]:
+              - img "Logo" [ref=f3e15]
+              - generic "HUME Fragrance" [ref=f3e17]
+            - button [ref=f3e19] [cursor=pointer]:
+              - generic "options" [ref=f3e20]
+          - generic [ref=f3e24]:
+            - button "Contact" [ref=f3e25] [cursor=pointer]
+            - button "Address" [ref=f3e30]
+            - button "Payment" [ref=f3e35]
+        - button "Order summary Omb Leather Omb Leather Qty. 1 ₹ 0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0" [ref=f3e45] [cursor=pointer]:
+          - generic [ref=f3e46]: Order summary
+          - generic [ref=f3e52]:
+            - img "Omb Leather" [ref=f3e54]
+            - generic [ref=f3e55]:
+              - paragraph [ref=f3e56]: Omb Leather
+              - paragraph [ref=f3e58]:
+                - generic [ref=f3e59]: Qty. 1
+            - generic [ref=f3e62]:
+              - generic [ref=f3e63]: ₹
+              - generic [ref=f3e64]:
+                - generic [ref=f3e65]: "0"
+                - generic [ref=f3e66]: "1"
+                - generic [ref=f3e67]: "2"
+                - generic [ref=f3e68]: "3"
+                - generic [ref=f3e69]: "4"
+                - generic [ref=f3e70]: "5"
+                - generic [ref=f3e71]: "6"
+                - generic [ref=f3e72]: "7"
+                - generic [ref=f3e73]: "8"
+                - generic [ref=f3e74]: "9"
+                - generic [ref=f3e75]: "0"
+              - generic [ref=f3e76]:
+                - generic [ref=f3e77]: "0"
+                - generic [ref=f3e78]: "1"
+                - generic [ref=f3e79]: "2"
+                - generic [ref=f3e80]: "3"
+                - generic [ref=f3e81]: "4"
+                - generic [ref=f3e82]: "5"
+                - generic [ref=f3e83]: "6"
+                - generic [ref=f3e84]: "7"
+                - generic [ref=f3e85]: "8"
+                - generic [ref=f3e86]: "9"
+                - generic [ref=f3e87]: "0"
+              - generic [ref=f3e88]:
+                - generic [ref=f3e89]: "0"
+                - generic [ref=f3e90]: "1"
+                - generic [ref=f3e91]: "2"
+                - generic [ref=f3e92]: "3"
+                - generic [ref=f3e93]: "4"
+                - generic [ref=f3e94]: "5"
+                - generic [ref=f3e95]: "6"
+                - generic [ref=f3e96]: "7"
+                - generic [ref=f3e97]: "8"
+                - generic [ref=f3e98]: "9"
+                - generic [ref=f3e99]: "0"
+        - generic [ref=f3e100]:
+          - generic [ref=f3e101]:
+            - separator [ref=f3e102]
+            - generic [ref=f3e108]:
+              - generic:
+                - img "rings"
+              - generic [ref=f3e109]:
+                - heading "Contact details" [level=3] [ref=f3e111]
+                - paragraph [ref=f3e112]: Enter mobile number to continue
+                - generic [ref=f3e114]:
+                  - button [ref=f3e116] [cursor=pointer]:
+                    - img "IN" [ref=f3e117]
+                    - text: "+91"
+                  - textbox "Mobile number" [ref=f3e121]
+                - generic [ref=f3e123] [cursor=pointer]:
+                  - checkbox "Send me offers and order updates" [checked] [ref=f3e124]
+                  - generic [ref=f3e125]: Send me offers and order updates
+            - generic [ref=f3e127]:
+              - generic [ref=f3e129]:
+                - generic [ref=f3e130]: Secured by
+                - generic "RazorPay" [ref=f3e131]
+              - generic [ref=f3e135]: •
+              - button "Account & Terms" [ref=f3e137] [cursor=pointer]
+          - generic [ref=f3e140]:
+            - button "Continue" [ref=f3e141] [cursor=pointer]
+            - generic [ref=f3e142]:
+              - text: By proceeding, I agree to Razorpay’s
+              - button "Privacy Notice" [ref=f3e143] [cursor=pointer]
+              - text: •
+              - button "Edit Preferences" [ref=f3e144] [cursor=pointer]
+```
+### Events
+- New console entries: .playwright-cli\console-2026-11-26T22-49-59-495Z.log#L42-L43

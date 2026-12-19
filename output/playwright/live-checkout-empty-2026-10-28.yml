@@ -1,0 +1,269 @@
+- generic:
+  - main [aria-hidden]:
+    - generic:
+      - generic:
+        - link:
+          - /url: /discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples
+          - generic:
+            - generic:
+              - generic:
+                - generic: PRE ORDER
+                - generic: "Pre-order the HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR)"
+              - generic:
+                - generic: PRE ORDER
+                - generic: "Pre-order the HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR)"
+              - generic:
+                - generic: PRE ORDER
+                - generic: "Pre-order the HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR)"
+              - generic:
+                - generic: PRE ORDER
+                - generic: "Pre-order the HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR)"
+        - button
+      - generic:
+        - generic:
+          - generic:
+            - button
+          - link:
+            - /url: /
+            - generic: HUME
+          - generic:
+            - button
+            - button
+    - navigation:
+      - generic:
+        - button:
+          - generic [aria-hidden]: ←
+        - list:
+          - listitem:
+            - link:
+              - /url: /
+              - text: Home
+          - listitem:
+            - link:
+              - /url: /shop
+              - text: Shop
+          - listitem:
+            - generic: Checkout
+    - generic:
+      - generic:
+        - paragraph: HUME · CHECKOUT
+        - heading [level=1]: Your bag is waiting
+        - paragraph: Add a fragrance to your bag to begin checkout.
+        - link:
+          - /url: /shop
+          - text: Explore fragrances
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - link:
+              - /url: /
+              - generic: HUME
+              - generic: FRAGRANCE
+            - paragraph: Premium inspired perfumes crafted for modern luxury, long wear, and signature presence.
+            - generic:
+              - paragraph: hello@humefragrance.com
+              - paragraph: "WhatsApp: 9559024822"
+              - paragraph: Kannauj, India's City of Scent
+            - generic:
+              - link:
+                - /url: https://wa.me/919559024822
+                - text: Queries on WhatsApp
+              - link:
+                - /url: https://www.instagram.com/hume.perfume/
+                - text: Follow on Instagram
+          - generic:
+            - heading [level=4]: Shop
+            - navigation:
+              - link:
+                - /url: /shop
+                - text: Shop All Perfumes
+              - link:
+                - /url: /discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples
+                - text: Discovery Set
+              - link:
+                - /url: /celebrities-favorites
+                - text: Celebrities' Favorites
+          - generic:
+            - heading [level=4]: Gifting
+            - navigation:
+              - link:
+                - /url: /corporate-gifting
+                - text: Corporate Gifting
+              - link:
+                - /url: /wedding-gifts
+                - text: Wedding Gifts
+              - link:
+                - /url: /raksha-bandhan-gifts
+                - text: Raksha Bandhan Gifts
+              - link:
+                - /url: /diwali-gifts
+                - text: Diwali Gifts
+              - link:
+                - /url: /holi-gifts
+                - text: Holi Gifts
+              - link:
+                - /url: /new-years-gifts
+                - text: New Year's Gifts
+              - link:
+                - /url: /christmas-gifts
+                - text: Christmas Gifts
+          - generic:
+            - heading [level=4]: Spaces
+            - navigation:
+              - link:
+                - /url: /spaces
+                - text: HUME Spaces
+              - link:
+                - /url: /spaces/home
+                - text: For the Home
+              - link:
+                - /url: /spaces/for-business
+                - text: For Business
+              - link:
+                - /url: /spaces/scent-machines
+                - text: Scent Machines
+              - link:
+                - /url: /spaces/reed-diffusers
+                - text: Reed Diffusers
+              - link:
+                - /url: /spaces/signature-scent-studio
+                - text: Signature Scent Studio
+              - link:
+                - /url: /spaces/selector
+                - text: Plan My Space
+          - generic:
+            - heading [level=4]: Categories
+            - navigation:
+              - link:
+                - /url: /shop?filter=nature&value=Aquatic
+                - text: Aquatic Fragrances
+              - link:
+                - /url: /shop?filter=nature&value=Coffee
+                - text: Coffee Fragrances
+              - link:
+                - /url: /shop?filter=nature&value=Floral%20Aldehyde
+                - text: Floral Aldehyde Fragrances
+              - link:
+                - /url: /shop?filter=nature&value=Floral%20Citrus
+                - text: Floral Citrus Fragrances
+              - link:
+                - /url: /shop?filter=nature&value=Floral%20Vanilla
+                - text: Floral Vanilla Fragrances
+              - link:
+                - /url: /shop?filter=nature&value=Fresh
+                - text: Fresh Fragrances
+              - link:
+                - /url: /shop?filter=nature&value=Leather
+                - text: Leather Fragrances
+              - link:
+                - /url: /shop?filter=nature&value=Oriental%20Spice
+                - text: Oriental Spice Fragrances
+          - generic:
+            - heading [level=4]: Discover
+            - navigation:
+              - link:
+                - /url: /perfume-beginners
+                - text: Your First Perfume
+              - link:
+                - /url: /fragrance-guides
+                - text: Fragrance Guides Hub
+              - link:
+                - /url: /blog
+                - text: Journal
+              - link:
+                - /url: /scent-quiz
+                - text: Scent Quiz
+              - link:
+                - /url: /alternatives/creed-aventus
+                - text: Perfume Alternatives
+              - link:
+                - /url: /alternatives/ombre-nomade
+                - text: Oud Alternatives
+          - generic:
+            - heading [level=4]: Company
+            - navigation:
+              - link:
+                - /url: /#about
+                - text: About HUME
+              - link:
+                - /url: /#craft
+                - text: Our Craft
+              - link:
+                - /url: /#collection
+                - text: Best Sellers
+              - link:
+                - /url: /account
+                - text: My Account
+              - link:
+                - /url: /track-order
+                - text: Track Order
+              - link:
+                - /url: /shipping-policy
+                - text: Shipping Policy
+              - link:
+                - /url: /return-refund-policy
+                - text: Returns & Refunds
+              - link:
+                - /url: /privacy-policy
+                - text: Privacy Policy
+              - link:
+                - /url: /terms
+                - text: Terms
+              - link:
+                - /url: /contact
+                - text: Contact
+              - link:
+                - /url: /sitemap.xml
+                - text: Sitemap
+        - generic:
+          - paragraph: © 2026 HUME Fragrance. All rights reserved.
+          - generic:
+            - link:
+              - /url: /shop
+              - text: Shop
+            - link:
+              - /url: /blog
+              - text: Blog
+            - link:
+              - /url: /track-order
+              - text: Track Order
+            - link:
+              - /url: /account
+              - text: Account
+            - link:
+              - /url: /shipping-policy
+              - text: Shipping
+            - link:
+              - /url: /return-refund-policy
+              - text: Returns
+  - button [aria-hidden]:
+    - generic:
+      - generic: Chat
+      - generic: to our team
+  - region "Notifications alt+T"
+  - alert
+  - dialog [ref=f1e2]:
+    - generic [ref=f1e5]:
+      - generic [ref=f1e6]: First-order offer
+      - generic [ref=f1e9]:
+        - heading "A little welcome, just for you." [level=2] [ref=f1e10]:
+          - text: A little welcome,
+          - generic [ref=f1e11]: just for you.
+        - paragraph [ref=f1e12]: Share your WhatsApp number to receive your personal 10% code.
+    - generic [ref=f1e13]:
+      - generic [ref=f1e14]:
+        - generic [ref=f1e15]: 10% welcome offer
+        - generic [ref=f1e20]: No spam
+      - generic [ref=f1e21]:
+        - generic [ref=f1e22]: WhatsApp number
+        - generic [ref=f1e23]:
+          - generic [ref=f1e24]: "+91"
+          - textbox "WhatsApp number" [active] [ref=f1e25]:
+            - /placeholder: 10-digit mobile number
+      - button "Unlock the code Sent personally on WhatsApp" [ref=f1e26]:
+        - generic [ref=f1e27]:
+          - generic [ref=f1e28]: Unlock the code
+          - generic [ref=f1e29]: Sent personally on WhatsApp
+      - button "Maybe later" [ref=f1e33]
+    - button "Close" [ref=f1e34]

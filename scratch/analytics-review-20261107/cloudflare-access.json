@@ -1,0 +1,96 @@
+{
+  "zone": {
+    "id": "7d8b34f9619b2e0ff963a0e65f955709",
+    "name": "humefragrance.com",
+    "account": "Humeperfumes@gmail.com's Account",
+    "plan": "Free Website",
+    "activatedOn": "2026-02-17T03:39:57.215715Z"
+  },
+  "analytics": {
+    "status": 200,
+    "data": {
+      "viewer": {
+        "zones": [
+          {
+            "httpRequestsAdaptiveGroups": [
+              {
+                "count": 41370,
+                "dimensions": {
+                  "clientRequestHTTPHost": "www.humefragrance.com"
+                }
+              },
+              {
+                "count": 5759,
+                "dimensions": {
+                  "clientRequestHTTPHost": "humefragrance.com"
+                }
+              },
+              {
+                "count": 20,
+                "dimensions": {
+                  "clientRequestHTTPHost": "track.delhivery.com"
+                }
+              },
+              {
+                "count": 7,
+                "dimensions": {
+                  "clientRequestHTTPHost": "api.telegram.org"
+                }
+              },
+              {
+                "count": 4,
+                "dimensions": {
+                  "clientRequestHTTPHost": "api.razorpay.com"
+                }
+              },
+              {
+                "count": 3,
+                "dimensions": {
+                  "clientRequestHTTPHost": "res.cloudinary.com"
+                }
+              },
+              {
+                "count": 2,
+                "dimensions": {
+                  "clientRequestHTTPHost": "humefragrance.com:8443"
+                }
+              },
+              {
+                "count": 2,
+                "dimensions": {
+                  "clientRequestHTTPHost": "humefragrance.com:443"
+                }
+              },
+              {
+                "count": 2,
+                "dimensions": {
+                  "clientRequestHTTPHost": "apiv2.shiprocket.in"
+                }
+              },
+              {
+                "count": 2,
+                "dimensions": {
+                  "clientRequestHTTPHost": "humefragrance.com:8080"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "errors": null
+  },
+  "logAvailability": {
+    "status": 403,
+    "success": false,
+    "errors": [
+      {
+        "code": 10000,
+        "message": "Authentication error",
+        "documentation_url": "https://developers.cloudflare.com/api/resources/logs/subresources/received"
+      }
+    ],
+    "messages": [],
+    "result": null
+  }
+}

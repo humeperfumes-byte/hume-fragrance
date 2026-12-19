@@ -1,0 +1,5 @@
+
+> nextjs@0.1.0 test:perfume-finder:catalog
+> node --import tsx scripts/verify-perfume-finder-catalog.ts
+
+PASS: all 60 combinations; 35 public perfume records reviewed; 6 honest empty combinations. Matrix: docs/design/perfume-finder-audit.md

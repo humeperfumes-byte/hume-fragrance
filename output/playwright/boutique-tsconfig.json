@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": { "incremental": false },
+  "include": [
+    "../../next-env.d.ts",
+    "../../types/**/*.d.ts",
+    "../../app/boutique/page.tsx",
+    "../../components/boutique/**/*.ts",
+    "../../components/boutique/**/*.tsx",
+    "../../app/providers.tsx",
+    "../../components/PrivateCustomerGate.tsx",
+    "../../components/CheckoutClient.tsx",
+    "../../lib/boutique-prototype-route.ts",
+    "../../tests/boutique-prototype.test.ts"
+  ],
+  "exclude": ["../../node_modules", "../../output"]
+}

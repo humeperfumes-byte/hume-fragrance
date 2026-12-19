@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: default settings and stable domain-separated signing reuse existing server configuration
+ok 1 - default settings and stable domain-separated signing reuse existing server configuration
+  ---
+  duration_ms: 12.5185
+  type: 'test'
+  ...
+# Subtest: rewards require explicit activation and one coin has one rupee of purchasing value
+ok 2 - rewards require explicit activation and one coin has one rupee of purchasing value
+  ---
+  duration_ms: 2.936
+  type: 'test'
+  ...
+# Subtest: contact identity handles Indian prefixes and email consistently
+ok 3 - contact identity handles Indian prefixes and email consistently
+  ---
+  duration_ms: 1.1378
+  type: 'test'
+  ...
+# Subtest: offer rules reject reversed dates, fractional limits and unsafe discounts
+ok 4 - offer rules reject reversed dates, fractional limits and unsafe discounts
+  ---
+  duration_ms: 8.3526
+  type: 'test'
+  ...
+# Subtest: restricted percentage offers apply to eligible products and obey maximum discount
+ok 5 - restricted percentage offers apply to eligible products and obey maximum discount
+  ---
+  duration_ms: 2.8144
+  type: 'test'
+  ...
+# Subtest: free delivery and sample offers preserve merchandise total
+ok 6 - free delivery and sample offers preserve merchandise total
+  ---
+  duration_ms: 1.0221
+  type: 'test'
+  ...
+# Subtest: CSV export neutralizes formulas and escapes quotes
+ok 7 - CSV export neutralizes formulas and escapes quotes
+  ---
+  duration_ms: 0.6793
+  type: 'test'
+  ...
+# Subtest: email offers require a verified email when the account uses a phone key
+ok 8 - email offers require a verified email when the account uses a phone key
+  ---
+  duration_ms: 0.694
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3011.1366

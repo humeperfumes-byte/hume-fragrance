@@ -1,0 +1,144 @@
+- generic:
+  - generic [aria-hidden]:
+    - generic:
+      - generic:
+        - banner:
+          - button
+          - generic:
+            - paragraph: HUME fragrance
+            - paragraph: Checkouts
+          - generic:
+            - button
+            - button
+          - button
+          - generic:
+            - button: India
+            - button: Out of India
+        - main:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - paragraph: A thoughtful follow-up
+                  - heading [level=1]: Checkout Recovery
+                  - paragraph: See who needs help, prepare a personal message, and help them pick up where they left off.
+                  - paragraph: Last 24 Hours · Includes older overdue follow-ups.
+              - generic:
+                - generic:
+                  - paragraph: Needs follow-up
+                  - paragraph: "3"
+                - generic:
+                  - paragraph: Follow-up overdue
+                  - paragraph: "0"
+                - generic:
+                  - paragraph: Payment needs attention
+                  - paragraph: "3"
+                - generic:
+                  - paragraph: Open checkout value
+                  - paragraph: ₹0 INR
+              - region:
+                - generic:
+                  - textbox:
+                    - /placeholder: Search name, mobile, email, product or order…
+                  - combobox
+                  - button: Refresh
+                - navigation:
+                  - button [pressed]: All open3
+                  - button: Follow-up due0
+                  - button: Payment issues3
+                  - button: Active now0
+                  - button: No contact details0
+                  - button: Recovered0
+                  - button: Lost0
+              - region:
+                - generic:
+                  - generic: 3 checkouts · All open
+                  - generic: Customer activity · IST
+                - article:
+                  - generic:
+                    - button: Jdns
+                    - paragraph: "6499767649"
+                    - paragraph: Order saved · payment pending
+                  - generic:
+                    - paragraph: Strong with you
+                    - paragraph: 1 item · humefragrance.in
+                    - link:
+                      - /url: /admin/orders?hours=2160
+                      - text: HF-2026-491E651A-AAE ↗
+                  - generic:
+                    - paragraph: ₹799 INR
+                    - paragraph: new
+                  - generic:
+                    - paragraph: about 21 hours ago
+                    - paragraph: No follow-up scheduled
+                  - generic:
+                    - button: Recovery
+                    - button: Details
+                - article:
+                  - generic:
+                    - button: Dipika Jangir
+                    - paragraph: "8824634412"
+                    - paragraph: Order saved · payment pending
+                  - generic:
+                    - paragraph: No 5, Sauvage
+                    - paragraph: 4 items · humefragrance.com
+                    - link:
+                      - /url: /admin/orders?hours=2160
+                      - text: HF-2026-AA130B75-378 ↗
+                  - generic:
+                    - paragraph: ₹2,397 INR
+                    - paragraph: new
+                  - generic:
+                    - paragraph: about 21 hours ago
+                    - paragraph: No follow-up scheduled
+                  - generic:
+                    - button: Recovery
+                    - button: Details
+                - article:
+                  - generic:
+                    - button: Maya Suthar
+                    - paragraph: "9875143634"
+                    - paragraph: Order saved · payment pending
+                  - generic:
+                    - paragraph: No 5
+                    - paragraph: 2 items · humefragrance.com
+                    - link:
+                      - /url: /admin/orders?hours=2160
+                      - text: HF-2026-8D91987A-871 ↗
+                  - generic:
+                    - paragraph: ₹1,398 INR
+                    - paragraph: new
+                  - generic:
+                    - paragraph: about 21 hours ago
+                    - paragraph: No follow-up scheduled
+                  - generic:
+                    - button: Recovery
+                    - button: Details
+                - generic:
+                  - generic: Page 1 of 1
+                  - generic:
+                    - button [disabled]: Previous
+                    - button [disabled]: Next
+              - paragraph: Open checkout value is potential order value, not collected revenue. Recovered checkouts have a linked order; this does not establish that a reminder caused the order. Priority is a rule-based work queue, not a prediction of purchase.
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f3e408] [cursor=pointer]
+  - alert
+  - dialog [ref=f3e526]:
+    - generic [ref=f3e527]:
+      - paragraph [ref=f3e528]: A personal invitation back
+      - heading "Your selection is saved" [level=2] [ref=f3e529]
+      - paragraph [ref=f3e530]: A private checkout link, ready for your review. Nothing is sent automatically.
+    - generic [ref=f3e531]:
+      - paragraph [ref=f3e532]: HUME · FRAGRANCE
+      - textbox "Recovery message preview" [active] [ref=f3e533]: "Hi Dipika, Your next signature scent is a step away. ✨ Your HUME selection is saved—continue here: https://www.humefragrance.com/checkout/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx?resume=1 Open on your original device to continue with your saved details. Need a hand? Just reply. We’re happy to help. HUME Fragrance"
+    - paragraph [ref=f3e534]: On their original browser, the link restores the saved checkout and delivery details. Another device must verify access before private details can be shown. The link expires 30/10/2026.
+    - generic [ref=f3e538]:
+      - button "Copy message" [ref=f3e539]
+      - button "Copy link" [ref=f3e540]
+    - generic [ref=f3e541]:
+      - link "Open WhatsApp" [ref=f3e542]:
+        - /url: https://wa.me/918824634412?text=Hi%20Dipika%2C%0A%0AYour%20next%20signature%20scent%20is%20a%20step%20away.%20%E2%9C%A8%0AYour%20HUME%20selection%20is%20saved%E2%80%94continue%20here%3A%0Ahttps%3A%2F%2Fwww.humefragrance.com%2Fcheckout%2Fxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx%3Fresume%3D1%0A%0AOpen%20on%20your%20original%20device%20to%20continue%20with%20your%20saved%20details.%0ANeed%20a%20hand%3F%20Just%20reply.%20We%E2%80%99re%20happy%20to%20help.%0A%0AHUME%20Fragrance
+      - link "Prepare email" [ref=f3e545]:
+        - /url: mailto:dipikajangir50%40gmail.com?subject=Your%20HUME%20selection%20is%20saved&body=Hi%20Dipika%2C%0A%0AYour%20next%20signature%20scent%20is%20a%20step%20away.%20%E2%9C%A8%0AYour%20HUME%20selection%20is%20saved%E2%80%94continue%20here%3A%0Ahttps%3A%2F%2Fwww.humefragrance.com%2Fcheckout%2Fxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx%3Fresume%3D1%0A%0AOpen%20on%20your%20original%20device%20to%20continue%20with%20your%20saved%20details.%0ANeed%20a%20hand%3F%20Just%20reply.%20We%E2%80%99re%20happy%20to%20help.%0A%0AHUME%20Fragrance
+    - paragraph [ref=f3e549]: Opening a message does not mark the customer contacted. Record that separately after you have followed up.
+    - button "Close" [ref=f3e550]

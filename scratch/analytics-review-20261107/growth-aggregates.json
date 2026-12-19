@@ -1,0 +1,1286 @@
+{
+  "end": "2026-11-06T22:48:00Z",
+  "scope": "Read-only aggregates, captured-payment event windows; excludes identified internal/testing and manual orders from website data. Current stored statuses; browser-like does not prove human. Domains from explicit order URL or exact session-linked URL.",
+  "definitions": {
+    "revenue": "Full captured order grand_total including shipping/fees; no margin or accounting-revenue claim. PartialCOD order_value is committed basket value, captured_cash is advance only.",
+    "products": "Snapshot items from captured orders; gifts and zero-price items excluded; no per-product realized revenue allocated across discounts. Grouped by snapshot name/id; aliases can split.",
+    "cartDemand": "Unique stored IDs and event counts, not unique people; event quantity totals may reflect repeated clicks and should not be called units sold.",
+    "repeat": "Normalized phone, otherwise email; only aggregate counts returned. Prior capture includes any older qualifying website captured payment before current event, possibly within same reporting window.",
+    "pending": "Current payment_pending records created in window; retries can create multiple records. Not a definitive customer abandonment rate.",
+    "source": "Stored checkout-session enrichment, not validated causal attribution."
+  },
+  "finance": [
+    {
+      "days": 30,
+      "domain": "in",
+      "orders": 6,
+      "order_value": 6522.4,
+      "captured_cash": 1306,
+      "payment_bucket": "partial_cod",
+      "average_order_value": 1087.07
+    },
+    {
+      "days": 30,
+      "domain": "com",
+      "orders": 2,
+      "order_value": 2207.05,
+      "captured_cash": 442,
+      "payment_bucket": "partial_cod",
+      "average_order_value": 1103.53
+    },
+    {
+      "days": 30,
+      "domain": "com",
+      "orders": 13,
+      "order_value": 15820.45,
+      "captured_cash": 15820.45,
+      "payment_bucket": "fully_captured",
+      "average_order_value": 1216.96
+    },
+    {
+      "days": 30,
+      "domain": "unknown_or_mixed",
+      "orders": 1,
+      "order_value": 1598,
+      "captured_cash": 1598,
+      "payment_bucket": "fully_captured",
+      "average_order_value": 1598
+    },
+    {
+      "days": 7,
+      "domain": "com",
+      "orders": 8,
+      "order_value": 10387.25,
+      "captured_cash": 10387.25,
+      "payment_bucket": "fully_captured",
+      "average_order_value": 1298.41
+    },
+    {
+      "days": 7,
+      "domain": "in",
+      "orders": 1,
+      "order_value": 769.1,
+      "captured_cash": 154,
+      "payment_bucket": "partial_cod",
+      "average_order_value": 769.1
+    },
+    {
+      "days": 30,
+      "domain": "in",
+      "orders": 8,
+      "order_value": 9109.35,
+      "captured_cash": 9109.35,
+      "payment_bucket": "fully_captured",
+      "average_order_value": 1138.67
+    },
+    {
+      "days": 7,
+      "domain": "in",
+      "orders": 4,
+      "order_value": 5034.2,
+      "captured_cash": 5034.2,
+      "payment_bucket": "fully_captured",
+      "average_order_value": 1258.55
+    }
+  ],
+  "cart_demand": [
+    {
+      "days": 7,
+      "domain": "com",
+      "position": 1,
+      "add_events": 19,
+      "product_id": "stronger-with-you-intensely",
+      "product_name": "Strong with you",
+      "add_browser_ids": 14,
+      "event_quantities": 19
+    },
+    {
+      "days": 7,
+      "domain": "com",
+      "position": 2,
+      "add_events": 14,
+      "product_id": "creed-aventus",
+      "product_name": "Aventus",
+      "add_browser_ids": 11,
+      "event_quantities": 14
+    },
+    {
+      "days": 7,
+      "domain": "com",
+      "position": 3,
+      "add_events": 8,
+      "product_id": "bleu-de-chanel",
+      "product_name": "The Blue",
+      "add_browser_ids": 8,
+      "event_quantities": 8
+    },
+    {
+      "days": 7,
+      "domain": "com",
+      "position": 4,
+      "add_events": 9,
+      "product_id": "hume-discovery-set",
+      "product_name": "Discovery Set (15 Samples - Pre-Order)",
+      "add_browser_ids": 7,
+      "event_quantities": 9
+    },
+    {
+      "days": 7,
+      "domain": "com",
+      "position": 5,
+      "add_events": 8,
+      "product_id": "sauvage-noir",
+      "product_name": "Sauvage",
+      "add_browser_ids": 7,
+      "event_quantities": 8
+    },
+    {
+      "days": 7,
+      "domain": "com",
+      "position": 6,
+      "add_events": 4,
+      "product_id": "most-wanted",
+      "product_name": "Most Wanted",
+      "add_browser_ids": 4,
+      "event_quantities": 4
+    },
+    {
+      "days": 7,
+      "domain": "com",
+      "position": 7,
+      "add_events": 4,
+      "product_id": "creed-viking",
+      "product_name": "Viking Spirit",
+      "add_browser_ids": 4,
+      "event_quantities": 4
+    },
+    {
+      "days": 7,
+      "domain": "com",
+      "position": 8,
+      "add_events": 4,
+      "product_id": "lv-imagination",
+      "product_name": "imagine",
+      "add_browser_ids": 4,
+      "event_quantities": 4
+    },
+    {
+      "days": 7,
+      "domain": "com",
+      "position": 9,
+      "add_events": 4,
+      "product_id": "night-out",
+      "product_name": "Night Out",
+      "add_browser_ids": 4,
+      "event_quantities": 4
+    },
+    {
+      "days": 7,
+      "domain": "com",
+      "position": 10,
+      "add_events": 5,
+      "product_id": "ombre-leather",
+      "product_name": "Omb Leather",
+      "add_browser_ids": 3,
+      "event_quantities": 5
+    },
+    {
+      "days": 7,
+      "domain": "com",
+      "position": 11,
+      "add_events": 4,
+      "product_id": "good-girl",
+      "product_name": "Good Girl",
+      "add_browser_ids": 3,
+      "event_quantities": 4
+    },
+    {
+      "days": 7,
+      "domain": "com",
+      "position": 12,
+      "add_events": 3,
+      "product_id": "le-male-elixir",
+      "product_name": "Le Male Elixir",
+      "add_browser_ids": 3,
+      "event_quantities": 3
+    },
+    {
+      "days": 7,
+      "domain": "in",
+      "position": 1,
+      "add_events": 31,
+      "product_id": "stronger-with-you-intensely",
+      "product_name": "Strong with you",
+      "add_browser_ids": 20,
+      "event_quantities": 31
+    },
+    {
+      "days": 7,
+      "domain": "in",
+      "position": 2,
+      "add_events": 7,
+      "product_id": "hume-discovery-set",
+      "product_name": "Discovery Set (15 Samples - Pre-Order)",
+      "add_browser_ids": 6,
+      "event_quantities": 7
+    },
+    {
+      "days": 7,
+      "domain": "in",
+      "position": 3,
+      "add_events": 5,
+      "product_id": "creed-aventus",
+      "product_name": "Aventus",
+      "add_browser_ids": 5,
+      "event_quantities": 5
+    },
+    {
+      "days": 7,
+      "domain": "in",
+      "position": 4,
+      "add_events": 3,
+      "product_id": "sauvage-noir",
+      "product_name": "Sauvage",
+      "add_browser_ids": 3,
+      "event_quantities": 3
+    },
+    {
+      "days": 7,
+      "domain": "in",
+      "position": 5,
+      "add_events": 3,
+      "product_id": "bleu-de-chanel",
+      "product_name": "The Blue",
+      "add_browser_ids": 2,
+      "event_quantities": 3
+    },
+    {
+      "days": 7,
+      "domain": "in",
+      "position": 6,
+      "add_events": 2,
+      "product_id": "ombre-leather",
+      "product_name": "Omb Leather",
+      "add_browser_ids": 2,
+      "event_quantities": 2
+    },
+    {
+      "days": 7,
+      "domain": "in",
+      "position": 7,
+      "add_events": 2,
+      "product_id": "most-wanted",
+      "product_name": "Most Wanted",
+      "add_browser_ids": 2,
+      "event_quantities": 2
+    },
+    {
+      "days": 7,
+      "domain": "in",
+      "position": 8,
+      "add_events": 2,
+      "product_id": "creed-viking",
+      "product_name": "Viking Spirit",
+      "add_browser_ids": 2,
+      "event_quantities": 2
+    },
+    {
+      "days": 7,
+      "domain": "in",
+      "position": 9,
+      "add_events": 2,
+      "product_id": "lv-imagination",
+      "product_name": "imagine",
+      "add_browser_ids": 1,
+      "event_quantities": 2
+    },
+    {
+      "days": 7,
+      "domain": "in",
+      "position": 10,
+      "add_events": 2,
+      "product_id": "hawas",
+      "product_name": "Hawas",
+      "add_browser_ids": 1,
+      "event_quantities": 2
+    },
+    {
+      "days": 7,
+      "domain": "in",
+      "position": 11,
+      "add_events": 1,
+      "product_id": "terre-de-hermes",
+      "product_name": "Terre de Hermes",
+      "add_browser_ids": 1,
+      "event_quantities": 1
+    },
+    {
+      "days": 7,
+      "domain": "in",
+      "position": 12,
+      "add_events": 1,
+      "product_id": "valentino-born-in-roma-intense",
+      "product_name": "Roma Intense",
+      "add_browser_ids": 1,
+      "event_quantities": 1
+    },
+    {
+      "days": 30,
+      "domain": "com",
+      "position": 1,
+      "add_events": 49,
+      "product_id": "stronger-with-you-intensely",
+      "product_name": "Strong with you",
+      "add_browser_ids": 36,
+      "event_quantities": 49
+    },
+    {
+      "days": 30,
+      "domain": "com",
+      "position": 2,
+      "add_events": 28,
+      "product_id": "creed-aventus",
+      "product_name": "Aventus",
+      "add_browser_ids": 23,
+      "event_quantities": 28
+    },
+    {
+      "days": 30,
+      "domain": "com",
+      "position": 3,
+      "add_events": 25,
+      "product_id": "bleu-de-chanel",
+      "product_name": "The Blue",
+      "add_browser_ids": 20,
+      "event_quantities": 25
+    },
+    {
+      "days": 30,
+      "domain": "com",
+      "position": 4,
+      "add_events": 28,
+      "product_id": "sauvage-noir",
+      "product_name": "Sauvage",
+      "add_browser_ids": 18,
+      "event_quantities": 28
+    },
+    {
+      "days": 30,
+      "domain": "com",
+      "position": 5,
+      "add_events": 21,
+      "product_id": "acqua-di-gio-profondo",
+      "product_name": "Acqua di Gio",
+      "add_browser_ids": 15,
+      "event_quantities": 21
+    },
+    {
+      "days": 30,
+      "domain": "com",
+      "position": 6,
+      "add_events": 20,
+      "product_id": "hume-discovery-set",
+      "product_name": "Discovery Set (15 Samples - Pre-Order)",
+      "add_browser_ids": 15,
+      "event_quantities": 20
+    },
+    {
+      "days": 30,
+      "domain": "com",
+      "position": 7,
+      "add_events": 20,
+      "product_id": "most-wanted",
+      "product_name": "Most Wanted",
+      "add_browser_ids": 14,
+      "event_quantities": 20
+    },
+    {
+      "days": 30,
+      "domain": "com",
+      "position": 8,
+      "add_events": 19,
+      "product_id": "ombre-leather",
+      "product_name": "Omb Leather",
+      "add_browser_ids": 13,
+      "event_quantities": 19
+    },
+    {
+      "days": 30,
+      "domain": "com",
+      "position": 9,
+      "add_events": 13,
+      "product_id": "creed-viking",
+      "product_name": "Viking Spirit",
+      "add_browser_ids": 11,
+      "event_quantities": 13
+    },
+    {
+      "days": 30,
+      "domain": "com",
+      "position": 10,
+      "add_events": 10,
+      "product_id": "lv-imagination",
+      "product_name": "imagine",
+      "add_browser_ids": 10,
+      "event_quantities": 10
+    },
+    {
+      "days": 30,
+      "domain": "com",
+      "position": 11,
+      "add_events": 13,
+      "product_id": "ysl-y-edp",
+      "product_name": "Y Edp",
+      "add_browser_ids": 9,
+      "event_quantities": 13
+    },
+    {
+      "days": 30,
+      "domain": "com",
+      "position": 12,
+      "add_events": 10,
+      "product_id": "ombre-nomade",
+      "product_name": "Ombre Nomade",
+      "add_browser_ids": 8,
+      "event_quantities": 10
+    },
+    {
+      "days": 30,
+      "domain": "in",
+      "position": 1,
+      "add_events": 88,
+      "product_id": "stronger-with-you-intensely",
+      "product_name": "Strong with you",
+      "add_browser_ids": 55,
+      "event_quantities": 88
+    },
+    {
+      "days": 30,
+      "domain": "in",
+      "position": 2,
+      "add_events": 37,
+      "product_id": "hume-discovery-set",
+      "product_name": "Discovery Set (15 Samples - Pre-Order)",
+      "add_browser_ids": 27,
+      "event_quantities": 37
+    },
+    {
+      "days": 30,
+      "domain": "in",
+      "position": 3,
+      "add_events": 15,
+      "product_id": "sauvage-noir",
+      "product_name": "Sauvage",
+      "add_browser_ids": 15,
+      "event_quantities": 15
+    },
+    {
+      "days": 30,
+      "domain": "in",
+      "position": 4,
+      "add_events": 15,
+      "product_id": "creed-aventus",
+      "product_name": "Aventus",
+      "add_browser_ids": 14,
+      "event_quantities": 15
+    },
+    {
+      "days": 30,
+      "domain": "in",
+      "position": 5,
+      "add_events": 18,
+      "product_id": "bleu-de-chanel",
+      "product_name": "The Blue",
+      "add_browser_ids": 13,
+      "event_quantities": 18
+    },
+    {
+      "days": 30,
+      "domain": "in",
+      "position": 6,
+      "add_events": 12,
+      "product_id": "le-male-elixir",
+      "product_name": "Le Male Elixir",
+      "add_browser_ids": 9,
+      "event_quantities": 12
+    },
+    {
+      "days": 30,
+      "domain": "in",
+      "position": 7,
+      "add_events": 9,
+      "product_id": "ombre-leather",
+      "product_name": "Omb Leather",
+      "add_browser_ids": 9,
+      "event_quantities": 9
+    },
+    {
+      "days": 30,
+      "domain": "in",
+      "position": 8,
+      "add_events": 28,
+      "product_id": "acqua-di-gio-profondo",
+      "product_name": "Acqua di Gio",
+      "add_browser_ids": 8,
+      "event_quantities": 28
+    },
+    {
+      "days": 30,
+      "domain": "in",
+      "position": 9,
+      "add_events": 9,
+      "product_id": "althair",
+      "product_name": "Althair",
+      "add_browser_ids": 8,
+      "event_quantities": 9
+    },
+    {
+      "days": 30,
+      "domain": "in",
+      "position": 10,
+      "add_events": 8,
+      "product_id": "creed-viking",
+      "product_name": "Viking Spirit",
+      "add_browser_ids": 7,
+      "event_quantities": 8
+    },
+    {
+      "days": 30,
+      "domain": "in",
+      "position": 11,
+      "add_events": 8,
+      "product_id": "terre-de-hermes",
+      "product_name": "Terre de Hermes",
+      "add_browser_ids": 7,
+      "event_quantities": 8
+    },
+    {
+      "days": 30,
+      "domain": "in",
+      "position": 12,
+      "add_events": 8,
+      "product_id": "lv-imagination",
+      "product_name": "imagine",
+      "add_browser_ids": 6,
+      "event_quantities": 8
+    }
+  ],
+  "paid_products": [
+    {
+      "days": 7,
+      "units": 4,
+      "domain": "com",
+      "position": 1,
+      "product_id": "creed-aventus",
+      "product_name": "Aventus",
+      "captured_orders": 4,
+      "fully_paid_units": 4,
+      "fully_paid_orders": 4
+    },
+    {
+      "days": 7,
+      "units": 2,
+      "domain": "com",
+      "position": 2,
+      "product_id": "hume-discovery-set",
+      "product_name": "HUME Discovery Set",
+      "captured_orders": 2,
+      "fully_paid_units": 2,
+      "fully_paid_orders": 2
+    },
+    {
+      "days": 7,
+      "units": 2,
+      "domain": "com",
+      "position": 3,
+      "product_id": "stronger-with-you-intensely",
+      "product_name": "Strong with you",
+      "captured_orders": 2,
+      "fully_paid_units": 2,
+      "fully_paid_orders": 2
+    },
+    {
+      "days": 7,
+      "units": 1,
+      "domain": "com",
+      "position": 4,
+      "product_id": "most-wanted",
+      "product_name": "Most Wanted",
+      "captured_orders": 1,
+      "fully_paid_units": 1,
+      "fully_paid_orders": 1
+    },
+    {
+      "days": 7,
+      "units": 1,
+      "domain": "com",
+      "position": 5,
+      "product_id": "red-tobacco",
+      "product_name": "Red Tobacco",
+      "captured_orders": 1,
+      "fully_paid_units": 1,
+      "fully_paid_orders": 1
+    },
+    {
+      "days": 7,
+      "units": 1,
+      "domain": "com",
+      "position": 6,
+      "product_id": "bleu-de-chanel",
+      "product_name": "The Blue",
+      "captured_orders": 1,
+      "fully_paid_units": 1,
+      "fully_paid_orders": 1
+    },
+    {
+      "days": 7,
+      "units": 1,
+      "domain": "com",
+      "position": 7,
+      "product_id": "lv-imagination",
+      "product_name": "imagine",
+      "captured_orders": 1,
+      "fully_paid_units": 1,
+      "fully_paid_orders": 1
+    },
+    {
+      "days": 7,
+      "units": 1,
+      "domain": "com",
+      "position": 8,
+      "product_id": "sauvage-noir",
+      "product_name": "Sauvage",
+      "captured_orders": 1,
+      "fully_paid_units": 1,
+      "fully_paid_orders": 1
+    },
+    {
+      "days": 7,
+      "units": 1,
+      "domain": "com",
+      "position": 9,
+      "product_id": "ysl-y-edp",
+      "product_name": "Y Edp",
+      "captured_orders": 1,
+      "fully_paid_units": 1,
+      "fully_paid_orders": 1
+    },
+    {
+      "days": 7,
+      "units": 1,
+      "domain": "com",
+      "position": 10,
+      "product_id": "creed-viking",
+      "product_name": "Viking Spirit",
+      "captured_orders": 1,
+      "fully_paid_units": 1,
+      "fully_paid_orders": 1
+    },
+    {
+      "days": 7,
+      "units": 3,
+      "domain": "in",
+      "position": 1,
+      "product_id": "stronger-with-you-intensely",
+      "product_name": "Strong with you",
+      "captured_orders": 3,
+      "fully_paid_units": 2,
+      "fully_paid_orders": 2
+    },
+    {
+      "days": 7,
+      "units": 2,
+      "domain": "in",
+      "position": 2,
+      "product_id": "hume-discovery-set",
+      "product_name": "HUME Discovery Set",
+      "captured_orders": 2,
+      "fully_paid_units": 2,
+      "fully_paid_orders": 2
+    },
+    {
+      "days": 7,
+      "units": 1,
+      "domain": "in",
+      "position": 3,
+      "product_id": "creed-aventus",
+      "product_name": "Aventus",
+      "captured_orders": 1,
+      "fully_paid_units": 1,
+      "fully_paid_orders": 1
+    },
+    {
+      "days": 7,
+      "units": 1,
+      "domain": "in",
+      "position": 4,
+      "product_id": "most-wanted",
+      "product_name": "Most Wanted",
+      "captured_orders": 1,
+      "fully_paid_units": 1,
+      "fully_paid_orders": 1
+    },
+    {
+      "days": 7,
+      "units": 1,
+      "domain": "in",
+      "position": 5,
+      "product_id": "sauvage-noir",
+      "product_name": "Sauvage",
+      "captured_orders": 1,
+      "fully_paid_units": 1,
+      "fully_paid_orders": 1
+    },
+    {
+      "days": 30,
+      "units": 4,
+      "domain": "com",
+      "position": 1,
+      "product_id": "creed-aventus",
+      "product_name": "Aventus",
+      "captured_orders": 4,
+      "fully_paid_units": 4,
+      "fully_paid_orders": 4
+    },
+    {
+      "days": 30,
+      "units": 4,
+      "domain": "com",
+      "position": 2,
+      "product_id": "sauvage-noir",
+      "product_name": "Sauvage",
+      "captured_orders": 4,
+      "fully_paid_units": 3,
+      "fully_paid_orders": 3
+    },
+    {
+      "days": 30,
+      "units": 3,
+      "domain": "com",
+      "position": 3,
+      "product_id": "bleu-de-chanel",
+      "product_name": "The Blue",
+      "captured_orders": 3,
+      "fully_paid_units": 2,
+      "fully_paid_orders": 2
+    },
+    {
+      "days": 30,
+      "units": 2,
+      "domain": "com",
+      "position": 4,
+      "product_id": "stronger-with-you-intensely",
+      "product_name": "Strong with you",
+      "captured_orders": 2,
+      "fully_paid_units": 2,
+      "fully_paid_orders": 2
+    },
+    {
+      "days": 30,
+      "units": 2,
+      "domain": "com",
+      "position": 5,
+      "product_id": "hume-discovery-set",
+      "product_name": "HUME Discovery Set",
+      "captured_orders": 2,
+      "fully_paid_units": 2,
+      "fully_paid_orders": 2
+    },
+    {
+      "days": 30,
+      "units": 2,
+      "domain": "com",
+      "position": 6,
+      "product_id": "le-male-elixir",
+      "product_name": "Le Male Elixir",
+      "captured_orders": 1,
+      "fully_paid_units": 2,
+      "fully_paid_orders": 1
+    },
+    {
+      "days": 30,
+      "units": 1,
+      "domain": "com",
+      "position": 7,
+      "product_id": "creed-viking",
+      "product_name": "Viking Spirit",
+      "captured_orders": 1,
+      "fully_paid_units": 1,
+      "fully_paid_orders": 1
+    },
+    {
+      "days": 30,
+      "units": 1,
+      "domain": "com",
+      "position": 8,
+      "product_id": "acqua-di-gio-profondo",
+      "product_name": "Acqua di Gio",
+      "captured_orders": 1,
+      "fully_paid_units": null,
+      "fully_paid_orders": 0
+    },
+    {
+      "days": 30,
+      "units": 1,
+      "domain": "com",
+      "position": 9,
+      "product_id": "lv-imagination",
+      "product_name": "imagine",
+      "captured_orders": 1,
+      "fully_paid_units": 1,
+      "fully_paid_orders": 1
+    },
+    {
+      "days": 30,
+      "units": 1,
+      "domain": "com",
+      "position": 10,
+      "product_id": "most-wanted",
+      "product_name": "Most Wanted",
+      "captured_orders": 1,
+      "fully_paid_units": 1,
+      "fully_paid_orders": 1
+    },
+    {
+      "days": 30,
+      "units": 1,
+      "domain": "com",
+      "position": 11,
+      "product_id": "ombre-leather",
+      "product_name": "Omb Leather",
+      "captured_orders": 1,
+      "fully_paid_units": 1,
+      "fully_paid_orders": 1
+    },
+    {
+      "days": 30,
+      "units": 1,
+      "domain": "com",
+      "position": 12,
+      "product_id": "oud-wood",
+      "product_name": "Oud Wood",
+      "captured_orders": 1,
+      "fully_paid_units": 1,
+      "fully_paid_orders": 1
+    },
+    {
+      "days": 30,
+      "units": 5,
+      "domain": "in",
+      "position": 1,
+      "product_id": "hume-discovery-set",
+      "product_name": "HUME Discovery Set",
+      "captured_orders": 5,
+      "fully_paid_units": 3,
+      "fully_paid_orders": 3
+    },
+    {
+      "days": 30,
+      "units": 5,
+      "domain": "in",
+      "position": 2,
+      "product_id": "stronger-with-you-intensely",
+      "product_name": "Strong with you",
+      "captured_orders": 5,
+      "fully_paid_units": 3,
+      "fully_paid_orders": 3
+    },
+    {
+      "days": 30,
+      "units": 3,
+      "domain": "in",
+      "position": 3,
+      "product_id": "sauvage-noir",
+      "product_name": "Sauvage",
+      "captured_orders": 3,
+      "fully_paid_units": 2,
+      "fully_paid_orders": 2
+    },
+    {
+      "days": 30,
+      "units": 2,
+      "domain": "in",
+      "position": 4,
+      "product_id": "bleu-de-chanel",
+      "product_name": "The Blue",
+      "captured_orders": 2,
+      "fully_paid_units": 1,
+      "fully_paid_orders": 1
+    },
+    {
+      "days": 30,
+      "units": 2,
+      "domain": "in",
+      "position": 5,
+      "product_id": "most-wanted",
+      "product_name": "Most Wanted",
+      "captured_orders": 2,
+      "fully_paid_units": 1,
+      "fully_paid_orders": 1
+    },
+    {
+      "days": 30,
+      "units": 1,
+      "domain": "in",
+      "position": 6,
+      "product_id": "creed-aventus",
+      "product_name": "Aventus",
+      "captured_orders": 1,
+      "fully_paid_units": 1,
+      "fully_paid_orders": 1
+    },
+    {
+      "days": 30,
+      "units": 1,
+      "domain": "in",
+      "position": 7,
+      "product_id": "hugo-boss",
+      "product_name": "Hugo Boss Man",
+      "captured_orders": 1,
+      "fully_paid_units": 1,
+      "fully_paid_orders": 1
+    },
+    {
+      "days": 30,
+      "units": 1,
+      "domain": "in",
+      "position": 8,
+      "product_id": "lv-imagination",
+      "product_name": "imagine",
+      "captured_orders": 1,
+      "fully_paid_units": null,
+      "fully_paid_orders": 0
+    },
+    {
+      "days": 30,
+      "units": 2,
+      "domain": "unknown_or_mixed",
+      "position": 1,
+      "product_id": "stronger-with-you-intensely",
+      "product_name": "Strong with you",
+      "captured_orders": 1,
+      "fully_paid_units": 2,
+      "fully_paid_orders": 1
+    }
+  ],
+  "pending_orders": [
+    {
+      "days": 7,
+      "domain": "com",
+      "with_contact": 7,
+      "older_than_24h": 7,
+      "pending_orders": 7,
+      "with_razorpay_order": 6,
+      "identifiable_customers": 7,
+      "with_stored_payment_attempt": 0,
+      "identities_without_any_stored_capture": 7
+    },
+    {
+      "days": 7,
+      "domain": "in",
+      "with_contact": 3,
+      "older_than_24h": 3,
+      "pending_orders": 3,
+      "with_razorpay_order": 2,
+      "identifiable_customers": 3,
+      "with_stored_payment_attempt": 0,
+      "identities_without_any_stored_capture": 2
+    },
+    {
+      "days": 30,
+      "domain": "com",
+      "with_contact": 20,
+      "older_than_24h": 20,
+      "pending_orders": 20,
+      "with_razorpay_order": 16,
+      "identifiable_customers": 18,
+      "with_stored_payment_attempt": 3,
+      "identities_without_any_stored_capture": 18
+    },
+    {
+      "days": 30,
+      "domain": "in",
+      "with_contact": 21,
+      "older_than_24h": 21,
+      "pending_orders": 21,
+      "with_razorpay_order": 20,
+      "identifiable_customers": 21,
+      "with_stored_payment_attempt": 6,
+      "identities_without_any_stored_capture": 20
+    }
+  ],
+  "paid_device_mix": [
+    {
+      "days": 30,
+      "device": "mobile_or_tablet",
+      "domain": "in",
+      "capture_orders": 13
+    },
+    {
+      "days": 7,
+      "device": "desktop_browser",
+      "domain": "com",
+      "capture_orders": 1
+    },
+    {
+      "days": 30,
+      "device": "mobile_or_tablet",
+      "domain": "com",
+      "capture_orders": 11
+    },
+    {
+      "days": 30,
+      "device": "mobile_or_tablet",
+      "domain": "unknown_or_mixed",
+      "capture_orders": 1
+    },
+    {
+      "days": 30,
+      "device": "desktop_browser",
+      "domain": "com",
+      "capture_orders": 4
+    },
+    {
+      "days": 7,
+      "device": "mobile_or_tablet",
+      "domain": "com",
+      "capture_orders": 7
+    },
+    {
+      "days": 30,
+      "device": "desktop_browser",
+      "domain": "in",
+      "capture_orders": 1
+    },
+    {
+      "days": 7,
+      "device": "mobile_or_tablet",
+      "domain": "in",
+      "capture_orders": 5
+    }
+  ],
+  "payment_sources": [
+    {
+      "days": 30,
+      "domain": "in",
+      "stored_source": "Google",
+      "capture_orders": 5,
+      "fully_paid_orders": 3
+    },
+    {
+      "days": 7,
+      "domain": "com",
+      "stored_source": "Other",
+      "capture_orders": 2,
+      "fully_paid_orders": 2
+    },
+    {
+      "days": 7,
+      "domain": "com",
+      "stored_source": "Google",
+      "capture_orders": 5,
+      "fully_paid_orders": 5
+    },
+    {
+      "days": 30,
+      "domain": "com",
+      "stored_source": "Google",
+      "capture_orders": 8,
+      "fully_paid_orders": 7
+    },
+    {
+      "days": 30,
+      "domain": "in",
+      "stored_source": "Direct",
+      "capture_orders": 4,
+      "fully_paid_orders": 2
+    },
+    {
+      "days": 30,
+      "domain": "com",
+      "stored_source": "Direct",
+      "capture_orders": 3,
+      "fully_paid_orders": 3
+    },
+    {
+      "days": 30,
+      "domain": "unknown_or_mixed",
+      "stored_source": "Direct",
+      "capture_orders": 1,
+      "fully_paid_orders": 1
+    },
+    {
+      "days": 30,
+      "domain": "com",
+      "stored_source": "Other",
+      "capture_orders": 4,
+      "fully_paid_orders": 3
+    },
+    {
+      "days": 7,
+      "domain": "in",
+      "stored_source": "Other",
+      "capture_orders": 2,
+      "fully_paid_orders": 2
+    },
+    {
+      "days": 7,
+      "domain": "com",
+      "stored_source": "Direct",
+      "capture_orders": 1,
+      "fully_paid_orders": 1
+    },
+    {
+      "days": 7,
+      "domain": "in",
+      "stored_source": "Google",
+      "capture_orders": 1,
+      "fully_paid_orders": 1
+    },
+    {
+      "days": 30,
+      "domain": "in",
+      "stored_source": "Other",
+      "capture_orders": 5,
+      "fully_paid_orders": 3
+    },
+    {
+      "days": 7,
+      "domain": "in",
+      "stored_source": "Direct",
+      "capture_orders": 2,
+      "fully_paid_orders": 1
+    }
+  ],
+  "repeat_customers": [
+    {
+      "days": 7,
+      "domain": "com",
+      "paid_orders": 8,
+      "identified_paying_customers": 8,
+      "customers_with_any_prior_capture": 0,
+      "customers_multiple_orders_in_window": 0
+    },
+    {
+      "days": 30,
+      "domain": "in",
+      "paid_orders": 14,
+      "identified_paying_customers": 14,
+      "customers_with_any_prior_capture": 0,
+      "customers_multiple_orders_in_window": 0
+    },
+    {
+      "days": 30,
+      "domain": "com",
+      "paid_orders": 15,
+      "identified_paying_customers": 15,
+      "customers_with_any_prior_capture": 0,
+      "customers_multiple_orders_in_window": 0
+    },
+    {
+      "days": 7,
+      "domain": "in",
+      "paid_orders": 5,
+      "identified_paying_customers": 5,
+      "customers_with_any_prior_capture": 0,
+      "customers_multiple_orders_in_window": 0
+    },
+    {
+      "days": 30,
+      "domain": "unknown_or_mixed",
+      "paid_orders": 1,
+      "identified_paying_customers": 1,
+      "customers_with_any_prior_capture": 0,
+      "customers_multiple_orders_in_window": 0
+    }
+  ],
+  "manual_internal_testing": [
+    {
+      "captured": 0,
+      "order_origin": "manual",
+      "traffic_class": "identified_internal",
+      "created_orders": 2,
+      "external_receipts": 0
+    },
+    {
+      "captured": 0,
+      "order_origin": "website",
+      "traffic_class": "identified_internal",
+      "created_orders": 2,
+      "external_receipts": 0
+    },
+    {
+      "captured": 0,
+      "order_origin": "website",
+      "traffic_class": "identified_testing",
+      "created_orders": 2,
+      "external_receipts": 0
+    }
+  ],
+  "catalogSnapshot": {
+    "observedAt": "2026-11-06 23:26:25.907849+00",
+    "products": [
+      {
+        "id": "bleu-de-chanel",
+        "name": "The Blue",
+        "price": "799.00",
+        "price_currency": "INR",
+        "size": "50ml",
+        "visibility": "public",
+        "sold_out": "false",
+        "coming_soon": "false",
+        "limited_stock": "false"
+      },
+      {
+        "id": "creed-aventus",
+        "name": "Aventus",
+        "price": "799.00",
+        "price_currency": "INR",
+        "size": "50ml",
+        "visibility": "public",
+        "sold_out": "false",
+        "coming_soon": "false",
+        "limited_stock": "false"
+      },
+      {
+        "id": "hume-discovery-set",
+        "name": "HUME Discovery Set",
+        "price": "999.00",
+        "price_currency": "INR",
+        "size": "15 x 3ml",
+        "visibility": "public",
+        "sold_out": "false",
+        "coming_soon": null,
+        "limited_stock": null
+      },
+      {
+        "id": "sauvage-noir",
+        "name": "Sauvage",
+        "price": "799.00",
+        "price_currency": "INR",
+        "size": "50ml",
+        "visibility": "public",
+        "sold_out": "false",
+        "coming_soon": "false",
+        "limited_stock": "false"
+      },
+      {
+        "id": "stronger-with-you-intensely",
+        "name": "Strong with you",
+        "price": "799.00",
+        "price_currency": "INR",
+        "size": "50ml",
+        "visibility": "public",
+        "sold_out": "false",
+        "coming_soon": "false",
+        "limited_stock": "false"
+      }
+    ],
+    "discoverySetConfigured": {
+      "price": 999,
+      "sampleCount": 15,
+      "sampleSizeMl": 3,
+      "status": "Pre-Order"
+    }
+  }
+}

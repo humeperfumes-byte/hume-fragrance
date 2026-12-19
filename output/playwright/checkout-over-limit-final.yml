@@ -1,0 +1,51 @@
+- generic:
+  - generic [active]:
+    - generic [ref=f23e3]:
+      - generic [ref=f23e4]:
+        - navigation [ref=f23e6]:
+          - button [disabled] [ref=f23e7]:
+            - img "previous" [ref=f23e8]
+          - generic [ref=f23e10]:
+            - generic [ref=f23e11]: 1/
+            - text: "1"
+          - button [disabled] [ref=f23e12]:
+            - img "next" [ref=f23e13]
+        - link "Next.js 16.2.6 (stale) Webpack" [ref=f23e16] [cursor=pointer]:
+          - /url: https://nextjs.org/docs/messages/version-staleness
+          - generic "There is a newer version (16.4.3) available, upgrade recommended!" [ref=f23e19]: Next.js 16.2.6 (stale)
+          - generic [ref=f23e20]: Webpack
+      - generic [ref=f23e21]:
+        - dialog "Runtime Error" [ref=f23e22]:
+          - generic [ref=f23e25]:
+            - generic [ref=f23e26]:
+              - generic [ref=f23e27]:
+                - generic [ref=f23e28]: Runtime Error
+                - generic [ref=f23e30]:
+                  - button "Copy Error Info" [ref=f23e31] [cursor=pointer]
+                  - button "No related documentation found" [disabled] [ref=f23e34]
+                  - button "Attach Node.js inspector" [ref=f23e37] [cursor=pointer]
+              - generic [ref=f23e46]: Manifest file is empty
+            - generic [ref=f23e50]:
+              - paragraph [ref=f23e51]:
+                - text: Call Stack
+                - generic [ref=f23e52]: "19"
+              - button "Show 19 ignore-listed frame(s)" [ref=f23e53] [cursor=pointer]
+          - generic [ref=f23e56]: "1"
+          - generic [ref=f23e57]: "2"
+        - contentinfo [ref=f23e58]:
+          - region "Error feedback" [ref=f23e59]:
+            - paragraph [ref=f23e60]:
+              - link "Was this helpful?" [ref=f23e61] [cursor=pointer]:
+                - /url: https://nextjs.org/telemetry#error-feedback
+            - button "Mark as helpful" [ref=f23e62] [cursor=pointer]
+            - button "Mark as not helpful" [ref=f23e66] [cursor=pointer]
+    - generic [ref=f23e73] [cursor=pointer]:
+      - button "Open Next.js Dev Tools" [ref=f23e74]
+      - generic [ref=f23e78]:
+        - button "Open issues overlay" [ref=f23e79]:
+          - generic [ref=f23e80]:
+            - generic [aria-hidden] [ref=f23e81]: "0"
+            - generic [ref=f23e82]: "1"
+          - generic [ref=f23e83]: Issue
+        - button "Collapse issues badge" [ref=f23e84]
+  - alert [ref=f23e87]

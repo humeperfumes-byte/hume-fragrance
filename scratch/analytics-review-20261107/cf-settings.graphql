@@ -1,0 +1,1 @@
+{viewer{zones(filter:{zoneTag:"7d8b34f9619b2e0ff963a0e65f955709"}){settings{httpRequestsAdaptiveGroups{enabled maxDuration maxPageSize notOlderThan availableFields} firewallEventsAdaptiveGroups{enabled maxDuration maxPageSize notOlderThan availableFields}}}}}

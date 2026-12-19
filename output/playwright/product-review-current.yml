@@ -1,0 +1,479 @@
+- generic [ref=f4e1]:
+  - main [ref=f4e2]:
+    - generic [ref=f4e3]:
+      - generic [ref=f4e4]:
+        - 'link "Build your HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR) Build your HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR) Build your HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR) Build your HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR)" [ref=f4e5]':
+          - /url: /discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples
+          - generic [ref=f4e7]:
+            - generic [ref=f4e8]: "Build your HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR)"
+            - generic [ref=f4e10]: "Build your HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR)"
+            - generic [ref=f4e12]: "Build your HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR)"
+            - generic [ref=f4e14]: "Build your HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR)"
+        - button "Dismiss announcement" [ref=f4e16]
+      - generic [ref=f4e21]:
+        - button "Toggle menu" [ref=f4e23]
+        - link "HUME" [ref=f4e25]:
+          - /url: /
+        - generic [ref=f4e27]:
+          - button "Search" [ref=f4e28]
+          - button "Open cart" [ref=f4e32]
+    - navigation "Breadcrumb" [ref=f4e36]:
+      - generic [ref=f4e37]:
+        - button "Go back" [ref=f4e38]:
+          - generic [aria-hidden] [ref=f4e39]: ←
+        - list [ref=f4e41]:
+          - listitem [ref=f4e42]:
+            - link "Home" [ref=f4e43]:
+              - /url: /
+          - listitem [ref=f4e44]:
+            - link "Shop" [ref=f4e47]:
+              - /url: /shop
+          - listitem [ref=f4e48]:
+            - generic [ref=f4e51]: Omb Leather
+    - generic [ref=f4e53]:
+      - generic [ref=f4e54]:
+        - generic [ref=f4e56]:
+          - region [ref=f4e57]:
+            - generic [ref=f4e59]:
+              - group [ref=f4e60]:
+                - button "Open Omb Leather image 1" [ref=f4e62]:
+                  - img "Omb Leather - Image 1" [ref=f4e63]
+              - group [ref=f4e64]:
+                - button "Open Omb Leather image 2" [ref=f4e66]:
+                  - img "Omb Leather - Image 2" [ref=f4e67]
+              - group [ref=f4e68]:
+                - button "Open Omb Leather image 3" [ref=f4e70]:
+                  - img "Omb Leather - Image 3" [ref=f4e71]
+              - group [ref=f4e72]:
+                - button "Open Omb Leather image 4" [ref=f4e74]:
+                  - img "Omb Leather - Image 4" [ref=f4e75]
+              - group [ref=f4e76]:
+                - button "Open Omb Leather image 5" [ref=f4e78]:
+                  - img "Omb Leather - Image 5" [ref=f4e79]
+              - group [ref=f4e80]:
+                - button "Open Omb Leather image 6" [ref=f4e82]:
+                  - img "Omb Leather - Image 6" [ref=f4e83]
+          - generic [ref=f4e84]:
+            - button [ref=f4e85]:
+              - img "Omb Leather thumbnail 1" [ref=f4e87]
+            - button [ref=f4e88]:
+              - img "Omb Leather thumbnail 2" [ref=f4e90]
+            - button [ref=f4e91]:
+              - img "Omb Leather thumbnail 3" [ref=f4e93]
+            - button [ref=f4e94]:
+              - img "Omb Leather thumbnail 4" [ref=f4e96]
+            - button [ref=f4e97]:
+              - img "Omb Leather thumbnail 5" [ref=f4e99]
+            - button [ref=f4e100]:
+              - img "Omb Leather thumbnail 6" [ref=f4e102]
+        - generic [ref=f4e103]:
+          - generic [ref=f4e104]:
+            - generic [ref=f4e105]: Unisex
+            - generic [ref=f4e106]: Leather
+            - generic [ref=f4e107]: Only 2 Left in Stock!
+          - generic [ref=f4e108]:
+            - paragraph [ref=f4e109]: HUME 50ML
+            - heading "Omb Leather" [level=1] [ref=f4e110]
+            - paragraph [ref=f4e111]: Inspired by Tom Ford Ombre Leather
+            - generic [ref=f4e112]: 5 (7 reviews)
+            - paragraph [ref=f4e125]: ₹799 INR
+          - paragraph [ref=f4e126]: Raw leather wrapped in soft florals and warm amber. A bold yet refined scent that captures the spirit of freedom and sophistication.
+          - generic [ref=f4e127]:
+            - paragraph [ref=f4e128]: ⚡ Only 2 left in stock - order soon!
+            - button "Add to Bag" [ref=f4e129]
+            - link "Buy 3, Get 1 FREE Pick your four fragrances" [ref=f4e130]:
+              - /url: /buy-3-get-1
+              - generic [ref=f4e137]:
+                - generic [ref=f4e138]:
+                  - text: Buy 3, Get
+                  - generic [ref=f4e139]: 1 FREE
+                - generic [ref=f4e140]: Pick your four fragrances
+            - link "Order or ask on WhatsApp" [ref=f4e143]:
+              - /url: https://wa.me/919559024822?text=Hello%20HUME%20Fragrance%2C%20I%20am%20interested%20in%20Omb%20Leather%20(50ml)%20inspired%20by%20Tom%20Ford%20Ombre%20Leather.%20Please%20help%20me%20order%20it.
+            - generic [ref=f4e150]:
+              - paragraph [ref=f4e157]: 24h dispatch
+              - paragraph [ref=f4e162]: IFRA safe
+              - paragraph [ref=f4e168]: UPI / cards
+            - generic [ref=f4e170]:
+              - generic [ref=f4e171]:
+                - paragraph [ref=f4e172]: Price
+                - paragraph [ref=f4e173]: ₹799 INR
+              - button "Add to Bag" [ref=f4e174]
+      - generic [ref=f4e175]:
+        - generic [ref=f4e176]:
+          - generic [ref=f4e178]:
+            - paragraph [ref=f4e179]: Fragrance Notes
+            - heading "A layered composition" [level=2] [ref=f4e180]
+          - generic [ref=f4e181]:
+            - article [ref=f4e182]:
+              - generic [ref=f4e183]:
+                - generic [ref=f4e184]:
+                  - generic [ref=f4e185]:
+                    - paragraph [ref=f4e186]: Opening impression
+                    - heading "Top" [level=3] [ref=f4e187]
+                  - generic [ref=f4e188]: 1 notes
+                - generic [ref=f4e190]:
+                  - img "Cardamom note" [ref=f4e192]
+                  - paragraph [ref=f4e193]: Cardamom
+            - article [ref=f4e194]:
+              - generic [ref=f4e195]:
+                - generic [ref=f4e196]:
+                  - generic [ref=f4e197]:
+                    - paragraph [ref=f4e198]: Signature body
+                    - heading "Heart" [level=3] [ref=f4e199]
+                  - generic [ref=f4e200]: 2 notes
+                - generic [ref=f4e201]:
+                  - generic [ref=f4e202]:
+                    - img "Jasmine Sambac note" [ref=f4e204]
+                    - paragraph [ref=f4e205]: Jasmine Sambac
+                  - generic [ref=f4e206]:
+                    - img "Leather note" [ref=f4e208]
+                    - paragraph [ref=f4e209]: Leather
+            - article [ref=f4e210]:
+              - generic [ref=f4e211]:
+                - generic [ref=f4e212]:
+                  - generic [ref=f4e213]:
+                    - paragraph [ref=f4e214]: Lasting dry-down
+                    - heading "Base" [level=3] [ref=f4e215]
+                  - generic [ref=f4e216]: 3 notes
+                - generic [ref=f4e217]:
+                  - generic [ref=f4e218]:
+                    - img "Amber note" [ref=f4e220]
+                    - paragraph [ref=f4e221]: Amber
+                  - generic [ref=f4e222]:
+                    - img "Moss note" [ref=f4e224]
+                    - paragraph [ref=f4e225]: Moss
+                  - generic [ref=f4e226]:
+                    - img "Patchouli note" [ref=f4e228]
+                    - paragraph [ref=f4e229]: Patchouli
+        - generic [ref=f4e234]:
+          - generic [ref=f4e235]:
+            - generic [ref=f4e236]:
+              - paragraph [ref=f4e237]: Performance & Character
+              - heading "A quiet, composed trail" [level=2] [ref=f4e238]
+            - generic [ref=f4e239]: HUME dossier
+          - generic [ref=f4e242]:
+            - generic [ref=f4e243]:
+              - generic [ref=f4e246]:
+                - text: "01"
+                - paragraph [ref=f4e247]: Longevity
+              - paragraph [ref=f4e252]: 9-11 hours
+            - generic [ref=f4e253]:
+              - generic [ref=f4e256]:
+                - text: "02"
+                - paragraph [ref=f4e257]: Projection
+              - paragraph [ref=f4e263]: Strong
+            - generic [ref=f4e264]:
+              - generic [ref=f4e267]:
+                - text: "03"
+                - paragraph [ref=f4e268]: Best Season
+              - paragraph [ref=f4e276]: Fall, Winter
+            - generic [ref=f4e277]:
+              - generic [ref=f4e280]:
+                - text: "04"
+                - paragraph [ref=f4e281]: Occasion
+              - paragraph [ref=f4e285]: Evening / Date Night / Formal
+        - generic [ref=f4e286]:
+          - generic [ref=f4e287]:
+            - paragraph [ref=f4e289]: Scent Story
+            - paragraph [ref=f4e290]: A modern interpretation of Tom Ford Ombre Leather, opening with Cardamom and settling into Amber. Crafted to feel polished, memorable, and effortlessly wearable.
+          - generic [ref=f4e291]:
+            - paragraph [ref=f4e292]: Pairing & Occasion Tips
+            - generic [ref=f4e293]:
+              - generic [ref=f4e294]:
+                - generic [ref=f4e295]: "01"
+                - paragraph [ref=f4e296]: Best worn during Fall, Winter for the most balanced projection.
+              - generic [ref=f4e297]:
+                - generic [ref=f4e298]: "02"
+                - paragraph [ref=f4e299]: Perfect for Evening moments when you want to leave a refined trail.
+              - generic [ref=f4e300]:
+                - generic [ref=f4e301]: "03"
+                - paragraph [ref=f4e302]: Pairs beautifully with crisp shirts, tailored layers, or minimal evening looks.
+        - generic [ref=f4e303]:
+          - generic [ref=f4e305]:
+            - paragraph [ref=f4e306]: Why HUME?
+            - heading "Trust, care, and fulfilment" [level=3] [ref=f4e307]
+          - generic [ref=f4e308]:
+            - generic [ref=f4e309]: Secured Payment
+            - generic [ref=f4e314]: UPI
+            - generic [ref=f4e319]: Cards
+          - generic [ref=f4e324]:
+            - paragraph [ref=f4e330]: 100% authentic ingredients.
+            - paragraph [ref=f4e335]: Formulated following IFRA rules.
+            - paragraph [ref=f4e341]: Made in our own manufacturing facility.
+            - paragraph [ref=f4e349]: Dispatched within 24 hours on ready stock.
+          - generic [ref=f4e350]:
+            - link "Queries on WhatsApp" [ref=f4e351]:
+              - /url: https://wa.me/919559024822
+            - link "Follow on Instagram" [ref=f4e359]:
+              - /url: https://www.instagram.com/hume.perfume/
+        - generic [ref=f4e365]:
+          - generic [ref=f4e367]:
+            - paragraph [ref=f4e368]: FAQs
+            - heading "Questions before you order" [level=3] [ref=f4e369]
+          - generic [ref=f4e370]:
+            - group [ref=f4e371]:
+              - generic "How long does HUME Omb Leather last? +" [ref=f4e372] [cursor=pointer]:
+                - generic [ref=f4e373]: How long does HUME Omb Leather last?
+                - generic [ref=f4e374]: +
+            - group [ref=f4e375]:
+              - generic "What does Omb Leather smell like? +" [ref=f4e376] [cursor=pointer]:
+                - generic [ref=f4e377]: What does Omb Leather smell like?
+                - generic [ref=f4e378]: +
+            - group [ref=f4e379]:
+              - generic "Is this suitable for office wear? +" [ref=f4e380] [cursor=pointer]:
+                - generic [ref=f4e381]: Is this suitable for office wear?
+                - generic [ref=f4e382]: +
+            - group [ref=f4e383]:
+              - generic "What's the bottle size? +" [ref=f4e384] [cursor=pointer]:
+                - generic [ref=f4e385]: What's the bottle size?
+                - generic [ref=f4e386]: +
+            - group [ref=f4e387]:
+              - generic "Do you ship across India? +" [ref=f4e388] [cursor=pointer]:
+                - generic [ref=f4e389]: Do you ship across India?
+                - generic [ref=f4e390]: +
+    - generic [ref=f4e393]:
+      - generic [ref=f4e394]:
+        - paragraph [ref=f4e395]: Customer Reviews
+        - heading "Real Buyers, Real Feedback" [level=2] [ref=f4e396]
+        - paragraph [ref=f4e397]: 5 / 5 Rating based on 5 customer reviews
+      - generic [ref=f4e398]:
+        - generic [ref=f4e399]:
+          - generic [ref=f4e400]:
+            - generic [ref=f4e401]: Overall Rating
+            - generic [ref=f4e402]:
+              - generic [ref=f4e403]: "5"
+              - generic [ref=f4e404]: / 5
+            - img "5 out of 5 stars" [ref=f4e406]
+            - generic [ref=f4e422]: Based on 5 reviews
+          - generic [ref=f4e427]:
+            - generic [ref=f4e428]:
+              - generic [ref=f4e429]: 5 ★
+              - generic [ref=f4e432]: "5"
+            - generic [ref=f4e433]:
+              - generic [ref=f4e434]: 4 ★
+              - generic [ref=f4e436]: "0"
+            - generic [ref=f4e437]:
+              - generic [ref=f4e438]: 3 ★
+              - generic [ref=f4e440]: "0"
+            - generic [ref=f4e441]:
+              - generic [ref=f4e442]: 2 ★
+              - generic [ref=f4e444]: "0"
+            - generic [ref=f4e445]:
+              - generic [ref=f4e446]: 1 ★
+              - generic [ref=f4e448]: "0"
+        - generic [ref=f4e451]:
+          - button "Write a review" [active] [ref=f4e453]
+          - button "Ask A Question" [ref=f4e456]
+      - generic [ref=f4e461]:
+        - article [ref=f4e462]:
+          - generic [ref=f4e463]:
+            - generic [ref=f4e464]:
+              - generic [ref=f4e465]: D
+              - generic [ref=f4e466]:
+                - paragraph [ref=f4e467]: Dhanush
+                - img "5 out of 5 stars" [ref=f4e468]
+            - paragraph [ref=f4e484]: “Luxury perfume at attainable price. Projection, longevity both are top notch. Blind purchase in simple words.”
+        - article [ref=f4e485]:
+          - generic [ref=f4e486]:
+            - generic [ref=f4e487]:
+              - generic [ref=f4e488]: p
+              - generic [ref=f4e489]:
+                - paragraph [ref=f4e490]: pranjal
+                - generic [ref=f4e491]: Question
+            - paragraph [ref=f4e495]: “does it smell it like fresh car leather?”
+            - button "Reply" [ref=f4e497]
+        - article [ref=f4e500]:
+          - generic [ref=f4e501]:
+            - generic [ref=f4e502]:
+              - generic [ref=f4e503]: A
+              - generic [ref=f4e504]:
+                - paragraph [ref=f4e505]: Aarohi T
+                - img "5 out of 5 stars" [ref=f4e506]
+            - paragraph [ref=f4e522]: “Gifted to my dad on Father's Day. He called it 'the best gift I have ever received.' That made my whole year.”
+        - article [ref=f4e523]:
+          - generic [ref=f4e524]:
+            - generic [ref=f4e525]:
+              - generic [ref=f4e526]: V
+              - generic [ref=f4e527]:
+                - paragraph [ref=f4e528]: Varun M
+                - img "5 out of 5 stars" [ref=f4e529]
+            - paragraph [ref=f4e545]: “The floral heart surprised me but then the leather comes through strong in the drydown. Lasts easily 10 hours on my skin. Absolutely love it.”
+        - article [ref=f4e546]:
+          - generic [ref=f4e547]:
+            - generic [ref=f4e548]:
+              - generic [ref=f4e549]: T
+              - generic [ref=f4e550]:
+                - paragraph [ref=f4e551]: Tanvi R
+                - img "5 out of 5 stars" [ref=f4e552]
+            - paragraph [ref=f4e568]: “I wear this myself â€“ not just for men! The leather and florals combination is so bold and confident. Perfect for women who don't want to smell like a flower market.”
+        - article [ref=f4e569]:
+          - generic [ref=f4e570]:
+            - generic [ref=f4e571]:
+              - generic [ref=f4e572]: K
+              - generic [ref=f4e573]:
+                - paragraph [ref=f4e574]: Kabir S
+                - img "5 out of 5 stars" [ref=f4e575]
+            - paragraph [ref=f4e591]: “Raw, bold, and commanding. This is exactly what I wear when I need to feel like I own every room I walk into. The leather note is incredibly authentic.”
+    - article [ref=f4e595]:
+      - paragraph [ref=f4e596]: 16 min read • 2026-02-18
+      - 'heading "The Scent of Rebellion: Why the HUME Ombre Leather Clone is the Ultimate Statement of Bold Individuality" [level=3] [ref=f4e597]'
+      - paragraph [ref=f4e598]: In the world of luxury fragrance, few houses dare to push boundaries quite like Tom Ford.
+      - link "Read the guide" [ref=f4e599]:
+        - /url: /blog/hume-ombre-leather-clone-ultimate-bold-individuality
+    - generic [ref=f4e600]:
+      - heading "Explore Omb Leather guides" [level=2] [ref=f4e601]
+      - paragraph [ref=f4e602]: Explore the Tom Ford Ombré Leather Eau de Parfum inspiration, leather character and buying comparisons.
+      - link "Read the Omb Leather buying guides and comparisons" [ref=f4e603]:
+        - /url: /guides#omb-leather
+    - generic [ref=f4e605]:
+      - generic [ref=f4e606]:
+        - generic [ref=f4e607]:
+          - link "HUME FRAGRANCE" [ref=f4e608]:
+            - /url: /
+            - generic [ref=f4e609]: HUME
+            - generic [ref=f4e610]: FRAGRANCE
+          - paragraph [ref=f4e611]: Premium inspired perfumes crafted for modern luxury, long wear, and signature presence.
+          - generic [ref=f4e612]:
+            - paragraph [ref=f4e613]: hello@humefragrance.com
+            - paragraph [ref=f4e614]: "WhatsApp: 9559024822"
+            - paragraph [ref=f4e615]: Kannauj, India's City of Scent
+          - generic [ref=f4e616]:
+            - link "Queries on WhatsApp" [ref=f4e617]:
+              - /url: https://wa.me/919559024822
+            - link "Follow on Instagram" [ref=f4e618]:
+              - /url: https://www.instagram.com/hume.perfume/
+        - generic [ref=f4e619]:
+          - heading "Shop" [level=4] [ref=f4e620]
+          - navigation [ref=f4e621]:
+            - link "Shop All Perfumes" [ref=f4e622]:
+              - /url: /shop
+            - link "Discovery Set" [ref=f4e623]:
+              - /url: /discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples
+            - link "Celebrities' Favorites" [ref=f4e624]:
+              - /url: /celebrities-favorites
+        - generic [ref=f4e625]:
+          - heading "Gifting" [level=4] [ref=f4e626]
+          - navigation [ref=f4e627]:
+            - link "Corporate Gifting" [ref=f4e628]:
+              - /url: /corporate-gifting
+            - link "Wedding Gifts" [ref=f4e629]:
+              - /url: /wedding-gifts
+            - link "Raksha Bandhan Gifts" [ref=f4e630]:
+              - /url: /raksha-bandhan-gifts
+            - link "Diwali Gifts" [ref=f4e631]:
+              - /url: /diwali-gifts
+            - link "Holi Gifts" [ref=f4e632]:
+              - /url: /holi-gifts
+            - link "New Year's Gifts" [ref=f4e633]:
+              - /url: /new-years-gifts
+            - link "Christmas Gifts" [ref=f4e634]:
+              - /url: /christmas-gifts
+        - generic [ref=f4e635]:
+          - heading "Spaces" [level=4] [ref=f4e636]
+          - navigation [ref=f4e637]:
+            - link "HUME Spaces" [ref=f4e638]:
+              - /url: /spaces
+            - link "For the Home" [ref=f4e639]:
+              - /url: /spaces/home
+            - link "For Business" [ref=f4e640]:
+              - /url: /spaces/for-business
+            - link "Scent Machines" [ref=f4e641]:
+              - /url: /spaces/scent-machines
+            - link "Reed Diffusers" [ref=f4e642]:
+              - /url: /spaces/reed-diffusers
+            - link "Signature Scent Studio" [ref=f4e643]:
+              - /url: /spaces/signature-scent-studio
+            - link "Plan My Space" [ref=f4e644]:
+              - /url: /spaces/selector
+        - generic [ref=f4e645]:
+          - heading "Categories" [level=4] [ref=f4e646]
+          - navigation [ref=f4e647]:
+            - link "Fresh Fragrances" [ref=f4e648]:
+              - /url: /shop?filter=nature&value=fresh
+            - link "Citrus Fragrances" [ref=f4e649]:
+              - /url: /shop?filter=nature&value=citrus
+            - link "Aquatic Fragrances" [ref=f4e650]:
+              - /url: /shop?filter=nature&value=aquatic
+            - link "Floral Fragrances" [ref=f4e651]:
+              - /url: /shop?filter=nature&value=floral
+            - link "Fruity Fragrances" [ref=f4e652]:
+              - /url: /shop?filter=nature&value=fruity
+            - link "Woody Fragrances" [ref=f4e653]:
+              - /url: /shop?filter=nature&value=woody
+            - link "Amber Fragrances" [ref=f4e654]:
+              - /url: /shop?filter=nature&value=amber
+            - link "Spicy Fragrances" [ref=f4e655]:
+              - /url: /shop?filter=nature&value=spicy
+        - generic [ref=f4e656]:
+          - heading "Discover" [level=4] [ref=f4e657]
+          - navigation [ref=f4e658]:
+            - link "Your First Perfume" [ref=f4e659]:
+              - /url: /perfume-beginners
+            - link "Fragrance Guides Hub" [ref=f4e660]:
+              - /url: /fragrance-guides
+            - link "Journal" [ref=f4e661]:
+              - /url: /blog
+            - link "Scent Quiz" [ref=f4e662]:
+              - /url: /scent-quiz
+            - link "Perfume Alternatives" [ref=f4e663]:
+              - /url: /alternatives/creed-aventus
+            - link "Oud Alternatives" [ref=f4e664]:
+              - /url: /alternatives/ombre-nomade
+        - generic [ref=f4e665]:
+          - heading "Company" [level=4] [ref=f4e666]
+          - navigation [ref=f4e667]:
+            - link "About HUME" [ref=f4e668]:
+              - /url: /#about
+            - link "Our Craft" [ref=f4e669]:
+              - /url: /#craft
+            - link "Best Sellers" [ref=f4e670]:
+              - /url: /#collection
+            - link "My Account" [ref=f4e671]:
+              - /url: /account
+            - link "Track Order" [ref=f4e672]:
+              - /url: /track-order
+            - link "Shipping Policy" [ref=f4e673]:
+              - /url: /shipping-policy
+            - link "Returns & Refunds" [ref=f4e674]:
+              - /url: /return-refund-policy
+            - link "Privacy Policy" [ref=f4e675]:
+              - /url: /privacy-policy
+            - link "Terms" [ref=f4e676]:
+              - /url: /terms
+            - link "Contact" [ref=f4e677]:
+              - /url: /contact
+            - link "Sitemap" [ref=f4e678]:
+              - /url: /sitemap.xml
+      - generic [ref=f4e679]:
+        - paragraph [ref=f4e680]: © 2026 HUME Fragrance. All rights reserved.
+        - generic [ref=f4e681]:
+          - link "Shop" [ref=f4e682]:
+            - /url: /shop
+          - link "Blog" [ref=f4e683]:
+            - /url: /blog
+          - link "Track Order" [ref=f4e684]:
+            - /url: /track-order
+          - link "Account" [ref=f4e685]:
+            - /url: /account
+          - link "Shipping" [ref=f4e686]:
+            - /url: /shipping-policy
+          - link "Returns" [ref=f4e687]:
+            - /url: /return-refund-policy
+  - button "Chat to our team" [ref=f4e688]:
+    - generic [ref=f4e692]:
+      - generic [ref=f4e693]: Chat
+      - generic [ref=f4e694]: to our team
+  - region "Notifications (F8)":
+    - list
+  - region "Notifications alt+T"
+  - generic [ref=f4e701] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=f4e702]
+    - generic [ref=f4e706]:
+      - button "Open issues overlay" [ref=f4e707]:
+        - generic [ref=f4e708]:
+          - generic [aria-hidden] [ref=f4e709]: "0"
+          - generic [ref=f4e710]: "1"
+        - generic [ref=f4e711]: Issue
+      - button "Collapse issues badge" [ref=f4e712]
+  - alert [ref=f4e715]

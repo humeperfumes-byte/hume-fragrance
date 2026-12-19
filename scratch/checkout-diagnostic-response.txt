@@ -1,0 +1,2 @@
+{"path":"/checkout/4oW06AjfDLJ8r1OzOmggsyx6R9SyTRb1JqJzVCBkO8s"}
+STATUS:200

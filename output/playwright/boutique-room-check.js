@@ -1,0 +1,60 @@
+async (page) => {
+  const requireValue = (value, message) => { if (!value) throw new Error(message); };
+  const nav = page.getByRole('navigation', { name: 'Scent categories' });
+  const categories = ['Fresh', 'Floral', 'Woody', 'Spicy', 'Sweet / Sexy', 'Dark / Oud', 'Gourmand'];
+  for (const name of categories) {
+    const button = nav.getByRole('button', { name, exact: true });
+    await button.click();
+    requireValue(await button.getAttribute('aria-pressed') === 'true', 'Selected category should be ' + name);
+    await page.waitForTimeout(1350);
+  }
+  await page.screenshot({ path: 'output/playwright/boutique-gourmand.png', scale: 'css' });
+  await nav.getByRole('button', { name: 'Woody', exact: true }).click();
+  await page.waitForTimeout(1400);
+  await page.mouse.move(350, 520);
+  await page.getByRole('tooltip').waitFor();
+  requireValue((await page.getByRole('tooltip').textContent()).includes('Cedar Ritual'), 'Hover must show the actual bottle name');
+  await page.screenshot({ path: 'output/playwright/boutique-hover.png', scale: 'css' });
+  const beforeDrag = await page.locator('canvas').screenshot();
+  await page.mouse.down();
+  await page.mouse.move(550, 535, { steps: 14 });
+  await page.mouse.up();
+  requireValue(await page.getByRole('dialog').count() === 0, 'Dragging a bottle must not open a product');
+  requireValue(await nav.getByRole('button', { name: 'View all shelves' }).getAttribute('aria-pressed') === 'true', 'Dragging should clear the shelf focus');
+  const afterDrag = await page.locator('canvas').screenshot();
+  requireValue(!beforeDrag.equals(afterDrag), 'Dragging must change the rendered camera view');
+  const cameraRegion = page.getByRole('region', { name: /^3D room/ });
+  await cameraRegion.focus();
+  await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(550);
+  const afterKeyboard = await page.locator('canvas').screenshot();
+  requireValue(!afterDrag.equals(afterKeyboard), 'Keyboard look must change the rendered view');
+  await page.keyboard.press('Home');
+  await page.waitForTimeout(1400);
+  await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
+  await page.getByRole('button', { name: 'Zoom out', exact: true }).click();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await nav.getByRole('button', { name: 'Fresh', exact: true }).click();
+  await page.waitForTimeout(100);
+  requireValue(await nav.getByRole('button', { name: 'Fresh', exact: true }).getAttribute('aria-pressed') === 'true', 'Reduced motion should preserve category interaction');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await nav.getByRole('button', { name: 'View all shelves' }).click();
+  await page.waitForTimeout(1400);
+  await page.screenshot({ path: 'output/playwright/boutique-desktop.png', scale: 'css' });
+  const lostContext = await page.locator('canvas').evaluate((canvas) => {
+    const gl = canvas.getContext('webgl2');
+    const extension = gl && gl.getExtension('WEBGL_lose_context');
+    if (!extension) return false;
+    extension.loseContext();
+    return true;
+  });
+  requireValue(lostContext, 'Browser should support context loss testing');
+  await page.getByRole('button', { name: 'Browse all fragrances', exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Browse all fragrances', exact: true }).click();
+  await page.getByRole('dialog', { name: 'The collection', exact: true }).waitFor();
+  requireValue(await page.getByRole('dialog').getByRole('heading', { level: 3 }).count() === 28, 'Fallback browser should expose all 28 fragrances');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Try the 3D room again', exact: true }).click();
+  await page.getByRole('button', { name: 'Zoom in', exact: true }).waitFor();
+  return { categoryFocus: categories, bottleHover: 'passed', dragWithoutSelection: 'passed', renderedCameraMovement: 'passed', keyboardLook: 'passed', reducedMotion: 'passed', contextLossFallback: 'passed', allProductsWithoutWebGL: 28, contextRetry: 'passed' };
+}

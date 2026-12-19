@@ -22,11 +22,12 @@ export type SpacesProduct = {
   categoryLabel: string;
   subtitle: string;
   description: string;
-  price: number;
+  price: number | null;
   originalPrice?: number;
   size: string;
   coverage: string;
   image: string;
+  gallery?: string[];
   notes: string;
   mood: string;
   badges?: {
@@ -35,6 +36,7 @@ export type SpacesProduct = {
     featured?: boolean;
   };
   roomSuitability: string[];
+  specifications?: { label: string; value: string }[];
 };
 
 export const SPACE_SCENTS = [
@@ -47,6 +49,34 @@ export const SPACE_SCENTS = [
 ] as const;
 
 export const SPACES_PRODUCTS: SpacesProduct[] = [
+  {
+    id: "hume-heavy-duty-aroma-diffuser-800ml",
+    name: "HUME Heavy-Duty Aroma Diffuser",
+    category: "scent-machine",
+    categoryLabel: "Scent Machine",
+    subtitle: "App-controlled diffuser for larger commercial spaces",
+    description: "An 800 ml waterless aroma diffuser designed for high-traffic spaces up to 2,000 sq ft, with adjustable intensity, scheduling and HVAC duct compatibility.",
+    price: 8750,
+    size: "800ml Capacity",
+    coverage: "Up to 2,000 sq ft",
+    image: "/images/spaces/heavy-duty-800-main.webp",
+    gallery: [
+      "/images/spaces/heavy-duty-800-specs.webp",
+      "/images/spaces/smart-aroma-range.webp",
+    ],
+    notes: "Waterless diffusion · Bluetooth app control · Daily and weekly scheduling",
+    mood: "Commercial ambient scenting",
+    roomSuitability: ["Hotels & Resorts", "Gyms & Fitness Studios", "Salons & Hair Studios", "Clinics & Aesthetic Centres", "Offices & Large Spaces"],
+    specifications: [
+      { label: "Oil capacity", value: "800 ml" },
+      { label: "Coverage", value: "Up to 2,000 sq ft" },
+      { label: "Refill interval", value: "Approximately 15 days, depending on usage and settings" },
+      { label: "Control", value: "Bluetooth mobile app" },
+      { label: "Scheduling", value: "Daily and weekly" },
+      { label: "Installation", value: "Wall-mounted or tabletop" },
+      { label: "HVAC connection", value: "Via duct" },
+    ],
+  },
   {
     id: "hume-mini-reed-diffuser-50ml",
     name: "HUME Mini Reed Diffuser",
@@ -70,12 +100,16 @@ export const SPACES_PRODUCTS: SpacesProduct[] = [
     category: "scent-machine",
     categoryLabel: "Scent Machine",
     subtitle: "High-performance waterless diffuser for concentrated spatial oils",
-    description: "Architectural cold-air micro-nebulizer designed for concentrated spatial oils, offering powerful 1,000 - 2,000 sq ft coverage for gyms, lobbies & commercial spaces.",
-    price: 4000,
+    description: "Waterless smart aroma diffuser with mobile app control, adjustable scent intensity and automated scheduling for professional spaces.",
+    price: 4449,
     originalPrice: 5999,
-    size: "500ml Capacity",
-    coverage: "1,000 - 2,000 sq ft",
-    image: "/images/spaces/commercial-scent-machine-pro.jpg",
+    size: "400ml Capacity",
+    coverage: "Up to 1,000 sq ft",
+    image: "/images/spaces/smart-aroma-400-main.webp",
+    gallery: [
+      "/images/spaces/smart-aroma-range.webp",
+      "/images/spaces/smart-aroma-400-specs.webp",
+    ],
     notes: "Technology: Cold-Air Nebulization · Concentrated Oil Compatible · App Control",
     mood: "High-capacity commercial scenting",
     badges: { bestSeller: true, featured: true },
@@ -90,9 +124,13 @@ export const SPACES_PRODUCTS: SpacesProduct[] = [
     description: "Commercial-grade waterless nebulizing diffuser for hotel lobbies, showrooms & luxury boutiques.",
     price: 8990,
     originalPrice: 11990,
-    size: "500ml Capacity",
-    coverage: "Up to 1,500 sq ft",
-    image: "/images/spaces/commercial-diffuser.png",
+    size: "800ml Capacity",
+    coverage: "Up to 2,000 sq ft",
+    image: "/images/spaces/tower-800-main.webp",
+    gallery: [
+      "/images/spaces/tower-800-specs.webp",
+      "/images/spaces/smart-aroma-range.webp",
+    ],
     notes: "Technology: Cold-Air Nebulization · Bluetooth App · Multi-Schedule",
     mood: "Controlled professional coverage",
     badges: { bestSeller: true, featured: true },

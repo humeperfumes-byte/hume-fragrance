@@ -1,0 +1,2035 @@
+TAP version 13
+# Subtest: customer matching normalizes Indian mobile formats and does not merge different mobiles through email
+ok 1 - customer matching normalizes Indian mobile formats and does not merge different mobiles through email
+  ---
+  duration_ms: 5.3318
+  type: 'test'
+  ...
+# Subtest: CSV preserves quotes, Unicode and newlines and neutralizes spreadsheet formulas
+ok 2 - CSV preserves quotes, Unicode and newlines and neutralizes spreadsheet formulas
+  ---
+  duration_ms: 1.956
+  type: 'test'
+  ...
+# Subtest: contact autofill uses the latest nonempty name and keeps each saved address together
+ok 3 - contact autofill uses the latest nonempty name and keeps each saved address together
+  ---
+  duration_ms: 1.1192
+  type: 'test'
+  ...
+# Subtest: repeat orders copy eligible items at current prices, flag changes and exclude gifts and unavailable items
+ok 4 - repeat orders copy eligible items at current prices, flag changes and exclude gifts and unavailable items
+  ---
+  duration_ms: 4.6715
+  type: 'test'
+  ...
+# Subtest: repeat discovery orders preserve 15 choices and reject unavailable or incomplete selections
+ok 5 - repeat discovery orders preserve 15 choices and reject unavailable or incomplete selections
+  ---
+  duration_ms: 3.83
+  type: 'test'
+  ...
+# Subtest: admin sign-in waits for a slow response and sends only its own authentication data
+ok 6 - admin sign-in waits for a slow response and sends only its own authentication data
+  ---
+  duration_ms: 183.3357
+  type: 'test'
+  ...
+# Subtest: admin sign-in reports invalid tokens without accepting the session
+ok 7 - admin sign-in reports invalid tokens without accepting the session
+  ---
+  duration_ms: 3.9359
+  type: 'test'
+  ...
+# Subtest: admin sign-in times out a stalled response body, too
+ok 8 - admin sign-in times out a stalled response body, too
+  ---
+  duration_ms: 30.0761
+  type: 'test'
+  ...
+# Subtest: admin sign-in fails closed and returns JSON for rejected requests
+ok 9 - admin sign-in fails closed and returns JSON for rejected requests
+  ---
+  duration_ms: 64.9694
+  type: 'test'
+  ...
+# Subtest: reports compare completed IST calendar weeks at Monday boundary
+ok 10 - reports compare completed IST calendar weeks at Monday boundary
+  ---
+  duration_ms: 6.4739
+  type: 'test'
+  ...
+# Subtest: zero-baseline growth is unknown, never an invented 100 percent
+ok 11 - zero-baseline growth is unknown, never an invented 100 percent
+  ---
+  duration_ms: 1.1832
+  type: 'test'
+  ...
+# Subtest: analytics strips query secrets and private capability paths including nested routes
+ok 12 - analytics strips query secrets and private capability paths including nested routes
+  ---
+  duration_ms: 1.9267
+  type: 'test'
+  ...
+# Subtest: gross collected funds require a capture timestamp in the week, with an exclusive end
+ok 13 - gross collected funds require a capture timestamp in the week, with an exclusive end
+  ---
+  duration_ms: 1.3367
+  type: 'test'
+  ...
+# Subtest: sanitizes direct identifiers and redacts identifiers in strings
+ok 14 - sanitizes direct identifiers and redacts identifiers in strings
+  ---
+  duration_ms: 9.5626
+  type: 'test'
+  ...
+# Subtest: uses Gemini models in order before OpenRouter
+ok 15 - uses Gemini models in order before OpenRouter
+  ---
+  duration_ms: 10.7917
+  type: 'test'
+  ...
+# Subtest: preserves sanitized attempts when every provider fails
+ok 16 - preserves sanitized attempts when every provider fails
+  ---
+  duration_ms: 5.2998
+  type: 'test'
+  ...
+# Subtest: rejects empty, malformed, and schema-invalid provider output
+ok 17 - rejects empty, malformed, and schema-invalid provider output
+  ---
+  duration_ms: 4.5413
+  type: 'test'
+  ...
+# Subtest: aborts a provider request at the configured timeout
+ok 18 - aborts a provider request at the configured timeout
+  ---
+  duration_ms: 23.8221
+  type: 'test'
+  ...
+# Subtest: Gemini receives only its supported JSON Schema subset
+ok 19 - Gemini receives only its supported JSON Schema subset
+  ---
+  duration_ms: 0.9379
+  type: 'test'
+  ...
+# Subtest: reuses only a recent completed report with the same aggregate hash
+ok 20 - reuses only a recent completed report with the same aggregate hash
+  ---
+  duration_ms: 1.0695
+  type: 'test'
+  ...
+# Subtest: Althair is a sold-out HUME product with no fabricated product photography or reviews
+ok 21 - Althair is a sold-out HUME product with no fabricated product photography or reviews
+  ---
+  duration_ms: 10.963
+  type: 'test'
+  ...
+# Subtest: Althair FAQs match schema and disclose pending HUME performance evidence
+ok 22 - Althair FAQs match schema and disclose pending HUME performance evidence
+  ---
+  duration_ms: 7.1386
+  type: 'test'
+  ...
+# Subtest: Angels Share is a sold-out HUME product with no fabricated product photography or reviews
+ok 23 - Angels Share is a sold-out HUME product with no fabricated product photography or reviews
+  ---
+  duration_ms: 10.6492
+  type: 'test'
+  ...
+# Subtest: Angels Share FAQs match schema and disclose pending HUME performance evidence
+ok 24 - Angels Share FAQs match schema and disclose pending HUME performance evidence
+  ---
+  duration_ms: 5.6924
+  type: 'test'
+  ...
+# Subtest: final CSV topics 951 through 1000 have complete quantity and container-care coverage
+ok 25 - final CSV topics 951 through 1000 have complete quantity and container-care coverage
+  ---
+  duration_ms: 86.9483
+  type: 'test'
+  ...
+# Subtest: CSV topics 901 through 950 have complete care, travel and application coverage
+ok 26 - CSV topics 901 through 950 have complete care, travel and application coverage
+  ---
+  duration_ms: 65.931
+  type: 'test'
+  ...
+# Subtest: CSV topics 851 through 900 have complete seller-comparison coverage
+ok 27 - CSV topics 851 through 900 have complete seller-comparison coverage
+  ---
+  duration_ms: 66.4349
+  type: 'test'
+  ...
+# Subtest: CSV topics 801 through 850 have complete identity-and-seller coverage
+ok 28 - CSV topics 801 through 850 have complete identity-and-seller coverage
+  ---
+  duration_ms: 65.9213
+  type: 'test'
+  ...
+# Subtest: CSV topics 751 through 800 have complete sample-purchase coverage
+ok 29 - CSV topics 751 through 800 have complete sample-purchase coverage
+  ---
+  duration_ms: 66.955
+  type: 'test'
+  ...
+# Subtest: CSV topics 701 through 750 have one samples-and-testers guide each
+ok 30 - CSV topics 701 through 750 have one samples-and-testers guide each
+  ---
+  duration_ms: 57.7847
+  type: 'test'
+  ...
+# Subtest: CSV topics 651 through 700 have complete coverage with truthful budget eligibility
+ok 31 - CSV topics 651 through 700 have complete coverage with truthful budget eligibility
+  ---
+  duration_ms: 55.321
+  type: 'test'
+  ...
+# Subtest: CSV topics 601 through 650 have complete budget coverage and accurate kit arithmetic
+ok 32 - CSV topics 601 through 650 have complete budget coverage and accurate kit arithmetic
+  ---
+  duration_ms: 51.0695
+  type: 'test'
+  ...
+# Subtest: CSV topics 551 through 600 have one guide each
+ok 33 - CSV topics 551 through 600 have one guide each
+  ---
+  duration_ms: 69.4061
+  type: 'test'
+  ...
+# Subtest: CSV topics 501 through 550 have one weather guide each
+ok 34 - CSV topics 501 through 550 have one weather guide each
+  ---
+  duration_ms: 57.5802
+  type: 'test'
+  ...
+# Subtest: CSV topics 450 through 500 have exactly one guide each
+ok 35 - CSV topics 450 through 500 have exactly one guide each
+  ---
+  duration_ms: 51.9832
+  type: 'test'
+  ...
+# Subtest: eighth request covers all 57 skin-fit and occasion topics
+ok 36 - eighth request covers all 57 skin-fit and occasion topics
+  ---
+  duration_ms: 3.9203
+  type: 'test'
+  ...
+# Subtest: seventh request adds all 50 fading, testing, fabric, routine, noticeability and fit topics
+ok 37 - seventh request adds all 50 fading, testing, fabric, routine, noticeability and fit topics
+  ---
+  duration_ms: 2.3758
+  type: 'test'
+  ...
+# Subtest: sixth request adds all 50 amount, performance, wear and projection topics
+ok 38 - sixth request adds all 50 amount, performance, wear and projection topics
+  ---
+  duration_ms: 2.2987
+  type: 'test'
+  ...
+# Subtest: fifth request covers all 50 beginner, everyday, heat, size, storage and amount topics
+ok 39 - fifth request covers all 50 beginner, everyday, heat, size, storage and amount topics
+  ---
+  duration_ms: 2.6674
+  type: 'test'
+  ...
+# Subtest: fourth request adds all 50 note, format, application and wear-time topics
+ok 40 - fourth request adds all 50 note, format, application and wear-time topics
+  ---
+  duration_ms: 6.0515
+  type: 'test'
+  ...
+# Subtest: third request adds 51 topics and readable educational charts
+ok 41 - third request adds 51 topics and readable educational charts
+  ---
+  duration_ms: 2.9021
+  type: 'test'
+  ...
+# Subtest: second request covers all 51 topics while reusing nine existing pages
+ok 42 - second request covers all 51 topics while reusing nine existing pages
+  ---
+  duration_ms: 13.6868
+  type: 'test'
+  ...
+# Subtest: all 951 batch topics have unique routes and independently written decisions
+ok 43 - all 951 batch topics have unique routes and independently written decisions
+  ---
+  duration_ms: 36.3661
+  type: 'test'
+  ...
+# Subtest: editorial examples never expose hidden, unavailable or unrelated products
+ok 44 - editorial examples never expose hidden, unavailable or unrelated products
+  ---
+  duration_ms: 5.0254
+  type: 'test'
+  ...
+# Subtest: Bright Crystal is a sold-out HUME product with no fabricated product photography or reviews
+ok 45 - Bright Crystal is a sold-out HUME product with no fabricated product photography or reviews
+  ---
+  duration_ms: 17.5443
+  type: 'test'
+  ...
+# Subtest: Bright Crystal FAQs match schema and disclose pending HUME performance evidence
+ok 46 - Bright Crystal FAQs match schema and disclose pending HUME performance evidence
+  ---
+  duration_ms: 5.1281
+  type: 'test'
+  ...
+# Subtest: activity is bounded, duplicate exits deduplicated and existing history preserved
+ok 47 - activity is bounded, duplicate exits deduplicated and existing history preserved
+  ---
+  duration_ms: 12.2516
+  type: 'test'
+  ...
+# Subtest: activity reader excludes unknown events, arbitrary reasons, invalid dates and customer metadata
+ok 48 - activity reader excludes unknown events, arbitrary reasons, invalid dates and customer metadata
+  ---
+  duration_ms: 5.083
+  type: 'test'
+  ...
+# Subtest: Telegram receives draft/contact/order events without calling the real bot
+ok 49 - Telegram receives draft/contact/order events without calling the real bot
+  ---
+  duration_ms: 181.1795
+  type: 'test'
+  ...
+# Subtest: Only unpaid online orders and drafts can continue
+ok 50 - Only unpaid online orders and drafts can continue
+  ---
+  duration_ms: 11.7056
+  type: 'test'
+  ...
+# Subtest: Draft alerts wait for valid contact details and do not repeat on ordinary edits
+ok 51 - Draft alerts wait for valid contact details and do not repeat on ordinary edits
+  ---
+  duration_ms: 2.002
+  type: 'test'
+  ...
+# Subtest: request reference links response and stage without accepting customer fields
+ok 52 - request reference links response and stage without accepting customer fields
+  ---
+  duration_ms: 17.9144
+  type: 'test'
+  ...
+# Subtest: only known diagnostic enums survive runtime metadata sanitization
+ok 53 - only known diagnostic enums survive runtime metadata sanitization
+  ---
+  duration_ms: 1.2148
+  type: 'test'
+  ...
+# Subtest: failure categories never depend on raw error messages or expose unknown codes
+ok 54 - failure categories never depend on raw error messages or expose unknown codes
+  ---
+  duration_ms: 2.1568
+  type: 'test'
+  ...
+# Subtest: distinct requests are counted while duplicate reports for a request are suppressed
+ok 55 - distinct requests are counted while duplicate reports for a request are suppressed
+  ---
+  duration_ms: 19.7972
+  type: 'test'
+  ...
+# Subtest: missing optional database column falls back once using the original reference
+ok 56 - missing optional database column falls back once using the original reference
+  ---
+  duration_ms: 2.6912
+  type: 'test'
+  ...
+# Subtest: failure storms have a bounded database and webhook rate
+ok 57 - failure storms have a bounded database and webhook rate
+  ---
+  duration_ms: 1.1364
+  type: 'test'
+  ...
+# Subtest: disabled monitoring does not write and a broken sink never breaks checkout
+ok 58 - disabled monitoring does not write and a broken sink never breaks checkout
+  ---
+  duration_ms: 1.2661
+  type: 'test'
+  ...
+# Subtest: Checkout timeout covers stalled headers and stalled response bodies without a retry
+ok 59 - Checkout timeout covers stalled headers and stalled response bodies without a retry
+  ---
+  duration_ms: 167.8956
+  type: 'test'
+  ...
+# Subtest: Successful and rejected checkout responses retain status and JSON
+ok 60 - Successful and rejected checkout responses retain status and JSON
+  ---
+  duration_ms: 18.5095
+  type: 'test'
+  ...
+# Subtest: Account timeout uses its own retry message for a stalled response body
+ok 61 - Account timeout uses its own retry message for a stalled response body
+  ---
+  duration_ms: 35.7567
+  type: 'test'
+  ...
+# Subtest: late welcome confirmation and cross-tab reward changes refresh quotes
+ok 62 - late welcome confirmation and cross-tab reward changes refresh quotes
+  ---
+  duration_ms: 5.9912
+  type: 'test'
+  ...
+# Subtest: restore saved coupon without restoring unverified welcome eligibility
+ok 63 - restore saved coupon without restoring unverified welcome eligibility
+  ---
+  duration_ms: 1.2558
+  type: 'test'
+  ...
+# Subtest: saved billing shows recorded discounts without repricing existing payments
+ok 64 - saved billing shows recorded discounts without repricing existing payments
+  ---
+  duration_ms: 0.6906
+  type: 'test'
+  ...
+# Subtest: first checkout and ordinary refresh do not offer partial COD
+ok 65 - first checkout and ordinary refresh do not offer partial COD
+  ---
+  duration_ms: 6.1746
+  type: 'test'
+  ...
+# Subtest: complete-checkout draft links and pending account orders offer payment choices
+ok 66 - complete-checkout draft links and pending account orders offer payment choices
+  ---
+  duration_ms: 1.6608
+  type: 'test'
+  ...
+# Subtest: a valid recovery alias restores the same checkout only with its independent owner cookie
+ok 67 - a valid recovery alias restores the same checkout only with its independent owner cookie
+  ---
+  duration_ms: 3785.3634
+  type: 'test'
+  ...
+# Subtest: revoked, expired and order-scope aliases cannot authorize checkout APIs
+ok 68 - revoked, expired and order-scope aliases cannot authorize checkout APIs
+  ---
+  duration_ms: 4.9691
+  type: 'test'
+  ...
+# Subtest: recovery endpoints reject unauthorized and cross-origin writes
+ok 69 - recovery endpoints reject unauthorized and cross-origin writes
+  ---
+  duration_ms: 672.8733
+  type: 'test'
+  ...
+# Subtest: parallel conversion attempts create exactly one unpaid order and preserve checkout identity
+ok 70 - parallel conversion attempts create exactly one unpaid order and preserve checkout identity
+  ---
+  duration_ms: 42.9385
+  type: 'test'
+  ...
+# Subtest: stale prices, stale drafts, unavailable products and incomplete delivery details cannot create orders
+ok 71 - stale prices, stale drafts, unavailable products and incomplete delivery details cannot create orders
+  ---
+  duration_ms: 17.4278
+  type: 'test'
+  ...
+# Subtest: contact button updates status while preserving customer activity and offer details
+ok 72 - contact button updates status while preserving customer activity and offer details
+  ---
+  duration_ms: 11.4189
+  type: 'test'
+  ...
+# Subtest: orders match the checkout session, never another purchase by the same contact
+ok 73 - orders match the checkout session, never another purchase by the same contact
+  ---
+  duration_ms: 4.0182
+  type: 'test'
+  ...
+# Subtest: authorized payments are not recovered and payment-review status wins over processing
+ok 74 - authorized payments are not recovered and payment-review status wins over processing
+  ---
+  duration_ms: 1.0317
+  type: 'test'
+  ...
+# Subtest: queues separate active customers, contactable leads, missing contacts and due work
+ok 75 - queues separate active customers, contactable leads, missing contacts and due work
+  ---
+  duration_ms: 2.4047
+  type: 'test'
+  ...
+# Subtest: real orders and review flags take precedence over lead status
+ok 76 - real orders and review flags take precedence over lead status
+  ---
+  duration_ms: 0.8384
+  type: 'test'
+  ...
+# Subtest: admin workflow timestamps never count as customer activity
+ok 77 - admin workflow timestamps never count as customer activity
+  ---
+  duration_ms: 2.9999
+  type: 'test'
+  ...
+# Subtest: contact action updates status and time, ordinary saves preserve contact time and customer time
+ok 78 - contact action updates status and time, ordinary saves preserve contact time and customer time
+  ---
+  duration_ms: 1.1831
+  type: 'test'
+  ...
+# Subtest: workflow saves preserve offer details, activity and overrides unless explicitly changed
+ok 79 - workflow saves preserve offer details, activity and overrides unless explicitly changed
+  ---
+  duration_ms: 1.2489
+  type: 'test'
+  ...
+# Subtest: price changes require a reason, cannot change frozen orders, and stale edits fail
+ok 80 - price changes require a reason, cannot change frozen orders, and stale edits fail
+  ---
+  duration_ms: 5.8126
+  type: 'test'
+  ...
+# Subtest: a lead cannot be marked converted without a confirmed order
+ok 81 - a lead cannot be marked converted without a confirmed order
+  ---
+  duration_ms: 1.7027
+  type: 'test'
+  ...
+# Subtest: recovery message contains a secure continuation link and no false offers or internal field names
+ok 82 - recovery message contains a secure continuation link and no false offers or internal field names
+  ---
+  duration_ms: 1.857
+  type: 'test'
+  ...
+# Subtest: saved approved totals are shown consistently in the queue
+ok 83 - saved approved totals are shown consistently in the queue
+  ---
+  duration_ms: 0.5163
+  type: 'test'
+  ...
+# Subtest: default settings and stable domain-separated signing reuse existing server configuration
+ok 84 - default settings and stable domain-separated signing reuse existing server configuration
+  ---
+  duration_ms: 6.3813
+  type: 'test'
+  ...
+# Subtest: accepts supported images at the 10 MB boundary
+ok 85 - accepts supported images at the 10 MB boundary
+  ---
+  duration_ms: 3.3868
+  type: 'test'
+  ...
+# Subtest: rejects unsupported media and images over 10 MB
+ok 86 - rejects unsupported media and images over 10 MB
+  ---
+  duration_ms: 0.9893
+  type: 'test'
+  ...
+# Subtest: adds optimized delivery transformations and component width once
+ok 87 - adds optimized delivery transformations and component width once
+  ---
+  duration_ms: 2.9018
+  type: 'test'
+  ...
+# Subtest: leaves external image URLs unchanged
+ok 88 - leaves external image URLs unchanged
+  ---
+  duration_ms: 0.5284
+  type: 'test'
+  ...
+# Subtest: extracts versioned Cloudinary public IDs safely
+ok 89 - extracts versioned Cloudinary public IDs safely
+  ---
+  duration_ms: 0.9417
+  type: 'test'
+  ...
+# Subtest: rolls back a new Cloudinary asset when database persistence fails
+ok 90 - rolls back a new Cloudinary asset when database persistence fails
+  ---
+  duration_ms: 2.1491
+  type: 'test'
+  ...
+# Subtest: COD limit includes exactly 1500 and rejects higher or invalid totals
+ok 91 - COD limit includes exactly 1500 and rejects higher or invalid totals
+  ---
+  duration_ms: 4.0196
+  type: 'test'
+  ...
+# Subtest: COD adds 50 once and advance uses the fee-inclusive total
+ok 92 - COD adds 50 once and advance uses the fee-inclusive total
+  ---
+  duration_ms: 0.932
+  type: 'test'
+  ...
+# Subtest: structured fee takes precedence over payment labels
+ok 93 - structured fee takes precedence over payment labels
+  ---
+  duration_ms: 0.4852
+  type: 'test'
+  ...
+# Subtest: access capabilities are unpredictable, hashed, scoped, expiring and revocable
+ok 94 - access capabilities are unpredictable, hashed, scoped, expiring and revocable
+  ---
+  duration_ms: 4.6189
+  type: 'test'
+  ...
+# Subtest: order view never serializes private customer fields or infers paid from processing
+ok 95 - order view never serializes private customer fields or infers paid from processing
+  ---
+  duration_ms: 7.0356
+  type: 'test'
+  ...
+# Subtest: resume uses current catalogue prices and blocks invalid products without exposing customer information
+ok 96 - resume uses current catalogue prices and blocks invalid products without exposing customer information
+  ---
+  duration_ms: 1.8781
+  type: 'test'
+  ...
+# Subtest: secret customer routes are recognized while normal checkout stays public
+ok 97 - secret customer routes are recognized while normal checkout stays public
+  ---
+  duration_ms: 1.106
+  type: 'test'
+  ...
+# Subtest: missing token requests no carrier API
+ok 98 - missing token requests no carrier API
+  ---
+  duration_ms: 8.2325
+  type: 'test'
+  ...
+# Subtest: live request uses official production endpoint and header without leaking token into URL
+ok 99 - live request uses official production endpoint and header without leaking token into URL
+  ---
+  duration_ms: 71.8976
+  type: 'test'
+  ...
+# Subtest: scans use exact fields regardless of object order, sort newest first, and preserve full history
+ok 100 - scans use exact fields regardless of object order, sort newest first, and preserve full history
+  ---
+  duration_ms: 5.4976
+  type: 'test'
+  ...
+# Subtest: current status takes priority over scan history and RTO does not become Delivered
+ok 101 - current status takes priority over scan history and RTO does not become Delivered
+  ---
+  duration_ms: 4.8114
+  type: 'test'
+  ...
+# Subtest: empty and mismatched shipments are not found
+ok 102 - empty and mismatched shipments are not found
+  ---
+  duration_ms: 4.8107
+  type: 'test'
+  ...
+# Subtest: authentication, rate limits, upstream errors and malformed payloads fail gracefully without raw data
+ok 103 - authentication, rate limits, upstream errors and malformed payloads fail gracefully without raw data
+  ---
+  duration_ms: 9.1756
+  type: 'test'
+  ...
+# Subtest: staging override still uses header auth and always applies requested waybill
+ok 104 - staging override still uses header auth and always applies requested waybill
+  ---
+  duration_ms: 2.7923
+  type: 'test'
+  ...
+# Subtest: undelivered, manifested and return statuses never appear as successful delivery
+ok 105 - undelivered, manifested and return statuses never appear as successful delivery
+  ---
+  duration_ms: 0.9221
+  type: 'test'
+  ...
+# Subtest: builder-approved public samples check out without a separate sample flag
+ok 106 - builder-approved public samples check out without a separate sample flag
+  ---
+  duration_ms: 7.3502
+  type: 'test'
+  ...
+# Subtest: hidden samples need opt-in; unavailable and non-perfume items stay blocked
+ok 107 - hidden samples need opt-in; unavailable and non-perfume items stay blocked
+  ---
+  duration_ms: 2.8059
+  type: 'test'
+  ...
+# Subtest: incomplete, duplicate and unknown sample selections cannot check out
+ok 108 - incomplete, duplicate and unknown sample selections cannot check out
+  ---
+  duration_ms: 0.9073
+  type: 'test'
+  ...
+# C:\\Users\\athen\\OneDrive\\Desktop\\hume fragrance\\node_modules\\next\\src\\shared\\lib\\app-router-context.shared-runtime.ts:73
+# export const AppRouterContext = React.createContext<AppRouterInstance | null>(
+#                                       ^
+# TypeError: _react.default.createContext is not a function
+#     at Object.<anonymous> (C:\\Users\\athen\\OneDrive\\Desktop\\hume fragrance\\node_modules\\next\\src\\shared\\lib\\app-router-context.shared-runtime.ts:73:39)
+#     at Module._compile (node:internal/modules/cjs/loader:1730:14)
+#     at Object.transformer (C:\\Users\\athen\\OneDrive\\Desktop\\hume fragrance\\node_modules\\tsx\\dist\\register-D46fvsV_.cjs:3:1104)
+#     at Module.load (node:internal/modules/cjs/loader:1465:32)
+#     at Function._load (node:internal/modules/cjs/loader:1282:12)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1487:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (C:\\Users\\athen\\OneDrive\\Desktop\\hume fragrance\\node_modules\\next\\src\\client\\components\\navigation.ts:3:49)
+# Node.js v22.17.1
+# Subtest: C:\\Users\\athen\\OneDrive\\Desktop\\hume fragrance\\tests\\discovery-seo.test.ts
+not ok 26 - C:\\Users\\athen\\OneDrive\\Desktop\\hume fragrance\\tests\\discovery-seo.test.ts
+  ---
+  duration_ms: 1438.502
+  type: 'test'
+  location: 'C:\\Users\\athen\\OneDrive\\Desktop\\hume fragrance\\tests\\discovery-seo.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: Eros is a sold-out HUME product with no fabricated product photography or reviews
+ok 110 - Eros is a sold-out HUME product with no fabricated product photography or reviews
+  ---
+  duration_ms: 10.5582
+  type: 'test'
+  ...
+# Subtest: Eros FAQs match schema and disclose pending HUME performance evidence
+ok 111 - Eros FAQs match schema and disclose pending HUME performance evidence
+  ---
+  duration_ms: 4.337
+  type: 'test'
+  ...
+# Subtest: personal QR receipts confirm a full order without fabricating a Razorpay capture
+ok 112 - personal QR receipts confirm a full order without fabricating a Razorpay capture
+  ---
+  duration_ms: 19.774
+  type: 'test'
+  ...
+# Subtest: COD settlement records only the remainder and preserves its real online advance
+ok 113 - COD settlement records only the remainder and preserves its real online advance
+  ---
+  duration_ms: 4.2445
+  type: 'test'
+  ...
+# Subtest: single-button admin confirmation settles only the COD remainder without inventing a payment method
+ok 114 - single-button admin confirmation settles only the COD remainder without inventing a payment method
+  ---
+  duration_ms: 1.003
+  type: 'test'
+  ...
+# Subtest: receipt validation rejects incomplete, negative, refunded and disputed entries and keeps delivery status
+ok 115 - receipt validation rejects incomplete, negative, refunded and disputed entries and keeps delivery status
+  ---
+  duration_ms: 2.4772
+  type: 'test'
+  ...
+# Subtest: Goddess is a sold-out HUME product with no fabricated product photography or reviews
+ok 116 - Goddess is a sold-out HUME product with no fabricated product photography or reviews
+  ---
+  duration_ms: 10.2733
+  type: 'test'
+  ...
+# Subtest: Goddess FAQs match schema and disclose pending HUME performance evidence
+ok 117 - Goddess FAQs match schema and disclose pending HUME performance evidence
+  ---
+  duration_ms: 4.2236
+  type: 'test'
+  ...
+# Subtest: weekly schedule uses Saturday 22:00 UTC / Sunday 03:30 IST and bounded stale window
+ok 118 - weekly schedule uses Saturday 22:00 UTC / Sunday 03:30 IST and bounded stale window
+  ---
+  duration_ms: 7.0281
+  type: 'test'
+  ...
+# Subtest: large text and JSON, emoji, nulls, decimal strings and formula-like text are lossless
+ok 119 - large text and JSON, emoji, nulls, decimal strings and formula-like text are lossless
+  ---
+  duration_ms: 1211.7066
+  type: 'test'
+  ...
+# Subtest: empty tables retain headers and row caps are not introduced by formatter
+ok 120 - empty tables retain headers and row caps are not introduced by formatter
+  ---
+  duration_ms: 441.6031
+  type: 'test'
+  ...
+# Subtest: Unicode chunks do not split surrogate pairs and oversized exports fail before uploading
+ok 121 - Unicode chunks do not split surrogate pairs and oversized exports fail before uploading
+  ---
+  duration_ms: 432.37
+  type: 'test'
+  ...
+# Subtest: explicit table and nested JSON allowlists exclude credentials and unrelated settings fields
+ok 122 - explicit table and nested JSON allowlists exclude credentials and unrelated settings fields
+  ---
+  duration_ms: 5.3925
+  type: 'test'
+  ...
+# Subtest: refresh tokens are authenticated encrypted and tampering is rejected
+ok 123 - refresh tokens are authenticated encrypted and tampering is rejected
+  ---
+  duration_ms: 6.0425
+  type: 'test'
+  ...
+# Subtest: backup endpoints fail closed without admin config and reject cross-origin cookie mutations
+ok 124 - backup endpoints fail closed without admin config and reject cross-origin cookie mutations
+  ---
+  duration_ms: 30.6368
+  type: 'test'
+  ...
+# Subtest: Google writer verifies RAW cells, private folder and read-back before completion
+ok 125 - Google writer verifies RAW cells, private folder and read-back before completion
+  ---
+  duration_ms: 42.9023
+  type: 'test'
+  ...
+# Subtest: Google permission failures and bad read-back leave the workbook incomplete
+ok 126 - Google permission failures and bad read-back leave the workbook incomplete
+  ---
+  duration_ms: 6.1872
+  type: 'test'
+  ...
+# Subtest: unsubscribed or missing customers explain exclusions without producing recipients
+ok 127 - unsubscribed or missing customers explain exclusions without producing recipients
+  ---
+  duration_ms: 4.1339
+  type: 'test'
+  ...
+# Subtest: preview and draft audience normalize valid numbers and send each number once
+ok 128 - preview and draft audience normalize valid numbers and send each number once
+  ---
+  duration_ms: 1.6684
+  type: 'test'
+  ...
+# Subtest: empty selection produces an empty preview
+ok 129 - empty selection produces an empty preview
+  ---
+  duration_ms: 0.372
+  type: 'test'
+  ...
+# Subtest: read retry tolerates one dropped connection and never retries validation failures
+ok 130 - read retry tolerates one dropped connection and never retries validation failures
+  ---
+  duration_ms: 255.5121
+  type: 'test'
+  ...
+# Subtest: growth business backups preserve rules, balances and campaign state without exporting secrets
+ok 131 - growth business backups preserve rules, balances and campaign state without exporting secrets
+  ---
+  duration_ms: 4.5334
+  type: 'test'
+  ...
+# Subtest: rewards require explicit activation and one coin has one rupee of purchasing value
+ok 132 - rewards require explicit activation and one coin has one rupee of purchasing value
+  ---
+  duration_ms: 6.8745
+  type: 'test'
+  ...
+# Subtest: contact identity handles Indian prefixes and email consistently
+ok 133 - contact identity handles Indian prefixes and email consistently
+  ---
+  duration_ms: 1.3479
+  type: 'test'
+  ...
+# Subtest: offer rules reject reversed dates, fractional limits and unsafe discounts
+ok 134 - offer rules reject reversed dates, fractional limits and unsafe discounts
+  ---
+  duration_ms: 8.9714
+  type: 'test'
+  ...
+# Subtest: restricted percentage offers apply to eligible products and obey maximum discount
+ok 135 - restricted percentage offers apply to eligible products and obey maximum discount
+  ---
+  duration_ms: 2.8801
+  type: 'test'
+  ...
+# Subtest: free delivery and sample offers preserve merchandise total
+ok 136 - free delivery and sample offers preserve merchandise total
+  ---
+  duration_ms: 1.3035
+  type: 'test'
+  ...
+# Subtest: CSV export neutralizes formulas and escapes quotes
+ok 137 - CSV export neutralizes formulas and escapes quotes
+  ---
+  duration_ms: 0.7661
+  type: 'test'
+  ...
+# Subtest: email offers require a verified email when the account uses a phone key
+ok 138 - email offers require a verified email when the account uses a phone key
+  ---
+  duration_ms: 0.8199
+  type: 'test'
+  ...
+# Subtest: Her is a sold-out HUME product with no fabricated product photography or reviews
+ok 139 - Her is a sold-out HUME product with no fabricated product photography or reviews
+  ---
+  duration_ms: 13.3397
+  type: 'test'
+  ...
+# Subtest: Her FAQs match schema and disclose pending HUME performance evidence
+ok 140 - Her FAQs match schema and disclose pending HUME performance evidence
+  ---
+  duration_ms: 5.1611
+  type: 'test'
+  ...
+# Subtest: seasonal collections start hidden and require products before publication
+ok 141 - seasonal collections start hidden and require products before publication
+  ---
+  duration_ms: 19.4097
+  type: 'test'
+  ...
+# Subtest: public seasonal selections preserve admin order and omit unavailable and private products
+ok 142 - public seasonal selections preserve admin order and omit unavailable and private products
+  ---
+  duration_ms: 2.1169
+  type: 'test'
+  ...
+# Subtest: seasonal collection addresses are readable and bounded
+ok 143 - seasonal collection addresses are readable and bounded
+  ---
+  duration_ms: 1.4164
+  type: 'test'
+  ...
+# Subtest: Hugo Boss Man is a sold-out HUME product with no fabricated product photography or reviews
+ok 144 - Hugo Boss Man is a sold-out HUME product with no fabricated product photography or reviews
+  ---
+  duration_ms: 10.7444
+  type: 'test'
+  ...
+# Subtest: Hugo Boss Man FAQs match schema and disclose pending HUME performance evidence
+ok 145 - Hugo Boss Man FAQs match schema and disclose pending HUME performance evidence
+  ---
+  duration_ms: 6.4247
+  type: 'test'
+  ...
+# Subtest: ImageKit uploads work with two keys and no delivery endpoint
+ok 146 - ImageKit uploads work with two keys and no delivery endpoint
+  ---
+  duration_ms: 120.1463
+  type: 'test'
+  ...
+# Subtest: Invictus is a sold-out HUME product with no fabricated product photography or reviews
+ok 147 - Invictus is a sold-out HUME product with no fabricated product photography or reviews
+  ---
+  duration_ms: 14.258
+  type: 'test'
+  ...
+# Subtest: Invictus FAQs match schema and disclose pending HUME performance evidence
+ok 148 - Invictus FAQs match schema and disclose pending HUME performance evidence
+  ---
+  duration_ms: 4.5135
+  type: 'test'
+  ...
+# Subtest: GST-inclusive and exclusive inputs produce consistent taxable and tax values
+ok 149 - GST-inclusive and exclusive inputs produce consistent taxable and tax values
+  ---
+  duration_ms: 6.5756
+  type: 'test'
+  ...
+# Subtest: discount allocation, shipping GST and zero target preserve every paise
+ok 150 - discount allocation, shipping GST and zero target preserve every paise
+  ---
+  duration_ms: 2.1196
+  type: 'test'
+  ...
+# Subtest: free samples and odd paise never lose money across tax splits
+ok 151 - free samples and odd paise never lose money across tax splits
+  ---
+  duration_ms: 24.4417
+  type: 'test'
+  ...
+# Subtest: financial-year numbering rolls over in April and stays within 16 characters
+ok 152 - financial-year numbering rolls over in April and stays within 16 characters
+  ---
+  duration_ms: 1.4219
+  type: 'test'
+  ...
+# Subtest: issuing validates supply, GST identity, HSN and reviewed shipping rate
+ok 153 - issuing validates supply, GST identity, HSN and reviewed shipping rate
+  ---
+  duration_ms: 3.9286
+  type: 'test'
+  ...
+# Subtest: saved preview snapshots ignore database key ordering but detect payment edits
+ok 154 - saved preview snapshots ignore database key ordering but detect payment edits
+  ---
+  duration_ms: 58.2404
+  type: 'test'
+  ...
+# Subtest: issued financial comparison survives JSONB property ordering while blocking item edits
+ok 155 - issued financial comparison survives JSONB property ordering while blocking item edits
+  ---
+  duration_ms: 3.5062
+  type: 'test'
+  ...
+# Subtest: item subtotal excludes shipping and summary adds up with or without GST
+ok 156 - item subtotal excludes shipping and summary adds up with or without GST
+  ---
+  duration_ms: 1.2483
+  type: 'test'
+  ...
+# Subtest: fixed and percentage discounts produce the same total with separately taxed charges
+ok 157 - fixed and percentage discounts produce the same total with separately taxed charges
+  ---
+  duration_ms: 1.8641
+  type: 'test'
+  ...
+# Subtest: invoice saving preserves custom machine and free sample details with all editor fields
+ok 158 - invoice saving preserves custom machine and free sample details with all editor fields
+  ---
+  duration_ms: 20.4789
+  type: 'test'
+  ...
+# Subtest: reuse creates a new identity, resets payment status and does not mutate the saved invoice
+ok 159 - reuse creates a new identity, resets payment status and does not mutate the saved invoice
+  ---
+  duration_ms: 96.308
+  type: 'test'
+  ...
+# Subtest: saved invoices reject missing buyers, item descriptions and invalid numeric input
+ok 160 - saved invoices reject missing buyers, item descriptions and invalid numeric input
+  ---
+  duration_ms: 5.8235
+  type: 'test'
+  ...
+# Subtest: payment status visibility persists in saved copies and defaults to hidden when visibility is unspecified
+ok 161 - payment status visibility persists in saved copies and defaults to hidden when visibility is unspecified
+  ---
+  duration_ms: 2.8561
+  type: 'test'
+  ...
+# Subtest: separate shipping survives saving, editing and duplication while older invoices share billing
+ok 162 - separate shipping survives saving, editing and duplication while older invoices share billing
+  ---
+  duration_ms: 4.8834
+  type: 'test'
+  ...
+# Subtest: optional alternative phone survives save, edit options and repeat invoices
+ok 163 - optional alternative phone survives save, edit options and repeat invoices
+  ---
+  duration_ms: 3.5384
+  type: 'test'
+  ...
+# Subtest: invoice filenames sort by invoice date, then IST time, customer and brand
+ok 164 - invoice filenames sort by invoice date, then IST time, customer and brand
+  ---
+  duration_ms: 101.1167
+  type: 'test'
+  ...
+# Subtest: filenames preserve the invoice date while using IST export time across midnight
+ok 165 - filenames preserve the invoice date while using IST export time across midnight
+  ---
+  duration_ms: 1.5896
+  type: 'test'
+  ...
+# Subtest: customer names remain readable while Windows-invalid filename characters are removed
+ok 166 - customer names remain readable while Windows-invalid filename characters are removed
+  ---
+  duration_ms: 3.4801
+  type: 'test'
+  ...
+# Subtest: partial credit retains original discount and tax and caps quantities
+ok 167 - partial credit retains original discount and tax and caps quantities
+  ---
+  duration_ms: 27.627
+  type: 'test'
+  ...
+# Subtest: cumulative partial credits reverse every paise without negative taxable values
+ok 168 - cumulative partial credits reverse every paise without negative taxable values
+  ---
+  duration_ms: 134.6256
+  type: 'test'
+  ...
+# Subtest: refund is limited to credit owed from real recorded receipts and cannot repeat
+ok 169 - refund is limited to credit owed from real recorded receipts and cannot repeat
+  ---
+  duration_ms: 2.3957
+  type: 'test'
+  ...
+# Subtest: manual Paid labels without received amounts produce unknown balances
+ok 170 - manual Paid labels without received amounts produce unknown balances
+  ---
+  duration_ms: 1.1257
+  type: 'test'
+  ...
+# Subtest: cancellation retains full invoice value as a credit and locks further corrections
+ok 171 - cancellation retains full invoice value as a credit and locks further corrections
+  ---
+  duration_ms: 2.0487
+  type: 'test'
+  ...
+# Subtest: shipping cannot be credited twice; duplicate lines and backdating are blocked
+ok 172 - shipping cannot be credited twice; duplicate lines and backdating are blocked
+  ---
+  duration_ms: 3.0412
+  type: 'test'
+  ...
+# Subtest: packaging can be credited independently and is included in cancellation
+ok 173 - packaging can be credited independently and is included in cancellation
+  ---
+  duration_ms: 1.67
+  type: 'test'
+  ...
+# Subtest: one preview page stays one page without adding footer space
+ok 174 - one preview page stays one page without adding footer space
+  ---
+  duration_ms: 5.8557
+  type: 'test'
+  ...
+# Subtest: long previews break before a row and keep every pixel exactly once
+ok 175 - long previews break before a row and keep every pixel exactly once
+  ---
+  duration_ms: 1.1351
+  type: 'test'
+  ...
+# Subtest: a paragraph taller than a page cannot create an empty page or infinite loop
+ok 176 - a paragraph taller than a page cannot create an empty page or infinite loop
+  ---
+  duration_ms: 0.6222
+  type: 'test'
+  ...
+# Subtest: recovery preserves incomplete work without weakening server save validation
+ok 177 - recovery preserves incomplete work without weakening server save validation
+  ---
+  duration_ms: 39.3023
+  type: 'test'
+  ...
+# Subtest: recovery rejects malformed or unexpected stored invoice data
+ok 178 - recovery rejects malformed or unexpected stored invoice data
+  ---
+  duration_ms: 7.7641
+  type: 'test'
+  ...
+# Subtest: customer matching normalizes names, contacts and Indian phone country codes
+ok 179 - customer matching normalizes names, contacts and Indian phone country codes
+  ---
+  duration_ms: 10.313
+  type: 'test'
+  ...
+# Subtest: different identities are not merged by name alone
+ok 180 - different identities are not merged by name alone
+  ---
+  duration_ms: 1.0461
+  type: 'test'
+  ...
+# Subtest: GST-inclusive and exclusive inputs produce consistent taxable and tax values
+ok 181 - GST-inclusive and exclusive inputs produce consistent taxable and tax values
+  ---
+  duration_ms: 6.2931
+  type: 'test'
+  ...
+# Subtest: discount allocation, shipping GST and zero target preserve every paise
+ok 182 - discount allocation, shipping GST and zero target preserve every paise
+  ---
+  duration_ms: 2.1831
+  type: 'test'
+  ...
+# Subtest: free samples and odd paise never lose money across tax splits
+ok 183 - free samples and odd paise never lose money across tax splits
+  ---
+  duration_ms: 19.0256
+  type: 'test'
+  ...
+# Subtest: financial-year numbering rolls over in April and stays within 16 characters
+ok 184 - financial-year numbering rolls over in April and stays within 16 characters
+  ---
+  duration_ms: 1.4658
+  type: 'test'
+  ...
+# Subtest: issuing validates supply, GST identity, HSN and reviewed shipping rate
+ok 185 - issuing validates supply, GST identity, HSN and reviewed shipping rate
+  ---
+  duration_ms: 3.9245
+  type: 'test'
+  ...
+# Subtest: saved preview snapshots ignore database key ordering but detect payment edits
+ok 186 - saved preview snapshots ignore database key ordering but detect payment edits
+  ---
+  duration_ms: 49.0294
+  type: 'test'
+  ...
+# Subtest: issued financial comparison survives JSONB property ordering while blocking item edits
+ok 187 - issued financial comparison survives JSONB property ordering while blocking item edits
+  ---
+  duration_ms: 2.9921
+  type: 'test'
+  ...
+# Subtest: item subtotal excludes shipping and summary adds up with or without GST
+ok 188 - item subtotal excludes shipping and summary adds up with or without GST
+  ---
+  duration_ms: 1.1816
+  type: 'test'
+  ...
+# Subtest: fixed and percentage discounts produce the same total with separately taxed charges
+ok 189 - fixed and percentage discounts produce the same total with separately taxed charges
+  ---
+  duration_ms: 2.3193
+  type: 'test'
+  ...
+# Subtest: invoice suggestions use real INR catalogue names and prices plus unpriced machine presets
+ok 190 - invoice suggestions use real INR catalogue names and prices plus unpriced machine presets
+  ---
+  duration_ms: 3.6609
+  type: 'test'
+  ...
+# Subtest: explicit no-GST mode charges no tax even with saved exclusive item and shipping rates
+ok 191 - explicit no-GST mode charges no tax even with saved exclusive item and shipping rates
+  ---
+  duration_ms: 0.9979
+  type: 'test'
+  ...
+# Subtest: custom item names preserve sizes and deduplicate only equivalent name/unit combinations
+ok 192 - custom item names preserve sizes and deduplicate only equivalent name/unit combinations
+  ---
+  duration_ms: 3.845
+  type: 'test'
+  ...
+# Subtest: GST-inclusive and exclusive inputs produce consistent taxable and tax values
+ok 193 - GST-inclusive and exclusive inputs produce consistent taxable and tax values
+  ---
+  duration_ms: 8.6249
+  type: 'test'
+  ...
+# Subtest: discount allocation, shipping GST and zero target preserve every paise
+ok 194 - discount allocation, shipping GST and zero target preserve every paise
+  ---
+  duration_ms: 2.6454
+  type: 'test'
+  ...
+# Subtest: free samples and odd paise never lose money across tax splits
+ok 195 - free samples and odd paise never lose money across tax splits
+  ---
+  duration_ms: 18.1094
+  type: 'test'
+  ...
+# Subtest: financial-year numbering rolls over in April and stays within 16 characters
+ok 196 - financial-year numbering rolls over in April and stays within 16 characters
+  ---
+  duration_ms: 1.4251
+  type: 'test'
+  ...
+# Subtest: issuing validates supply, GST identity, HSN and reviewed shipping rate
+ok 197 - issuing validates supply, GST identity, HSN and reviewed shipping rate
+  ---
+  duration_ms: 3.1517
+  type: 'test'
+  ...
+# Subtest: saved preview snapshots ignore database key ordering but detect payment edits
+ok 198 - saved preview snapshots ignore database key ordering but detect payment edits
+  ---
+  duration_ms: 48.5167
+  type: 'test'
+  ...
+# Subtest: issued financial comparison survives JSONB property ordering while blocking item edits
+ok 199 - issued financial comparison survives JSONB property ordering while blocking item edits
+  ---
+  duration_ms: 2.5089
+  type: 'test'
+  ...
+# Subtest: item subtotal excludes shipping and summary adds up with or without GST
+ok 200 - item subtotal excludes shipping and summary adds up with or without GST
+  ---
+  duration_ms: 1.1136
+  type: 'test'
+  ...
+# Subtest: fixed and percentage discounts produce the same total with separately taxed charges
+ok 201 - fixed and percentage discounts produce the same total with separately taxed charges
+  ---
+  duration_ms: 1.8449
+  type: 'test'
+  ...
+# Subtest: completion checks point at missing inputs and clear after corrections
+ok 202 - completion checks point at missing inputs and clear after corrections
+  ---
+  duration_ms: 5.9581
+  type: 'test'
+  ...
+# Subtest: GST checks identify actual GST inputs and exclude optional no-GST fields
+ok 203 - GST checks identify actual GST inputs and exclude optional no-GST fields
+  ---
+  duration_ms: 3.3857
+  type: 'test'
+  ...
+# Subtest: usual settings exclude customer, items and payment amounts
+ok 204 - usual settings exclude customer, items and payment amounts
+  ---
+  duration_ms: 0.9942
+  type: 'test'
+  ...
+# Subtest: repeat invoice retains delivery and items but resets financial identity
+ok 205 - repeat invoice retains delivery and items but resets financial identity
+  ---
+  duration_ms: 35.9358
+  type: 'test'
+  ...
+# Subtest: Jadore is a sold-out HUME product with no fabricated product photography or reviews
+ok 206 - Jadore is a sold-out HUME product with no fabricated product photography or reviews
+  ---
+  duration_ms: 12.2897
+  type: 'test'
+  ...
+# Subtest: Jadore FAQs match schema and disclose pending HUME performance evidence
+ok 207 - Jadore FAQs match schema and disclose pending HUME performance evidence
+  ---
+  duration_ms: 5.8523
+  type: 'test'
+  ...
+# Subtest: La Nuit is a sold-out HUME product with no fabricated product photography or reviews
+ok 208 - La Nuit is a sold-out HUME product with no fabricated product photography or reviews
+  ---
+  duration_ms: 11.101
+  type: 'test'
+  ...
+# Subtest: La Nuit FAQs match schema and disclose pending HUME performance evidence
+ok 209 - La Nuit FAQs match schema and disclose pending HUME performance evidence
+  ---
+  duration_ms: 4.7796
+  type: 'test'
+  ...
+# Subtest: payment failures, complaints and human requests hand off without pretending to act
+ok 210 - payment failures, complaints and human requests hand off without pretending to act
+  ---
+  duration_ms: 8.9457
+  type: 'test'
+  ...
+# Subtest: chat uses current context and redacts contact data before provider submission
+ok 211 - chat uses current context and redacts contact data before provider submission
+  ---
+  duration_ms: 3.8511
+  type: 'test'
+  ...
+# Subtest: output preserves short bubbles but rejects off-site and private order links
+ok 212 - output preserves short bubbles but rejects off-site and private order links
+  ---
+  duration_ms: 8.0467
+  type: 'test'
+  ...
+# Subtest: model formatting becomes clickable public links without Markdown noise
+ok 213 - model formatting becomes clickable public links without Markdown noise
+  ---
+  duration_ms: 1.4635
+  type: 'test'
+  ...
+# Subtest: minor model separator variations do not leak formatting into chat
+ok 214 - minor model separator variations do not leak formatting into chat
+  ---
+  duration_ms: 0.8736
+  type: 'test'
+  ...
+# Subtest: AI replies reject non-Latin scripts and always instruct English regardless of the customer language
+ok 215 - AI replies reject non-Latin scripts and always instruct English regardless of the customer language
+  ---
+  duration_ms: 4.5861
+  type: 'test'
+  ...
+# Subtest: 20% advance and remaining COD preserve paise and the complete order total
+ok 216 - 20% advance and remaining COD preserve paise and the complete order total
+  ---
+  duration_ms: 7.5381
+  type: 'test'
+  ...
+# Subtest: manual order preview applies the same adjustment and payment rules for all three choices
+ok 217 - manual order preview applies the same adjustment and payment rules for all three choices
+  ---
+  duration_ms: 2.0226
+  type: 'test'
+  ...
+# Subtest: payment verification rejects the full amount on an advance link, wrong references and unpaid links
+ok 218 - payment verification rejects the full amount on an advance link, wrong references and unpaid links
+  ---
+  duration_ms: 1.0845
+  type: 'test'
+  ...
+# Subtest: metadata updates retain the audit trail and reject corrupted amounts or unsafe links
+ok 219 - metadata updates retain the audit trail and reject corrupted amounts or unsafe links
+  ---
+  duration_ms: 2.1354
+  type: 'test'
+  ...
+# Subtest: admin inputs reject negative quantities, invalid addresses and supplied client prices
+ok 220 - admin inputs reject negative quantities, invalid addresses and supplied client prices
+  ---
+  duration_ms: 25.218
+  type: 'test'
+  ...
+# Subtest: formatted Indian mobile numbers normalize without accepting malformed numbers
+ok 221 - formatted Indian mobile numbers normalize without accepting malformed numbers
+  ---
+  duration_ms: 2.694
+  type: 'test'
+  ...
+# Subtest: manual discovery sets require 15 distinct sample choices
+ok 222 - manual discovery sets require 15 distinct sample choices
+  ---
+  duration_ms: 2.8767
+  type: 'test'
+  ...
+# Subtest: duplicate payment checks preserve fulfillment, cancellation and refund statuses
+ok 223 - duplicate payment checks preserve fulfillment, cancellation and refund statuses
+  ---
+  duration_ms: 0.6499
+  type: 'test'
+  ...
+# Subtest: refunds and disputes continue through their existing webhook handlers
+ok 224 - refunds and disputes continue through their existing webhook handlers
+  ---
+  duration_ms: 1.0394
+  type: 'test'
+  ...
+# Subtest: Most Wanted is a sold-out HUME product with no fabricated product photography or reviews
+ok 225 - Most Wanted is a sold-out HUME product with no fabricated product photography or reviews
+  ---
+  duration_ms: 17.0942
+  type: 'test'
+  ...
+# Subtest: Most Wanted FAQs match schema and disclose pending HUME performance evidence
+ok 226 - Most Wanted FAQs match schema and disclose pending HUME performance evidence
+  ---
+  duration_ms: 4.9533
+  type: 'test'
+  ...
+# Subtest: ImageKit image sizing replaces transforms without duplicating query parameters
+ok 227 - ImageKit image sizing replaces transforms without duplicating query parameters
+  ---
+  duration_ms: 4.5872
+  type: 'test'
+  ...
+# Subtest: gallery transformations leave existing Cloudinary and local assets untouched
+ok 228 - gallery transformations leave existing Cloudinary and local assets untouched
+  ---
+  duration_ms: 1.0244
+  type: 'test'
+  ...
+# Subtest: video delivery uses a bounded resolution and compressed MP4
+ok 229 - video delivery uses a bounded resolution and compressed MP4
+  ---
+  duration_ms: 1.0354
+  type: 'test'
+  ...
+# Subtest: batch uploads continue after failures, and retries reuse uploaded file IDs and skip saved files
+ok 230 - batch uploads continue after failures, and retries reuse uploaded file IDs and skip saved files
+  ---
+  duration_ms: 9.5206
+  type: 'test'
+  ...
+# Subtest: batch upload respects cancellation before starting another file
+ok 231 - batch upload respects cancellation before starting another file
+  ---
+  duration_ms: 1.5328
+  type: 'test'
+  ...
+# Subtest: batch selection validates each file's type and individual size
+ok 232 - batch selection validates each file's type and individual size
+  ---
+  duration_ms: 0.9956
+  type: 'test'
+  ...
+# Subtest: Night Out is an out-of-stock 50ml HUME perfume, not the original Afnan bottle
+ok 233 - Night Out is an out-of-stock 50ml HUME perfume, not the original Afnan bottle
+  ---
+  duration_ms: 10.1487
+  type: 'test'
+  ...
+# Subtest: visible FAQs and FAQ schema agree and do not invent tested performance
+ok 234 - visible FAQs and FAQ schema agree and do not invent tested performance
+  ---
+  duration_ms: 4.7088
+  type: 'test'
+  ...
+# Subtest: Noir Extreme is a sold-out HUME product with no fabricated product photography or reviews
+ok 235 - Noir Extreme is a sold-out HUME product with no fabricated product photography or reviews
+  ---
+  duration_ms: 10.2691
+  type: 'test'
+  ...
+# Subtest: Noir Extreme FAQs match schema and disclose pending HUME performance evidence
+ok 236 - Noir Extreme FAQs match schema and disclose pending HUME performance evidence
+  ---
+  duration_ms: 9.1056
+  type: 'test'
+  ...
+# Subtest: 1 Million is a sold-out HUME product with no fabricated product photography or reviews
+ok 237 - 1 Million is a sold-out HUME product with no fabricated product photography or reviews
+  ---
+  duration_ms: 23.1171
+  type: 'test'
+  ...
+# Subtest: 1 Million FAQs match schema and disclose pending HUME performance evidence
+ok 238 - 1 Million FAQs match schema and disclose pending HUME performance evidence
+  ---
+  duration_ms: 6.6813
+  type: 'test'
+  ...
+# Subtest: confirmation preserves paragraphs and includes every item and delivery details
+ok 239 - confirmation preserves paragraphs and includes every item and delivery details
+  ---
+  duration_ms: 128.216
+  type: 'test'
+  ...
+# Subtest: pending orders do not claim confirmation and discovery selections and gifts are included
+ok 240 - pending orders do not claim confirmation and discovery selections and gifts are included
+  ---
+  duration_ms: 1.6528
+  type: 'test'
+  ...
+# Subtest: quantity changes preserve historical prices and product details
+ok 241 - quantity changes preserve historical prices and product details
+  ---
+  duration_ms: 7.8694
+  type: 'test'
+  ...
+# Subtest: shipping edits preserve discounts without treating manual discounts as coupons
+ok 242 - shipping edits preserve discounts without treating manual discounts as coupons
+  ---
+  duration_ms: 0.7872
+  type: 'test'
+  ...
+# Subtest: COD fee does not reduce the recorded coupon discount during admin edits
+ok 243 - COD fee does not reduce the recorded coupon discount during admin edits
+  ---
+  duration_ms: 0.665
+  type: 'test'
+  ...
+# Subtest: Pacific Chill is a sold-out HUME product with no fabricated product photography or reviews
+ok 244 - Pacific Chill is a sold-out HUME product with no fabricated product photography or reviews
+  ---
+  duration_ms: 9.4454
+  type: 'test'
+  ...
+# Subtest: Pacific Chill FAQs match schema and disclose pending HUME performance evidence
+ok 245 - Pacific Chill FAQs match schema and disclose pending HUME performance evidence
+  ---
+  duration_ms: 4.365
+  type: 'test'
+  ...
+# Subtest: the Strong With You cluster has 15 unique topics and rejects unknown slugs
+ok 246 - the Strong With You cluster has 15 unique topics and rejects unknown slugs
+  ---
+  duration_ms: 8.5968
+  type: 'test'
+  ...
+# Subtest: Acqua di Gio guides resolve to their own product and never mix clusters
+ok 247 - Acqua di Gio guides resolve to their own product and never mix clusters
+  ---
+  duration_ms: 4.9817
+  type: 'test'
+  ...
+# Subtest: Aventus cluster uses Creed identity and keeps its links within the right perfume
+ok 248 - Aventus cluster uses Creed identity and keeps its links within the right perfume
+  ---
+  duration_ms: 1.5723
+  type: 'test'
+  ...
+# Subtest: Myrrh & Tonka guides use their product and Cologne Intense reference
+ok 249 - Myrrh & Tonka guides use their product and Cologne Intense reference
+  ---
+  duration_ms: 2.0192
+  type: 'test'
+  ...
+# Subtest: Le Male Elixir guides use their own product and the original Parfum reference
+ok 250 - Le Male Elixir guides use their own product and the original Parfum reference
+  ---
+  duration_ms: 1.5828
+  type: 'test'
+  ...
+# Subtest: Khamrah Qahwa guides resolve to the existing product and Lattafa reference
+ok 251 - Khamrah Qahwa guides resolve to the existing product and Lattafa reference
+  ---
+  duration_ms: 1.5015
+  type: 'test'
+  ...
+# Subtest: Imagine guides resolve to the existing product and Louis Vuitton reference
+ok 252 - Imagine guides resolve to the existing product and Louis Vuitton reference
+  ---
+  duration_ms: 1.9762
+  type: 'test'
+  ...
+# Subtest: Hawas guides use original Hawas identity and Rasasi disclosure
+ok 253 - Hawas guides use original Hawas identity and Rasasi disclosure
+  ---
+  duration_ms: 1.6695
+  type: 'test'
+  ...
+# Subtest: Good Girl guides keep their product, designer and related cluster distinct
+ok 254 - Good Girl guides keep their product, designer and related cluster distinct
+  ---
+  duration_ms: 2.8851
+  type: 'test'
+  ...
+# Subtest: Black Opium guides resolve to their own product and YSL reference
+ok 255 - Black Opium guides resolve to their own product and YSL reference
+  ---
+  duration_ms: 2.6245
+  type: 'test'
+  ...
+# Subtest: comparison and review guides disclose evidence limits rather than invented results
+ok 256 - comparison and review guides disclose evidence limits rather than invented results
+  ---
+  duration_ms: 0.861
+  type: 'test'
+  ...
+# Subtest: No 5 guides keep the Chanel Eau de Parfum identity and evidence limits
+ok 257 - No 5 guides keep the Chanel Eau de Parfum identity and evidence limits
+  ---
+  duration_ms: 1.5641
+  type: 'test'
+  ...
+# Subtest: Omb Leather guides preserve Tom Ford EDP identity and evidence limits
+ok 258 - Omb Leather guides preserve Tom Ford EDP identity and evidence limits
+  ---
+  duration_ms: 1.2011
+  type: 'test'
+  ...
+# Subtest: Ombre Nomade guides preserve Louis Vuitton identity and evidence limits
+ok 259 - Ombre Nomade guides preserve Louis Vuitton identity and evidence limits
+  ---
+  duration_ms: 2.1078
+  type: 'test'
+  ...
+# Subtest: Oud Wood guides preserve Tom Ford EDP identity and evidence limits
+ok 260 - Oud Wood guides preserve Tom Ford EDP identity and evidence limits
+  ---
+  duration_ms: 1.3254
+  type: 'test'
+  ...
+# Subtest: Red Tobacco guides preserve Mancera identity and evidence limits
+ok 261 - Red Tobacco guides preserve Mancera identity and evidence limits
+  ---
+  duration_ms: 1.2204
+  type: 'test'
+  ...
+# Subtest: Sauvage guides preserve Dior EDT identity and distinguish Elixir
+ok 262 - Sauvage guides preserve Dior EDT identity and distinguish Elixir
+  ---
+  duration_ms: 3.6376
+  type: 'test'
+  ...
+# Subtest: SRK Special guides separate chosen inspiration from celebrity confirmation
+ok 263 - SRK Special guides separate chosen inspiration from celebrity confirmation
+  ---
+  duration_ms: 1.5686
+  type: 'test'
+  ...
+# Subtest: Terre de Hermes guides preserve Hermès EDT identity and evidence limits
+ok 264 - Terre de Hermes guides preserve Hermès EDT identity and evidence limits
+  ---
+  duration_ms: 1.792
+  type: 'test'
+  ...
+# Subtest: The Blue guides use the existing product without assigning an unverified edition
+ok 265 - The Blue guides use the existing product without assigning an unverified edition
+  ---
+  duration_ms: 0.9249
+  type: 'test'
+  ...
+# Subtest: Viking Spirit guides resolve to original Viking and retain evidence limits
+ok 266 - Viking Spirit guides resolve to original Viking and retain evidence limits
+  ---
+  duration_ms: 0.841
+  type: 'test'
+  ...
+# Subtest: Y EDP guides resolve to YSL Y Eau de Parfum and retain evidence limits
+ok 267 - Y EDP guides resolve to YSL Y Eau de Parfum and retain evidence limits
+  ---
+  duration_ms: 0.8967
+  type: 'test'
+  ...
+# Subtest: 1 Million guides resolve to Rabanne EDT and retain evidence limits
+ok 268 - 1 Million guides resolve to Rabanne EDT and retain evidence limits
+  ---
+  duration_ms: 0.8619
+  type: 'test'
+  ...
+# Subtest: Althair guides preserve original Althaïr identity and evidence limits
+ok 269 - Althair guides preserve original Althaïr identity and evidence limits
+  ---
+  duration_ms: 1.8621
+  type: 'test'
+  ...
+# Subtest: Angels Share guides preserve Kilian identity and evidence limits
+ok 270 - Angels Share guides preserve Kilian identity and evidence limits
+  ---
+  duration_ms: 1.7146
+  type: 'test'
+  ...
+# Subtest: Bright Crystal guides preserve original Versace EDT identity
+ok 271 - Bright Crystal guides preserve original Versace EDT identity
+  ---
+  duration_ms: 2.9854
+  type: 'test'
+  ...
+# Subtest: Eros guides preserve Versace EDP identity and evidence limits
+ok 272 - Eros guides preserve Versace EDP identity and evidence limits
+  ---
+  duration_ms: 1.9497
+  type: 'test'
+  ...
+# Subtest: Goddess guides preserve original Burberry EDP identity
+ok 273 - Goddess guides preserve original Burberry EDP identity
+  ---
+  duration_ms: 1.9488
+  type: 'test'
+  ...
+# Subtest: Her guides preserve original Burberry EDP identity
+ok 274 - Her guides preserve original Burberry EDP identity
+  ---
+  duration_ms: 1.7265
+  type: 'test'
+  ...
+# Subtest: Hugo Boss Man guides resolve to HUGO Man EDT
+ok 275 - Hugo Boss Man guides resolve to HUGO Man EDT
+  ---
+  duration_ms: 1.4543
+  type: 'test'
+  ...
+# Subtest: Invictus guides preserve original Rabanne EDT identity
+ok 276 - Invictus guides preserve original Rabanne EDT identity
+  ---
+  duration_ms: 1.4603
+  type: 'test'
+  ...
+# Subtest: Jadore guides preserve Dior EDP identity
+ok 277 - Jadore guides preserve Dior EDP identity
+  ---
+  duration_ms: 1.5841
+  type: 'test'
+  ...
+# Subtest: La Nuit guides preserve YSL EDT identity
+ok 278 - La Nuit guides preserve YSL EDT identity
+  ---
+  duration_ms: 1.354
+  type: 'test'
+  ...
+# Subtest: Most Wanted guides preserve Azzaro Parfum identity
+ok 279 - Most Wanted guides preserve Azzaro Parfum identity
+  ---
+  duration_ms: 2.0688
+  type: 'test'
+  ...
+# Subtest: Night Out guides preserve distinct Afnan inspiration
+ok 280 - Night Out guides preserve distinct Afnan inspiration
+  ---
+  duration_ms: 1.8442
+  type: 'test'
+  ...
+# Subtest: Noir Extreme guides preserve Tom Ford EDP identity
+ok 281 - Noir Extreme guides preserve Tom Ford EDP identity
+  ---
+  duration_ms: 2.2368
+  type: 'test'
+  ...
+# Subtest: Pacific Chill guides preserve Louis Vuitton identity
+ok 282 - Pacific Chill guides preserve Louis Vuitton identity
+  ---
+  duration_ms: 2.2816
+  type: 'test'
+  ...
+# Subtest: Tobacco Vanille guides preserve Tom Ford EDP identity
+ok 283 - Tobacco Vanille guides preserve Tom Ford EDP identity
+  ---
+  duration_ms: 1.7925
+  type: 'test'
+  ...
+# Subtest: Allure Sport guides preserve Chanel identity
+ok 284 - Allure Sport guides preserve Chanel identity
+  ---
+  duration_ms: 1.3156
+  type: 'test'
+  ...
+# Subtest: BR 540 guides preserve MFK identity and edition uncertainty
+ok 285 - BR 540 guides preserve MFK identity and edition uncertainty
+  ---
+  duration_ms: 3.4041
+  type: 'test'
+  ...
+# Subtest: Guilty Pour Homme guides use the existing Gucci-inspired product
+ok 286 - Guilty Pour Homme guides use the existing Gucci-inspired product
+  ---
+  duration_ms: 1.6603
+  type: 'test'
+  ...
+# Subtest: Hawas Ice guides resolve separately from classic Hawas
+ok 287 - Hawas Ice guides resolve separately from classic Hawas
+  ---
+  duration_ms: 1.4239
+  type: 'test'
+  ...
+# Subtest: Homme Intense guides preserve Dior Intense identity
+ok 288 - Homme Intense guides preserve Dior Intense identity
+  ---
+  duration_ms: 1.6725
+  type: 'test'
+  ...
+# Subtest: Jazz Club guides resolve to the existing REPLICA-inspired product
+ok 289 - Jazz Club guides resolve to the existing REPLICA-inspired product
+  ---
+  duration_ms: 2.2096
+  type: 'test'
+  ...
+# Subtest: Libre Intense guides preserve YSL Intense identity
+ok 290 - Libre Intense guides preserve YSL Intense identity
+  ---
+  duration_ms: 1.1899
+  type: 'test'
+  ...
+# Subtest: Myself guides preserve YSL MYSLF identity and edition limits
+ok 291 - Myself guides preserve YSL MYSLF identity and edition limits
+  ---
+  duration_ms: 1.5628
+  type: 'test'
+  ...
+# Subtest: Oud Maracuja guides preserve Maison Crivelli identity
+ok 292 - Oud Maracuja guides preserve Maison Crivelli identity
+  ---
+  duration_ms: 1.3562
+  type: 'test'
+  ...
+# Subtest: Paradoxe guides preserve the original Prada identity
+ok 293 - Paradoxe guides preserve the original Prada identity
+  ---
+  duration_ms: 1.2893
+  type: 'test'
+  ...
+# Subtest: Roma Intense guides resolve to Valentino with explicit Uomo context
+ok 294 - Roma Intense guides resolve to Valentino with explicit Uomo context
+  ---
+  duration_ms: 4.6301
+  type: 'test'
+  ...
+# Subtest: Sauvage Elixir guides resolve separately from Sauvage
+ok 295 - Sauvage Elixir guides resolve separately from Sauvage
+  ---
+  duration_ms: 11.9899
+  type: 'test'
+  ...
+# Subtest: Spice Inferno guides preserve original Spicebomb identity
+ok 296 - Spice Inferno guides preserve original Spicebomb identity
+  ---
+  duration_ms: 1.6755
+  type: 'test'
+  ...
+# Subtest: Flora guides preserve Gucci identity and edition uncertainty
+ok 297 - Flora guides preserve Gucci identity and edition uncertainty
+  ---
+  duration_ms: 1.2639
+  type: 'test'
+  ...
+# Subtest: legacy IDs match across whitespace, hyphens, case and underscores
+ok 298 - legacy IDs match across whitespace, hyphens, case and underscores
+  ---
+  duration_ms: 5.935
+  type: 'test'
+  ...
+# Subtest: empty database arrays never hide the primary category
+ok 299 - empty database arrays never hide the primary category
+  ---
+  duration_ms: 1.18
+  type: 'test'
+  ...
+# Subtest: incorrect legacy mapping labels cannot alias one scent family to another
+ok 300 - incorrect legacy mapping labels cannot alias one scent family to another
+  ---
+  duration_ms: 0.9146
+  type: 'test'
+  ...
+# Subtest: each product is counted once per category, even with duplicate mappings
+ok 301 - each product is counted once per category, even with duplicate mappings
+  ---
+  duration_ms: 0.6421
+  type: 'test'
+  ...
+# Subtest: master labels, visibility and ordering survive storefront serialization
+ok 302 - master labels, visibility and ordering survive storefront serialization
+  ---
+  duration_ms: 1.928
+  type: 'test'
+  ...
+# Subtest: an explicit master setting can show previously hidden legacy categories
+ok 303 - an explicit master setting can show previously hidden legacy categories
+  ---
+  duration_ms: 0.6541
+  type: 'test'
+  ...
+# Subtest: routes and query/hash destinations survive normalization
+ok 304 - routes and query/hash destinations survive normalization
+  ---
+  duration_ms: 4.6986
+  type: 'test'
+  ...
+# Subtest: unsafe, ambiguous and recursive destinations are rejected
+ok 305 - unsafe, ambiguous and recursive destinations are rejected
+  ---
+  duration_ms: 2.3544
+  type: 'test'
+  ...
+# Subtest: devices and browser families do not retain raw user agents
+ok 306 - devices and browser families do not retain raw user agents
+  ---
+  duration_ms: 1.431
+  type: 'test'
+  ...
+# Subtest: CSV exports use UTC and neutralize spreadsheet formulas
+ok 307 - CSV exports use UTC and neutralize spreadsheet formulas
+  ---
+  duration_ms: 54.8435
+  type: 'test'
+  ...
+# Subtest: general reviews accept no fragrance and short feedback without assuming a product
+ok 308 - general reviews accept no fragrance and short feedback without assuming a product
+  ---
+  duration_ms: 15.6872
+  type: 'test'
+  ...
+# Subtest: reviews exclude questions and responses, including legacy titles
+ok 309 - reviews exclude questions and responses, including legacy titles
+  ---
+  duration_ms: 0.8001
+  type: 'test'
+  ...
+# Subtest: admin reviews validate content, product, dates and integer star ratings
+ok 310 - admin reviews validate content, product, dates and integer star ratings
+  ---
+  duration_ms: 7.3757
+  type: 'test'
+  ...
+# Subtest: diagnostics only contain allowlisted non-customer data
+ok 311 - diagnostics only contain allowlisted non-customer data
+  ---
+  duration_ms: 16.7753
+  type: 'test'
+  ...
+# Subtest: disabled and failing monitoring do not affect the operation
+ok 312 - disabled and failing monitoring do not affect the operation
+  ---
+  duration_ms: 1.9178
+  type: 'test'
+  ...
+# Subtest: verified payment awaiting order save blocks another payment
+ok 313 - verified payment awaiting order save blocks another payment
+  ---
+  duration_ms: 2.7218
+  type: 'test'
+  ...
+# Subtest: checkout ownership requires a separate secret and order capability is scoped
+ok 314 - checkout ownership requires a separate secret and order capability is scoped
+  ---
+  duration_ms: 5.1121
+  type: 'test'
+  ...
+# Subtest: server quote enforces coupon, reward caps and shipping in paise
+ok 315 - server quote enforces coupon, reward caps and shipping in paise
+  ---
+  duration_ms: 4.3155
+  type: 'test'
+  ...
+# Subtest: provider confirmation rejects wrong order, amount, currency and authorization-only payments
+ok 316 - provider confirmation rejects wrong order, amount, currency and authorization-only payments
+  ---
+  duration_ms: 1.0271
+  type: 'test'
+  ...
+# Subtest: server visit rewards reject forged and expired cookies and repeated refreshes do not unlock offers
+ok 317 - server visit rewards reject forged and expired cookies and repeated refreshes do not unlock offers
+  ---
+  duration_ms: 4.159
+  type: 'test'
+  ...
+# Subtest: public JSON requests reject oversized and malformed bodies
+ok 318 - public JSON requests reject oversized and malformed bodies
+  ---
+  duration_ms: 101.0409
+  type: 'test'
+  ...
+# Subtest: Shadowfax carrier detection recognizes its AWB and carrier ID
+ok 319 - Shadowfax carrier detection recognizes its AWB and carrier ID
+  ---
+  duration_ms: 5.2112
+  type: 'test'
+  ...
+# Subtest: missing token and invalid AWBs do not call the carrier
+ok 320 - missing token and invalid AWBs do not call the carrier
+  ---
+  duration_ms: 5.0161
+  type: 'test'
+  ...
+# Subtest: production request uses header authentication, timeout and no redirects
+ok 321 - production request uses header authentication, timeout and no redirects
+  ---
+  duration_ms: 29.4288
+  type: 'test'
+  ...
+# Subtest: sandbox is explicit and credentials cannot go to an arbitrary host
+ok 322 - sandbox is explicit and credentials cannot go to an arbitrary host
+  ---
+  duration_ms: 3.4441
+  type: 'test'
+  ...
+# Subtest: Shadowfax codes preserve delivery failures, pending states and return-to-seller outcomes
+ok 323 - Shadowfax codes preserve delivery failures, pending states and return-to-seller outcomes
+  ---
+  duration_ms: 26.4902
+  type: 'test'
+  ...
+# Subtest: history is complete, sorted, scoped to AWB, and offset-free timestamps use IST
+ok 324 - history is complete, sorted, scoped to AWB, and offset-free timestamps use IST
+  ---
+  duration_ms: 2.9074
+  type: 'test'
+  ...
+# Subtest: empty, mismatched and malformed payloads cannot report another parcel as delivered
+ok 325 - empty, mismatched and malformed payloads cannot report another parcel as delivered
+  ---
+  duration_ms: 6.8905
+  type: 'test'
+  ...
+# Subtest: authentication, AWB, throttling and upstream errors return safe messages
+ok 326 - authentication, AWB, throttling and upstream errors return safe messages
+  ---
+  duration_ms: 5.9383
+  type: 'test'
+  ...
+# Subtest: oversized carrier responses are cancelled
+ok 327 - oversized carrier responses are cancelled
+  ---
+  duration_ms: 7.8504
+  type: 'test'
+  ...
+# Subtest: authenticated admin lookup dispatches Shadowfax and reports provider setup
+ok 328 - authenticated admin lookup dispatches Shadowfax and reports provider setup
+  ---
+  duration_ms: 28.2554
+  type: 'test'
+  ...
+# Subtest: Tobacco Vanille is a sold-out HUME product with no fabricated product photography or reviews
+ok 329 - Tobacco Vanille is a sold-out HUME product with no fabricated product photography or reviews
+  ---
+  duration_ms: 9.275
+  type: 'test'
+  ...
+# Subtest: Tobacco Vanille FAQs match schema and disclose pending HUME performance evidence
+ok 330 - Tobacco Vanille FAQs match schema and disclose pending HUME performance evidence
+  ---
+  duration_ms: 3.8216
+  type: 'test'
+  ...
+# Subtest: collection defaults off and retention is bounded
+ok 331 - collection defaults off and retention is bounded
+  ---
+  duration_ms: 4.8129
+  type: 'test'
+  ...
+# Subtest: paths discard query tokens and redact private identifiers
+ok 332 - paths discard query tokens and redact private identifiers
+  ---
+  duration_ms: 1.3008
+  type: 'test'
+  ...
+# Subtest: event batches reject unbounded or malformed input and strip extra fields
+ok 333 - event batches reject unbounded or malformed input and strip extra fields
+  ---
+  duration_ms: 10.8422
+  type: 'test'
+  ...
+# Subtest: quiz analytics validates fixed answers and contextual event metadata
+ok 334 - quiz analytics validates fixed answers and contextual event metadata
+  ---
+  duration_ms: 1.9467
+  type: 'test'
+  ...
+1..334
+# tests 334
+# suites 0
+# pass 333
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 90896.485

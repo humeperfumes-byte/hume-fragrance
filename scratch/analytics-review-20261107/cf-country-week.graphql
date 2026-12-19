@@ -1,0 +1,3 @@
+{viewer{zones(filter:{zoneTag:"7d8b34f9619b2e0ff963a0e65f955709"}){
+htmlByCountry:httpRequestsAdaptiveGroups(limit:10000,filter:{datetime_geq:"2026-10-30T22:48:00Z",datetime_lt:"2026-11-06T22:48:00Z",requestSource:"eyeball",edgeResponseContentTypeName:"html",edgeResponseStatus_geq:200,edgeResponseStatus_lt:300},orderBy:[count_DESC]){count dimensions{clientCountryName userAgent verifiedBotCategory}}
+}}}

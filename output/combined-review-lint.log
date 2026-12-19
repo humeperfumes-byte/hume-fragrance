@@ -1,0 +1,11 @@
+Browserslist: browsers data (caniuse-lite) is 10 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+C:\Users\athen\OneDrive\Desktop\hume fragrance\components\Header.tsx
+  52:10  warning  'isMobileGiftingOpen' is assigned a value but never used        @typescript-eslint/no-unused-vars
+  53:10  warning  'showRakshaBandhanMenuLink' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  83:9   warning  'openSearchFromMenu' is assigned a value but never used         @typescript-eslint/no-unused-vars
+
+✖ 3 problems (0 errors, 3 warnings)
+

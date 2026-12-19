@@ -1,0 +1,20 @@
+{
+  "httpStatus": 200,
+  "data": null,
+  "errors": [
+    {
+      "message": "zone '7d8b34f9619b2e0ff963a0e65f955709' does not have access to the field 'botmanagementdecision' from the path",
+      "path": [
+        "viewer",
+        "zones",
+        "0",
+        "bots"
+      ],
+      "extensions": {
+        "code": "authz",
+        "timestamp": "2026-11-06T23:15:03.782760327Z",
+        "ray_id": "a567cc49bc388f9e-KNU"
+      }
+    }
+  ]
+}

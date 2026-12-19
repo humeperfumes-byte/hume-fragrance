@@ -1,0 +1,16 @@
+{
+  "publicTestUrl": "https://hume-fragrance-magic-test.humeperfumes.workers.dev",
+  "realRazorpayTestOrder": true,
+  "totalPaise": 79900,
+  "providerRetryPreservesOrder": true,
+  "shippingServiceability": true,
+  "nativeCodDisabled": true,
+  "publicPromotionsEmpty": true,
+  "abandonmentAuthenticated": true,
+  "abandonmentContactAndAddressImported": true,
+  "abandonmentDuplicateSafe": true,
+  "unverifiedAmountsAndConsentMarked": true,
+  "adminProtected": true,
+  "paymentCaptured": false,
+  "liveCharges": 0
+}

@@ -1,0 +1,34 @@
+RESOLVED IN TEST RETEST - DO NOT SEND THIS HISTORICAL DRAFT
+After saving https://magic-test.humefragrance.com/api/magic-checkout/shipping in the Test Mode dashboard, shipping-options returned 200 on 27 November 2026 at 17:37:20 UTC. A real Magic sandbox purchase completed and server verification recorded the captured amount and complete address. The precise cause of the old 502 was not confirmed.
+
+Historical subject: Magic Checkout custom-platform TEST shipping options returns 502
+
+Please investigate the shipping callback routing/reachability for our custom e-commerce Magic Checkout integration in Test Mode.
+
+Observed at: 27 November 2026, 09:49:26 UTC (15:19:26 IST).
+Razorpay test order: order_U59hl1ojqtqOxI
+Razorpay request ID: 56b358c99e6237822f3499e8c64510f8
+Request-ID header: 1339b51a93e24da0a762bf3f38e453c6
+
+Failing endpoint: POST https://api.razorpay.com/v1/standard_checkout/magic/shipping/options
+Response status: 502
+Response body: {"code":"SERVER_ERROR","description":"The server encountered an error. The incident has been reported to admins.","field":"","metadata":{},"reason":"","source":"","step":""}
+
+Configured shipping callback:
+https://hume-fragrance-magic-test.humeperfumes.workers.dev/api/magic-checkout/shipping
+
+Verified:
+- Dashboard is in Test Mode; Test Key ID matches the test site's key.
+- Dashboard platform is Custom e-commerce platform.
+- Checkout preferences report mode=test, platform=native, and one_click_checkout=true.
+- Shipping API URL is saved, API service selected, shipping callback secret disabled.
+- Get/apply promotion API URLs are saved; automatic coupon fetching is disabled.
+- The Razorpay order is valid, status=created, receipt matches the HUME order; amount and line_items_total are 79900 paise.
+- Calling our shipping API directly for the same order and PIN 208001 returns HTTP 200, serviceable=true, shipping_fee=0, cod=false, cod_fee=0.
+- PIN 208012 also fails through Razorpay's hosted UI.
+- Earlier Worker request monitoring showed no corresponding provider shipping callback; the direct callback test was visible.
+- No real payment or sandbox capture has been completed.
+
+Please trace the request IDs above and confirm whether the merchant's TEST callback configuration is being used, whether the callback URL is attempted, and the precise upstream response/error (including DNS, TLS, network/allowlist, timeout, or configuration failure if applicable).
+
+This diagnostic contains no API secret, checkout session token, webhook secret, or real customer details.

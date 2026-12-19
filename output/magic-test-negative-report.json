@@ -1,0 +1,8 @@
+{
+  "missingOwnerRejected": true,
+  "foreignOriginRejected": true,
+  "forgedPaymentSignatureRejected": true,
+  "unpaidFulfillmentRejected": true,
+  "tamperedWebhookRejected": true,
+  "paymentStateUnchanged": true
+}

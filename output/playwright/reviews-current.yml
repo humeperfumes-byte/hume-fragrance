@@ -1,0 +1,1281 @@
+- generic [active] [ref=f1e1]:
+  - main [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - generic [ref=f1e4]:
+        - 'link "Build your HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR) Build your HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR) Build your HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR) Build your HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR)" [ref=f1e5]':
+          - /url: /discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples
+          - generic [ref=f1e7]:
+            - generic [ref=f1e8]: "Build your HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR)"
+            - generic [ref=f1e10]: "Build your HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR)"
+            - generic [ref=f1e12]: "Build your HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR)"
+            - generic [ref=f1e14]: "Build your HUME Discovery Set: 15 x 3ml testers for ₹999 INR (original ₹1,500 INR)"
+        - button "Dismiss announcement" [ref=f1e16]
+      - generic [ref=f1e21]:
+        - button "Toggle menu" [ref=f1e23]
+        - link "HUME" [ref=f1e25]:
+          - /url: /
+        - generic [ref=f1e27]:
+          - button "Search" [ref=f1e28]
+          - button "Open cart" [ref=f1e32]
+    - generic [ref=f1e39]:
+      - generic [ref=f1e40]:
+        - paragraph [ref=f1e41]: Luxury-inspired perfumes
+        - heading "Smell premium without designer prices" [level=1] [ref=f1e42]: Smell premiumwithout designer prices
+        - paragraph [ref=f1e43]: Long-lasting EDPs inspired by iconic fragrance profiles, made for daily wear, gifting, dates, office, and compliments.
+        - generic [ref=f1e44]:
+          - link "Shop Best Sellers" [ref=f1e45]:
+            - /url: /bestseller
+          - link "Shop All Perfumes" [ref=f1e46]:
+            - /url: /shop
+        - generic [ref=f1e47]:
+          - generic [ref=f1e48]: 24h dispatch
+          - generic [ref=f1e50]: Free delivery over INR 500
+          - generic [ref=f1e52]: UPI/cards
+          - generic [ref=f1e54]: WhatsApp support
+        - generic [ref=f1e56]:
+          - paragraph [ref=f1e57]: Live offer
+          - paragraph [ref=f1e58]: International Shipping
+          - paragraph [ref=f1e59]: Free delivery over INR 500. Try HUME before designer prices.
+      - generic [ref=f1e60]:
+        - region [ref=f1e61]:
+          - generic [ref=f1e63]:
+            - group [ref=f1e64]:
+              - link [ref=f1e66]:
+                - /url: /shop
+                - img "Summer Sale" [ref=f1e67]
+            - group [ref=f1e68]:
+              - link [ref=f1e70]:
+                - /url: /buy-3-get-1
+                - img "Buy 3 Get 1" [ref=f1e71]
+            - group [ref=f1e72]:
+              - link [ref=f1e74]:
+                - /url: /discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples
+                - img "New Arrivals" [ref=f1e75]
+        - generic [ref=f1e76]:
+          - button "Go to slide 1" [ref=f1e77]
+          - button "Go to slide 2" [ref=f1e79]
+          - button "Go to slide 3" [ref=f1e82]
+    - region "Best Seller" [ref=f1e86]:
+      - generic [ref=f1e87]:
+        - generic [ref=f1e88]:
+          - heading "Best Seller" [level=2] [ref=f1e90]
+          - link "See all" [ref=f1e91]:
+            - /url: /shop
+        - region "Best Seller — swipe or drag to browse" [ref=f1e92]:
+          - group [ref=f1e93]:
+            - article [ref=f1e94]:
+              - generic [ref=f1e95]:
+                - generic [ref=f1e96]:
+                  - link [ref=f1e97]:
+                    - /url: /product/hume-acqua-di-gio-inspired-by-giorgio-armani-acqua-di-gio-profondo
+                    - img "Acqua di Gio" [ref=f1e98]
+                  - generic [ref=f1e100]: Best Seller
+                  - button "Add Acqua di Gio to bag" [ref=f1e102]:
+                    - generic [ref=f1e103]: +
+                - generic [ref=f1e104]:
+                  - link [ref=f1e105]:
+                    - /url: /product/hume-acqua-di-gio-inspired-by-giorgio-armani-acqua-di-gio-profondo
+                    - paragraph [ref=f1e106]: Fresh / Citrus / Aquatic
+                    - heading "Acqua di Gio" [level=3] [ref=f1e107]
+                    - paragraph [ref=f1e108]: Inspired by Acqua di Gio Profondo
+                  - paragraph [ref=f1e110]: ₹799 INR
+          - group [ref=f1e111]:
+            - article [ref=f1e112]:
+              - generic [ref=f1e113]:
+                - generic [ref=f1e114]:
+                  - link [ref=f1e115]:
+                    - /url: /product/hume-aventus-inspired-by-creed-creed-aventus
+                    - img "Aventus" [ref=f1e116]
+                  - generic [ref=f1e118]: Best Seller
+                  - button "Add Aventus to bag" [ref=f1e120]:
+                    - generic [ref=f1e121]: +
+                - generic [ref=f1e122]:
+                  - link [ref=f1e123]:
+                    - /url: /product/hume-aventus-inspired-by-creed-creed-aventus
+                    - paragraph [ref=f1e124]: Fresh / Citrus / Smoky
+                    - heading "Aventus" [level=3] [ref=f1e125]
+                    - paragraph [ref=f1e126]: Inspired by Creed Aventus
+                  - paragraph [ref=f1e128]: ₹799 INR
+          - group [ref=f1e129]:
+            - article [ref=f1e130]:
+              - generic [ref=f1e131]:
+                - generic [ref=f1e132]:
+                  - link [ref=f1e133]:
+                    - /url: /product/hume-sauvage-inspired-by-dior-dior-sauvage
+                    - img "Sauvage" [ref=f1e134]
+                  - generic [ref=f1e136]: Best Seller
+                  - button "Add Sauvage to bag" [ref=f1e138]:
+                    - generic [ref=f1e139]: +
+                - generic [ref=f1e140]:
+                  - link [ref=f1e141]:
+                    - /url: /product/hume-sauvage-inspired-by-dior-dior-sauvage
+                    - paragraph [ref=f1e142]: Fresh / Amber / Citrus
+                    - heading "Sauvage" [level=3] [ref=f1e143]
+                    - paragraph [ref=f1e144]: Inspired by Dior Sauvage
+                  - paragraph [ref=f1e146]: ₹799 INR
+          - group [ref=f1e147]:
+            - article [ref=f1e148]:
+              - generic [ref=f1e149]:
+                - generic [ref=f1e150]:
+                  - link [ref=f1e151]:
+                    - /url: /product/hume-the-blue-inspired-by-chanel-bleu-de-chanel
+                    - img "The Blue" [ref=f1e152]
+                  - generic [ref=f1e154]: Best Seller
+                  - button "Add The Blue to bag" [ref=f1e156]:
+                    - generic [ref=f1e157]: +
+                - generic [ref=f1e158]:
+                  - link [ref=f1e159]:
+                    - /url: /product/hume-the-blue-inspired-by-chanel-bleu-de-chanel
+                    - paragraph [ref=f1e160]: Woody / Citrus / Fresh
+                    - heading "The Blue" [level=3] [ref=f1e161]
+                    - paragraph [ref=f1e162]: Inspired by Bleu de Chanel
+                  - paragraph [ref=f1e164]: ₹799 INR
+        - generic [ref=f1e165]:
+          - button "Previous fragrances in Best Seller" [disabled] [ref=f1e166]
+          - generic [ref=f1e169]:
+            - paragraph [ref=f1e170]: 4 fragrances
+            - progressbar "Best Seller browsing position" [ref=f1e171]
+          - button "Next fragrances in Best Seller" [ref=f1e173]
+    - region "HUME Special" [ref=f1e177]:
+      - generic [ref=f1e178]:
+        - generic [ref=f1e179]:
+          - heading "HUME Special" [level=2] [ref=f1e181]
+          - link "See all" [ref=f1e182]:
+            - /url: /hume-special
+        - region "HUME Special — swipe or drag to browse" [ref=f1e183]:
+          - group [ref=f1e184]:
+            - article [ref=f1e185]:
+              - generic [ref=f1e186]:
+                - generic [ref=f1e187]:
+                  - link [ref=f1e188]:
+                    - /url: /product/hume-omb-leather-inspired-by-tom-ford-ombre-leather
+                    - img "Omb Leather" [ref=f1e189]
+                  - generic [ref=f1e191]: HUME Special
+                  - button "Add Omb Leather to bag" [ref=f1e193]:
+                    - generic [ref=f1e194]: +
+                - generic [ref=f1e195]:
+                  - link [ref=f1e196]:
+                    - /url: /product/hume-omb-leather-inspired-by-tom-ford-ombre-leather
+                    - paragraph [ref=f1e197]: Leather / Woody / Animalic
+                    - heading "Omb Leather" [level=3] [ref=f1e198]
+                    - paragraph [ref=f1e199]: Inspired by Ombre Leather
+                  - generic [ref=f1e200]:
+                    - paragraph [ref=f1e201]: ₹799 INR
+                    - paragraph [ref=f1e202]: Only 2 left!
+          - group [ref=f1e203]:
+            - article [ref=f1e204]:
+              - generic [ref=f1e205]:
+                - generic [ref=f1e206]:
+                  - link [ref=f1e207]:
+                    - /url: /product/hume-strong-with-you-inspired-by-giorgio-armani-emporio-armani-stronger-with-you-intensely
+                    - img "Strong with you" [ref=f1e208]
+                  - generic [ref=f1e210]: HUME Special
+                  - button "Add Strong with you to bag" [ref=f1e212]:
+                    - generic [ref=f1e213]: +
+                - generic [ref=f1e214]:
+                  - link [ref=f1e215]:
+                    - /url: /product/hume-strong-with-you-inspired-by-giorgio-armani-emporio-armani-stronger-with-you-intensely
+                    - paragraph [ref=f1e216]: Sweet / Vanilla / Spicy
+                    - heading "Strong with you" [level=3] [ref=f1e217]
+                    - paragraph [ref=f1e218]: Inspired by Emporio Armani Stronger With You Intensely
+                  - paragraph [ref=f1e220]: ₹799 INR
+        - generic [ref=f1e221]:
+          - button "Previous fragrances in HUME Special" [disabled] [ref=f1e222]
+          - generic [ref=f1e225]:
+            - paragraph [ref=f1e226]: 2 fragrances
+            - progressbar "HUME Special browsing position" [ref=f1e227]
+          - button "Next fragrances in HUME Special" [ref=f1e229]
+    - region "Shop by occasion" [ref=f1e233]:
+      - generic [ref=f1e234]:
+        - generic [ref=f1e235]:
+          - heading "Shop by occasion" [level=2] [ref=f1e236]
+          - link "View all" [ref=f1e237]:
+            - /url: /occasions
+        - list [ref=f1e241]:
+          - listitem [ref=f1e242]:
+            - link "Date Night" [ref=f1e243]:
+              - /url: /occasions/date-night
+          - listitem [ref=f1e246]:
+            - link "College" [ref=f1e247]:
+              - /url: /occasions/college-school
+          - listitem [ref=f1e250]:
+            - link "Gym" [ref=f1e251]:
+              - /url: /occasions/gym-sports
+          - listitem [ref=f1e254]:
+            - link "Office" [ref=f1e255]:
+              - /url: /occasions/office-daily
+          - listitem [ref=f1e258]:
+            - link "Night Out" [ref=f1e259]:
+              - /url: /occasions/night-out
+          - listitem [ref=f1e262]:
+            - link "First Impression" [ref=f1e263]:
+              - /url: /occasions/first-impression
+    - region "Perfumes for Men" [ref=f1e267]:
+      - generic [ref=f1e268]:
+        - generic [ref=f1e269]:
+          - heading "Perfumes for Men" [level=2] [ref=f1e271]
+          - link "See all" [ref=f1e272]:
+            - /url: /shop?filter=gender&value=Men
+        - region "Perfumes for Men — swipe or drag to browse" [ref=f1e273]:
+          - group [ref=f1e274]:
+            - article [ref=f1e275]:
+              - generic [ref=f1e276]:
+                - generic [ref=f1e277]:
+                  - link [ref=f1e278]:
+                    - /url: /product/hume-acqua-di-gio-inspired-by-giorgio-armani-acqua-di-gio-profondo
+                    - img "Acqua di Gio" [ref=f1e279]
+                  - generic [ref=f1e281]: Best Seller
+                  - button "Add Acqua di Gio to bag" [ref=f1e283]:
+                    - generic [ref=f1e284]: +
+                - generic [ref=f1e285]:
+                  - link [ref=f1e286]:
+                    - /url: /product/hume-acqua-di-gio-inspired-by-giorgio-armani-acqua-di-gio-profondo
+                    - paragraph [ref=f1e287]: Fresh / Citrus / Aquatic
+                    - heading "Acqua di Gio" [level=3] [ref=f1e288]
+                    - paragraph [ref=f1e289]: Inspired by Acqua di Gio Profondo
+                  - paragraph [ref=f1e291]: ₹799 INR
+          - group [ref=f1e292]:
+            - article [ref=f1e293]:
+              - generic [ref=f1e294]:
+                - generic [ref=f1e295]:
+                  - link [ref=f1e296]:
+                    - /url: /product/hume-aventus-inspired-by-creed-creed-aventus
+                    - img "Aventus" [ref=f1e297]
+                  - generic [ref=f1e299]: Best Seller
+                  - button "Add Aventus to bag" [ref=f1e301]:
+                    - generic [ref=f1e302]: +
+                - generic [ref=f1e303]:
+                  - link [ref=f1e304]:
+                    - /url: /product/hume-aventus-inspired-by-creed-creed-aventus
+                    - paragraph [ref=f1e305]: Fresh / Citrus / Smoky
+                    - heading "Aventus" [level=3] [ref=f1e306]
+                    - paragraph [ref=f1e307]: Inspired by Creed Aventus
+                  - paragraph [ref=f1e309]: ₹799 INR
+          - group [ref=f1e310]:
+            - article [ref=f1e311]:
+              - generic [ref=f1e312]:
+                - generic [ref=f1e313]:
+                  - link [ref=f1e314]:
+                    - /url: /product/hume-sauvage-inspired-by-dior-dior-sauvage
+                    - img "Sauvage" [ref=f1e315]
+                  - generic [ref=f1e317]: Best Seller
+                  - button "Add Sauvage to bag" [ref=f1e319]:
+                    - generic [ref=f1e320]: +
+                - generic [ref=f1e321]:
+                  - link [ref=f1e322]:
+                    - /url: /product/hume-sauvage-inspired-by-dior-dior-sauvage
+                    - paragraph [ref=f1e323]: Fresh / Amber / Citrus
+                    - heading "Sauvage" [level=3] [ref=f1e324]
+                    - paragraph [ref=f1e325]: Inspired by Dior Sauvage
+                  - paragraph [ref=f1e327]: ₹799 INR
+          - group [ref=f1e328]:
+            - article [ref=f1e329]:
+              - generic [ref=f1e330]:
+                - generic [ref=f1e331]:
+                  - link [ref=f1e332]:
+                    - /url: /product/hume-the-blue-inspired-by-chanel-bleu-de-chanel
+                    - img "The Blue" [ref=f1e333]
+                  - generic [ref=f1e335]: Best Seller
+                  - button "Add The Blue to bag" [ref=f1e337]:
+                    - generic [ref=f1e338]: +
+                - generic [ref=f1e339]:
+                  - link [ref=f1e340]:
+                    - /url: /product/hume-the-blue-inspired-by-chanel-bleu-de-chanel
+                    - paragraph [ref=f1e341]: Woody / Citrus / Fresh
+                    - heading "The Blue" [level=3] [ref=f1e342]
+                    - paragraph [ref=f1e343]: Inspired by Bleu de Chanel
+                  - paragraph [ref=f1e345]: ₹799 INR
+          - group [ref=f1e346]:
+            - article [ref=f1e347]:
+              - generic [ref=f1e348]:
+                - generic [ref=f1e349]:
+                  - link [ref=f1e350]:
+                    - /url: /product/hume-strong-with-you-inspired-by-giorgio-armani-emporio-armani-stronger-with-you-intensely
+                    - img "Strong with you" [ref=f1e351]
+                  - generic [ref=f1e353]: HUME Special
+                  - button "Add Strong with you to bag" [ref=f1e355]:
+                    - generic [ref=f1e356]: +
+                - generic [ref=f1e357]:
+                  - link [ref=f1e358]:
+                    - /url: /product/hume-strong-with-you-inspired-by-giorgio-armani-emporio-armani-stronger-with-you-intensely
+                    - paragraph [ref=f1e359]: Sweet / Vanilla / Spicy
+                    - heading "Strong with you" [level=3] [ref=f1e360]
+                    - paragraph [ref=f1e361]: Inspired by Emporio Armani Stronger With You Intensely
+                  - paragraph [ref=f1e363]: ₹799 INR
+          - group [ref=f1e364]:
+            - article [ref=f1e365]:
+              - generic [ref=f1e366]:
+                - generic [ref=f1e367]:
+                  - link [ref=f1e368]:
+                    - /url: /product/hume-hawas-inspired-by-rasasi-rasasi-hawas
+                    - img "Hawas" [ref=f1e369]
+                  - button "Add Hawas to bag" [ref=f1e371]:
+                    - generic [ref=f1e372]: +
+                - generic [ref=f1e373]:
+                  - link [ref=f1e374]:
+                    - /url: /product/hume-hawas-inspired-by-rasasi-rasasi-hawas
+                    - paragraph [ref=f1e375]: Aquatic / Fresh / Fruity
+                    - heading "Hawas" [level=3] [ref=f1e376]
+                    - paragraph [ref=f1e377]: Inspired by Rasasi Hawas
+                  - paragraph [ref=f1e379]: ₹799 INR
+          - group [ref=f1e380]:
+            - article [ref=f1e381]:
+              - generic [ref=f1e382]:
+                - generic [ref=f1e383]:
+                  - link [ref=f1e384]:
+                    - /url: /product/hume-hugo-boss-man-inspired-by-hugo-boss-hugo-man
+                    - img "Hugo Boss Man" [ref=f1e385]
+                  - button "Add Hugo Boss Man to bag" [ref=f1e387]:
+                    - generic [ref=f1e388]: +
+                - generic [ref=f1e389]:
+                  - link [ref=f1e390]:
+                    - /url: /product/hume-hugo-boss-man-inspired-by-hugo-boss-hugo-man
+                    - paragraph [ref=f1e391]: Fresh / Woody
+                    - heading "Hugo Boss Man" [level=3] [ref=f1e392]
+                    - paragraph [ref=f1e393]: Inspired by Hugo Man
+                  - paragraph [ref=f1e395]: ₹799 INR
+          - group [ref=f1e396]:
+            - article [ref=f1e397]:
+              - generic [ref=f1e398]:
+                - generic [ref=f1e399]:
+                  - link [ref=f1e400]:
+                    - /url: /product/hume-imagine-inspired-by-louis-vuitton-imagination
+                    - img "imagine" [ref=f1e401]
+                  - button "Add imagine to bag" [ref=f1e403]:
+                    - generic [ref=f1e404]: +
+                - generic [ref=f1e405]:
+                  - link [ref=f1e406]:
+                    - /url: /product/hume-imagine-inspired-by-louis-vuitton-imagination
+                    - paragraph [ref=f1e407]: Fresh / Fresh Spicy / Citrus
+                    - heading "imagine" [level=3] [ref=f1e408]
+                    - paragraph [ref=f1e409]: Inspired by Imagination
+                  - paragraph [ref=f1e411]: ₹799 INR
+          - group [ref=f1e412]:
+            - article [ref=f1e413]:
+              - generic [ref=f1e414]:
+                - generic [ref=f1e415]:
+                  - link [ref=f1e416]:
+                    - /url: /product/hume-le-male-elixir-inspired-by-jean-paul-gaultier-le-male-elixir
+                    - img "Le Male Elixir" [ref=f1e417]
+                  - button "Add Le Male Elixir to bag" [ref=f1e419]:
+                    - generic [ref=f1e420]: +
+                - generic [ref=f1e421]:
+                  - link [ref=f1e422]:
+                    - /url: /product/hume-le-male-elixir-inspired-by-jean-paul-gaultier-le-male-elixir
+                    - paragraph [ref=f1e423]: Sweet / Amber / Vanilla
+                    - heading "Le Male Elixir" [level=3] [ref=f1e424]
+                    - paragraph [ref=f1e425]: Inspired by Le Male Elixir
+                  - paragraph [ref=f1e427]: ₹799 INR
+          - group [ref=f1e428]:
+            - article [ref=f1e429]:
+              - generic [ref=f1e430]:
+                - generic [ref=f1e431]:
+                  - link [ref=f1e432]:
+                    - /url: /product/hume-most-wanted-inspired-by-azzaro-the-most-wanted-parfum
+                    - img "Most Wanted" [ref=f1e433]
+                  - button "Add Most Wanted to bag" [ref=f1e435]:
+                    - generic [ref=f1e436]: +
+                - generic [ref=f1e437]:
+                  - link [ref=f1e438]:
+                    - /url: /product/hume-most-wanted-inspired-by-azzaro-the-most-wanted-parfum
+                    - paragraph [ref=f1e439]: Woody / Spicy / Vanilla
+                    - heading "Most Wanted" [level=3] [ref=f1e440]
+                    - paragraph [ref=f1e441]: Inspired by The Most Wanted Parfum
+                  - paragraph [ref=f1e443]: ₹799 INR
+          - group [ref=f1e444]:
+            - article [ref=f1e445]:
+              - generic [ref=f1e446]:
+                - generic [ref=f1e447]:
+                  - link [ref=f1e448]:
+                    - /url: /product/hume-oud-wood-inspired-by-tom-ford-tom-ford-oud-wood
+                    - img "Oud Wood" [ref=f1e449]
+                  - button "Add Oud Wood to bag" [ref=f1e451]:
+                    - generic [ref=f1e452]: +
+                - generic [ref=f1e453]:
+                  - link [ref=f1e454]:
+                    - /url: /product/hume-oud-wood-inspired-by-tom-ford-tom-ford-oud-wood
+                    - paragraph [ref=f1e455]: Oud / Woody
+                    - heading "Oud Wood" [level=3] [ref=f1e456]
+                    - paragraph [ref=f1e457]: Inspired by Tom Ford Oud Wood
+                  - paragraph [ref=f1e459]: ₹799 INR
+          - group [ref=f1e460]:
+            - article [ref=f1e461]:
+              - generic [ref=f1e462]:
+                - generic [ref=f1e463]:
+                  - link [ref=f1e464]:
+                    - /url: /product/hume-terre-de-hermes-inspired-by-hermes-terre-de-hermes
+                    - img "Terre de Hermes" [ref=f1e465]
+                  - button "Add Terre de Hermes to bag" [ref=f1e467]:
+                    - generic [ref=f1e468]: +
+                - generic [ref=f1e469]:
+                  - link [ref=f1e470]:
+                    - /url: /product/hume-terre-de-hermes-inspired-by-hermes-terre-de-hermes
+                    - paragraph [ref=f1e471]: Woody / Citrus / Patchouli
+                    - heading "Terre de Hermes" [level=3] [ref=f1e472]
+                    - paragraph [ref=f1e473]: Inspired by Terre de Hermes
+                  - paragraph [ref=f1e475]: ₹799 INR
+          - group [ref=f1e476]:
+            - article [ref=f1e477]:
+              - generic [ref=f1e478]:
+                - generic [ref=f1e479]:
+                  - link [ref=f1e480]:
+                    - /url: /product/hume-viking-spirit-inspired-by-creed-creed-viking
+                    - img "Viking Spirit" [ref=f1e481]
+                  - button "Add Viking Spirit to bag" [ref=f1e483]:
+                    - generic [ref=f1e484]: +
+                - generic [ref=f1e485]:
+                  - link [ref=f1e486]:
+                    - /url: /product/hume-viking-spirit-inspired-by-creed-creed-viking
+                    - paragraph [ref=f1e487]: Woody / Spicy / Fresh
+                    - heading "Viking Spirit" [level=3] [ref=f1e488]
+                    - paragraph [ref=f1e489]: Inspired by Creed Viking
+                  - paragraph [ref=f1e491]: ₹799 INR
+          - group [ref=f1e492]:
+            - article [ref=f1e493]:
+              - generic [ref=f1e494]:
+                - generic [ref=f1e495]:
+                  - link [ref=f1e496]:
+                    - /url: /product/hume-y-edp-inspired-by-yves-saint-laurent-ysl-y-edp
+                    - img "Y Edp" [ref=f1e497]
+                  - button "Add Y Edp to bag" [ref=f1e499]:
+                    - generic [ref=f1e500]: +
+                - generic [ref=f1e501]:
+                  - link [ref=f1e502]:
+                    - /url: /product/hume-y-edp-inspired-by-yves-saint-laurent-ysl-y-edp
+                    - paragraph [ref=f1e503]: Fresh / Woody / Citrus
+                    - heading "Y Edp" [level=3] [ref=f1e504]
+                    - paragraph [ref=f1e505]: Inspired by YSL Y EDP
+                  - paragraph [ref=f1e507]: ₹799 INR
+        - generic [ref=f1e508]:
+          - button "Previous fragrances in Perfumes for Men" [disabled] [ref=f1e509]
+          - generic [ref=f1e512]:
+            - paragraph [ref=f1e513]: 14 fragrances
+            - progressbar "Perfumes for Men browsing position" [ref=f1e514]
+          - button "Next fragrances in Perfumes for Men" [ref=f1e516]
+    - region "Perfumes for Women" [ref=f1e520]:
+      - generic [ref=f1e521]:
+        - generic [ref=f1e522]:
+          - heading "Perfumes for Women" [level=2] [ref=f1e524]
+          - link "See all" [ref=f1e525]:
+            - /url: /shop?filter=gender&value=Women
+        - region "Perfumes for Women — swipe or drag to browse" [ref=f1e526]:
+          - group [ref=f1e527]:
+            - article [ref=f1e528]:
+              - generic [ref=f1e529]:
+                - generic [ref=f1e530]:
+                  - link [ref=f1e531]:
+                    - /url: /product/hume-black-opium-inspired-by-ysl-black-opium
+                    - img "Black Opium" [ref=f1e532]
+                  - button "Add Black Opium to bag" [ref=f1e534]:
+                    - generic [ref=f1e535]: +
+                - generic [ref=f1e536]:
+                  - link [ref=f1e537]:
+                    - /url: /product/hume-black-opium-inspired-by-ysl-black-opium
+                    - paragraph [ref=f1e538]: Vanilla / Coffee / Sweet
+                    - heading "Black Opium" [level=3] [ref=f1e539]
+                    - paragraph [ref=f1e540]: Inspired by Black Opium
+                  - paragraph [ref=f1e542]: ₹799 INR
+          - group [ref=f1e543]:
+            - article [ref=f1e544]:
+              - generic [ref=f1e545]:
+                - generic [ref=f1e546]:
+                  - link [ref=f1e547]:
+                    - /url: /product/hume-flora-inspired-by-gucci-flora
+                    - img "Flora" [ref=f1e548]
+                  - button "Add Flora to bag" [ref=f1e550]:
+                    - generic [ref=f1e551]: +
+                - generic [ref=f1e552]:
+                  - link [ref=f1e553]:
+                    - /url: /product/hume-flora-inspired-by-gucci-flora
+                    - paragraph [ref=f1e554]: Floral / Citrus / Fresh
+                    - heading "Flora" [level=3] [ref=f1e555]
+                    - paragraph [ref=f1e556]: Inspired by Flora
+                  - paragraph [ref=f1e558]: ₹799 INR
+          - group [ref=f1e559]:
+            - article [ref=f1e560]:
+              - generic [ref=f1e561]:
+                - generic [ref=f1e562]:
+                  - link [ref=f1e563]:
+                    - /url: /product/hume-good-girl-inspired-by-carolina-herrera-carolina-herrera-good-girl-eau-de-parfum
+                    - img "Good Girl" [ref=f1e564]
+                  - button "Add Good Girl to bag" [ref=f1e566]:
+                    - generic [ref=f1e567]: +
+                - generic [ref=f1e568]:
+                  - link [ref=f1e569]:
+                    - /url: /product/hume-good-girl-inspired-by-carolina-herrera-carolina-herrera-good-girl-eau-de-parfum
+                    - paragraph [ref=f1e570]: Floral / Sweet / Gourmand
+                    - heading "Good Girl" [level=3] [ref=f1e571]
+                    - paragraph [ref=f1e572]: Inspired by Carolina Herrera Good Girl Eau De Parfum
+                  - paragraph [ref=f1e574]: ₹799 INR
+          - group [ref=f1e575]:
+            - article [ref=f1e576]:
+              - generic [ref=f1e577]:
+                - generic [ref=f1e578]:
+                  - link [ref=f1e579]:
+                    - /url: /product/hume-her-inspired-by-burberry-burberry-her
+                    - img "Her" [ref=f1e580]
+                  - button "Add Her to bag" [ref=f1e582]:
+                    - generic [ref=f1e583]: +
+                - generic [ref=f1e584]:
+                  - link [ref=f1e585]:
+                    - /url: /product/hume-her-inspired-by-burberry-burberry-her
+                    - paragraph [ref=f1e586]: Fruity / Gourmand / Floral
+                    - heading "Her" [level=3] [ref=f1e587]
+                    - paragraph [ref=f1e588]: Inspired by Burberry Her
+                  - paragraph [ref=f1e590]: ₹799 INR
+          - group [ref=f1e591]:
+            - article [ref=f1e592]:
+              - generic [ref=f1e593]:
+                - generic [ref=f1e594]:
+                  - link [ref=f1e595]:
+                    - /url: /product/hume-libre-intense-inspired-by-ysl-libre-intense
+                    - img "Libre Intense" [ref=f1e596]
+                  - button "Add Libre Intense to bag" [ref=f1e598]:
+                    - generic [ref=f1e599]: +
+                - generic [ref=f1e600]:
+                  - link [ref=f1e601]:
+                    - /url: /product/hume-libre-intense-inspired-by-ysl-libre-intense
+                    - paragraph [ref=f1e602]: Floral / Vanilla / Amber
+                    - heading "Libre Intense" [level=3] [ref=f1e603]
+                    - paragraph [ref=f1e604]: Inspired by Libre Intense
+                  - paragraph [ref=f1e606]: ₹799 INR
+          - group [ref=f1e607]:
+            - article [ref=f1e608]:
+              - generic [ref=f1e609]:
+                - generic [ref=f1e610]:
+                  - link [ref=f1e611]:
+                    - /url: /product/hume-no-5-inspired-by-chanel-no-5
+                    - img "No 5" [ref=f1e612]
+                  - button "Add No 5 to bag" [ref=f1e614]:
+                    - generic [ref=f1e615]: +
+                - generic [ref=f1e616]:
+                  - link [ref=f1e617]:
+                    - /url: /product/hume-no-5-inspired-by-chanel-no-5
+                    - paragraph [ref=f1e618]: Floral / Aldehydic / Powdery
+                    - heading "No 5" [level=3] [ref=f1e619]
+                    - paragraph [ref=f1e620]: Inspired by No 5
+                  - paragraph [ref=f1e622]: ₹799 INR
+        - generic [ref=f1e623]:
+          - button "Previous fragrances in Perfumes for Women" [disabled] [ref=f1e624]
+          - generic [ref=f1e627]:
+            - paragraph [ref=f1e628]: 6 fragrances
+            - progressbar "Perfumes for Women browsing position" [ref=f1e629]
+          - button "Next fragrances in Perfumes for Women" [ref=f1e631]
+    - generic [ref=f1e636]:
+      - generic [ref=f1e637]:
+        - paragraph [ref=f1e638]: The Collection
+        - heading "Timeless Elegance" [level=2] [ref=f1e639]
+        - paragraph [ref=f1e641]: Each fragrance is a tribute to the world's most iconic scents, blended for everyday confidence, strong value, and memorable wear.
+      - generic [ref=f1e642]:
+        - button "All fragrances 28" [pressed] [ref=f1e643]:
+          - text: All fragrances
+          - generic [ref=f1e644]: "28"
+        - button "Fresh 12" [ref=f1e645]:
+          - text: Fresh
+          - generic [ref=f1e646]: "12"
+        - button "Citrus 12" [ref=f1e647]:
+          - text: Citrus
+          - generic [ref=f1e648]: "12"
+        - button "Aquatic 2" [ref=f1e649]:
+          - text: Aquatic
+          - generic [ref=f1e650]: "2"
+        - button "Floral 6" [ref=f1e651]:
+          - text: Floral
+          - generic [ref=f1e652]: "6"
+        - button "Fruity 7" [ref=f1e653]:
+          - text: Fruity
+          - generic [ref=f1e654]: "7"
+        - button "Woody 17" [ref=f1e655]:
+          - text: Woody
+          - generic [ref=f1e656]: "17"
+        - button "Amber 8" [ref=f1e657]:
+          - text: Amber
+          - generic [ref=f1e658]: "8"
+        - button "Spicy 9" [ref=f1e659]:
+          - text: Spicy
+          - generic [ref=f1e660]: "9"
+        - button "+ 18 more families" [ref=f1e661]
+      - generic [ref=f1e662]:
+        - article [ref=f1e664]:
+          - generic [ref=f1e665]:
+            - generic [ref=f1e666]:
+              - link [ref=f1e667]:
+                - /url: /product/hume-acqua-di-gio-inspired-by-giorgio-armani-acqua-di-gio-profondo
+                - img "Acqua di Gio" [ref=f1e668]
+              - generic [ref=f1e670]: Best Seller
+              - button "Add Acqua di Gio to bag" [ref=f1e672]:
+                - generic [ref=f1e673]: +
+            - generic [ref=f1e674]:
+              - link [ref=f1e675]:
+                - /url: /product/hume-acqua-di-gio-inspired-by-giorgio-armani-acqua-di-gio-profondo
+                - paragraph [ref=f1e676]: Fresh / Citrus / Aquatic
+                - heading "Acqua di Gio" [level=3] [ref=f1e677]
+                - paragraph [ref=f1e678]: Inspired by Acqua di Gio Profondo
+              - paragraph [ref=f1e680]: ₹799 INR
+        - article [ref=f1e682]:
+          - generic [ref=f1e683]:
+            - generic [ref=f1e684]:
+              - link [ref=f1e685]:
+                - /url: /product/hume-aventus-inspired-by-creed-creed-aventus
+                - img "Aventus" [ref=f1e686]
+              - generic [ref=f1e688]: Best Seller
+              - button "Add Aventus to bag" [ref=f1e690]:
+                - generic [ref=f1e691]: +
+            - generic [ref=f1e692]:
+              - link [ref=f1e693]:
+                - /url: /product/hume-aventus-inspired-by-creed-creed-aventus
+                - paragraph [ref=f1e694]: Fresh / Citrus / Smoky
+                - heading "Aventus" [level=3] [ref=f1e695]
+                - paragraph [ref=f1e696]: Inspired by Creed Aventus
+              - paragraph [ref=f1e698]: ₹799 INR
+        - article [ref=f1e700]:
+          - generic [ref=f1e701]:
+            - generic [ref=f1e702]:
+              - link [ref=f1e703]:
+                - /url: /product/hume-sauvage-inspired-by-dior-dior-sauvage
+                - img "Sauvage" [ref=f1e704]
+              - generic [ref=f1e706]: Best Seller
+              - button "Add Sauvage to bag" [ref=f1e708]:
+                - generic [ref=f1e709]: +
+            - generic [ref=f1e710]:
+              - link [ref=f1e711]:
+                - /url: /product/hume-sauvage-inspired-by-dior-dior-sauvage
+                - paragraph [ref=f1e712]: Fresh / Amber / Citrus
+                - heading "Sauvage" [level=3] [ref=f1e713]
+                - paragraph [ref=f1e714]: Inspired by Dior Sauvage
+              - paragraph [ref=f1e716]: ₹799 INR
+        - article [ref=f1e718]:
+          - generic [ref=f1e719]:
+            - generic [ref=f1e720]:
+              - link [ref=f1e721]:
+                - /url: /product/hume-the-blue-inspired-by-chanel-bleu-de-chanel
+                - img "The Blue" [ref=f1e722]
+              - generic [ref=f1e724]: Best Seller
+              - button "Add The Blue to bag" [ref=f1e726]:
+                - generic [ref=f1e727]: +
+            - generic [ref=f1e728]:
+              - link [ref=f1e729]:
+                - /url: /product/hume-the-blue-inspired-by-chanel-bleu-de-chanel
+                - paragraph [ref=f1e730]: Woody / Citrus / Fresh
+                - heading "The Blue" [level=3] [ref=f1e731]
+                - paragraph [ref=f1e732]: Inspired by Bleu de Chanel
+              - paragraph [ref=f1e734]: ₹799 INR
+        - article [ref=f1e736]:
+          - generic [ref=f1e737]:
+            - generic [ref=f1e738]:
+              - link [ref=f1e739]:
+                - /url: /product/hume-omb-leather-inspired-by-tom-ford-ombre-leather
+                - img "Omb Leather" [ref=f1e740]
+              - generic [ref=f1e742]: HUME Special
+              - button "Add Omb Leather to bag" [ref=f1e744]:
+                - generic [ref=f1e745]: +
+            - generic [ref=f1e746]:
+              - link [ref=f1e747]:
+                - /url: /product/hume-omb-leather-inspired-by-tom-ford-ombre-leather
+                - paragraph [ref=f1e748]: Leather / Woody / Animalic
+                - heading "Omb Leather" [level=3] [ref=f1e749]
+                - paragraph [ref=f1e750]: Inspired by Ombre Leather
+              - generic [ref=f1e751]:
+                - paragraph [ref=f1e752]: ₹799 INR
+                - paragraph [ref=f1e753]: Only 2 left!
+        - article [ref=f1e755]:
+          - generic [ref=f1e756]:
+            - generic [ref=f1e757]:
+              - link [ref=f1e758]:
+                - /url: /product/hume-strong-with-you-inspired-by-giorgio-armani-emporio-armani-stronger-with-you-intensely
+                - img "Strong with you" [ref=f1e759]
+              - generic [ref=f1e761]: HUME Special
+              - button "Add Strong with you to bag" [ref=f1e763]:
+                - generic [ref=f1e764]: +
+            - generic [ref=f1e765]:
+              - link [ref=f1e766]:
+                - /url: /product/hume-strong-with-you-inspired-by-giorgio-armani-emporio-armani-stronger-with-you-intensely
+                - paragraph [ref=f1e767]: Sweet / Vanilla / Spicy
+                - heading "Strong with you" [level=3] [ref=f1e768]
+                - paragraph [ref=f1e769]: Inspired by Emporio Armani Stronger With You Intensely
+              - paragraph [ref=f1e771]: ₹799 INR
+      - link "View all fragrances" [ref=f1e773]:
+        - /url: /shop
+    - article [ref=f1e777]:
+      - link [ref=f1e778]:
+        - /url: /discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples
+        - heading "HUME Discovery Set" [level=2] [ref=f1e779]
+      - generic [ref=f1e781]:
+        - link "HUME Discovery Set" [ref=f1e782]:
+          - /url: /discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples
+          - img "HUME Discovery Set" [ref=f1e783]
+        - button "Show HUME Discovery Set image 1" [ref=f1e785]:
+          - img "HUME Discovery Set thumbnail 1" [ref=f1e786]
+      - paragraph [ref=f1e787]: A 15-piece tester box for finding the scent that actually works on your skin before committing to a full bottle.
+      - generic [ref=f1e788]:
+        - generic [ref=f1e789]:
+          - paragraph [ref=f1e790]: Discovery Set price
+          - paragraph [ref=f1e791]:
+            - generic [ref=f1e792]: ₹999 INR
+            - generic [ref=f1e793]: ₹1,500 INR
+        - generic [ref=f1e795]:
+          - paragraph [ref=f1e796]: Includes
+          - paragraph [ref=f1e797]: 15 x 3ml
+      - link "Choose testers" [ref=f1e798]:
+        - /url: /discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples
+    - generic [ref=f1e801]:
+      - generic [ref=f1e802]:
+        - paragraph [ref=f1e803]: HUME In Motion
+        - heading "See The Ritual" [level=2] [ref=f1e804]
+      - generic [ref=f1e805]:
+        - button "Viewing Packing" [ref=f1e806]:
+          - generic [ref=f1e808]:
+            - paragraph [ref=f1e809]: "01"
+            - heading "Packing" [level=3] [ref=f1e810]
+            - paragraph [ref=f1e811]: Packed with care before dispatch
+        - button "Open Perfume Unboxing" [ref=f1e813]:
+          - generic [ref=f1e815]:
+            - paragraph [ref=f1e816]: "02"
+            - heading "Perfume Unboxing" [level=3] [ref=f1e817]
+            - paragraph [ref=f1e818]: The first look at your HUME box
+        - button "Open Whole Unboxing" [ref=f1e819]:
+          - generic [ref=f1e821]:
+            - paragraph [ref=f1e822]: "03"
+            - heading "Whole Unboxing" [level=3] [ref=f1e823]
+            - paragraph [ref=f1e824]: From seal to bottle in one ritual
+      - generic [ref=f1e825]:
+        - button "Go to video 1" [ref=f1e826]
+        - button "Go to video 2" [ref=f1e827]
+        - button "Go to video 3" [ref=f1e828]
+    - generic [ref=f1e831]:
+      - generic [ref=f1e836]:
+        - paragraph [ref=f1e837]: Sustainable Luxury
+        - heading "The Refill Program" [level=2] [ref=f1e838]
+        - paragraph [ref=f1e839]: Refill your used HUME bottle for just ₹800 and continue your signature scent journey with a conscious, premium replenishment service.
+        - link "Explore Refill Program" [ref=f1e840]:
+          - /url: /refill-subscription
+      - generic [ref=f1e842]:
+        - img "30 perfume oil" [ref=f1e844]
+        - img "affordable luxury" [ref=f1e846]
+        - img "express delivery" [ref=f1e848]
+        - img "made in india" [ref=f1e850]
+        - img "secured payment" [ref=f1e852]
+        - img "30 perfume oil" [ref=f1e854]
+        - img "affordable luxury" [ref=f1e856]
+        - img "express delivery" [ref=f1e858]
+        - img "made in india" [ref=f1e860]
+        - img "secured payment" [ref=f1e862]
+    - generic [ref=f1e865]:
+      - generic [ref=f1e866]:
+        - paragraph [ref=f1e867]: Customer Love
+        - heading "What Our Buyers Say" [level=2] [ref=f1e868]
+        - paragraph [ref=f1e870]: Real feedback from HUME customers across fresh, woody, gourmand, and signature profiles.
+      - button "Write a review" [ref=f1e873]
+      - generic [ref=f1e876]:
+        - article [ref=f1e877]:
+          - generic [ref=f1e878]: "\""
+          - generic [ref=f1e879]:
+            - img "5 out of 5 stars" [ref=f1e881]
+            - paragraph [ref=f1e892]: “Luxury perfume at attainable price. Projection, longevity both are top notch. Blind purchase in simple words.”
+          - generic [ref=f1e893]:
+            - generic [ref=f1e894]:
+              - generic [ref=f1e895]:
+                - paragraph [ref=f1e896]: Dhanush
+                - paragraph [ref=f1e897]: September 2026
+                - paragraph [ref=f1e898]: Bangalore
+              - generic [ref=f1e899]: D
+            - generic [ref=f1e900]:
+              - paragraph [ref=f1e901]: Reviewed
+              - link "Omb Leather" [ref=f1e902]:
+                - /url: /product/hume-omb-leather-inspired-by-tom-ford-ombre-leather#reviews
+              - paragraph [ref=f1e903]: Inspired by Ombre Leather
+        - article [ref=f1e904]:
+          - generic [ref=f1e905]: "\""
+          - generic [ref=f1e906]:
+            - generic [ref=f1e907]:
+              - img "5 out of 5 stars" [ref=f1e908]
+              - generic [ref=f1e919]: Verified
+            - paragraph [ref=f1e920]: “Asked my boyfriend to try this and now he won't wear anything else. Fresh and long-lasting in Chennai heat which is seriously impressive.”
+          - generic [ref=f1e921]:
+            - generic [ref=f1e922]:
+              - generic [ref=f1e923]:
+                - paragraph [ref=f1e924]: Divya N
+                - paragraph [ref=f1e925]: April 2026
+                - paragraph [ref=f1e926]: Chennai
+              - generic [ref=f1e927]: D
+            - generic [ref=f1e928]:
+              - paragraph [ref=f1e929]: Reviewed
+              - link "Y Edp" [ref=f1e930]:
+                - /url: /product/hume-y-edp-inspired-by-yves-saint-laurent-ysl-y-edp#reviews
+              - paragraph [ref=f1e931]: Inspired by YSL Y EDP
+        - article [ref=f1e932]:
+          - generic [ref=f1e933]: "\""
+          - generic [ref=f1e934]:
+            - generic [ref=f1e935]:
+              - img "4 out of 5 stars" [ref=f1e936]
+              - generic [ref=f1e947]: Verified
+            - paragraph [ref=f1e948]: “Very versatile â€“ not too formal, not too casual. I wear this to work, to the gym, on dates. It adapts to every situation. Rare quality in a fragrance.”
+          - generic [ref=f1e949]:
+            - generic [ref=f1e950]:
+              - generic [ref=f1e951]:
+                - paragraph [ref=f1e952]: Neeraj K
+                - paragraph [ref=f1e953]: April 2026
+                - paragraph [ref=f1e954]: Bengaluru
+              - generic [ref=f1e955]: "N"
+            - generic [ref=f1e956]:
+              - paragraph [ref=f1e957]: Reviewed
+              - link "Y Edp" [ref=f1e958]:
+                - /url: /product/hume-y-edp-inspired-by-yves-saint-laurent-ysl-y-edp#reviews
+              - paragraph [ref=f1e959]: Inspired by YSL Y EDP
+        - article [ref=f1e960]:
+          - generic [ref=f1e961]: "\""
+          - generic [ref=f1e962]:
+            - generic [ref=f1e963]:
+              - img "5 out of 5 stars" [ref=f1e964]
+              - generic [ref=f1e975]: Verified
+            - paragraph [ref=f1e976]: “Got this for my husband for our anniversary. The combination of apple, sage, and cedar is so well-balanced. He has gotten more confident since he started wearing it.”
+          - generic [ref=f1e977]:
+            - generic [ref=f1e978]:
+              - generic [ref=f1e979]:
+                - paragraph [ref=f1e980]: Pallavi S
+                - paragraph [ref=f1e981]: April 2026
+                - paragraph [ref=f1e982]: Mumbai
+              - generic [ref=f1e983]: P
+            - generic [ref=f1e984]:
+              - paragraph [ref=f1e985]: Reviewed
+              - link "Y Edp" [ref=f1e986]:
+                - /url: /product/hume-y-edp-inspired-by-yves-saint-laurent-ysl-y-edp#reviews
+              - paragraph [ref=f1e987]: Inspired by YSL Y EDP
+        - article [ref=f1e988]:
+          - generic [ref=f1e989]: "\""
+          - generic [ref=f1e990]:
+            - generic [ref=f1e991]:
+              - img "5 out of 5 stars" [ref=f1e992]
+              - generic [ref=f1e1003]: Verified
+            - paragraph [ref=f1e1004]: “Fresh fougere with real depth in the drydown. My go-to for any occasion where I need to look and smell put together. Clean, modern, masculine.”
+          - generic [ref=f1e1005]:
+            - generic [ref=f1e1006]:
+              - generic [ref=f1e1007]:
+                - paragraph [ref=f1e1008]: Ayush T
+                - paragraph [ref=f1e1009]: April 2026
+                - paragraph [ref=f1e1010]: Delhi
+              - generic [ref=f1e1011]: A
+            - generic [ref=f1e1012]:
+              - paragraph [ref=f1e1013]: Reviewed
+              - link "Y Edp" [ref=f1e1014]:
+                - /url: /product/hume-y-edp-inspired-by-yves-saint-laurent-ysl-y-edp#reviews
+              - paragraph [ref=f1e1015]: Inspired by YSL Y EDP
+        - article [ref=f1e1016]:
+          - generic [ref=f1e1017]: "\""
+          - generic [ref=f1e1018]:
+            - generic [ref=f1e1019]:
+              - img "5 out of 5 stars" [ref=f1e1020]
+              - generic [ref=f1e1031]: Verified
+            - paragraph [ref=f1e1032]: “For Indian summers this is my secret weapon. Shower, spray, forget. Stays fresh all day without ever going sour. Brilliant.”
+          - generic [ref=f1e1033]:
+            - generic [ref=f1e1034]:
+              - generic [ref=f1e1035]:
+                - paragraph [ref=f1e1036]: Tarun S
+                - paragraph [ref=f1e1037]: April 2026
+                - paragraph [ref=f1e1038]: Lucknow
+              - generic [ref=f1e1039]: T
+            - generic [ref=f1e1040]:
+              - paragraph [ref=f1e1041]: Reviewed
+              - link "Viking Spirit" [ref=f1e1042]:
+                - /url: /product/hume-viking-spirit-inspired-by-creed-creed-viking#reviews
+              - paragraph [ref=f1e1043]: Inspired by Creed Viking
+        - article [ref=f1e1044]:
+          - generic [ref=f1e1045]: "\""
+          - generic [ref=f1e1046]:
+            - generic [ref=f1e1047]:
+              - img "4 out of 5 stars" [ref=f1e1048]
+              - generic [ref=f1e1059]: Verified
+            - paragraph [ref=f1e1060]: “Bought for my brother's birthday. The box and bottle look so premium. He almost didn't believe the price. Smells like it should cost much more.”
+          - generic [ref=f1e1061]:
+            - generic [ref=f1e1062]:
+              - generic [ref=f1e1063]:
+                - paragraph [ref=f1e1064]: Kavya N
+                - paragraph [ref=f1e1065]: April 2026
+                - paragraph [ref=f1e1066]: Bengaluru
+              - generic [ref=f1e1067]: K
+            - generic [ref=f1e1068]:
+              - paragraph [ref=f1e1069]: Reviewed
+              - link "Viking Spirit" [ref=f1e1070]:
+                - /url: /product/hume-viking-spirit-inspired-by-creed-creed-viking#reviews
+              - paragraph [ref=f1e1071]: Inspired by Creed Viking
+        - article [ref=f1e1072]:
+          - generic [ref=f1e1073]: "\""
+          - generic [ref=f1e1074]:
+            - generic [ref=f1e1075]:
+              - img "5 out of 5 stars" [ref=f1e1076]
+              - generic [ref=f1e1087]: Verified
+            - paragraph [ref=f1e1088]: “This smells expensive in a way that is hard to explain. Fresh citrus then deep woods then spice. The progression is beautiful. Multiple compliments every day.”
+          - generic [ref=f1e1089]:
+            - generic [ref=f1e1090]:
+              - generic [ref=f1e1091]:
+                - paragraph [ref=f1e1092]: Shubham G
+                - paragraph [ref=f1e1093]: April 2026
+                - paragraph [ref=f1e1094]: Delhi
+              - generic [ref=f1e1095]: S
+            - generic [ref=f1e1096]:
+              - paragraph [ref=f1e1097]: Reviewed
+              - link "Viking Spirit" [ref=f1e1098]:
+                - /url: /product/hume-viking-spirit-inspired-by-creed-creed-viking#reviews
+              - paragraph [ref=f1e1099]: Inspired by Creed Viking
+    - generic [ref=f1e1102]:
+      - img "HUME Spaces luxury home scenting" [ref=f1e1104]
+      - generic [ref=f1e1105]:
+        - paragraph [ref=f1e1106]: Introducing HUME Spaces
+        - heading [level=2] [ref=f1e1107]:
+          - text: Fragrance,
+          - emphasis [ref=f1e1108]: made architectural.
+        - paragraph [ref=f1e1109]: Reed diffusers, programmable scent systems and signature scent design for considered homes and remarkable properties.
+        - link "Enter HUME Spaces" [ref=f1e1110]:
+          - /url: /spaces
+    - generic [ref=f1e1116]:
+      - generic [ref=f1e1117]:
+        - paragraph [ref=f1e1118]: Customer Questions
+        - heading "Frequently Asked Questions" [level=2] [ref=f1e1119]
+        - paragraph [ref=f1e1121]: Everything customers usually want to know before choosing a HUME fragrance.
+      - generic [ref=f1e1122]:
+        - group [ref=f1e1123]:
+          - generic "What are inspired perfumes? +" [ref=f1e1124] [cursor=pointer]:
+            - generic [ref=f1e1125]: What are inspired perfumes?
+            - generic [ref=f1e1126]: +
+          - paragraph [ref=f1e1128]: Inspired perfumes are fragrances created to capture the overall character and feel of iconic scent profiles. HUME crafts refined interpretations using premium ingredients and a modern EDP approach.
+        - group [ref=f1e1129]:
+          - generic "How long do HUME perfumes last? +" [ref=f1e1130] [cursor=pointer]:
+            - generic [ref=f1e1131]: How long do HUME perfumes last?
+            - generic [ref=f1e1132]: +
+          - paragraph [ref=f1e1134]: Most HUME perfumes are designed for 6 to 12+ hours of wear depending on the scent family, weather, skin type, and spray count. Richer woody, amber, oud, and gourmand profiles usually last the longest.
+        - group [ref=f1e1135]:
+          - generic "Are HUME perfumes strong enough for Indian weather? +" [ref=f1e1136] [cursor=pointer]:
+            - generic [ref=f1e1137]: Are HUME perfumes strong enough for Indian weather?
+            - generic [ref=f1e1138]: +
+          - paragraph [ref=f1e1140]: Yes. HUME fragrances are built with Indian weather in mind, so they are designed to project well and remain noticeable through heat, humidity, office wear, and evening outings.
+        - group [ref=f1e1141]:
+          - generic "Are HUME perfumes the same as designer originals? +" [ref=f1e1142] [cursor=pointer]:
+            - generic [ref=f1e1143]: Are HUME perfumes the same as designer originals?
+            - generic [ref=f1e1144]: +
+        - group [ref=f1e1145]:
+          - generic "Which HUME perfumes are best sellers? +" [ref=f1e1146] [cursor=pointer]:
+            - generic [ref=f1e1147]: Which HUME perfumes are best sellers?
+            - generic [ref=f1e1148]: +
+        - group [ref=f1e1149]:
+          - generic "Do you offer perfumes for office, date night, and daily wear? +" [ref=f1e1150] [cursor=pointer]:
+            - generic [ref=f1e1151]: Do you offer perfumes for office, date night, and daily wear?
+            - generic [ref=f1e1152]: +
+        - group [ref=f1e1153]:
+          - generic "Can I try smaller formats before choosing a full bottle? +" [ref=f1e1154] [cursor=pointer]:
+            - generic [ref=f1e1155]: Can I try smaller formats before choosing a full bottle?
+            - generic [ref=f1e1156]: +
+        - group [ref=f1e1157]:
+          - generic "Do you offer refill options? +" [ref=f1e1158] [cursor=pointer]:
+            - generic [ref=f1e1159]: Do you offer refill options?
+            - generic [ref=f1e1160]: +
+        - group [ref=f1e1161]:
+          - generic "How do I choose the right HUME perfume for me? +" [ref=f1e1162] [cursor=pointer]:
+            - generic [ref=f1e1163]: How do I choose the right HUME perfume for me?
+            - generic [ref=f1e1164]: +
+        - group [ref=f1e1165]:
+          - generic "Does HUME deliver across India? +" [ref=f1e1166] [cursor=pointer]:
+            - generic [ref=f1e1167]: Does HUME deliver across India?
+            - generic [ref=f1e1168]: +
+    - generic [ref=f1e1171]:
+      - generic [ref=f1e1172]:
+        - generic [ref=f1e1173]:
+          - paragraph [ref=f1e1174]: Fragrance Guides
+          - heading "Explore Search Guides" [level=2] [ref=f1e1175]
+        - link "View All Guides" [ref=f1e1176]:
+          - /url: /fragrance-guides
+      - generic [ref=f1e1177]:
+        - link "AI Search Best Perfumes For Men Available Online In India →" [ref=f1e1178]:
+          - /url: /best-perfumes-for-men-available-online-in-india
+          - generic [ref=f1e1179]: AI Search
+          - generic [ref=f1e1180]: Best Perfumes For Men Available Online In India
+          - generic [ref=f1e1181]: →
+        - link "AI Search Best Long-Lasting Perfumes For Men →" [ref=f1e1182]:
+          - /url: /best-long-lasting-perfumes-for-men
+          - generic [ref=f1e1183]: AI Search
+          - generic [ref=f1e1184]: Best Long-Lasting Perfumes For Men
+          - generic [ref=f1e1185]: →
+        - link "Education Difference Between EDP And EDT →" [ref=f1e1186]:
+          - /url: /difference-between-edp-and-edt
+          - generic [ref=f1e1187]: Education
+          - generic [ref=f1e1188]: Difference Between EDP And EDT
+          - generic [ref=f1e1189]: →
+        - link "Education Fragrance Families Explained →" [ref=f1e1190]:
+          - /url: /fragrance-families-explained
+          - generic [ref=f1e1191]: Education
+          - generic [ref=f1e1192]: Fragrance Families Explained
+          - generic [ref=f1e1193]: →
+        - link "How-To How To Apply Perfume For Maximum Longevity →" [ref=f1e1194]:
+          - /url: /how-to-apply-perfume-for-maximum-longevity
+          - generic [ref=f1e1195]: How-To
+          - generic [ref=f1e1196]: How To Apply Perfume For Maximum Longevity
+          - generic [ref=f1e1197]: →
+        - link "How-To How To Choose A Signature Scent →" [ref=f1e1198]:
+          - /url: /how-to-choose-a-signature-scent-from-popular-perfume-brands
+          - generic [ref=f1e1199]: How-To
+          - generic [ref=f1e1200]: How To Choose A Signature Scent
+          - generic [ref=f1e1201]: →
+        - link "Budget Affordable Long-Lasting Perfumes Under 1500 INR →" [ref=f1e1202]:
+          - /url: /affordable-long-lasting-perfumes-under-1500-inr
+          - generic [ref=f1e1203]: Budget
+          - generic [ref=f1e1204]: Affordable Long-Lasting Perfumes Under 1500 INR
+          - generic [ref=f1e1205]: →
+        - link "Women Affordable Luxury Perfume Brands For Women →" [ref=f1e1206]:
+          - /url: /affordable-luxury-perfume-brands-for-women
+          - generic [ref=f1e1207]: Women
+          - generic [ref=f1e1208]: Affordable Luxury Perfume Brands For Women
+          - generic [ref=f1e1209]: →
+    - generic [ref=f1e1213]:
+      - img "HUME perfume collection" [ref=f1e1215]
+      - generic [ref=f1e1216]:
+        - paragraph [ref=f1e1217]: Our Philosophy
+        - heading "The Art of Perfumery" [level=2] [ref=f1e1218]
+        - paragraph [ref=f1e1220]: At HUME, we believe that luxury should be accessible. Our mission is to democratise fine fragrance, offering exceptional interpretations of the world's most coveted scents at a fraction of the price.
+        - generic [ref=f1e1221]:
+          - generic [ref=f1e1222]:
+            - heading "Finest Ingredients" [level=3] [ref=f1e1223]
+            - paragraph [ref=f1e1224]: We source only the highest quality raw materials from renowned perfumeries across France and beyond.
+          - generic [ref=f1e1225]:
+            - heading "Master Craftsmanship" [level=3] [ref=f1e1226]
+            - paragraph [ref=f1e1227]: Our perfumers meticulously analyse and recreate each note to ensure authentic olfactory experiences.
+          - generic [ref=f1e1228]:
+            - heading "Lasting Impression" [level=3] [ref=f1e1229]
+            - paragraph [ref=f1e1230]: Formulated for exceptional longevity, our fragrances evolve beautifully throughout the day.
+    - generic [ref=f1e1233]:
+      - generic [ref=f1e1235]:
+        - generic [ref=f1e1236]: The Journal
+        - heading "Latest Articles" [level=2] [ref=f1e1237]
+      - generic [ref=f1e1238]:
+        - 'link "Fragrance Guides 5 min read 01 → Summer 2026 Fragrance Trends: The New Launches & Scent Profiles Shaping This Season From breakout tropical-lactonic blends to Fragrance Foundation winners, discover the major scent profiles, new releases, and trends shaping Summer 2026. Featured Story Read Article →" [ref=f1e1239]':
+          - /url: /blog/summer-2026-fragrance-trends-and-launches
+          - generic [ref=f1e1242]:
+            - generic [ref=f1e1243]:
+              - generic [ref=f1e1244]:
+                - generic [ref=f1e1245]: Fragrance Guides
+                - generic [ref=f1e1246]: 5 min read
+              - generic [ref=f1e1247]:
+                - generic [ref=f1e1248]: "01"
+                - generic [ref=f1e1249]: →
+            - 'heading "Summer 2026 Fragrance Trends: The New Launches & Scent Profiles Shaping This Season" [level=3] [ref=f1e1250]'
+            - paragraph [ref=f1e1251]: From breakout tropical-lactonic blends to Fragrance Foundation winners, discover the major scent profiles, new releases, and trends shaping Summer 2026.
+            - generic [ref=f1e1252]:
+              - generic [ref=f1e1253]: Featured Story
+              - generic [ref=f1e1254]: Read Article →
+        - 'link "Fragrance Guides 18 min read 02 → The Royal Blend: Why the HUME SRK Special Clone is the Fragrance of a King In the world of celebrity-inspired fragrances, there are tributes, and then there are creations that truly capture the essence of an icon. Featured Story Read Article →" [ref=f1e1255]':
+          - /url: /blog/hume-srk-special-clone-fragrance-of-a-king
+          - generic [ref=f1e1258]:
+            - generic [ref=f1e1259]:
+              - generic [ref=f1e1260]:
+                - generic [ref=f1e1261]: Fragrance Guides
+                - generic [ref=f1e1262]: 18 min read
+              - generic [ref=f1e1263]:
+                - generic [ref=f1e1264]: "02"
+                - generic [ref=f1e1265]: →
+            - 'heading "The Royal Blend: Why the HUME SRK Special Clone is the Fragrance of a King" [level=3] [ref=f1e1266]'
+            - paragraph [ref=f1e1267]: In the world of celebrity-inspired fragrances, there are tributes, and then there are creations that truly capture the essence of an icon.
+            - generic [ref=f1e1268]:
+              - generic [ref=f1e1269]: Featured Story
+              - generic [ref=f1e1270]: Read Article →
+      - generic [ref=f1e1271]:
+        - 'link "Fragrance Guides → The Explosive Icon: Why the HUME Spicebomb Clone is the Ultimate Cold-Weather Weapon 17 min read Journal" [ref=f1e1272]':
+          - /url: /blog/hume-spicebomb-clone-ultimate-cold-weather-weapon
+          - generic [ref=f1e1274]:
+            - generic [ref=f1e1275]:
+              - generic [ref=f1e1276]: Fragrance Guides
+              - generic [ref=f1e1277]: →
+            - 'heading "The Explosive Icon: Why the HUME Spicebomb Clone is the Ultimate Cold-Weather Weapon" [level=3] [ref=f1e1278]'
+            - generic [ref=f1e1279]:
+              - generic [ref=f1e1280]: 17 min read
+              - generic [ref=f1e1281]: Journal
+        - 'link "Fragrance Guides → The Blue Legend Reborn: Why the HUME Sauvage Clone is the Scent of the Modern Man 17 min read Journal" [ref=f1e1282]':
+          - /url: /blog/hume-sauvage-clone-scent-of-modern-man
+          - generic [ref=f1e1284]:
+            - generic [ref=f1e1285]:
+              - generic [ref=f1e1286]: Fragrance Guides
+              - generic [ref=f1e1287]: →
+            - 'heading "The Blue Legend Reborn: Why the HUME Sauvage Clone is the Scent of the Modern Man" [level=3] [ref=f1e1288]'
+            - generic [ref=f1e1289]:
+              - generic [ref=f1e1290]: 17 min read
+              - generic [ref=f1e1291]: Journal
+        - 'link "Fragrance Guides → The Shadow of the Desert: Why the HUME Ombre Nomade Clone is the Ultimate Oud Masterpiece 17 min read Journal" [ref=f1e1292]':
+          - /url: /blog/hume-ombre-nomade-clone-ultimate-oud-masterpiece
+          - generic [ref=f1e1294]:
+            - generic [ref=f1e1295]:
+              - generic [ref=f1e1296]: Fragrance Guides
+              - generic [ref=f1e1297]: →
+            - 'heading "The Shadow of the Desert: Why the HUME Ombre Nomade Clone is the Ultimate Oud Masterpiece" [level=3] [ref=f1e1298]'
+            - generic [ref=f1e1299]:
+              - generic [ref=f1e1300]: 17 min read
+              - generic [ref=f1e1301]: Journal
+        - 'link "Fragrance Guides → The Scent of Rebellion: Why the HUME Ombre Leather Clone is the Ultimate Statement of Bold Individuality 16 min read Journal" [ref=f1e1302]':
+          - /url: /blog/hume-ombre-leather-clone-ultimate-bold-individuality
+          - generic [ref=f1e1304]:
+            - generic [ref=f1e1305]:
+              - generic [ref=f1e1306]: Fragrance Guides
+              - generic [ref=f1e1307]: →
+            - 'heading "The Scent of Rebellion: Why the HUME Ombre Leather Clone is the Ultimate Statement of Bold Individuality" [level=3] [ref=f1e1308]'
+            - generic [ref=f1e1309]:
+              - generic [ref=f1e1310]: 16 min read
+              - generic [ref=f1e1311]: Journal
+      - link "View All Articles →" [ref=f1e1313]:
+        - /url: /blog
+    - generic [ref=f1e1317]:
+      - generic [ref=f1e1318]:
+        - paragraph [ref=f1e1319]: Our Story
+        - heading "A Legacy of Excellence" [level=2] [ref=f1e1320]
+      - generic [ref=f1e1322]:
+        - paragraph [ref=f1e1323]: Founded with a passion for fine fragrance and a commitment to accessibility, HUME represents a new chapter in the world of perfumery.
+        - paragraph [ref=f1e1324]: We understand that a signature scent is more than a luxury—it's an expression of identity. Our artisans work tirelessly to capture the essence of iconic fragrances, from the fresh citrus notes of Eau Sauvage to the rich complexity of Creed Aventus.
+        - paragraph [ref=f1e1325]: Every HUME creation undergoes rigorous development and testing, ensuring that each bottle delivers an authentic olfactory journey that rivals the original at a fraction of the investment.
+      - generic [ref=f1e1326]:
+        - generic [ref=f1e1327]:
+          - paragraph [ref=f1e1328]: 50+
+          - paragraph [ref=f1e1329]: Fragrances
+        - generic [ref=f1e1330]:
+          - paragraph [ref=f1e1331]: 10k+
+          - paragraph [ref=f1e1332]: Happy Clients
+        - generic [ref=f1e1333]:
+          - paragraph [ref=f1e1334]: 5★
+          - paragraph [ref=f1e1335]: Reviews
+    - generic [ref=f1e1337]:
+      - generic [ref=f1e1338]:
+        - generic [ref=f1e1339]:
+          - link "HUME FRAGRANCE" [ref=f1e1340]:
+            - /url: /
+            - generic [ref=f1e1341]: HUME
+            - generic [ref=f1e1342]: FRAGRANCE
+          - paragraph [ref=f1e1343]: Premium inspired perfumes crafted for modern luxury, long wear, and signature presence.
+          - generic [ref=f1e1344]:
+            - paragraph [ref=f1e1345]: hello@humefragrance.com
+            - paragraph [ref=f1e1346]: "WhatsApp: 9559024822"
+            - paragraph [ref=f1e1347]: Kannauj, India's City of Scent
+          - generic [ref=f1e1348]:
+            - link "Queries on WhatsApp" [ref=f1e1349]:
+              - /url: https://wa.me/919559024822
+            - link "Follow on Instagram" [ref=f1e1350]:
+              - /url: https://www.instagram.com/hume.perfume/
+        - generic [ref=f1e1351]:
+          - heading "Shop" [level=4] [ref=f1e1352]
+          - navigation [ref=f1e1353]:
+            - link "Shop All Perfumes" [ref=f1e1354]:
+              - /url: /shop
+            - link "Discovery Set" [ref=f1e1355]:
+              - /url: /discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples
+            - link "Celebrities' Favorites" [ref=f1e1356]:
+              - /url: /celebrities-favorites
+        - generic [ref=f1e1357]:
+          - heading "Gifting" [level=4] [ref=f1e1358]
+          - navigation [ref=f1e1359]:
+            - link "Corporate Gifting" [ref=f1e1360]:
+              - /url: /corporate-gifting
+            - link "Wedding Gifts" [ref=f1e1361]:
+              - /url: /wedding-gifts
+            - link "Raksha Bandhan Gifts" [ref=f1e1362]:
+              - /url: /raksha-bandhan-gifts
+            - link "Diwali Gifts" [ref=f1e1363]:
+              - /url: /diwali-gifts
+            - link "Holi Gifts" [ref=f1e1364]:
+              - /url: /holi-gifts
+            - link "New Year's Gifts" [ref=f1e1365]:
+              - /url: /new-years-gifts
+            - link "Christmas Gifts" [ref=f1e1366]:
+              - /url: /christmas-gifts
+        - generic [ref=f1e1367]:
+          - heading "Spaces" [level=4] [ref=f1e1368]
+          - navigation [ref=f1e1369]:
+            - link "HUME Spaces" [ref=f1e1370]:
+              - /url: /spaces
+            - link "For the Home" [ref=f1e1371]:
+              - /url: /spaces/home
+            - link "For Business" [ref=f1e1372]:
+              - /url: /spaces/for-business
+            - link "Scent Machines" [ref=f1e1373]:
+              - /url: /spaces/scent-machines
+            - link "Reed Diffusers" [ref=f1e1374]:
+              - /url: /spaces/reed-diffusers
+            - link "Signature Scent Studio" [ref=f1e1375]:
+              - /url: /spaces/signature-scent-studio
+            - link "Plan My Space" [ref=f1e1376]:
+              - /url: /spaces/selector
+        - generic [ref=f1e1377]:
+          - heading "Categories" [level=4] [ref=f1e1378]
+          - navigation [ref=f1e1379]:
+            - link "Fresh Fragrances" [ref=f1e1380]:
+              - /url: /shop?filter=nature&value=fresh
+            - link "Citrus Fragrances" [ref=f1e1381]:
+              - /url: /shop?filter=nature&value=citrus
+            - link "Aquatic Fragrances" [ref=f1e1382]:
+              - /url: /shop?filter=nature&value=aquatic
+            - link "Floral Fragrances" [ref=f1e1383]:
+              - /url: /shop?filter=nature&value=floral
+            - link "Fruity Fragrances" [ref=f1e1384]:
+              - /url: /shop?filter=nature&value=fruity
+            - link "Woody Fragrances" [ref=f1e1385]:
+              - /url: /shop?filter=nature&value=woody
+            - link "Amber Fragrances" [ref=f1e1386]:
+              - /url: /shop?filter=nature&value=amber
+            - link "Spicy Fragrances" [ref=f1e1387]:
+              - /url: /shop?filter=nature&value=spicy
+        - generic [ref=f1e1388]:
+          - heading "Discover" [level=4] [ref=f1e1389]
+          - navigation [ref=f1e1390]:
+            - link "Your First Perfume" [ref=f1e1391]:
+              - /url: /perfume-beginners
+            - link "Fragrance Guides Hub" [ref=f1e1392]:
+              - /url: /fragrance-guides
+            - link "Journal" [ref=f1e1393]:
+              - /url: /blog
+            - link "Scent Quiz" [ref=f1e1394]:
+              - /url: /scent-quiz
+            - link "Perfume Alternatives" [ref=f1e1395]:
+              - /url: /alternatives/creed-aventus
+            - link "Oud Alternatives" [ref=f1e1396]:
+              - /url: /alternatives/ombre-nomade
+        - generic [ref=f1e1397]:
+          - heading "Company" [level=4] [ref=f1e1398]
+          - navigation [ref=f1e1399]:
+            - link "About HUME" [ref=f1e1400]:
+              - /url: /#about
+            - link "Our Craft" [ref=f1e1401]:
+              - /url: /#craft
+            - link "Best Sellers" [ref=f1e1402]:
+              - /url: /#collection
+            - link "My Account" [ref=f1e1403]:
+              - /url: /account
+            - link "Track Order" [ref=f1e1404]:
+              - /url: /track-order
+            - link "Shipping Policy" [ref=f1e1405]:
+              - /url: /shipping-policy
+            - link "Returns & Refunds" [ref=f1e1406]:
+              - /url: /return-refund-policy
+            - link "Privacy Policy" [ref=f1e1407]:
+              - /url: /privacy-policy
+            - link "Terms" [ref=f1e1408]:
+              - /url: /terms
+            - link "Contact" [ref=f1e1409]:
+              - /url: /contact
+            - link "Sitemap" [ref=f1e1410]:
+              - /url: /sitemap.xml
+      - generic [ref=f1e1411]:
+        - paragraph [ref=f1e1412]: © 2026 HUME Fragrance. All rights reserved.
+        - generic [ref=f1e1413]:
+          - link "Shop" [ref=f1e1414]:
+            - /url: /shop
+          - link "Blog" [ref=f1e1415]:
+            - /url: /blog
+          - link "Track Order" [ref=f1e1416]:
+            - /url: /track-order
+          - link "Account" [ref=f1e1417]:
+            - /url: /account
+          - link "Shipping" [ref=f1e1418]:
+            - /url: /shipping-policy
+          - link "Returns" [ref=f1e1419]:
+            - /url: /return-refund-policy
+  - button "Chat to our team" [ref=f1e1420]:
+    - generic [ref=f1e1424]:
+      - generic [ref=f1e1425]: Chat
+      - generic [ref=f1e1426]: to our team
+  - region "Notifications (F8)":
+    - list
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f1e1434] [cursor=pointer]
+  - alert [ref=f1e1438]

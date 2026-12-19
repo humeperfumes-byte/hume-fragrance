@@ -1,0 +1,17 @@
+{
+  "order": "d36574af-f8f5-4ab8-af8a-d0f7b0a26191",
+  "orderNumber": "HF-2026-162B2B9C-64E",
+  "paymentMethod": "Razorpay Magic Checkout",
+  "paymentStatus": "captured",
+  "total": "799.00",
+  "capturedAmount": "799.00",
+  "capturedAt": "2026-11-27T12:11:26.351Z",
+  "providerOrder": "order_U5HeZ9N8ZS2uId",
+  "providerPayment": "pay_U5HkdiuT5dwlcC",
+  "providerStatus": "captured",
+  "providerAmount": 79900,
+  "providerCurrency": "INR",
+  "testMode": true,
+  "completeVerifiedAddress": true,
+  "dummyContactMatches": true
+}

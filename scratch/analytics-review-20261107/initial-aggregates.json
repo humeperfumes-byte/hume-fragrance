@@ -1,0 +1,229 @@
+{
+  "clock": [
+    {
+      "database_now": "2026-11-06 23:12:40.657219+00",
+      "timezone": "UTC"
+    }
+  ],
+  "end": "2026-11-06T22:48:00Z",
+  "coverage": {
+    "consent_events": [
+      {
+        "rows": 46689,
+        "earliest": "2026-03-27 02:05:51.46",
+        "latest": "2026-11-06 23:11:54.168046",
+        "after_report_end": 14
+      }
+    ],
+    "cart_events": [
+      {
+        "rows": 4188,
+        "earliest": "2026-10-07 21:28:30.334136",
+        "latest": "2026-11-06 17:17:13.678884",
+        "after_report_end": 0
+      }
+    ],
+    "behavioral_events": [
+      {
+        "rows": 26046,
+        "earliest": "2026-10-07 21:27:01.738264",
+        "latest": "2026-11-06 23:09:53.043646",
+        "after_report_end": 13
+      }
+    ],
+    "checkout_drafts": [
+      {
+        "rows": 457,
+        "earliest": "2026-04-02 12:27:01.673",
+        "latest": "2026-11-06 15:28:19.170325",
+        "after_report_end": 0
+      }
+    ],
+    "orders": [
+      {
+        "rows": 294,
+        "earliest": "2026-05-02 17:31:25.929",
+        "latest": "2026-11-06 15:33:43.595794",
+        "after_report_end": 0
+      }
+    ]
+  },
+  "events": {
+    "consent": [
+      {
+        "event_type": "(missing)",
+        "events": 13937
+      },
+      {
+        "event_type": "page_view",
+        "events": 2509
+      },
+      {
+        "event_type": "cart_open",
+        "events": 2003
+      },
+      {
+        "event_type": "add_to_cart",
+        "events": 694
+      },
+      {
+        "event_type": "coupon_auto_applied",
+        "events": 540
+      },
+      {
+        "event_type": "update_cart_quantity",
+        "events": 233
+      },
+      {
+        "event_type": "product_click",
+        "events": 196
+      },
+      {
+        "event_type": "coupon_requested",
+        "events": 136
+      },
+      {
+        "event_type": "remove_from_cart",
+        "events": 117
+      }
+    ],
+    "cart": [
+      {
+        "event_type": "cart_open",
+        "events": 2049,
+        "sessions": 305
+      },
+      {
+        "event_type": "add_to_cart",
+        "events": 732,
+        "sessions": 314
+      },
+      {
+        "event_type": "coupon_auto_applied",
+        "events": 549,
+        "sessions": 123
+      },
+      {
+        "event_type": "update_cart_quantity",
+        "events": 245,
+        "sessions": 77
+      },
+      {
+        "event_type": "checkout_razorpay_clicked",
+        "events": 153,
+        "sessions": 88
+      },
+      {
+        "event_type": "remove_from_cart",
+        "events": 122,
+        "sessions": 66
+      },
+      {
+        "event_type": "checkout_razorpay_popup_opened",
+        "events": 113,
+        "sessions": 77
+      },
+      {
+        "event_type": "checkout_razorpay_order_created",
+        "events": 112,
+        "sessions": 77
+      },
+      {
+        "event_type": "checkout_razorpay_dismissed",
+        "events": 38,
+        "sessions": 27
+      },
+      {
+        "event_type": "checkout_razorpay_verified",
+        "events": 28,
+        "sessions": 28
+      },
+      {
+        "event_type": "checkout_razorpay_payment_failed",
+        "events": 3,
+        "sessions": 2
+      }
+    ],
+    "behavior": [
+      {
+        "event_type": "page_view",
+        "events": 26006,
+        "sessions": 14021
+      }
+    ]
+  },
+  "orderGroups": [
+    {
+      "status": "payment_pending",
+      "payment_method": "Razorpay Online Payment",
+      "checkout_channel": "razorpay",
+      "orders": 33,
+      "captured": 0,
+      "external_receipt": 0
+    },
+    {
+      "status": "shipped",
+      "payment_method": "Razorpay Online Payment",
+      "checkout_channel": "razorpay",
+      "orders": 22,
+      "captured": 18,
+      "external_receipt": 0
+    },
+    {
+      "status": "payment_pending",
+      "payment_method": "20% Prepaid + 80% Cash on Delivery",
+      "checkout_channel": "razorpay",
+      "orders": 12,
+      "captured": 0,
+      "external_receipt": 0
+    },
+    {
+      "status": "shipped",
+      "payment_method": "20% Prepaid + 80% Cash on Delivery",
+      "checkout_channel": "razorpay",
+      "orders": 8,
+      "captured": 8,
+      "external_receipt": 0
+    },
+    {
+      "status": "processing",
+      "payment_method": "Razorpay Online Payment",
+      "checkout_channel": "razorpay",
+      "orders": 3,
+      "captured": 3,
+      "external_receipt": 0
+    },
+    {
+      "status": "delivered",
+      "payment_method": "Razorpay Online Payment",
+      "checkout_channel": "razorpay",
+      "orders": 1,
+      "captured": 1,
+      "external_receipt": 0
+    },
+    {
+      "status": "processing",
+      "payment_method": null,
+      "checkout_channel": "manual_admin",
+      "orders": 1,
+      "captured": 0,
+      "external_receipt": 0
+    },
+    {
+      "status": "shipped",
+      "payment_method": null,
+      "checkout_channel": "manual_admin",
+      "orders": 1,
+      "captured": 0,
+      "external_receipt": 0
+    },
+    {
+      "status": "shipped",
+      "payment_method": "Fully paid — UPI / QR (admin recorded)",
+      "checkout_channel": "razorpay",
+      "orders": 1,
+      "captured": 0,
+      "external_receipt": 1
+    }
+  ]
+}

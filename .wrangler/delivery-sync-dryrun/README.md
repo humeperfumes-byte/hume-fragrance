@@ -1,0 +1,1 @@
+This folder contains the built output assets for the worker "hume-fragrance" generated at 2026-11-23T21:00:02.674Z.

@@ -1,0 +1,9 @@
+Browserslist: browsers data (caniuse-lite) is 10 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+C:\Users\athen\OneDrive\Desktop\hume fragrance\components\CartDrawer.tsx
+  19:10  warning  'Button' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (0 errors, 1 warning)
+

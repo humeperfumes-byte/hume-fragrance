@@ -1,0 +1,6 @@
+const fs=require('node:fs');let p='components/Header.tsx',s=fs.readFileSync(p,'utf8');
+s=s.replace('import { getMobileBackFallback,','import { categoryOptions } from "@/lib/product-categories";\nimport { getClientCachedProducts } from "@/lib/client-products-cache";\nimport { getMobileBackFallback,');
+s=s.replace('  const [isMenuOpen, setIsMenuOpen] = useState(false);','  const [isMenuOpen, setIsMenuOpen] = useState(false);\n  const [mobileCategoryOptions,setMobileCategoryOptions]=useState<ReturnType<typeof categoryOptions>>([]);\n  useEffect(()=>{let active=true;getClientCachedProducts().then(products=>{if(active)setMobileCategoryOptions(categoryOptions(products));});return()=>{active=false;};},[]);');
+const marker='              <div className="px-4 py-5 space-y-6">';
+s=s.replace(marker,marker+`\n                {mobileCategoryOptions.length>0&&<section><h3 className="mb-3 text-[10px] uppercase tracking-[.2em] text-muted-foreground">Shop by scent family</h3><div className="flex flex-wrap gap-2">{mobileCategoryOptions.slice(0,8).map(c=><button key={c.id} onClick={()=>{setIsMenuOpen(false);navigateTo('/shop?filter=nature&value='+encodeURIComponent(c.id));}} className="rounded-full border border-border px-3 py-2 text-xs">{c.label}<span className="ml-1.5 text-muted-foreground">{c.count}</span></button>)}</div></section>}`);
+fs.writeFileSync(p,s);

@@ -1,0 +1,8 @@
+PASS concurrent reservations cannot overspend
+PASS ownership and stale-request guards
+PASS saved-order coins remain held beyond cart expiry
+PASS payment reconciliation is idempotent
+PASS refund restores coins once
+PASS private offers and usage limits
+PASS customer stats, actual login distinction and rewards remain off
+Verification fixtures removed

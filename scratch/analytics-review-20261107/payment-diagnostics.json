@@ -1,0 +1,186 @@
+{
+  "captureFields": [
+    {
+      "orders": 82,
+      "positive_amount": 30,
+      "capture_timestamp": 30,
+      "payment_id": 32,
+      "both_evidence": 30,
+      "earliest_capture": "2026-10-11 07:51:08",
+      "latest_capture": "2026-11-06 15:34:28"
+    }
+  ],
+  "statuses": [
+    {
+      "status": "payment_pending",
+      "payment_sync_status": "pending",
+      "orders": 29,
+      "positive_amount": 0,
+      "captured_asof": 0,
+      "payment_id": 0
+    },
+    {
+      "status": "shipped",
+      "payment_sync_status": "captured",
+      "orders": 26,
+      "positive_amount": 26,
+      "captured_asof": 26,
+      "payment_id": 26
+    },
+    {
+      "status": "payment_pending",
+      "payment_sync_status": "unpaid",
+      "orders": 12,
+      "positive_amount": 0,
+      "captured_asof": 0,
+      "payment_id": 0
+    },
+    {
+      "status": "shipped",
+      "payment_sync_status": null,
+      "orders": 5,
+      "positive_amount": 0,
+      "captured_asof": 0,
+      "payment_id": 2
+    },
+    {
+      "status": "payment_pending",
+      "payment_sync_status": null,
+      "orders": 4,
+      "positive_amount": 0,
+      "captured_asof": 0,
+      "payment_id": 0
+    },
+    {
+      "status": "processing",
+      "payment_sync_status": "captured",
+      "orders": 3,
+      "positive_amount": 3,
+      "captured_asof": 3,
+      "payment_id": 3
+    },
+    {
+      "status": "delivered",
+      "payment_sync_status": "captured",
+      "orders": 1,
+      "positive_amount": 1,
+      "captured_asof": 1,
+      "payment_id": 1
+    },
+    {
+      "status": "shipped",
+      "payment_sync_status": "external_paid",
+      "orders": 1,
+      "positive_amount": 0,
+      "captured_asof": 0,
+      "payment_id": 0
+    },
+    {
+      "status": "processing",
+      "payment_sync_status": null,
+      "orders": 1,
+      "positive_amount": 0,
+      "captured_asof": 0,
+      "payment_id": 0
+    }
+  ],
+  "detailsKeys": [
+    {
+      "key": "addressLine1",
+      "sessions": 152
+    },
+    {
+      "key": "addressLine2",
+      "sessions": 152
+    },
+    {
+      "key": "alternatePhone",
+      "sessions": 152
+    },
+    {
+      "key": "city",
+      "sessions": 152
+    },
+    {
+      "key": "email",
+      "sessions": 152
+    },
+    {
+      "key": "fullName",
+      "sessions": 152
+    },
+    {
+      "key": "notes",
+      "sessions": 152
+    },
+    {
+      "key": "phone",
+      "sessions": 152
+    },
+    {
+      "key": "pincode",
+      "sessions": 152
+    },
+    {
+      "key": "state",
+      "sessions": 152
+    }
+  ],
+  "hosts": [
+    {
+      "kind": "cart",
+      "host_group": "local",
+      "records": 27
+    },
+    {
+      "kind": "cart",
+      "host_group": "other_host",
+      "records": 5
+    },
+    {
+      "kind": "cart",
+      "host_group": "production_com",
+      "records": 2138
+    },
+    {
+      "kind": "cart",
+      "host_group": "production_in",
+      "records": 1974
+    },
+    {
+      "kind": "drafts",
+      "host_group": "local",
+      "records": 2
+    },
+    {
+      "kind": "drafts",
+      "host_group": "other_host",
+      "records": 1
+    },
+    {
+      "kind": "drafts",
+      "host_group": "production_com",
+      "records": 88
+    },
+    {
+      "kind": "drafts",
+      "host_group": "production_in",
+      "records": 77
+    },
+    {
+      "kind": "orders",
+      "host_group": "production_com",
+      "records": 4
+    },
+    {
+      "kind": "orders",
+      "host_group": "production_in",
+      "records": 7
+    },
+    {
+      "kind": "orders",
+      "host_group": "relative_or_missing",
+      "records": 71
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+PASS draft cannot send and consent is rechecked
+PASS mocked template delivery once, signed webhook and monotonic read status
+PASS uncertain provider outcome is never automatically resent
+Mock verification fixtures removed; no network messages sent

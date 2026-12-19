@@ -1,0 +1,279 @@
+- generic:
+  - generic [aria-hidden]:
+    - generic:
+      - generic:
+        - banner:
+          - button
+          - generic:
+            - paragraph: HUME fragrance
+            - paragraph: Checkouts
+          - generic:
+            - button
+            - button
+          - button
+          - generic:
+            - button: India
+            - button: Out of India
+        - main:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - paragraph: A thoughtful follow-up
+                  - heading [level=1]: Checkout Recovery
+                  - paragraph: See who needs help, prepare a personal message, and help them pick up where they left off.
+                  - paragraph: Last 24 Hours · Includes older overdue follow-ups.
+              - generic:
+                - generic:
+                  - paragraph: Needs follow-up
+                  - paragraph: "3"
+                - generic:
+                  - paragraph: Follow-up overdue
+                  - paragraph: "0"
+                - generic:
+                  - paragraph: Payment needs attention
+                  - paragraph: "3"
+                - generic:
+                  - paragraph: Open checkout value
+                  - paragraph: ₹0 INR
+              - region:
+                - generic:
+                  - textbox:
+                    - /placeholder: Search name, mobile, email, product or order…
+                  - combobox
+                  - button: Refresh
+                - navigation:
+                  - button [pressed]: All open3
+                  - button: Follow-up due0
+                  - button: Payment issues3
+                  - button: Active now0
+                  - button: No contact details0
+                  - button: Recovered0
+                  - button: Lost0
+              - region:
+                - generic:
+                  - generic: 3 checkouts · All open
+                  - generic: Customer activity · IST
+                - article:
+                  - generic:
+                    - button: Jdns
+                    - paragraph: "6499767649"
+                    - paragraph: Order saved · payment pending
+                  - generic:
+                    - paragraph: Strong with you
+                    - paragraph: 1 item · humefragrance.in
+                    - link:
+                      - /url: /admin/orders?hours=2160
+                      - text: HF-2026-491E651A-AAE ↗
+                  - generic:
+                    - paragraph: ₹799 INR
+                    - paragraph: new
+                  - generic:
+                    - paragraph: about 21 hours ago
+                    - paragraph: No follow-up scheduled
+                  - generic:
+                    - button: Recovery
+                    - button: Details
+                - article:
+                  - generic:
+                    - button: Dipika Jangir
+                    - paragraph: "8824634412"
+                    - paragraph: Order saved · payment pending
+                  - generic:
+                    - paragraph: No 5, Sauvage
+                    - paragraph: 4 items · humefragrance.com
+                    - link:
+                      - /url: /admin/orders?hours=2160
+                      - text: HF-2026-AA130B75-378 ↗
+                  - generic:
+                    - paragraph: ₹2,397 INR
+                    - paragraph: new
+                  - generic:
+                    - paragraph: about 21 hours ago
+                    - paragraph: No follow-up scheduled
+                  - generic:
+                    - button: Recovery
+                    - button: Details
+                - article:
+                  - generic:
+                    - button: Maya Suthar
+                    - paragraph: "9875143634"
+                    - paragraph: Order saved · payment pending
+                  - generic:
+                    - paragraph: No 5
+                    - paragraph: 2 items · humefragrance.com
+                    - link:
+                      - /url: /admin/orders?hours=2160
+                      - text: HF-2026-8D91987A-871 ↗
+                  - generic:
+                    - paragraph: ₹1,398 INR
+                    - paragraph: new
+                  - generic:
+                    - paragraph: about 21 hours ago
+                    - paragraph: No follow-up scheduled
+                  - generic:
+                    - button: Recovery
+                    - button: Details
+                - generic:
+                  - generic: Page 1 of 1
+                  - generic:
+                    - button [disabled]: Previous
+                    - button [disabled]: Next
+              - paragraph: Open checkout value is potential order value, not collected revenue. Recovered checkouts have a linked order; this does not establish that a reminder caused the order. Priority is a rule-based work queue, not a prediction of purchase.
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f3e408] [cursor=pointer]
+  - alert
+  - dialog [ref=f3e556]:
+    - generic [ref=f3e557]:
+      - generic [ref=f3e559]:
+        - generic [ref=f3e560]:
+          - heading "Checkout details" [level=2] [ref=f3e561]
+          - paragraph [ref=f3e562]: Full cart, customer, pricing, and source trail for this checkout lead.
+        - generic [ref=f3e563]: Hot 80
+      - generic [ref=f3e564]:
+        - generic [ref=f3e565]:
+          - heading "Checkout activity" [level=3] [ref=f3e566]
+          - button "Refresh activity" [ref=f3e567]
+        - paragraph [ref=f3e568]: "Last step: Checkout opened or resumed"
+        - paragraph [ref=f3e569]: No later payment action recorded; the exact reason is unknown.
+        - group [ref=f3e570]:
+          - generic "View recent activity · 43 recorded events" [ref=f3e571] [cursor=pointer]
+      - generic [ref=f3e572]:
+        - generic [ref=f3e573]:
+          - heading "Follow-up plan" [level=3] [ref=f3e574]
+          - generic [ref=f3e575]: "Last contacted: Not scheduled"
+        - link "Open Orders · HF-2026-AA130B75-378 (payment_pending)" [ref=f3e576]:
+          - /url: /admin/orders?hours=2160
+        - generic [ref=f3e577]:
+          - generic [ref=f3e578]:
+            - text: Lead status
+            - combobox "Lead status" [active] [ref=f3e579]:
+              - option "New" [selected]
+              - option "Contacted"
+              - option "Replied"
+              - option "Lost"
+          - generic [ref=f3e580]:
+            - text: Next follow-up (your local time)
+            - textbox "Next follow-up" [ref=f3e581]
+        - generic [ref=f3e582]:
+          - text: Notes
+          - textbox "Lead notes" [ref=f3e583]:
+            - /placeholder: What did the customer say? What happens next?
+        - generic [ref=f3e584]:
+          - button "Save follow-up" [ref=f3e585]
+          - button "Mark contacted" [ref=f3e586]
+      - generic [ref=f3e587]:
+        - generic [ref=f3e588]:
+          - generic [ref=f3e589]: Bill
+          - paragraph [ref=f3e592]: ₹2,397 INR
+        - generic [ref=f3e593]:
+          - generic [ref=f3e594]: Items
+          - paragraph [ref=f3e599]: "4"
+        - generic [ref=f3e600]:
+          - generic [ref=f3e601]: Site
+          - generic "humefragrance.com" [ref=f3e607]: .com site
+      - generic [ref=f3e608]:
+        - generic [ref=f3e609]:
+          - generic [ref=f3e610]:
+            - heading "Billing calculation" [level=3] [ref=f3e611]
+            - paragraph [ref=f3e612]: This explains how the checkout total was formed.
+          - generic [ref=f3e715]: Offer inferred
+        - generic [ref=f3e613]:
+          - generic [ref=f3e614]:
+            - term [ref=f3e615]: Products subtotal
+            - definition [ref=f3e616]: ₹3,196 INR
+          - generic [ref=f3e617]:
+            - term [ref=f3e618]: Delivery
+            - definition [ref=f3e619]: FREE
+          - generic [ref=f3e716]:
+            - term [ref=f3e717]: Discount / offer adjustment
+            - definition [ref=f3e721]: "-₹799 INR"
+          - generic [ref=f3e722]:
+            - term [ref=f3e723]: Grand total
+            - definition [ref=f3e724]: ₹2,397 INR
+        - paragraph [ref=f3e725]: Older checkout draft rows store the final subtotal and payable total, not every separate coupon line. This discount is inferred from subtotal + delivery - grand total.
+      - generic [ref=f3e623]:
+        - heading "Cart snapshot" [level=3] [ref=f3e624]
+        - generic [ref=f3e625]:
+          - generic [ref=f3e627]:
+            - generic [ref=f3e628]:
+              - paragraph [ref=f3e630]: No 5
+              - paragraph [ref=f3e631]: Inspired by No 5
+              - paragraph [ref=f3e632]: Qty 2 · 50ml · ₹799 INR each
+            - paragraph [ref=f3e633]: ₹1,598 INR
+          - generic [ref=f3e635]:
+            - generic [ref=f3e636]:
+              - paragraph [ref=f3e638]: Sauvage
+              - paragraph [ref=f3e639]: Inspired by Dior Sauvage
+              - paragraph [ref=f3e640]: Qty 2 · 50ml · ₹799 INR each
+            - paragraph [ref=f3e641]: ₹1,598 INR
+      - generic [ref=f3e642]:
+        - generic [ref=f3e643]:
+          - heading "Customer" [level=3] [ref=f3e644]
+          - generic [ref=f3e645]:
+            - generic [ref=f3e646]:
+              - paragraph [ref=f3e647]: Name
+              - paragraph [ref=f3e648]: Dipika Jangir
+            - generic [ref=f3e649]:
+              - paragraph [ref=f3e650]: Phone
+              - paragraph [ref=f3e651]: "8824634412"
+            - generic [ref=f3e652]:
+              - paragraph [ref=f3e653]: Email
+              - paragraph [ref=f3e654]: dipikajangir50@gmail.com
+            - generic [ref=f3e655]:
+              - paragraph [ref=f3e656]: Address
+              - generic [ref=f3e657]:
+                - paragraph [ref=f3e658]: Sutharo ka mohalla
+                - paragraph [ref=f3e659]: Near by shiw chowk, sankhwas
+                - paragraph [ref=f3e660]: Nagaur, Rajasthan, 341028
+                - paragraph [ref=f3e661]: IN
+        - generic [ref=f3e662]:
+          - heading "Checkout trail" [level=3] [ref=f3e663]
+          - generic [ref=f3e664]:
+            - generic [ref=f3e665]:
+              - generic [ref=f3e666]: Status
+              - generic [ref=f3e667]: partial
+            - generic [ref=f3e668]:
+              - generic [ref=f3e669]: Last edited field
+              - generic [ref=f3e670]: addressLine1
+            - generic [ref=f3e671]:
+              - generic [ref=f3e672]: Created
+              - generic [ref=f3e673]: 28 Oct 2026, 5:27 PM
+            - generic [ref=f3e674]:
+              - generic [ref=f3e675]: Updated
+              - generic [ref=f3e676]: 28 Oct 2026, 5:27 PM
+            - generic [ref=f3e677]:
+              - generic [ref=f3e678]: WhatsApp opened
+              - generic [ref=f3e679]: Not set
+            - generic [ref=f3e680]:
+              - generic [ref=f3e681]: Follow-up
+              - generic [ref=f3e682]: Not set
+      - generic [ref=f3e683]:
+        - heading "Source and device" [level=3] [ref=f3e684]
+        - generic [ref=f3e685]:
+          - generic [ref=f3e686]:
+            - paragraph [ref=f3e687]: Source
+            - paragraph [ref=f3e688]: Google
+          - generic [ref=f3e689]:
+            - paragraph [ref=f3e690]: Category
+            - paragraph [ref=f3e691]: search
+          - generic [ref=f3e692]:
+            - paragraph [ref=f3e693]: Referrer
+            - paragraph [ref=f3e694]: www.google.com
+          - generic [ref=f3e695]:
+            - paragraph [ref=f3e696]: Path
+            - paragraph [ref=f3e697]: https://www.humefragrance.com/checkout
+          - generic [ref=f3e698]:
+            - paragraph [ref=f3e699]: Country
+            - paragraph [ref=f3e700]: IN
+          - generic [ref=f3e701]:
+            - paragraph [ref=f3e702]: IP address
+            - paragraph [ref=f3e703]: 47.15.99.33
+          - generic [ref=f3e704]:
+            - paragraph [ref=f3e705]: User agent
+            - paragraph [ref=f3e706]: Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36
+      - generic [ref=f3e707]:
+        - button "Recovery message" [ref=f3e708]
+        - button "Prepare to copy" [ref=f3e709]
+        - button "Create unpaid order" [disabled]
+    - button "Close" [ref=f3e710]

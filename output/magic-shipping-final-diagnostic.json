@@ -1,0 +1,31 @@
+{
+  "providerOrder": "order_U59hl1ojqtqOxI",
+  "providerOrderStatus": "created",
+  "providerFetchStatus": 200,
+  "receiptMatches": true,
+  "amountPaise": 79900,
+  "lineItemsTotal": 79900,
+  "shippingCallbackStatus": 200,
+  "shippingCallback": {
+    "addresses": [
+      {
+        "id": "0",
+        "zipcode": "208001",
+        "country": "IN",
+        "state_code": "UP",
+        "shipping_methods": [
+          {
+            "id": "hume-standard",
+            "name": "Standard delivery",
+            "description": "HUME delivery",
+            "serviceable": true,
+            "shipping_fee": 0,
+            "cod": false,
+            "cod_fee": 0
+          }
+        ]
+      }
+    ]
+  },
+  "capturedLocally": false
+}

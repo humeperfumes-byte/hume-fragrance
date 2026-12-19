@@ -13,7 +13,7 @@ export default function SpacesProductCard({ product }: { product: SpacesProduct 
     </Link>
     <div className="flex flex-1 flex-col p-6">
       <Link href={productHref} className="block"><span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-black/50">{product.categoryLabel} · {product.size}</span><h3 className="mt-2 font-serif text-2xl font-light leading-snug text-[#171713]">{product.name}</h3><p className="mt-1 line-clamp-2 text-xs text-black/60">{product.description}</p></Link>
-      <div className="mt-auto flex items-center justify-between pt-6"><div><span className="text-xl font-light tracking-tight text-[#171713]">₹{product.price.toLocaleString("en-IN")} INR</span>{product.originalPrice && <span className="ml-2 text-xs text-black/40 line-through">₹{product.originalPrice.toLocaleString("en-IN")}</span>}</div><SpacesProductInterest product={product} /></div>
+      <div className="mt-auto flex items-center justify-between pt-6"><div><span className="text-xl font-light tracking-tight text-[#171713]">{product.price === null ? "Price on enquiry" : `₹${product.price.toLocaleString("en-IN")} INR`}</span>{product.originalPrice && <span className="ml-2 text-xs text-black/40 line-through">₹{product.originalPrice.toLocaleString("en-IN")}</span>}</div><SpacesProductInterest product={product} /></div>
     </div>
   </article>;
 }

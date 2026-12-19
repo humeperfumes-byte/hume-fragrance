@@ -1,0 +1,325 @@
+### Page
+- Page URL: https://hume-fragrance-magic-test.humeperfumes.workers.dev/checkout/xqnFNZ3iT8-VsHJebQyfeEoYDVHmXKQWV5srEI7SzKg
+- Page Title: Continue your HUME checkout | HUME Perfumes
+- Console: 13 errors, 11 warnings
+### Snapshot
+```yaml
+- generic [ref=f1e1]:
+  - main [ref=f1e179]:
+    - generic [ref=f1e180]:
+      - generic [ref=f1e181]:
+        - generic [ref=f1e183]:
+          - generic [ref=f1e184]: Free delivery over INR 500. Use HUME15 on your first order.
+          - generic [ref=f1e186]: Free delivery over INR 500. Use HUME15 on your first order.
+          - generic [ref=f1e188]: Free delivery over INR 500. Use HUME15 on your first order.
+          - generic [ref=f1e190]: Free delivery over INR 500. Use HUME15 on your first order.
+        - button "Dismiss announcement" [ref=f1e192]
+      - generic [ref=f1e197]:
+        - navigation "Main navigation" [ref=f1e199]:
+          - button "Shop" [ref=f1e200]
+          - button "Discover" [ref=f1e204]
+        - link "HUME Fragrance" [ref=f1e208]:
+          - /url: /
+          - generic [ref=f1e209]: HUME
+          - generic [ref=f1e210]: Fragrance
+        - generic [ref=f1e211]:
+          - navigation "Featured collections" [ref=f1e212]:
+            - link "Discovery Set" [ref=f1e213]:
+              - /url: /discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples
+            - link "HUME Spaces" [ref=f1e214]:
+              - /url: /spaces
+          - button "Search" [ref=f1e215]
+          - button "Open account" [ref=f1e219]
+          - button "Open cart" [ref=f1e223]:
+            - generic [ref=f1e227]: "1"
+    - navigation "Breadcrumb" [ref=f1e228]:
+      - generic [ref=f1e229]:
+        - button "Go back" [ref=f1e230]:
+          - generic [aria-hidden] [ref=f1e231]: ←
+        - list [ref=f1e233]:
+          - listitem [ref=f1e234]:
+            - link "Home" [ref=f1e235]:
+              - /url: /
+          - listitem [ref=f1e236]:
+            - generic [ref=f1e239]: Checkout
+    - generic [ref=f1e241]:
+      - generic [ref=f1e242]:
+        - button "Go back" [ref=f1e243]: ←
+        - heading "Checkout" [level=1] [ref=f1e244]
+      - img "HUME Fragrance perfume packaging" [ref=f1e247]
+      - generic [ref=f1e248]:
+        - generic [ref=f1e250]:
+          - heading "Delivery & payment" [level=2] [ref=f1e251]
+          - paragraph [ref=f1e252]: Confirm your contact details and delivery address in Razorpay’s secure checkout.
+          - paragraph [ref=f1e253]: UPI, cards & netbanking · Pay in full
+        - generic [ref=f1e255]:
+          - generic [ref=f1e256]:
+            - heading "Order" [level=2] [ref=f1e258]
+            - generic [ref=f1e259]: 1 item
+          - generic [ref=f1e261]:
+            - img "Althair" [ref=f1e263]
+            - generic [ref=f1e264]:
+              - paragraph [ref=f1e265]: Althair
+              - paragraph [ref=f1e266]: Inspired by Althair
+              - generic [ref=f1e267]:
+                - generic [ref=f1e268]: Qty 1 - 50ml
+                - generic [ref=f1e269]: ₹799 INR
+          - generic [ref=f1e270]:
+            - paragraph [ref=f1e271]: Billing Snapshot
+            - generic [ref=f1e272]:
+              - generic [ref=f1e273]:
+                - generic [ref=f1e274]: Subtotal
+                - generic [ref=f1e275]: ₹799 INR
+              - generic [ref=f1e276]:
+                - generic [ref=f1e277]: Delivery
+                - generic [ref=f1e278]: FREE
+          - generic [ref=f1e279]:
+            - generic [ref=f1e280]:
+              - generic [ref=f1e281]: Payment
+              - generic [ref=f1e282]: Online
+            - generic [ref=f1e283]:
+              - generic [ref=f1e284]: Total
+              - generic [ref=f1e285]: ₹799 INR
+          - generic [ref=f1e286]:
+            - button "Complete payment in secure window" [disabled]:
+              - status: Complete payment in secure window
+      - generic [ref=f1e300]:
+        - generic [ref=f1e301]:
+          - paragraph [ref=f1e302]: Secure Checkout
+          - paragraph [ref=f1e303]: Confirm your address and pay securely with Razorpay.
+        - generic [ref=f1e304]:
+          - paragraph [ref=f1e305]: Fast Dispatch
+          - paragraph [ref=f1e306]: Ready stock orders are usually prepared within 24 hours.
+        - generic [ref=f1e307]:
+          - paragraph [ref=f1e308]: Made By HUME
+          - paragraph [ref=f1e309]: Filled and packed in our own manufacturing facility.
+    - generic [ref=f1e311]:
+      - generic [ref=f1e312]:
+        - generic [ref=f1e313]:
+          - link "HUME FRAGRANCE" [ref=f1e314]:
+            - /url: /
+            - generic [ref=f1e315]: HUME
+            - generic [ref=f1e316]: FRAGRANCE
+          - paragraph [ref=f1e317]: Extrait de Parfum with 30–40% perfume oil. Inspired fragrances crafted for modern luxury and signature presence.
+          - generic [ref=f1e318]:
+            - paragraph [ref=f1e319]: hello@humefragrance.com
+            - paragraph [ref=f1e320]: "WhatsApp: 9559024822"
+            - paragraph [ref=f1e321]: Kannauj, India's City of Scent
+          - generic [ref=f1e322]:
+            - link "Queries on WhatsApp" [ref=f1e323]:
+              - /url: https://wa.me/919559024822
+            - link "Follow on Instagram" [ref=f1e324]:
+              - /url: https://www.instagram.com/hume.perfume/
+        - generic [ref=f1e325]:
+          - heading "Shop" [level=4] [ref=f1e326]
+          - navigation [ref=f1e327]:
+            - link "Shop All Perfumes" [ref=f1e328]:
+              - /url: /shop
+            - link "Discovery Set" [ref=f1e329]:
+              - /url: /discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples
+            - link "Celebrities' Favorites" [ref=f1e330]:
+              - /url: /celebrities-favorites
+        - generic [ref=f1e331]:
+          - heading "Gifting" [level=4] [ref=f1e332]
+          - navigation [ref=f1e333]:
+            - link "Corporate Gifting" [ref=f1e334]:
+              - /url: /corporate-gifting
+            - link "Wedding Gifts" [ref=f1e335]:
+              - /url: /wedding-gifts
+            - link "Raksha Bandhan Gifts" [ref=f1e336]:
+              - /url: /raksha-bandhan-gifts
+            - link "Diwali Gifts" [ref=f1e337]:
+              - /url: /diwali-gifts
+            - link "Holi Gifts" [ref=f1e338]:
+              - /url: /holi-gifts
+            - link "New Year's Gifts" [ref=f1e339]:
+              - /url: /new-years-gifts
+            - link "Christmas Gifts" [ref=f1e340]:
+              - /url: /christmas-gifts
+        - generic [ref=f1e341]:
+          - heading "Spaces" [level=4] [ref=f1e342]
+          - navigation [ref=f1e343]:
+            - link "HUME Spaces" [ref=f1e344]:
+              - /url: /spaces
+            - link "For the Home" [ref=f1e345]:
+              - /url: /spaces/home
+            - link "For Business" [ref=f1e346]:
+              - /url: /spaces/for-business
+            - link "Scent Machines" [ref=f1e347]:
+              - /url: /spaces/scent-machines
+            - link "Reed Diffusers" [ref=f1e348]:
+              - /url: /spaces/reed-diffusers
+            - link "Signature Scent Studio" [ref=f1e349]:
+              - /url: /spaces/signature-scent-studio
+            - link "Plan My Space" [ref=f1e350]:
+              - /url: /spaces/selector
+        - generic [ref=f1e351]:
+          - heading "Categories" [level=4] [ref=f1e352]
+          - navigation [ref=f1e353]:
+            - link "Fresh Fragrances" [ref=f1e354]:
+              - /url: /shop?filter=nature&value=fresh
+            - link "Citrus Fragrances" [ref=f1e355]:
+              - /url: /shop?filter=nature&value=citrus
+            - link "Aquatic Fragrances" [ref=f1e356]:
+              - /url: /shop?filter=nature&value=aquatic
+            - link "Floral Fragrances" [ref=f1e357]:
+              - /url: /shop?filter=nature&value=floral
+            - link "Fruity Fragrances" [ref=f1e358]:
+              - /url: /shop?filter=nature&value=fruity
+            - link "Woody Fragrances" [ref=f1e359]:
+              - /url: /shop?filter=nature&value=woody
+            - link "Amber Fragrances" [ref=f1e360]:
+              - /url: /shop?filter=nature&value=amber
+            - link "Spicy Fragrances" [ref=f1e361]:
+              - /url: /shop?filter=nature&value=spicy
+        - generic [ref=f1e362]:
+          - heading "Discover" [level=4] [ref=f1e363]
+          - navigation [ref=f1e364]:
+            - link "Your First Perfume" [ref=f1e365]:
+              - /url: /perfume-beginners
+            - link "Fragrance Guides Hub" [ref=f1e366]:
+              - /url: /fragrance-guides
+            - link "Journal" [ref=f1e367]:
+              - /url: /blog
+            - link "Pick Your Perfume" [ref=f1e368]:
+              - /url: /scent-quiz
+            - link "Perfume Alternatives" [ref=f1e369]:
+              - /url: /alternatives/creed-aventus
+            - link "Oud Alternatives" [ref=f1e370]:
+              - /url: /alternatives/ombre-nomade
+        - generic [ref=f1e371]:
+          - heading "Company" [level=4] [ref=f1e372]
+          - navigation [ref=f1e373]:
+            - link "About HUME" [ref=f1e374]:
+              - /url: /#about
+            - link "Our Craft" [ref=f1e375]:
+              - /url: /#craft
+            - link "Best Sellers" [ref=f1e376]:
+              - /url: /#collection
+            - link "My Account" [ref=f1e377]:
+              - /url: /account
+            - link "Track Order" [ref=f1e378]:
+              - /url: /track-order
+            - link "Shipping Policy" [ref=f1e379]:
+              - /url: /shipping-policy
+            - link "Returns & Refunds" [ref=f1e380]:
+              - /url: /return-refund-policy
+            - link "Privacy Policy" [ref=f1e381]:
+              - /url: /privacy-policy
+            - link "Terms" [ref=f1e382]:
+              - /url: /terms
+            - link "Contact" [ref=f1e383]:
+              - /url: /contact
+            - link "Sitemap" [ref=f1e384]:
+              - /url: /sitemap.xml
+      - generic [ref=f1e385]:
+        - paragraph [ref=f1e386]: © 2026 HUME Fragrance. All rights reserved.
+        - generic [ref=f1e387]:
+          - link "Shop" [ref=f1e388]:
+            - /url: /shop
+          - link "Blog" [ref=f1e389]:
+            - /url: /blog
+          - link "Track Order" [ref=f1e390]:
+            - /url: /track-order
+          - link "Account" [ref=f1e391]:
+            - /url: /account
+          - link "Shipping" [ref=f1e392]:
+            - /url: /shipping-policy
+          - link "Returns" [ref=f1e393]:
+            - /url: /return-refund-policy
+  - region "Notifications (F8)":
+    - list
+  - region "Notifications alt+T"
+  - alert [ref=f1e178]: Continue your HUME checkout | HUME Perfumes
+  - generic [ref=f1e394]:
+    - generic [ref=f1e395]: Test Mode
+    - iframe [active] [ref=f1e397]:
+      - generic [ref=f2e4]:
+        - generic [ref=f2e5]:
+          - generic [ref=f2e6]:
+            - button "Go back" [ref=f2e9] [cursor=pointer]
+            - generic [ref=f2e13]:
+              - img "Logo" [ref=f2e15]
+              - generic "HUME Fragrance" [ref=f2e17]
+            - button [ref=f2e19] [cursor=pointer]:
+              - generic "options" [ref=f2e20]
+          - generic [ref=f2e24]:
+            - button "Contact" [ref=f2e25] [cursor=pointer]
+            - button "Address" [ref=f2e30]
+            - button "Payment" [ref=f2e35]
+        - button "Order summary Althair Althair Qty. 1 ₹ 0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0" [ref=f2e45] [cursor=pointer]:
+          - generic [ref=f2e46]: Order summary
+          - generic [ref=f2e52]:
+            - img "Althair" [ref=f2e54]
+            - generic [ref=f2e55]:
+              - paragraph [ref=f2e56]: Althair
+              - paragraph [ref=f2e58]:
+                - generic [ref=f2e59]: Qty. 1
+            - generic [ref=f2e62]:
+              - generic [ref=f2e63]: ₹
+              - generic [ref=f2e64]:
+                - generic [ref=f2e65]: "0"
+                - generic [ref=f2e66]: "1"
+                - generic [ref=f2e67]: "2"
+                - generic [ref=f2e68]: "3"
+                - generic [ref=f2e69]: "4"
+                - generic [ref=f2e70]: "5"
+                - generic [ref=f2e71]: "6"
+                - generic [ref=f2e72]: "7"
+                - generic [ref=f2e73]: "8"
+                - generic [ref=f2e74]: "9"
+                - generic [ref=f2e75]: "0"
+              - generic [ref=f2e76]:
+                - generic [ref=f2e77]: "0"
+                - generic [ref=f2e78]: "1"
+                - generic [ref=f2e79]: "2"
+                - generic [ref=f2e80]: "3"
+                - generic [ref=f2e81]: "4"
+                - generic [ref=f2e82]: "5"
+                - generic [ref=f2e83]: "6"
+                - generic [ref=f2e84]: "7"
+                - generic [ref=f2e85]: "8"
+                - generic [ref=f2e86]: "9"
+                - generic [ref=f2e87]: "0"
+              - generic [ref=f2e88]:
+                - generic [ref=f2e89]: "0"
+                - generic [ref=f2e90]: "1"
+                - generic [ref=f2e91]: "2"
+                - generic [ref=f2e92]: "3"
+                - generic [ref=f2e93]: "4"
+                - generic [ref=f2e94]: "5"
+                - generic [ref=f2e95]: "6"
+                - generic [ref=f2e96]: "7"
+                - generic [ref=f2e97]: "8"
+                - generic [ref=f2e98]: "9"
+                - generic [ref=f2e99]: "0"
+        - generic [ref=f2e100]:
+          - generic [ref=f2e101]:
+            - separator [ref=f2e102]
+            - generic [ref=f2e109]:
+              - heading "Contact details" [level=3] [ref=f2e111]
+              - paragraph [ref=f2e112]: Enter mobile number to continue
+              - generic [ref=f2e114]:
+                - button [ref=f2e116] [cursor=pointer]:
+                  - img "IN" [ref=f2e117]
+                  - text: "+91"
+                - textbox "Mobile number" [ref=f2e121]
+              - generic [ref=f2e123] [cursor=pointer]:
+                - checkbox "Send me offers and order updates" [checked] [ref=f2e124]
+                - generic [ref=f2e125]: Send me offers and order updates
+            - generic [ref=f2e127]:
+              - generic [ref=f2e129]:
+                - generic [ref=f2e130]: Secured by
+                - generic "RazorPay" [ref=f2e131]
+              - generic [ref=f2e135]: •
+              - button "Account & Terms" [ref=f2e137] [cursor=pointer]
+          - generic [ref=f2e140]:
+            - button "Continue" [ref=f2e141] [cursor=pointer]
+            - generic [ref=f2e142]:
+              - text: By proceeding, I agree to Razorpay’s
+              - button "Privacy Notice" [ref=f2e143] [cursor=pointer]
+              - text: •
+              - button "Edit Preferences" [ref=f2e144] [cursor=pointer]
+```
+### Events
+- New console entries: .playwright-cli\console-2026-11-27T08-42-33-510Z.log#L5-L26

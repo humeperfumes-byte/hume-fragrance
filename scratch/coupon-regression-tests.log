@@ -1,0 +1,166 @@
+TAP version 13
+# Subtest: late welcome confirmation and cross-tab reward changes refresh quotes
+ok 1 - late welcome confirmation and cross-tab reward changes refresh quotes
+  ---
+  duration_ms: 4.9636
+  type: 'test'
+  ...
+# Subtest: restore saved coupon without restoring unverified welcome eligibility
+ok 2 - restore saved coupon without restoring unverified welcome eligibility
+  ---
+  duration_ms: 1.0354
+  type: 'test'
+  ...
+# Subtest: saved billing shows recorded discounts without repricing existing payments
+ok 3 - saved billing shows recorded discounts without repricing existing payments
+  ---
+  duration_ms: 0.8583
+  type: 'test'
+  ...
+# Subtest: orders match the checkout session, never another purchase by the same contact
+ok 4 - orders match the checkout session, never another purchase by the same contact
+  ---
+  duration_ms: 5.4042
+  type: 'test'
+  ...
+# Subtest: authorized payments are not recovered and payment-review status wins over processing
+ok 5 - authorized payments are not recovered and payment-review status wins over processing
+  ---
+  duration_ms: 2.2
+  type: 'test'
+  ...
+# Subtest: queues separate active customers, contactable leads, missing contacts and due work
+ok 6 - queues separate active customers, contactable leads, missing contacts and due work
+  ---
+  duration_ms: 2.9428
+  type: 'test'
+  ...
+# Subtest: real orders and review flags take precedence over lead status
+ok 7 - real orders and review flags take precedence over lead status
+  ---
+  duration_ms: 0.8781
+  type: 'test'
+  ...
+# Subtest: admin workflow timestamps never count as customer activity
+ok 8 - admin workflow timestamps never count as customer activity
+  ---
+  duration_ms: 14.5817
+  type: 'test'
+  ...
+# Subtest: contact action updates status and time, ordinary saves preserve contact time and customer time
+ok 9 - contact action updates status and time, ordinary saves preserve contact time and customer time
+  ---
+  duration_ms: 1.9763
+  type: 'test'
+  ...
+# Subtest: workflow saves preserve offer details, activity and overrides unless explicitly changed
+ok 10 - workflow saves preserve offer details, activity and overrides unless explicitly changed
+  ---
+  duration_ms: 2.65
+  type: 'test'
+  ...
+# Subtest: price changes require a reason, cannot change frozen orders, and stale edits fail
+ok 11 - price changes require a reason, cannot change frozen orders, and stale edits fail
+  ---
+  duration_ms: 7.4682
+  type: 'test'
+  ...
+# Subtest: a lead cannot be marked converted without a confirmed order
+ok 12 - a lead cannot be marked converted without a confirmed order
+  ---
+  duration_ms: 1.3678
+  type: 'test'
+  ...
+# Subtest: recovery message contains a secure continuation link and no false offers or internal field names
+ok 13 - recovery message contains a secure continuation link and no false offers or internal field names
+  ---
+  duration_ms: 3.4726
+  type: 'test'
+  ...
+# Subtest: saved approved totals are shown consistently in the queue
+ok 14 - saved approved totals are shown consistently in the queue
+  ---
+  duration_ms: 1.0304
+  type: 'test'
+  ...
+# Subtest: rewards require explicit activation and one coin has one rupee of purchasing value
+ok 15 - rewards require explicit activation and one coin has one rupee of purchasing value
+  ---
+  duration_ms: 4.2651
+  type: 'test'
+  ...
+# Subtest: contact identity handles Indian prefixes and email consistently
+ok 16 - contact identity handles Indian prefixes and email consistently
+  ---
+  duration_ms: 3.6982
+  type: 'test'
+  ...
+# Subtest: offer rules reject reversed dates, fractional limits and unsafe discounts
+ok 17 - offer rules reject reversed dates, fractional limits and unsafe discounts
+  ---
+  duration_ms: 14.0778
+  type: 'test'
+  ...
+# Subtest: restricted percentage offers apply to eligible products and obey maximum discount
+ok 18 - restricted percentage offers apply to eligible products and obey maximum discount
+  ---
+  duration_ms: 3.6575
+  type: 'test'
+  ...
+# Subtest: free delivery and sample offers preserve merchandise total
+ok 19 - free delivery and sample offers preserve merchandise total
+  ---
+  duration_ms: 0.9847
+  type: 'test'
+  ...
+# Subtest: CSV export neutralizes formulas and escapes quotes
+ok 20 - CSV export neutralizes formulas and escapes quotes
+  ---
+  duration_ms: 1.4318
+  type: 'test'
+  ...
+# Subtest: email offers require a verified email when the account uses a phone key
+ok 21 - email offers require a verified email when the account uses a phone key
+  ---
+  duration_ms: 2.6005
+  type: 'test'
+  ...
+# Subtest: checkout ownership requires a separate secret and order capability is scoped
+ok 22 - checkout ownership requires a separate secret and order capability is scoped
+  ---
+  duration_ms: 9.5697
+  type: 'test'
+  ...
+# Subtest: server quote enforces coupon, reward caps and shipping in paise
+ok 23 - server quote enforces coupon, reward caps and shipping in paise
+  ---
+  duration_ms: 3.817
+  type: 'test'
+  ...
+# Subtest: provider confirmation rejects wrong order, amount, currency and authorization-only payments
+ok 24 - provider confirmation rejects wrong order, amount, currency and authorization-only payments
+  ---
+  duration_ms: 1.0122
+  type: 'test'
+  ...
+# Subtest: server visit rewards reject forged and expired cookies and repeated refreshes do not unlock offers
+ok 25 - server visit rewards reject forged and expired cookies and repeated refreshes do not unlock offers
+  ---
+  duration_ms: 4.1128
+  type: 'test'
+  ...
+# Subtest: public JSON requests reject oversized and malformed bodies
+ok 26 - public JSON requests reject oversized and malformed bodies
+  ---
+  duration_ms: 121.1442
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2690.663

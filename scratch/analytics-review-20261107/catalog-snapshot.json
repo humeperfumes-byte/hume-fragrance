@@ -1,0 +1,66 @@
+{
+  "observedAt": "2026-11-06 23:26:25.907849+00",
+  "products": [
+    {
+      "id": "bleu-de-chanel",
+      "name": "The Blue",
+      "price": "799.00",
+      "price_currency": "INR",
+      "size": "50ml",
+      "visibility": "public",
+      "sold_out": "false",
+      "coming_soon": "false",
+      "limited_stock": "false"
+    },
+    {
+      "id": "creed-aventus",
+      "name": "Aventus",
+      "price": "799.00",
+      "price_currency": "INR",
+      "size": "50ml",
+      "visibility": "public",
+      "sold_out": "false",
+      "coming_soon": "false",
+      "limited_stock": "false"
+    },
+    {
+      "id": "hume-discovery-set",
+      "name": "HUME Discovery Set",
+      "price": "999.00",
+      "price_currency": "INR",
+      "size": "15 x 3ml",
+      "visibility": "public",
+      "sold_out": "false",
+      "coming_soon": null,
+      "limited_stock": null
+    },
+    {
+      "id": "sauvage-noir",
+      "name": "Sauvage",
+      "price": "799.00",
+      "price_currency": "INR",
+      "size": "50ml",
+      "visibility": "public",
+      "sold_out": "false",
+      "coming_soon": "false",
+      "limited_stock": "false"
+    },
+    {
+      "id": "stronger-with-you-intensely",
+      "name": "Strong with you",
+      "price": "799.00",
+      "price_currency": "INR",
+      "size": "50ml",
+      "visibility": "public",
+      "sold_out": "false",
+      "coming_soon": "false",
+      "limited_stock": "false"
+    }
+  ],
+  "discoverySetConfigured": {
+    "price": 999,
+    "sampleCount": 15,
+    "sampleSizeMl": 3,
+    "status": "Pre-Order"
+  }
+}

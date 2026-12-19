@@ -1,0 +1,150 @@
+
+ ⛅️ wrangler 4.104.0
+────────────────────
+OpenNext project detected, calling `opennextjs-cloudflare deploy`
+
+┌──────────────────────────────┐
+│ OpenNext — Cloudflare deploy │
+└──────────────────────────────┘
+
+WARN OpenNext is not fully compatible with Windows.
+WARN For optimal performance, it is recommended to use Windows Subsystem for Linux (WSL).
+WARN While OpenNext may function on Windows, it could encounter unpredictable failures during runtime.
+Incremental cache does not need populating
+Tag cache does not need populating
+
+ ⛅️ wrangler 4.104.0
+────────────────────
+🌀 Building list of assets...
+✨ Read 884 files from the assets directory C:\Users\athen\OneDrive\Desktop\hume fragrance\.open-next\assets
+🌀 Starting asset upload...
+🌀 Found 3 new or modified static assets to upload. Proceeding with upload...
++ /BUILD_ID
++ /_next/static/chunks/app/checkout/page-bac5214b1b420efc.js
++ /_next/static/css/65dec64ceaa39385.css
+Uploaded 1 of 3 assets
+Uploaded 2 of 3 assets
+Uploaded 3 of 3 assets
+✨ Success! Uploaded 3 files (566 already uploaded) (2.38 sec)
+
+Total Upload: 25850.34 KiB / gzip: 5558.98 KiB
+Worker Startup Time: 14 ms
+Your Worker has access to the following bindings:
+Binding                                                Resource               
+env.HYPERDRIVE (4a05896cbc694e9f99033c7374ec7358)      Hyperdrive Config      
+env.ASSETS                                             Assets                 
+
+Uploaded hume-fragrance (35.21 sec)
+Deployed hume-fragrance triggers (4.16 sec)
+  https://hume-fragrance.humeperfumes.workers.dev
+  humefragrance.com (custom domain)
+  www.humefragrance.com (custom domain)
+  humefragrance.in (custom domain)
+  www.humefragrance.in (custom domain)
+  schedule: 15 * * * *
+  schedule: 30 3 * * *
+Current Version ID: 8e92f242-0561-40f5-9852-2a5b2f388902
+▲ [WARNING] Duplicate key "options" in object literal [duplicate-object-key]
+
+    .open-next/server-functions/default/handler.mjs:246:106815:
+      246 │ ...data:{...i2,placement:f2}}},options:[c2,e2]},Z2&&{name:"shift"...
+          ╵                                ~~~~~~~
+
+  The original key "options" is here:
+
+    .open-next/server-functions/default/handler.mjs:246:106528:
+      246 │ ...,middleware:[{name:"offset",options:h2=c2={mainAxis:V2+aq2,ali...
+          ╵                                ~~~~~~~
+
+
+▲ [WARNING] Duplicate key "options" in object literal [duplicate-object-key]
+
+    .open-next/server-functions/default/handler.mjs:246:108319:
+      246 │ ...nabled:{[r3]:h3,[q2]:i2}}}},options:[r2,z2]},Z2&&{name:"flip",...
+          ╵                                ~~~~~~~
+
+  The original key "options" is here:
+
+    .open-next/server-functions/default/handler.mjs:246:106850:
+      246 │ ...:[c2,e2]},Z2&&{name:"shift",options:A2=r2={mainAxis:!0,crossAx...
+          ╵                                ~~~~~~~
+
+
+▲ [WARNING] Duplicate key "options" in object literal [duplicate-object-key]
+
+    .open-next/server-functions/default/handler.mjs:246:110272:
+      246 │ ...t:{placement:c4}}}return{}},options:[B2,C2]},{name:"size",opti...
+          ╵                                ~~~~~~~
+
+  The original key "options" is here:
+
+    .open-next/server-functions/default/handler.mjs:246:108353:
+      246 │ ...s:[r2,z2]},Z2&&{name:"flip",options:I2=B2={...aG2},async fn(a5...
+          ╵                                ~~~~~~~
+
+
+▲ [WARNING] Duplicate key "options" in object literal [duplicate-object-key]
+
+    .open-next/server-functions/default/handler.mjs:246:111653:
+      246 │ ...ight?{reset:{rects:!0}}:{}},options:[J2,K2]},am2&&{name:"arrow...
+          ╵                                ~~~~~~~
+
+  The original key "options" is here:
+
+    .open-next/server-functions/default/handler.mjs:246:110302:
+      246 │ ...tions:[B2,C2]},{name:"size",options:M2=J2={...aG2,apply:({elem...
+          ╵                                ~~~~~~~
+
+
+▲ [WARNING] Duplicate key "options" in object literal [duplicate-object-key]
+
+    .open-next/server-functions/default/handler.mjs:246:111947:
+      246 │ ...:b3,padding:c3}).fn(a5):{}},options:[N2,O2]},a$({arrowWidth:ap...
+          ╵                                ~~~~~~~
+
+  The original key "options" is here:
+
+    .open-next/server-functions/default/handler.mjs:246:111689:
+      246 │ ...[J2,K2]},am2&&{name:"arrow",options:P2=N2={element:am2,padding...
+          ╵                                ~~~~~~~
+
+
+▲ [WARNING] Duplicate key "options" in object literal [duplicate-object-key]
+
+    .open-next/server-functions/default/handler.mjs:246:112495:
+      246 │ ...:F(d3)}}}default:return{}}},options:[Q2,R2]}]}),[aQ2,aR2]=a_(a...
+          ╵                                ~~~~~~~
+
+  The original key "options" is here:
+
+    .open-next/server-functions/default/handler.mjs:246:112019:
+      246 │ ...ght:aq2}),ab2&&{name:"hide",options:S2=Q2={strategy:"reference...
+          ╵                                ~~~~~~~
+
+
+▲ [WARNING] Duplicate key "axisIndex" in object literal [duplicate-object-key]
+
+    .open-next/server-functions/default/handler.mjs:330:83184:
+      330 │ ...new aM(aq,{1:{axisIndex:aq,axisIndex:aq,filterRangeMinValue:cw...
+          ╵                               ~~~~~~~~~
+
+  The original key "axisIndex" is here:
+
+    .open-next/server-functions/default/handler.mjs:330:83171:
+      330 │ ...Count")}),cC=new aM(aq,{1:{axisIndex:aq,axisIndex:aq,filterRan...
+          ╵                               ~~~~~~~~~
+
+
+▲ [WARNING] This case clause will never be evaluated because it duplicates an earlier case clause [duplicate-case]
+
+    .open-next/server-functions/default/handler.mjs:1027:167883:
+      1027 │ ...urn ex(a10,2662,2671,!0,d10);case 22:return ev(a10,1,10999,et...
+           ╵                                 ~~~~
+
+  The earlier case clause is here:
+
+    .open-next/server-functions/default/handler.mjs:1027:167843:
+      1027 │ ...urn ex(a10,2790,2799,!0,d10);case 22:return ex(a10,2662,2671,...
+           ╵                                 ~~~~
+
+

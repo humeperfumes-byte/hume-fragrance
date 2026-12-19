@@ -1,0 +1,80 @@
+
+C:\Users\athen\OneDrive\Desktop\hume fragrance\app\account\AccountClient.tsx
+  17:3  warning  'LogOut' is defined but never used     @typescript-eslint/no-unused-vars
+  23:3  warning  'RefreshCw' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\athen\OneDrive\Desktop\hume fragrance\components\CartDrawer.tsx
+  19:10  warning  'Button' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\athen\OneDrive\Desktop\hume fragrance\components\FlyerHeroBanner.tsx
+  41:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\athen\OneDrive\Desktop\hume fragrance\components\FlyerHeroBanner.tsx:41:7
+  39 |     const alreadyUnlocked = sessionStorage.getItem(`hume_unlocked_${config.slug}`);
+  40 |     if (alreadyUnlocked === "true") {
+> 41 |       setIsUnlocked(true);
+     |       ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  42 |     }
+  43 |
+  44 |     const urlParams = new URLSearchParams(window.location.search);  react-hooks/set-state-in-effect
+
+C:\Users\athen\OneDrive\Desktop\hume fragrance\components\Header.tsx
+  65:10  warning  'isMobileGiftingOpen' is assigned a value but never used        @typescript-eslint/no-unused-vars
+  66:10  warning  'showRakshaBandhanMenuLink' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  96:9   warning  'openSearchFromMenu' is assigned a value but never used         @typescript-eslint/no-unused-vars
+
+C:\Users\athen\OneDrive\Desktop\hume fragrance\components\admin\AdminDashboard.tsx
+  1134:45  warning  'idx' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\athen\OneDrive\Desktop\hume fragrance\components\growth\CoinRedemption.tsx
+  19:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\athen\OneDrive\Desktop\hume fragrance\components\growth\CoinRedemption.tsx:19:5
+  17 |   const [logged, setLogged] = useState(false);
+  18 |   useEffect(() => {
+> 19 |     setLogged(Boolean(getStoredAccountLoginToken(localStorage)));
+     |     ^^^^^^^^^ Avoid calling setState() directly within an effect
+  20 |   }, []);
+  21 |   return (
+  22 |     <section className="my-4 rounded-2xl border border-[#d5c2a3] bg-[#faf5ed] p-4 text-[#3c291d]">  react-hooks/set-state-in-effect
+
+C:\Users\athen\OneDrive\Desktop\hume fragrance\lib\growth\campaigns.ts
+  7:30  warning  'settings' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\athen\OneDrive\Desktop\hume fragrance\scripts\verify-category-system.cjs
+  1:16  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  2:8   error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  3:12  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  4:14  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  5:12  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+
+C:\Users\athen\OneDrive\Desktop\hume fragrance\scripts\verify-growth-offers.cjs
+  1:10   error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  1:31   error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  1:56   error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  1:95   error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  1:128  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+
+C:\Users\athen\OneDrive\Desktop\hume fragrance\scripts\verify-qr-system.cjs
+  1:14  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  2:10  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  3:14  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  4:16  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+
+✖ 24 problems (16 errors, 8 warnings)
+
+Browserslist: browsers data (caniuse-lite) is 10 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme

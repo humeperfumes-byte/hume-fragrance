@@ -1,0 +1,4 @@
+scripts/verify-growth-browser.ts:8: new blank line at EOF.
+scripts/verify-growth-checkout.ts:14: new blank line at EOF.
+scripts/verify-growth-system.ts:19: new blank line at EOF.
+scripts/verify-qr-system.cjs:37: new blank line at EOF.

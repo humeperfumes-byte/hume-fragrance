@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Building2, House, Sparkles, SprayCan, Wind } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Sparkles, Wind } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { SpacesCta, SpacesShell } from "@/components/spaces/SpacesShell";
 import SpacesProductCard from "@/components/spaces/SpacesProductCard";
-import { SPACE_SCENTS, SPACES_PRODUCTS } from "@/lib/spaces";
+import { SPACES_PRODUCTS } from "@/lib/spaces";
 import { HOTEL_SEO_PAGES } from "@/lib/hotel-seo-pages";
 import { GYM_SEO_PAGES } from "@/lib/gym-seo-pages";
 import { OFFICE_SEO_PAGES } from "@/lib/office-seo-pages";
@@ -17,41 +17,6 @@ export const metadata: Metadata = {
   description: "Shop luxury reed diffusers, ambient room freshener sprays, waterless cold-air scent machines and spatial oils for homes, hotels, offices & retail in India.",
   alternates: { canonical: `${SITE_URL}/spaces` },
 };
-
-const categories = [
-  {
-    title: "Reed Diffusers",
-    eyebrow: "Passive & Decorative",
-    description: "Cold-pressed scenting in weighted glass vessels for bedrooms, suites, and foyers.",
-    href: "/spaces/reed-diffusers",
-    icon: House,
-    tag: "150ml & 300ml Vessels",
-  },
-  {
-    title: "Room Fresheners & Mists",
-    eyebrow: "Instant Ambient Refresh",
-    description: "Fine-mist sprays for drapes, linens, guest arrivals, and instant atmosphere transformation.",
-    href: "/spaces/room-fresheners",
-    icon: SprayCan,
-    tag: "100ml Fine Mist",
-  },
-  {
-    title: "Waterless Scent Machines",
-    eyebrow: "Controlled Diffusion",
-    description: "Smart cold-air micro-nebulizers and HVAC integration for large open spaces and commercial properties.",
-    href: "/spaces/scent-machines",
-    icon: Wind,
-    tag: "Up to 1,500 sq ft",
-  },
-  {
-    title: "Spatial Fragrance Oils",
-    eyebrow: "Refill Library",
-    description: "Pure spatial oil concentrates designed for continuous diffusion without residue.",
-    href: "/spaces/fragrance-oils",
-    icon: Sparkles,
-    tag: "100ml Refills",
-  },
-];
 
 const industries = [
   "luxury-homes",
@@ -107,7 +72,6 @@ export default function SpacesPage() {
           className="absolute inset-0 h-full w-full object-cover object-center"
         >
           <source src="/videos/spaces-hero.mp4" type="video/mp4" />
-          <source src="/videos/raksha-bandhan-hero.mp4" type="video/mp4" />
         </video>
 
         {/* Subtle Bottom Vignette */}
@@ -124,98 +88,21 @@ export default function SpacesPage() {
         </div>
       </section>
 
-      {/* Second Section: OUR SOLUTIONS - Diffusers & Scent Machines */}
-      <section className="bg-[#F9F8F4] px-5 py-16 md:px-10 md:py-24">
-        <div className="mx-auto max-w-7xl">
-          {/* Section Header */}
-          <div className="mb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+      {/* Featured E-Commerce Shop Section */}
+      <section id="shop-collection" className="bg-[#FAF7F2] py-20 md:py-28 border-y border-black/10">
+        <div className="mx-auto max-w-7xl px-5 md:px-10">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-12">
             <div>
-              <div className="flex items-center gap-3">
-                <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#55524B]">
-                  OUR SOLUTIONS
-                </span>
-                <span className="h-px w-10 bg-[#8C877D]/40" />
-              </div>
-
-              <h2 className="mt-3 font-serif text-4xl font-light leading-tight md:text-5xl text-[#171713]">
-                Diffusers &amp; Scent Machines
+              <p className="text-[10px] uppercase tracking-[0.35em] text-black/50">HUME Spaces Shop</p>
+              <h2 className="mt-3 font-serif text-4xl font-light md:text-6xl text-[#171713]">
+                Scent Machines for Every Space
               </h2>
-
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#55524B] font-normal">
-                Advanced technology. Elegant design. Our diffusers and fragrance machines are built for performance, durability and seamless integration into any space.
-              </p>
-            </div>
-
-            <div>
-              <Link
-                href="#shop-collection"
-                className="inline-flex items-center gap-2 border border-[#33312B] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#171713] transition-colors hover:bg-[#171713] hover:text-white shrink-0"
-              >
-                VIEW ALL PRODUCTS <ArrowRight size={14} />
-              </Link>
             </div>
           </div>
 
-          {/* 2-Column Mobile & 4-Column Desktop Solutions Cards Grid */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {[
-              {
-                title: "Cold-Air Scent Machines",
-                description: "Waterless micro-nebulizers for homes & offices.",
-                href: "/spaces/scent-machines",
-                image: "/images/spaces/commercial-scent-machine-pro.jpg",
-              },
-              {
-                title: "Commercial Diffusers",
-                description: "For large spaces & high-traffic areas.",
-                href: "/spaces/for-business",
-                image: "/images/spaces/commercial-diffuser.png",
-              },
-              {
-                title: "HVAC Diffusers",
-                description: "Whole building fragrance systems.",
-                href: "/spaces/scent-machines",
-                image: "/images/spaces/hvac-diffuser-v2.png",
-              },
-              {
-                title: "Decorative Diffusers",
-                description: "Luxury design for premium spaces.",
-                href: "/spaces/reed-diffusers",
-                image: "/images/spaces/decorative-diffuser.png",
-              },
-            ].map((item) => (
-              <Link
-                key={item.title}
-                href={item.href}
-                className="group flex flex-col overflow-hidden rounded-2xl bg-white border border-black/8 shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-all hover:border-black/20 hover:shadow-[0_14px_36px_rgba(0,0,0,0.08)]"
-              >
-                <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F2EFE8]">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-
-                <div className="flex flex-1 flex-col justify-between p-4 sm:p-6">
-                  <div>
-                    <h3 className="font-serif text-lg font-light leading-tight sm:text-2xl text-[#171713]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1.5 text-[11px] sm:text-xs text-[#66635B] leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-4 sm:mt-6">
-                    <span className="inline-flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-black/10 text-[#171713] transition-all group-hover:bg-[#171713] group-hover:text-white group-hover:border-transparent">
-                      <ArrowRight size={14} className="sm:h-4 sm:w-4 transition-transform group-hover:translate-x-0.5" />
-                    </span>
-                  </div>
-                </div>
-              </Link>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {SPACES_PRODUCTS.filter((product) => product.category !== "reed-diffuser").map((product) => (
+              <SpacesProductCard key={product.id} product={product} />
             ))}
           </div>
         </div>
@@ -457,32 +344,6 @@ export default function SpacesPage() {
         {/* Gradient edge fades */}
         <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#171713] to-transparent z-10" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#171713] to-transparent z-10" />
-      </section>
-
-      {/* Featured E-Commerce Shop Section */}
-      <section id="shop-collection" className="bg-[#FAF7F2] py-20 md:py-28 border-y border-black/10">
-        <div className="mx-auto max-w-7xl px-5 md:px-10">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-12">
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.35em] text-black/50">HUME Spaces Shop</p>
-              <h2 className="mt-3 font-serif text-4xl font-light md:text-6xl text-[#171713]">
-                Reed Diffusers, Room Fresheners & Machines
-              </h2>
-            </div>
-            <Link
-              href="/spaces/reed-diffusers"
-              className="mt-4 md:mt-0 text-xs font-semibold uppercase tracking-[0.2em] text-[#19231E] border-b border-black/30 pb-1 hover:border-black"
-            >
-              View All Products &rarr;
-            </Link>
-          </div>
-
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {SPACES_PRODUCTS.map((product) => (
-              <SpacesProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        </div>
       </section>
 
       {/* Spatial Fragrance Library Highlight */}

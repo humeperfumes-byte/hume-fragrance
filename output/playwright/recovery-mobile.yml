@@ -1,0 +1,149 @@
+- generic:
+  - generic [aria-hidden]:
+    - generic:
+      - generic:
+        - banner:
+          - button
+          - generic:
+            - paragraph: HUME fragrance
+            - paragraph: Checkouts
+          - generic:
+            - button
+            - button
+          - button
+          - generic:
+            - button: India
+            - button: Out of India
+        - main:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - paragraph: A thoughtful follow-up
+                  - heading [level=1]: Checkout Recovery
+                  - paragraph: See who needs help, prepare a personal message, and help them pick up where they left off.
+                  - paragraph: Last 24 Hours · Includes older overdue follow-ups.
+              - generic:
+                - generic:
+                  - paragraph: Needs follow-up
+                  - paragraph: "3"
+                - generic:
+                  - paragraph: Follow-up overdue
+                  - paragraph: "0"
+                - generic:
+                  - paragraph: Payment needs attention
+                  - paragraph: "3"
+                - generic:
+                  - paragraph: Open checkout value
+                  - paragraph: ₹0 INR
+              - region:
+                - generic:
+                  - textbox:
+                    - /placeholder: Search name, mobile, email, product or order…
+                  - combobox
+                  - button: Refresh
+                - navigation:
+                  - button [pressed]: All open3
+                  - button: Follow-up due0
+                  - button: Payment issues3
+                  - button: Active now0
+                  - button: No contact details0
+                  - button: Recovered0
+                  - button: Lost0
+              - region:
+                - generic:
+                  - generic: 3 checkouts · All open
+                  - generic: Customer activity · IST
+                - article:
+                  - generic:
+                    - button: Jdns
+                    - paragraph: "6499767649"
+                    - paragraph: Order saved · payment pending
+                  - generic:
+                    - paragraph: Strong with you
+                    - paragraph: 1 item · humefragrance.in
+                    - link:
+                      - /url: /admin/orders?hours=2160
+                      - text: HF-2026-491E651A-AAE ↗
+                  - generic:
+                    - paragraph: ₹799 INR
+                    - paragraph: new
+                  - generic:
+                    - paragraph: about 21 hours ago
+                    - paragraph: No follow-up scheduled
+                  - generic:
+                    - button: Recovery
+                    - button: Details
+                - article:
+                  - generic:
+                    - button: Dipika Jangir
+                    - paragraph: "8824634412"
+                    - paragraph: Order saved · payment pending
+                  - generic:
+                    - paragraph: No 5, Sauvage
+                    - paragraph: 4 items · humefragrance.com
+                    - link:
+                      - /url: /admin/orders?hours=2160
+                      - text: HF-2026-AA130B75-378 ↗
+                  - generic:
+                    - paragraph: ₹2,397 INR
+                    - paragraph: new
+                  - generic:
+                    - paragraph: about 21 hours ago
+                    - paragraph: No follow-up scheduled
+                  - generic:
+                    - button: Recovery
+                    - button: Details
+                - article:
+                  - generic:
+                    - button: Maya Suthar
+                    - paragraph: "9875143634"
+                    - paragraph: Order saved · payment pending
+                  - generic:
+                    - paragraph: No 5
+                    - paragraph: 2 items · humefragrance.com
+                    - link:
+                      - /url: /admin/orders?hours=2160
+                      - text: HF-2026-8D91987A-871 ↗
+                  - generic:
+                    - paragraph: ₹1,398 INR
+                    - paragraph: new
+                  - generic:
+                    - paragraph: about 21 hours ago
+                    - paragraph: No follow-up scheduled
+                  - generic:
+                    - button: Recovery
+                    - button: Details
+                - generic:
+                  - generic: Page 1 of 1
+                  - generic:
+                    - button [disabled]: Previous
+                    - button [disabled]: Next
+              - paragraph: Open checkout value is potential order value, not collected revenue. Recovered checkouts have a linked order; this does not establish that a reminder caused the order. Priority is a rule-based work queue, not a prediction of purchase.
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f3e408] [cursor=pointer]
+  - alert
+  - dialog [ref=f3e413]:
+    - generic [ref=f3e416]:
+      - generic [ref=f3e417]: First-order offer
+      - generic [ref=f3e420]:
+        - heading "A little welcome, just for you." [level=2] [ref=f3e421]:
+          - text: A little welcome,
+          - generic [ref=f3e422]: just for you.
+        - paragraph [ref=f3e423]: Share your WhatsApp number to receive your personal 10% code.
+    - generic [ref=f3e424]:
+      - generic [ref=f3e425]:
+        - generic [ref=f3e426]: 10% welcome offer
+        - generic [ref=f3e431]: No spam
+      - generic [ref=f3e432]:
+        - generic [ref=f3e433]: WhatsApp number
+        - generic [ref=f3e434]:
+          - generic [ref=f3e435]: "+91"
+          - textbox "WhatsApp number" [active] [ref=f3e436]:
+            - /placeholder: 10-digit mobile number
+      - button "Unlock the code Sent personally on WhatsApp" [ref=f3e437]:
+        - generic [ref=f3e438]:
+          - generic [ref=f3e439]: Unlock the code
+          - generic [ref=f3e440]: Sent personally on WhatsApp
+      - button "Maybe later" [ref=f3e444]
+    - button "Close" [ref=f3e445]

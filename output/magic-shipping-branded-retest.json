@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-27",
+  "workerVersion": "3d21b2b7-7790-4f0d-bdd6-2f6810d9c715",
+  "shippingCallback": "https://magic-test.humefragrance.com/api/magic-checkout/shipping",
+  "dashboardSaveObserved": true,
+  "directFromCart": true,
+  "mode": "test",
+  "providerOrder": "order_U5HeZ9N8ZS2uId",
+  "localOrder": "d36574af-f8f5-4ab8-af8a-d0f7b0a26191",
+  "amountPaise": 79900,
+  "pin": "208001",
+  "razorpayShippingOptionsStatus": 200,
+  "serviceable": true,
+  "shippingFeePaise": 0,
+  "cod": false,
+  "requestId": "613cecb3bf327cf57d34642bac4ea622",
+  "observedUTC": "2026-11-27T17:37:20Z",
+  "paymentCaptured": false
+}

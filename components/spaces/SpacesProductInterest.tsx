@@ -11,7 +11,7 @@ export default function SpacesProductInterest({ product, fullWidth = false }: { 
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const message = encodeURIComponent(`Hello HUME, I am ${name.trim()} (${phone.trim()}) and I am interested in the ${product.name} (${product.size}, ₹${product.price.toLocaleString("en-IN")}). Please share availability and details.`);
+    const message = encodeURIComponent(`Hello HUME, I am ${name.trim()} (${phone.trim()}) and I am interested in the ${product.name} (${product.size}, ${product.price === null ? "price on enquiry" : `₹${product.price.toLocaleString("en-IN")}`}). Please share availability and details.`);
     window.open(`https://wa.me/919559024822?text=${message}`, "_blank", "noopener,noreferrer");
     setIsOpen(false);
   }

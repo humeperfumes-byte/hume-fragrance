@@ -1,0 +1,2569 @@
+{
+  "method": "Cloudflare httpRequestsAdaptiveGroups, requestSource eyeball only; successful HTML pageviews=contentType html, status200-299. Bot classification precedence: nonempty verifiedBotCategory, then declared automation UA regex, then unidentified. Probe query overlaps classifications. All counts estimated/sample-adaptive; no user/IP based claims.",
+  "day": {
+    "requests": {
+      "avg": {
+        "sampleInterval": 1.094873045740702
+      },
+      "count": 47131,
+      "sum": {
+        "visits": 6120
+      }
+    },
+    "requestClassification": {
+      "groupedTotal": 47131,
+      "uaGroups": 219,
+      "verifiedBots": 6966,
+      "otherDeclaredAutomation": 4881,
+      "unidentified": 35284,
+      "verifiedBotCategories": {
+        "Search Engine Crawler": 3090,
+        "AI Search": 1114,
+        "Search Engine Optimization": 1281,
+        "AI Crawler": 1440,
+        "Page Preview": 23,
+        "AI Assistant": 18
+      },
+      "topDeclaredAgents": [
+        [
+          "OAI-SearchBot/1.4",
+          2578
+        ],
+        [
+          "QlyzeBot/1.0",
+          2388
+        ],
+        [
+          "Lightpanda/1.0",
+          2277
+        ],
+        [
+          "Applebot/0.1",
+          1114
+        ],
+        [
+          "AhrefsBot/7.0",
+          854
+        ],
+        [
+          "Amazonbot/0.1",
+          721
+        ],
+        [
+          "PetalBot",
+          584
+        ],
+        [
+          "Bytespider",
+          239
+        ],
+        [
+          "Googlebot/2.1",
+          173
+        ],
+        [
+          "DotBot/1.2",
+          162
+        ],
+        [
+          "SemrushBot/7~bl",
+          132
+        ],
+        [
+          "bingbot/2.0",
+          110
+        ],
+        [
+          "Mozilla/5.0 (X11; Linux x86_64; Storebot-Google/1.0) AppleWebKit/537.3",
+          82
+        ],
+        [
+          "HeadlessChrome/133.0.6943.16",
+          71
+        ],
+        [
+          "ClaudeBot/1.0",
+          57
+        ]
+      ]
+    },
+    "pageviews": {
+      "avg": {
+        "sampleInterval": 1.0462532299741603
+      },
+      "count": 8098,
+      "sum": {
+        "visits": 6120
+      }
+    },
+    "pageviewClassification": {
+      "groupedTotal": 8098,
+      "uaGroups": 185,
+      "verifiedBots": 2283,
+      "otherDeclaredAutomation": 2582,
+      "unidentified": 3233,
+      "verifiedBotCategories": {
+        "AI Crawler": 1332,
+        "AI Search": 214,
+        "Search Engine Optimization": 477,
+        "Search Engine Crawler": 240,
+        "Page Preview": 12,
+        "AI Assistant": 8
+      },
+      "topDeclaredAgents": [
+        [
+          "QlyzeBot/1.0",
+          2384
+        ],
+        [
+          "Amazonbot/0.1",
+          720
+        ],
+        [
+          "PetalBot",
+          580
+        ],
+        [
+          "Applebot/0.1",
+          214
+        ],
+        [
+          "AhrefsBot/7.0",
+          164
+        ],
+        [
+          "DotBot/1.2",
+          160
+        ],
+        [
+          "SemrushBot/7~bl",
+          112
+        ],
+        [
+          "OAI-SearchBot/1.4",
+          99
+        ],
+        [
+          "Bytespider",
+          86
+        ],
+        [
+          "Lightpanda/1.0",
+          58
+        ],
+        [
+          "ExaSearchBot/1.0",
+          47
+        ],
+        [
+          "bingbot/2.0",
+          46
+        ],
+        [
+          "PerplexityBot/1.0",
+          34
+        ],
+        [
+          "MJ12bot/v1.4.8",
+          29
+        ],
+        [
+          "ClaudeBot/1.0",
+          25
+        ]
+      ]
+    },
+    "pageviewCountries": {
+      "SG": {
+        "total": 1439,
+        "verifiedBots": 580,
+        "otherDeclaredAutomation": 93,
+        "unidentified": 766
+      },
+      "US": {
+        "total": 2129,
+        "verifiedBots": 1476,
+        "otherDeclaredAutomation": 53,
+        "unidentified": 600
+      },
+      "CN": {
+        "total": 263,
+        "verifiedBots": 22,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 241
+      },
+      "NL": {
+        "total": 231,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 6,
+        "unidentified": 225
+      },
+      "IN": {
+        "total": 180,
+        "verifiedBots": 8,
+        "otherDeclaredAutomation": 15,
+        "unidentified": 157
+      },
+      "MX": {
+        "total": 146,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 146
+      },
+      "IL": {
+        "total": 130,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 130
+      },
+      "PL": {
+        "total": 114,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 114
+      },
+      "AR": {
+        "total": 103,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 103
+      },
+      "PK": {
+        "total": 91,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 10,
+        "unidentified": 81
+      },
+      "BD": {
+        "total": 66,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 66
+      },
+      "BR": {
+        "total": 61,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 61
+      },
+      "ZA": {
+        "total": 48,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 48
+      },
+      "CO": {
+        "total": 41,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 41
+      },
+      "TH": {
+        "total": 40,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 40
+      },
+      "VN": {
+        "total": 32,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 32
+      },
+      "PE": {
+        "total": 23,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 23
+      },
+      "CL": {
+        "total": 23,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 23
+      },
+      "EC": {
+        "total": 21,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 21
+      },
+      "NG": {
+        "total": 20,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 20
+      },
+      "MA": {
+        "total": 17,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 17
+      },
+      "DE": {
+        "total": 2407,
+        "verifiedBots": 3,
+        "otherDeclaredAutomation": 2388,
+        "unidentified": 16
+      },
+      "KE": {
+        "total": 16,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 16
+      },
+      "ID": {
+        "total": 16,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 16
+      },
+      "AE": {
+        "total": 15,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 15
+      },
+      "UA": {
+        "total": 13,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 13
+      },
+      "IE": {
+        "total": 12,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 12
+      },
+      "DZ": {
+        "total": 11,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 11
+      },
+      "KH": {
+        "total": 10,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 10
+      },
+      "RU": {
+        "total": 10,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 10
+      },
+      "KR": {
+        "total": 8,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 8
+      },
+      "UZ": {
+        "total": 8,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 8
+      },
+      "DO": {
+        "total": 7,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 7
+      },
+      "CI": {
+        "total": 7,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 7
+      },
+      "SN": {
+        "total": 6,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 6
+      },
+      "TT": {
+        "total": 6,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 6
+      },
+      "HK": {
+        "total": 19,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 14,
+        "unidentified": 5
+      },
+      "HU": {
+        "total": 5,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 5
+      },
+      "GE": {
+        "total": 5,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 5
+      },
+      "KZ": {
+        "total": 5,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 5
+      },
+      "RO": {
+        "total": 5,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 5
+      },
+      "ML": {
+        "total": 4,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 4
+      },
+      "PY": {
+        "total": 4,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 4
+      },
+      "ET": {
+        "total": 4,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 4
+      },
+      "CG": {
+        "total": 4,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 4
+      },
+      "AZ": {
+        "total": 4,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 4
+      },
+      "TN": {
+        "total": 4,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 4
+      },
+      "VE": {
+        "total": 4,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 4
+      },
+      "GA": {
+        "total": 4,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 4
+      },
+      "AL": {
+        "total": 3,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 3
+      },
+      "LT": {
+        "total": 3,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 3
+      },
+      "SI": {
+        "total": 3,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 3
+      },
+      "MD": {
+        "total": 3,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 3
+      },
+      "GB": {
+        "total": 3,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 3
+      },
+      "PH": {
+        "total": 3,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 3
+      },
+      "SA": {
+        "total": 3,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 3
+      },
+      "CA": {
+        "total": 146,
+        "verifiedBots": 144,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 2
+      },
+      "KW": {
+        "total": 2,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 2
+      },
+      "NP": {
+        "total": 2,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 2
+      },
+      "SV": {
+        "total": 2,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 2
+      },
+      "JP": {
+        "total": 2,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 2
+      },
+      "QA": {
+        "total": 2,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 2
+      },
+      "GY": {
+        "total": 2,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 2
+      },
+      "BH": {
+        "total": 2,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 2
+      },
+      "SR": {
+        "total": 2,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 2
+      },
+      "AO": {
+        "total": 2,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 2
+      },
+      "FI": {
+        "total": 3,
+        "verifiedBots": 1,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 2
+      },
+      "RS": {
+        "total": 2,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 2
+      },
+      "FR": {
+        "total": 45,
+        "verifiedBots": 41,
+        "otherDeclaredAutomation": 3,
+        "unidentified": 1
+      },
+      "CR": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "SE": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "TG": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "NO": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "MY": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "BG": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "PA": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "HT": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "BA": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "UY": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "MU": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "PR": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "MK": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "BO": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "CZ": {
+        "total": 6,
+        "verifiedBots": 6,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 0
+      },
+      "BE": {
+        "total": 2,
+        "verifiedBots": 2,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 0
+      }
+    },
+    "countries": [
+      {
+        "count": 12698,
+        "dimensions": {
+          "clientCountryName": "US"
+        }
+      },
+      {
+        "count": 11489,
+        "dimensions": {
+          "clientCountryName": "SG"
+        }
+      },
+      {
+        "count": 7611,
+        "dimensions": {
+          "clientCountryName": "IN"
+        }
+      },
+      {
+        "count": 2530,
+        "dimensions": {
+          "clientCountryName": "CN"
+        }
+      },
+      {
+        "count": 2446,
+        "dimensions": {
+          "clientCountryName": "DE"
+        }
+      },
+      {
+        "count": 1054,
+        "dimensions": {
+          "clientCountryName": "PK"
+        }
+      },
+      {
+        "count": 1032,
+        "dimensions": {
+          "clientCountryName": "AR"
+        }
+      },
+      {
+        "count": 752,
+        "dimensions": {
+          "clientCountryName": "BD"
+        }
+      },
+      {
+        "count": 658,
+        "dimensions": {
+          "clientCountryName": "BR"
+        }
+      },
+      {
+        "count": 535,
+        "dimensions": {
+          "clientCountryName": "MX"
+        }
+      },
+      {
+        "count": 525,
+        "dimensions": {
+          "clientCountryName": "ZA"
+        }
+      },
+      {
+        "count": 491,
+        "dimensions": {
+          "clientCountryName": "NL"
+        }
+      },
+      {
+        "count": 427,
+        "dimensions": {
+          "clientCountryName": "CO"
+        }
+      },
+      {
+        "count": 339,
+        "dimensions": {
+          "clientCountryName": "VN"
+        }
+      },
+      {
+        "count": 329,
+        "dimensions": {
+          "clientCountryName": "IL"
+        }
+      },
+      {
+        "count": 273,
+        "dimensions": {
+          "clientCountryName": "CL"
+        }
+      },
+      {
+        "count": 261,
+        "dimensions": {
+          "clientCountryName": "CA"
+        }
+      },
+      {
+        "count": 230,
+        "dimensions": {
+          "clientCountryName": "PL"
+        }
+      },
+      {
+        "count": 222,
+        "dimensions": {
+          "clientCountryName": "EC"
+        }
+      },
+      {
+        "count": 197,
+        "dimensions": {
+          "clientCountryName": "MA"
+        }
+      }
+    ],
+    "security": [
+      {
+        "count": 47075,
+        "dimensions": {
+          "securityAction": "unknown",
+          "securitySource": "unknown"
+        }
+      },
+      {
+        "count": 56,
+        "dimensions": {
+          "securityAction": "block",
+          "securitySource": "firewallManaged"
+        }
+      }
+    ],
+    "probePaths": [
+      {
+        "count": 15,
+        "dimensions": {
+          "clientRequestPath": "/.git/config",
+          "edgeResponseStatus": 404
+        }
+      },
+      {
+        "count": 12,
+        "dimensions": {
+          "clientRequestPath": "/.env",
+          "edgeResponseStatus": 200
+        }
+      },
+      {
+        "count": 4,
+        "dimensions": {
+          "clientRequestPath": "/phpinfo.php",
+          "edgeResponseStatus": 200
+        }
+      },
+      {
+        "count": 4,
+        "dimensions": {
+          "clientRequestPath": "/xmlrpc.php",
+          "edgeResponseStatus": 200
+        }
+      },
+      {
+        "count": 4,
+        "dimensions": {
+          "clientRequestPath": "/wp-login.php",
+          "edgeResponseStatus": 200
+        }
+      },
+      {
+        "count": 1,
+        "dimensions": {
+          "clientRequestPath": "/wp-admin",
+          "edgeResponseStatus": 200
+        }
+      }
+    ]
+  },
+  "week": {
+    "requests": {
+      "avg": {
+        "sampleInterval": 1.1028409220456463
+      },
+      "count": 96739,
+      "sum": {
+        "visits": 11180
+      }
+    },
+    "requestClassification": {
+      "groupedTotal": 96739,
+      "uaGroups": 322,
+      "verifiedBots": 17366,
+      "otherDeclaredAutomation": 9500,
+      "unidentified": 69873,
+      "verifiedBotCategories": {
+        "Search Engine Crawler": 6581,
+        "AI Search": 5813,
+        "AI Crawler": 2636,
+        "Search Engine Optimization": 1955,
+        "Security": 207,
+        "Page Preview": 139,
+        "AI Assistant": 35
+      },
+      "topDeclaredAgents": [
+        [
+          "Lightpanda/1.0",
+          6498
+        ],
+        [
+          "OAI-SearchBot/1.4",
+          5885
+        ],
+        [
+          "Applebot/0.1",
+          3920
+        ],
+        [
+          "QlyzeBot/1.0",
+          2388
+        ],
+        [
+          "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ShapBo",
+          1931
+        ],
+        [
+          "Amazonbot/0.1",
+          1288
+        ],
+        [
+          "PetalBot",
+          1211
+        ],
+        [
+          "AhrefsBot/7.0",
+          898
+        ],
+        [
+          "SemrushBot/7~bl",
+          546
+        ],
+        [
+          "Bytespider",
+          465
+        ],
+        [
+          "DotBot/1.2",
+          287
+        ],
+        [
+          "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KH",
+          280
+        ],
+        [
+          "Googlebot/2.1",
+          231
+        ],
+        [
+          "bingbot/2.0",
+          143
+        ],
+        [
+          "curl/8.22.0",
+          102
+        ]
+      ]
+    },
+    "pageviews": {
+      "avg": {
+        "sampleInterval": 1.0420010700909577
+      },
+      "count": 15580,
+      "sum": {
+        "visits": 11180
+      }
+    },
+    "pageviewClassification": {
+      "groupedTotal": 15580,
+      "uaGroups": 261,
+      "verifiedBots": 6396,
+      "otherDeclaredAutomation": 2821,
+      "unidentified": 6363,
+      "verifiedBotCategories": {
+        "AI Search": 2318,
+        "AI Crawler": 2483,
+        "Search Engine Optimization": 1072,
+        "Search Engine Crawler": 472,
+        "Page Preview": 31,
+        "AI Assistant": 18,
+        "Security": 2
+      },
+      "topDeclaredAgents": [
+        [
+          "QlyzeBot/1.0",
+          2384
+        ],
+        [
+          "Applebot/0.1",
+          2210
+        ],
+        [
+          "Amazonbot/0.1",
+          1267
+        ],
+        [
+          "PetalBot",
+          1183
+        ],
+        [
+          "SemrushBot/7~bl",
+          494
+        ],
+        [
+          "DotBot/1.2",
+          279
+        ],
+        [
+          "OAI-SearchBot/1.4",
+          243
+        ],
+        [
+          "AhrefsBot/7.0",
+          176
+        ],
+        [
+          "Bytespider",
+          153
+        ],
+        [
+          "Lightpanda/1.0",
+          143
+        ],
+        [
+          "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ShapBo",
+          108
+        ],
+        [
+          "ExaSearchBot/1.0",
+          81
+        ],
+        [
+          "bingbot/2.0",
+          76
+        ],
+        [
+          "Mozilla/5.0 (compatible; Barkrowler/0.9; +https://babbar.tech/crawler)",
+          62
+        ],
+        [
+          "MJ12bot/v1.4.8",
+          45
+        ]
+      ]
+    },
+    "pageviewCountries": {
+      "US": {
+        "total": 7057,
+        "verifiedBots": 4880,
+        "otherDeclaredAutomation": 127,
+        "unidentified": 2050
+      },
+      "SG": {
+        "total": 2576,
+        "verifiedBots": 1183,
+        "otherDeclaredAutomation": 184,
+        "unidentified": 1209
+      },
+      "IN": {
+        "total": 366,
+        "verifiedBots": 14,
+        "otherDeclaredAutomation": 44,
+        "unidentified": 308
+      },
+      "CN": {
+        "total": 283,
+        "verifiedBots": 24,
+        "otherDeclaredAutomation": 3,
+        "unidentified": 256
+      },
+      "NL": {
+        "total": 279,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 31,
+        "unidentified": 248
+      },
+      "MX": {
+        "total": 185,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 185
+      },
+      "AR": {
+        "total": 158,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 158
+      },
+      "ES": {
+        "total": 141,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 141
+      },
+      "PK": {
+        "total": 145,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 10,
+        "unidentified": 135
+      },
+      "IL": {
+        "total": 134,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 134
+      },
+      "PL": {
+        "total": 127,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 127
+      },
+      "BD": {
+        "total": 123,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 123
+      },
+      "BR": {
+        "total": 123,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 123
+      },
+      "ZA": {
+        "total": 93,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 93
+      },
+      "CA": {
+        "total": 229,
+        "verifiedBots": 144,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 85
+      },
+      "TH": {
+        "total": 85,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 85
+      },
+      "CO": {
+        "total": 79,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 79
+      },
+      "NG": {
+        "total": 51,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 51
+      },
+      "VN": {
+        "total": 50,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 50
+      },
+      "CL": {
+        "total": 48,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 48
+      },
+      "KE": {
+        "total": 46,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 46
+      },
+      "DE": {
+        "total": 2449,
+        "verifiedBots": 15,
+        "otherDeclaredAutomation": 2397,
+        "unidentified": 37
+      },
+      "PE": {
+        "total": 37,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 37
+      },
+      "AE": {
+        "total": 31,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 31
+      },
+      "EC": {
+        "total": 26,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 26
+      },
+      "MA": {
+        "total": 25,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 25
+      },
+      "UA": {
+        "total": 28,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 4,
+        "unidentified": 24
+      },
+      "IE": {
+        "total": 25,
+        "verifiedBots": 2,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 23
+      },
+      "GB": {
+        "total": 26,
+        "verifiedBots": 4,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 22
+      },
+      "KH": {
+        "total": 20,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 20
+      },
+      "KR": {
+        "total": 19,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 19
+      },
+      "ID": {
+        "total": 22,
+        "verifiedBots": 3,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 19
+      },
+      "VE": {
+        "total": 17,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 17
+      },
+      "DZ": {
+        "total": 15,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 15
+      },
+      "CH": {
+        "total": 15,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 15
+      },
+      "CI": {
+        "total": 14,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 14
+      },
+      "HK": {
+        "total": 27,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 14,
+        "unidentified": 13
+      },
+      "UZ": {
+        "total": 13,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 13
+      },
+      "SN": {
+        "total": 13,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 13
+      },
+      "JP": {
+        "total": 12,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 12
+      },
+      "AZ": {
+        "total": 12,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 12
+      },
+      "RU": {
+        "total": 10,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 10
+      },
+      "TN": {
+        "total": 9,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 9
+      },
+      "DO": {
+        "total": 8,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 8
+      },
+      "PY": {
+        "total": 8,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 8
+      },
+      "ET": {
+        "total": 8,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 8
+      },
+      "AO": {
+        "total": 8,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 8
+      },
+      "FR": {
+        "total": 125,
+        "verifiedBots": 113,
+        "otherDeclaredAutomation": 5,
+        "unidentified": 7
+      },
+      "ML": {
+        "total": 7,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 7
+      },
+      "GA": {
+        "total": 7,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 7
+      },
+      "CG": {
+        "total": 6,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 6
+      },
+      "SI": {
+        "total": 6,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 6
+      },
+      "TT": {
+        "total": 6,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 6
+      },
+      "FI": {
+        "total": 9,
+        "verifiedBots": 3,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 6
+      },
+      "MD": {
+        "total": 6,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 6
+      },
+      "KZ": {
+        "total": 6,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 6
+      },
+      "QA": {
+        "total": 6,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 6
+      },
+      "JO": {
+        "total": 6,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 6
+      },
+      "HU": {
+        "total": 5,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 5
+      },
+      "GE": {
+        "total": 5,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 5
+      },
+      "JM": {
+        "total": 5,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 5
+      },
+      "BO": {
+        "total": 5,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 5
+      },
+      "RO": {
+        "total": 5,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 5
+      },
+      "KW": {
+        "total": 4,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 4
+      },
+      "NP": {
+        "total": 4,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 4
+      },
+      "GY": {
+        "total": 4,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 4
+      },
+      "GT": {
+        "total": 4,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 4
+      },
+      "SA": {
+        "total": 4,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 4
+      },
+      "AL": {
+        "total": 3,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 3
+      },
+      "LT": {
+        "total": 3,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 3
+      },
+      "LB": {
+        "total": 3,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 3
+      },
+      "OM": {
+        "total": 3,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 3
+      },
+      "UY": {
+        "total": 3,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 3
+      },
+      "BG": {
+        "total": 3,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 3
+      },
+      "PR": {
+        "total": 3,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 3
+      },
+      "PH": {
+        "total": 3,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 3
+      },
+      "SV": {
+        "total": 2,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 2
+      },
+      "HN": {
+        "total": 2,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 2
+      },
+      "SK": {
+        "total": 2,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 2
+      },
+      "BH": {
+        "total": 2,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 2
+      },
+      "SR": {
+        "total": 2,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 2
+      },
+      "LV": {
+        "total": 2,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 2
+      },
+      "RS": {
+        "total": 2,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 2
+      },
+      "MY": {
+        "total": 3,
+        "verifiedBots": 2,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "BE": {
+        "total": 5,
+        "verifiedBots": 2,
+        "otherDeclaredAutomation": 2,
+        "unidentified": 1
+      },
+      "CR": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "AU": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "TR": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "KG": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "SE": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "SY": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "TG": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "PT": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "NO": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "PA": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "HT": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "BA": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "IT": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "MU": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "HR": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "MK": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "BY": {
+        "total": 1,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 1
+      },
+      "CZ": {
+        "total": 7,
+        "verifiedBots": 7,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 0
+      }
+    },
+    "countries": [
+      {
+        "count": 32860,
+        "dimensions": {
+          "clientCountryName": "US"
+        }
+      },
+      {
+        "count": 18733,
+        "dimensions": {
+          "clientCountryName": "SG"
+        }
+      },
+      {
+        "count": 18168,
+        "dimensions": {
+          "clientCountryName": "IN"
+        }
+      },
+      {
+        "count": 2877,
+        "dimensions": {
+          "clientCountryName": "CN"
+        }
+      },
+      {
+        "count": 2560,
+        "dimensions": {
+          "clientCountryName": "DE"
+        }
+      },
+      {
+        "count": 1896,
+        "dimensions": {
+          "clientCountryName": "NL"
+        }
+      },
+      {
+        "count": 1821,
+        "dimensions": {
+          "clientCountryName": "AR"
+        }
+      },
+      {
+        "count": 1779,
+        "dimensions": {
+          "clientCountryName": "BD"
+        }
+      },
+      {
+        "count": 1696,
+        "dimensions": {
+          "clientCountryName": "PK"
+        }
+      },
+      {
+        "count": 1257,
+        "dimensions": {
+          "clientCountryName": "BR"
+        }
+      },
+      {
+        "count": 1032,
+        "dimensions": {
+          "clientCountryName": "MX"
+        }
+      },
+      {
+        "count": 1019,
+        "dimensions": {
+          "clientCountryName": "ZA"
+        }
+      },
+      {
+        "count": 854,
+        "dimensions": {
+          "clientCountryName": "CO"
+        }
+      },
+      {
+        "count": 620,
+        "dimensions": {
+          "clientCountryName": "CL"
+        }
+      },
+      {
+        "count": 567,
+        "dimensions": {
+          "clientCountryName": "VN"
+        }
+      },
+      {
+        "count": 557,
+        "dimensions": {
+          "clientCountryName": "ES"
+        }
+      },
+      {
+        "count": 516,
+        "dimensions": {
+          "clientCountryName": "NG"
+        }
+      },
+      {
+        "count": 510,
+        "dimensions": {
+          "clientCountryName": "PL"
+        }
+      },
+      {
+        "count": 450,
+        "dimensions": {
+          "clientCountryName": "CA"
+        }
+      },
+      {
+        "count": 430,
+        "dimensions": {
+          "clientCountryName": "KE"
+        }
+      }
+    ],
+    "security": [
+      {
+        "count": 96623,
+        "dimensions": {
+          "securityAction": "unknown",
+          "securitySource": "unknown"
+        }
+      },
+      {
+        "count": 115,
+        "dimensions": {
+          "securityAction": "block",
+          "securitySource": "firewallManaged"
+        }
+      },
+      {
+        "count": 1,
+        "dimensions": {
+          "securityAction": "block",
+          "securitySource": "bic"
+        }
+      }
+    ],
+    "probePaths": [
+      {
+        "count": 37,
+        "dimensions": {
+          "clientRequestPath": "/.git/config",
+          "edgeResponseStatus": 404
+        }
+      },
+      {
+        "count": 25,
+        "dimensions": {
+          "clientRequestPath": "/.env",
+          "edgeResponseStatus": 200
+        }
+      },
+      {
+        "count": 10,
+        "dimensions": {
+          "clientRequestPath": "/.env",
+          "edgeResponseStatus": 500
+        }
+      },
+      {
+        "count": 10,
+        "dimensions": {
+          "clientRequestPath": "/phpinfo.php",
+          "edgeResponseStatus": 200
+        }
+      },
+      {
+        "count": 7,
+        "dimensions": {
+          "clientRequestPath": "/wp-login.php",
+          "edgeResponseStatus": 200
+        }
+      },
+      {
+        "count": 6,
+        "dimensions": {
+          "clientRequestPath": "/xmlrpc.php",
+          "edgeResponseStatus": 200
+        }
+      },
+      {
+        "count": 1,
+        "dimensions": {
+          "clientRequestPath": "/wp-admin",
+          "edgeResponseStatus": 200
+        }
+      },
+      {
+        "count": 1,
+        "dimensions": {
+          "clientRequestPath": "/phpinfo.php",
+          "edgeResponseStatus": 500
+        }
+      },
+      {
+        "count": 1,
+        "dimensions": {
+          "clientRequestPath": "/wp-login.php",
+          "edgeResponseStatus": 503
+        }
+      }
+    ]
+  },
+  "month": {
+    "requests": {
+      "avg": {
+        "sampleInterval": 11.005145797598628
+      },
+      "count": 96240,
+      "sum": {
+        "visits": 10700
+      }
+    },
+    "requestClassification": {
+      "groupedTotal": 96240,
+      "uaGroups": 171,
+      "verifiedBots": 17070,
+      "otherDeclaredAutomation": 9690,
+      "unidentified": 69480,
+      "verifiedBotCategories": {
+        "Search Engine Crawler": 6300,
+        "AI Search": 5990,
+        "AI Crawler": 2500,
+        "Search Engine Optimization": 1880,
+        "Security": 220,
+        "Page Preview": 150,
+        "AI Assistant": 30
+      },
+      "topDeclaredAgents": [
+        [
+          "Lightpanda/1.0",
+          6790
+        ],
+        [
+          "OAI-SearchBot/1.4",
+          5620
+        ],
+        [
+          "Applebot/0.1",
+          4030
+        ],
+        [
+          "QlyzeBot/1.0",
+          2320
+        ],
+        [
+          "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ShapBo",
+          2000
+        ],
+        [
+          "Amazonbot/0.1",
+          1230
+        ],
+        [
+          "PetalBot",
+          1170
+        ],
+        [
+          "AhrefsBot/7.0",
+          860
+        ],
+        [
+          "Bytespider",
+          610
+        ],
+        [
+          "SemrushBot/7~bl",
+          480
+        ],
+        [
+          "DotBot/1.2",
+          350
+        ],
+        [
+          "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KH",
+          290
+        ],
+        [
+          "Googlebot/2.1",
+          140
+        ],
+        [
+          "curl/8.22.0",
+          100
+        ],
+        [
+          "bingbot/2.0",
+          90
+        ]
+      ]
+    },
+    "pageviews": {
+      "avg": {
+        "sampleInterval": 10.3306342780027
+      },
+      "count": 15310,
+      "sum": {
+        "visits": 10700
+      }
+    },
+    "pageviewClassification": {
+      "groupedTotal": 15310,
+      "uaGroups": 111,
+      "verifiedBots": 6210,
+      "otherDeclaredAutomation": 2680,
+      "unidentified": 6420,
+      "verifiedBotCategories": {
+        "AI Search": 2370,
+        "AI Crawler": 2360,
+        "Search Engine Optimization": 1020,
+        "Search Engine Crawler": 430,
+        "Page Preview": 30
+      },
+      "topDeclaredAgents": [
+        [
+          "QlyzeBot/1.0",
+          2310
+        ],
+        [
+          "Applebot/0.1",
+          2260
+        ],
+        [
+          "Amazonbot/0.1",
+          1210
+        ],
+        [
+          "PetalBot",
+          1140
+        ],
+        [
+          "SemrushBot/7~bl",
+          410
+        ],
+        [
+          "DotBot/1.2",
+          350
+        ],
+        [
+          "OAI-SearchBot/1.4",
+          230
+        ],
+        [
+          "AhrefsBot/7.0",
+          150
+        ],
+        [
+          "Bytespider",
+          150
+        ],
+        [
+          "Lightpanda/1.0",
+          140
+        ],
+        [
+          "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ShapBo",
+          110
+        ],
+        [
+          "ExaSearchBot/1.0",
+          80
+        ],
+        [
+          "MJ12bot/v1.4.8",
+          60
+        ],
+        [
+          "Mozilla/5.0 (compatible; Barkrowler/0.9; +https://babbar.tech/crawler)",
+          40
+        ],
+        [
+          "bingbot/2.0",
+          40
+        ]
+      ]
+    },
+    "pageviewCountries": {
+      "US": {
+        "total": 7080,
+        "verifiedBots": 4780,
+        "otherDeclaredAutomation": 110,
+        "unidentified": 2190
+      },
+      "SG": {
+        "total": 2450,
+        "verifiedBots": 1140,
+        "otherDeclaredAutomation": 150,
+        "unidentified": 1160
+      },
+      "CN": {
+        "total": 310,
+        "verifiedBots": 40,
+        "otherDeclaredAutomation": 10,
+        "unidentified": 260
+      },
+      "IN": {
+        "total": 270,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 20,
+        "unidentified": 250
+      },
+      "NL": {
+        "total": 270,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 30,
+        "unidentified": 240
+      },
+      "MX": {
+        "total": 220,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 220
+      },
+      "IL": {
+        "total": 170,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 170
+      },
+      "AR": {
+        "total": 160,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 160
+      },
+      "BD": {
+        "total": 140,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 140
+      },
+      "ES": {
+        "total": 130,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 130
+      },
+      "PK": {
+        "total": 130,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 130
+      },
+      "PL": {
+        "total": 120,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 120
+      },
+      "BR": {
+        "total": 110,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 110
+      },
+      "ZA": {
+        "total": 110,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 110
+      },
+      "TH": {
+        "total": 70,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 70
+      },
+      "CO": {
+        "total": 70,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 70
+      },
+      "NG": {
+        "total": 70,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 70
+      },
+      "CA": {
+        "total": 170,
+        "verifiedBots": 110,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 60
+      },
+      "DE": {
+        "total": 2410,
+        "verifiedBots": 30,
+        "otherDeclaredAutomation": 2330,
+        "unidentified": 50
+      },
+      "UA": {
+        "total": 60,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 10,
+        "unidentified": 50
+      },
+      "VN": {
+        "total": 50,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 50
+      },
+      "CL": {
+        "total": 40,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 40
+      },
+      "KH": {
+        "total": 40,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 40
+      },
+      "KE": {
+        "total": 40,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 40
+      },
+      "UZ": {
+        "total": 30,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 30
+      },
+      "KR": {
+        "total": 30,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 30
+      },
+      "JM": {
+        "total": 30,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 30
+      },
+      "AE": {
+        "total": 30,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 30
+      },
+      "PE": {
+        "total": 30,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 30
+      },
+      "HU": {
+        "total": 20,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 20
+      },
+      "DO": {
+        "total": 20,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 20
+      },
+      "GE": {
+        "total": 20,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 20
+      },
+      "DZ": {
+        "total": 20,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 20
+      },
+      "EC": {
+        "total": 20,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 20
+      },
+      "GT": {
+        "total": 20,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 20
+      },
+      "HK": {
+        "total": 30,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 20,
+        "unidentified": 10
+      },
+      "RO": {
+        "total": 10,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 10
+      },
+      "CI": {
+        "total": 10,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 10
+      },
+      "MA": {
+        "total": 10,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 10
+      },
+      "PY": {
+        "total": 10,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 10
+      },
+      "JP": {
+        "total": 10,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 10
+      },
+      "KZ": {
+        "total": 10,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 10
+      },
+      "MU": {
+        "total": 10,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 10
+      },
+      "PR": {
+        "total": 10,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 10
+      },
+      "GY": {
+        "total": 10,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 10
+      },
+      "CG": {
+        "total": 10,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 10
+      },
+      "RU": {
+        "total": 10,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 10
+      },
+      "GB": {
+        "total": 10,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 10
+      },
+      "ET": {
+        "total": 10,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 10
+      },
+      "IE": {
+        "total": 20,
+        "verifiedBots": 10,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 10
+      },
+      "SN": {
+        "total": 10,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 10
+      },
+      "AZ": {
+        "total": 10,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 10
+      },
+      "TN": {
+        "total": 10,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 10
+      },
+      "TT": {
+        "total": 10,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 10
+      },
+      "QA": {
+        "total": 10,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 10
+      },
+      "BH": {
+        "total": 10,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 10
+      },
+      "KG": {
+        "total": 10,
+        "verifiedBots": 0,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 10
+      },
+      "FR": {
+        "total": 100,
+        "verifiedBots": 100,
+        "otherDeclaredAutomation": 0,
+        "unidentified": 0
+      }
+    },
+    "countries": [
+      {
+        "count": 32850,
+        "dimensions": {
+          "clientCountryName": "US"
+        }
+      },
+      {
+        "count": 18850,
+        "dimensions": {
+          "clientCountryName": "IN"
+        }
+      },
+      {
+        "count": 18300,
+        "dimensions": {
+          "clientCountryName": "SG"
+        }
+      },
+      {
+        "count": 2780,
+        "dimensions": {
+          "clientCountryName": "CN"
+        }
+      },
+      {
+        "count": 2560,
+        "dimensions": {
+          "clientCountryName": "DE"
+        }
+      },
+      {
+        "count": 1790,
+        "dimensions": {
+          "clientCountryName": "BD"
+        }
+      },
+      {
+        "count": 1780,
+        "dimensions": {
+          "clientCountryName": "NL"
+        }
+      },
+      {
+        "count": 1760,
+        "dimensions": {
+          "clientCountryName": "AR"
+        }
+      },
+      {
+        "count": 1680,
+        "dimensions": {
+          "clientCountryName": "PK"
+        }
+      },
+      {
+        "count": 1400,
+        "dimensions": {
+          "clientCountryName": "BR"
+        }
+      },
+      {
+        "count": 950,
+        "dimensions": {
+          "clientCountryName": "ZA"
+        }
+      },
+      {
+        "count": 920,
+        "dimensions": {
+          "clientCountryName": "MX"
+        }
+      },
+      {
+        "count": 790,
+        "dimensions": {
+          "clientCountryName": "CO"
+        }
+      },
+      {
+        "count": 500,
+        "dimensions": {
+          "clientCountryName": "PL"
+        }
+      },
+      {
+        "count": 480,
+        "dimensions": {
+          "clientCountryName": "ES"
+        }
+      },
+      {
+        "count": 450,
+        "dimensions": {
+          "clientCountryName": "CA"
+        }
+      },
+      {
+        "count": 450,
+        "dimensions": {
+          "clientCountryName": "VN"
+        }
+      },
+      {
+        "count": 440,
+        "dimensions": {
+          "clientCountryName": "NG"
+        }
+      },
+      {
+        "count": 420,
+        "dimensions": {
+          "clientCountryName": "CL"
+        }
+      },
+      {
+        "count": 390,
+        "dimensions": {
+          "clientCountryName": "IL"
+        }
+      }
+    ],
+    "security": [
+      {
+        "count": 96140,
+        "dimensions": {
+          "securityAction": "unknown",
+          "securitySource": "unknown"
+        }
+      },
+      {
+        "count": 100,
+        "dimensions": {
+          "securityAction": "block",
+          "securitySource": "firewallManaged"
+        }
+      }
+    ],
+    "probePaths": [
+      {
+        "count": 30,
+        "dimensions": {
+          "clientRequestPath": "/.env",
+          "edgeResponseStatus": 200
+        }
+      },
+      {
+        "count": 20,
+        "dimensions": {
+          "clientRequestPath": "/phpinfo.php",
+          "edgeResponseStatus": 200
+        }
+      },
+      {
+        "count": 20,
+        "dimensions": {
+          "clientRequestPath": "/.git/config",
+          "edgeResponseStatus": 404
+        }
+      },
+      {
+        "count": 10,
+        "dimensions": {
+          "clientRequestPath": "/.env",
+          "edgeResponseStatus": 500
+        }
+      }
+    ]
+  }
+}

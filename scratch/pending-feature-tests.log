@@ -1,0 +1,322 @@
+TAP version 13
+# Subtest: request reference links response and stage without accepting customer fields
+ok 1 - request reference links response and stage without accepting customer fields
+  ---
+  duration_ms: 18.3376
+  type: 'test'
+  ...
+# Subtest: only known diagnostic enums survive runtime metadata sanitization
+ok 2 - only known diagnostic enums survive runtime metadata sanitization
+  ---
+  duration_ms: 0.9261
+  type: 'test'
+  ...
+# Subtest: failure categories never depend on raw error messages or expose unknown codes
+ok 3 - failure categories never depend on raw error messages or expose unknown codes
+  ---
+  duration_ms: 1.305
+  type: 'test'
+  ...
+# Subtest: distinct requests are counted while duplicate reports for a request are suppressed
+ok 4 - distinct requests are counted while duplicate reports for a request are suppressed
+  ---
+  duration_ms: 13.278
+  type: 'test'
+  ...
+# Subtest: missing optional database column falls back once using the original reference
+ok 5 - missing optional database column falls back once using the original reference
+  ---
+  duration_ms: 1.9862
+  type: 'test'
+  ...
+# Subtest: failure storms have a bounded database and webhook rate
+ok 6 - failure storms have a bounded database and webhook rate
+  ---
+  duration_ms: 0.7881
+  type: 'test'
+  ...
+# Subtest: disabled monitoring does not write and a broken sink never breaks checkout
+ok 7 - disabled monitoring does not write and a broken sink never breaks checkout
+  ---
+  duration_ms: 1.2782
+  type: 'test'
+  ...
+# Subtest: a valid recovery alias restores the same checkout only with its independent owner cookie
+ok 8 - a valid recovery alias restores the same checkout only with its independent owner cookie
+  ---
+  duration_ms: 5141.1328
+  type: 'test'
+  ...
+# Subtest: revoked, expired and order-scope aliases cannot authorize checkout APIs
+ok 9 - revoked, expired and order-scope aliases cannot authorize checkout APIs
+  ---
+  duration_ms: 5.0177
+  type: 'test'
+  ...
+# Subtest: recovery endpoints reject unauthorized and cross-origin writes
+ok 10 - recovery endpoints reject unauthorized and cross-origin writes
+  ---
+  duration_ms: 758.7861
+  type: 'test'
+  ...
+# Subtest: parallel conversion attempts create exactly one unpaid order and preserve checkout identity
+ok 11 - parallel conversion attempts create exactly one unpaid order and preserve checkout identity
+  ---
+  duration_ms: 53.5807
+  type: 'test'
+  ...
+# Subtest: stale prices, stale drafts, unavailable products and incomplete delivery details cannot create orders
+ok 12 - stale prices, stale drafts, unavailable products and incomplete delivery details cannot create orders
+  ---
+  duration_ms: 20.7794
+  type: 'test'
+  ...
+# Subtest: contact button updates status while preserving customer activity and offer details
+ok 13 - contact button updates status while preserving customer activity and offer details
+  ---
+  duration_ms: 10.9675
+  type: 'test'
+  ...
+# Subtest: orders match the checkout session, never another purchase by the same contact
+ok 14 - orders match the checkout session, never another purchase by the same contact
+  ---
+  duration_ms: 5.0491
+  type: 'test'
+  ...
+# Subtest: authorized payments are not recovered and payment-review status wins over processing
+ok 15 - authorized payments are not recovered and payment-review status wins over processing
+  ---
+  duration_ms: 1.4013
+  type: 'test'
+  ...
+# Subtest: queues separate active customers, contactable leads, missing contacts and due work
+ok 16 - queues separate active customers, contactable leads, missing contacts and due work
+  ---
+  duration_ms: 3.3038
+  type: 'test'
+  ...
+# Subtest: real orders and review flags take precedence over lead status
+ok 17 - real orders and review flags take precedence over lead status
+  ---
+  duration_ms: 0.5886
+  type: 'test'
+  ...
+# Subtest: admin workflow timestamps never count as customer activity
+ok 18 - admin workflow timestamps never count as customer activity
+  ---
+  duration_ms: 26.5377
+  type: 'test'
+  ...
+# Subtest: contact action updates status and time, ordinary saves preserve contact time and customer time
+ok 19 - contact action updates status and time, ordinary saves preserve contact time and customer time
+  ---
+  duration_ms: 1.3594
+  type: 'test'
+  ...
+# Subtest: workflow saves preserve offer details, activity and overrides unless explicitly changed
+ok 20 - workflow saves preserve offer details, activity and overrides unless explicitly changed
+  ---
+  duration_ms: 4.542
+  type: 'test'
+  ...
+# Subtest: price changes require a reason, cannot change frozen orders, and stale edits fail
+ok 21 - price changes require a reason, cannot change frozen orders, and stale edits fail
+  ---
+  duration_ms: 16.1227
+  type: 'test'
+  ...
+# Subtest: a lead cannot be marked converted without a confirmed order
+ok 22 - a lead cannot be marked converted without a confirmed order
+  ---
+  duration_ms: 1.7357
+  type: 'test'
+  ...
+# Subtest: recovery message contains a secure continuation link and no false offers or internal field names
+ok 23 - recovery message contains a secure continuation link and no false offers or internal field names
+  ---
+  duration_ms: 2.0509
+  type: 'test'
+  ...
+# Subtest: saved approved totals are shown consistently in the queue
+ok 24 - saved approved totals are shown consistently in the queue
+  ---
+  duration_ms: 2.3516
+  type: 'test'
+  ...
+# Subtest: default settings and stable domain-separated signing reuse existing server configuration
+ok 25 - default settings and stable domain-separated signing reuse existing server configuration
+  ---
+  duration_ms: 5.435
+  type: 'test'
+  ...
+# Subtest: unsubscribed or missing customers explain exclusions without producing recipients
+ok 26 - unsubscribed or missing customers explain exclusions without producing recipients
+  ---
+  duration_ms: 5.073
+  type: 'test'
+  ...
+# Subtest: preview and draft audience normalize valid numbers and send each number once
+ok 27 - preview and draft audience normalize valid numbers and send each number once
+  ---
+  duration_ms: 0.9202
+  type: 'test'
+  ...
+# Subtest: empty selection produces an empty preview
+ok 28 - empty selection produces an empty preview
+  ---
+  duration_ms: 0.3761
+  type: 'test'
+  ...
+# Subtest: read retry tolerates one dropped connection and never retries validation failures
+ok 29 - read retry tolerates one dropped connection and never retries validation failures
+  ---
+  duration_ms: 280.0933
+  type: 'test'
+  ...
+# Subtest: growth business backups preserve rules, balances and campaign state without exporting secrets
+ok 30 - growth business backups preserve rules, balances and campaign state without exporting secrets
+  ---
+  duration_ms: 3.5091
+  type: 'test'
+  ...
+# Subtest: rewards require explicit activation and one coin has one rupee of purchasing value
+ok 31 - rewards require explicit activation and one coin has one rupee of purchasing value
+  ---
+  duration_ms: 2.2777
+  type: 'test'
+  ...
+# Subtest: contact identity handles Indian prefixes and email consistently
+ok 32 - contact identity handles Indian prefixes and email consistently
+  ---
+  duration_ms: 0.8981
+  type: 'test'
+  ...
+# Subtest: offer rules reject reversed dates, fractional limits and unsafe discounts
+ok 33 - offer rules reject reversed dates, fractional limits and unsafe discounts
+  ---
+  duration_ms: 5.312
+  type: 'test'
+  ...
+# Subtest: restricted percentage offers apply to eligible products and obey maximum discount
+ok 34 - restricted percentage offers apply to eligible products and obey maximum discount
+  ---
+  duration_ms: 1.7794
+  type: 'test'
+  ...
+# Subtest: free delivery and sample offers preserve merchandise total
+ok 35 - free delivery and sample offers preserve merchandise total
+  ---
+  duration_ms: 0.5003
+  type: 'test'
+  ...
+# Subtest: CSV export neutralizes formulas and escapes quotes
+ok 36 - CSV export neutralizes formulas and escapes quotes
+  ---
+  duration_ms: 0.3894
+  type: 'test'
+  ...
+# Subtest: email offers require a verified email when the account uses a phone key
+ok 37 - email offers require a verified email when the account uses a phone key
+  ---
+  duration_ms: 0.4599
+  type: 'test'
+  ...
+# Subtest: legacy IDs match across whitespace, hyphens, case and underscores
+ok 38 - legacy IDs match across whitespace, hyphens, case and underscores
+  ---
+  duration_ms: 4.3249
+  type: 'test'
+  ...
+# Subtest: empty database arrays never hide the primary category
+ok 39 - empty database arrays never hide the primary category
+  ---
+  duration_ms: 0.7548
+  type: 'test'
+  ...
+# Subtest: incorrect legacy mapping labels cannot alias one scent family to another
+ok 40 - incorrect legacy mapping labels cannot alias one scent family to another
+  ---
+  duration_ms: 0.6442
+  type: 'test'
+  ...
+# Subtest: each product is counted once per category, even with duplicate mappings
+ok 41 - each product is counted once per category, even with duplicate mappings
+  ---
+  duration_ms: 0.3506
+  type: 'test'
+  ...
+# Subtest: master labels, visibility and ordering survive storefront serialization
+ok 42 - master labels, visibility and ordering survive storefront serialization
+  ---
+  duration_ms: 0.9806
+  type: 'test'
+  ...
+# Subtest: an explicit master setting can show previously hidden legacy categories
+ok 43 - an explicit master setting can show previously hidden legacy categories
+  ---
+  duration_ms: 0.3948
+  type: 'test'
+  ...
+# Subtest: routes and query/hash destinations survive normalization
+ok 44 - routes and query/hash destinations survive normalization
+  ---
+  duration_ms: 3.7104
+  type: 'test'
+  ...
+# Subtest: unsafe, ambiguous and recursive destinations are rejected
+ok 45 - unsafe, ambiguous and recursive destinations are rejected
+  ---
+  duration_ms: 1.502
+  type: 'test'
+  ...
+# Subtest: devices and browser families do not retain raw user agents
+ok 46 - devices and browser families do not retain raw user agents
+  ---
+  duration_ms: 1.6111
+  type: 'test'
+  ...
+# Subtest: CSV exports use UTC and neutralize spreadsheet formulas
+ok 47 - CSV exports use UTC and neutralize spreadsheet formulas
+  ---
+  duration_ms: 53.0349
+  type: 'test'
+  ...
+# Subtest: checkout ownership requires a separate secret and order capability is scoped
+ok 48 - checkout ownership requires a separate secret and order capability is scoped
+  ---
+  duration_ms: 9.2194
+  type: 'test'
+  ...
+# Subtest: server quote enforces coupon, reward caps and shipping in paise
+ok 49 - server quote enforces coupon, reward caps and shipping in paise
+  ---
+  duration_ms: 2.4334
+  type: 'test'
+  ...
+# Subtest: provider confirmation rejects wrong order, amount, currency and authorization-only payments
+ok 50 - provider confirmation rejects wrong order, amount, currency and authorization-only payments
+  ---
+  duration_ms: 0.4583
+  type: 'test'
+  ...
+# Subtest: server visit rewards reject forged and expired cookies and repeated refreshes do not unlock offers
+ok 51 - server visit rewards reject forged and expired cookies and repeated refreshes do not unlock offers
+  ---
+  duration_ms: 1.9869
+  type: 'test'
+  ...
+# Subtest: public JSON requests reject oversized and malformed bodies
+ok 52 - public JSON requests reject oversized and malformed bodies
+  ---
+  duration_ms: 79.826
+  type: 'test'
+  ...
+1..52
+# tests 52
+# suites 0
+# pass 52
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19646.0039

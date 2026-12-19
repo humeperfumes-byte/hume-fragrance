@@ -1,0 +1,2180 @@
+{
+  "httpStatus": 200,
+  "data": {
+    "viewer": {
+      "zones": [
+        {
+          "countries": [
+            {
+              "count": 32850,
+              "dimensions": {
+                "clientCountryName": "US"
+              }
+            },
+            {
+              "count": 18850,
+              "dimensions": {
+                "clientCountryName": "IN"
+              }
+            },
+            {
+              "count": 18300,
+              "dimensions": {
+                "clientCountryName": "SG"
+              }
+            },
+            {
+              "count": 2780,
+              "dimensions": {
+                "clientCountryName": "CN"
+              }
+            },
+            {
+              "count": 2560,
+              "dimensions": {
+                "clientCountryName": "DE"
+              }
+            },
+            {
+              "count": 1790,
+              "dimensions": {
+                "clientCountryName": "BD"
+              }
+            },
+            {
+              "count": 1780,
+              "dimensions": {
+                "clientCountryName": "NL"
+              }
+            },
+            {
+              "count": 1760,
+              "dimensions": {
+                "clientCountryName": "AR"
+              }
+            },
+            {
+              "count": 1680,
+              "dimensions": {
+                "clientCountryName": "PK"
+              }
+            },
+            {
+              "count": 1400,
+              "dimensions": {
+                "clientCountryName": "BR"
+              }
+            },
+            {
+              "count": 950,
+              "dimensions": {
+                "clientCountryName": "ZA"
+              }
+            },
+            {
+              "count": 920,
+              "dimensions": {
+                "clientCountryName": "MX"
+              }
+            },
+            {
+              "count": 790,
+              "dimensions": {
+                "clientCountryName": "CO"
+              }
+            },
+            {
+              "count": 500,
+              "dimensions": {
+                "clientCountryName": "PL"
+              }
+            },
+            {
+              "count": 480,
+              "dimensions": {
+                "clientCountryName": "ES"
+              }
+            },
+            {
+              "count": 450,
+              "dimensions": {
+                "clientCountryName": "CA"
+              }
+            },
+            {
+              "count": 450,
+              "dimensions": {
+                "clientCountryName": "VN"
+              }
+            },
+            {
+              "count": 440,
+              "dimensions": {
+                "clientCountryName": "NG"
+              }
+            },
+            {
+              "count": 420,
+              "dimensions": {
+                "clientCountryName": "CL"
+              }
+            },
+            {
+              "count": 390,
+              "dimensions": {
+                "clientCountryName": "IL"
+              }
+            }
+          ],
+          "html": [
+            {
+              "avg": {
+                "sampleInterval": 10.3306342780027
+              },
+              "count": 15310,
+              "sum": {
+                "visits": 10700
+              }
+            }
+          ],
+          "htmlUa": [
+            {
+              "count": 2310,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (compatible; QlyzeBot/1.0; +https://app.qlyze.io/bot)",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 2260,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)",
+                "verifiedBotCategory": "AI Search"
+              }
+            },
+            {
+              "count": 1210,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot) Chrome/119.0.6045.214 Safari/537.36",
+                "verifiedBotCategory": "AI Crawler"
+              }
+            },
+            {
+              "count": 1140,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 7.0;) AppleWebKit/537.36 (HTML, like Gecko) Mobile Safari/537.36 (compatible; PetalBot;+https://webmaster.petalsearch.com/site/petalbot)",
+                "verifiedBotCategory": "AI Crawler"
+              }
+            },
+            {
+              "count": 1010,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 410,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (compatible; SemrushBot/7~bl; +http://www.semrush.com/bot.html)",
+                "verifiedBotCategory": "Search Engine Optimization"
+              }
+            },
+            {
+              "count": 350,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (compatible; DotBot/1.2; +https://opensiteexplorer.org/dotbot; help@moz.com)",
+                "verifiedBotCategory": "Search Engine Optimization"
+              }
+            },
+            {
+              "count": 340,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 330,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 320,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 310,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 300,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:121.0) Gecko/20100101 Firefox/121.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 290,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 280,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Edg/120.0.0.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 270,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:120.0) Gecko/20100101 Firefox/120.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 230,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot",
+                "verifiedBotCategory": "Search Engine Crawler"
+              }
+            },
+            {
+              "count": 230,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36 Edg/119.0.0.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 220,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/118.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 210,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 160,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 150,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 150,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)",
+                "verifiedBotCategory": "Search Engine Optimization"
+              }
+            },
+            {
+              "count": 140,
+              "dimensions": {
+                "userAgent": "Lightpanda/1.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 120,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 110,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ShapBot/0.1.0",
+                "verifiedBotCategory": "AI Search"
+              }
+            },
+            {
+              "count": 110,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; Bytespider; spider-feedback@bytedance.com)",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 100,
+              "dimensions": {
+                "userAgent": "",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 80,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 80,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (compatible; ExaSearchBot/1.0; +https://crawler.exa.ai/)",
+                "verifiedBotCategory": "Search Engine Crawler"
+              }
+            },
+            {
+              "count": 80,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 70,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 70,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 70,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 60,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 60,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 60,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (compatible; MJ12bot/v1.4.8; http://mj12bot.com/)",
+                "verifiedBotCategory": "Search Engine Optimization"
+              }
+            },
+            {
+              "count": 60,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/107.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 60,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 60,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 50,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 50,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 50,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/106.0.5249.119 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 40,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/103.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 40,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; Bytespider; https://zhanzhang.toutiao.com/)",
+                "verifiedBotCategory": "Search Engine Crawler"
+              }
+            },
+            {
+              "count": 40,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 40,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 40,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0.0.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 40,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/117.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 40,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (compatible; Barkrowler/0.9; +https://babbar.tech/crawler)",
+                "verifiedBotCategory": "Search Engine Optimization"
+              }
+            },
+            {
+              "count": 40,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/116.0.1938.76 Safari/537.36",
+                "verifiedBotCategory": "Search Engine Crawler"
+              }
+            },
+            {
+              "count": 40,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.5112.81 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 40,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 40,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/105.0.0.0 Safari/537.3",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 30,
+              "dimensions": {
+                "userAgent": "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+                "verifiedBotCategory": "Page Preview"
+              }
+            },
+            {
+              "count": 30,
+              "dimensions": {
+                "userAgent": "LeakIX infection test",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 30,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (l9scan/2.0.4353e29313e21323e2430313; +https://leakix.net)",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 30,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 30,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (l9scan/2.0.6363e2538313e27363e2237313; +https://leakix.net)",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 30,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/101.0.4951.64 Safari/537.36 Edg/101.0.1210.47",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 30,
+              "dimensions": {
+                "userAgent": "Go-http-client/2.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 30,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "userAgent": "TokenFoundryBot/1.0 (TFBot@service.alibaba.com)",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "userAgent": "Bun/1.4.4",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "userAgent": "curl/8.22.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.3 Safari/605.1.15",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Python/3.10 aiohttp/3.11.11",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/149.0.0.0 Mobile/15E148 Safari/604.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_3_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) FxiOS/142.0.1 Mobile/15E148 Safari/605.1.15",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.1 Safari/605.6.25",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Googlebot/2.1; +http://www.google.com/bot.html) Chrome/153.0.8010.36 Safari/537.36",
+                "verifiedBotCategory": "Search Engine Crawler"
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 8.0.0; SM-J330G) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Mobile Safari/537.36 EdgA/114.0.1823.74",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "CorporateDomainExtractor/1.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "DuckDuckBot/1.1; (+http://duckduckgo.com/duckduckbot.html)",
+                "verifiedBotCategory": "Search Engine Crawler"
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/99.0.4844.84 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+                "verifiedBotCategory": "Search Engine Crawler"
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6.1 Mobile/15E148 Safari/604.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 10; HD1900 Build/QKQ1.190716.003; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/75.0.3770.156 Mobile Safari/537.36  aweme_230400 JsSdk/1.0 NetType/WIFI  AppName/aweme app_version/23.4.0 ByteLocale/zh-CN Region/CN AppSkin/white AppTheme/light BytedanceWebview/d8a21c6 WebView/075113004008",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "NetworkingExtension/8624.5.2.10.2 Network/5812.160.9 iOS/26.7.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/150.0.0.0 Mobile/15E148 Safari/604.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.8010.52 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+                "verifiedBotCategory": "Search Engine Crawler"
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.8010.36 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Mobile Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (compatible; MJ12bot/v2.0.7; http://mj12bot.com/)",
+                "verifiedBotCategory": "Search Engine Optimization"
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Reflectionbot/1.0; +https://reflection.ai/bot) Chrome/151.0.0.0 Safari/537.36",
+                "verifiedBotCategory": "AI Crawler"
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Mobile Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            }
+          ],
+          "probes": [
+            {
+              "count": 30,
+              "dimensions": {
+                "clientRequestPath": "/.env",
+                "edgeResponseStatus": 200
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "clientRequestPath": "/phpinfo.php",
+                "edgeResponseStatus": 200
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "clientRequestPath": "/.git/config",
+                "edgeResponseStatus": 404
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "clientRequestPath": "/.env",
+                "edgeResponseStatus": 500
+              }
+            }
+          ],
+          "security": [
+            {
+              "count": 96140,
+              "dimensions": {
+                "securityAction": "unknown",
+                "securitySource": "unknown"
+              }
+            },
+            {
+              "count": 100,
+              "dimensions": {
+                "securityAction": "block",
+                "securitySource": "firewallManaged"
+              }
+            }
+          ],
+          "total": [
+            {
+              "avg": {
+                "sampleInterval": 11.005145797598628
+              },
+              "count": 96240,
+              "sum": {
+                "visits": 10700
+              }
+            }
+          ],
+          "ua": [
+            {
+              "count": 8780,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 6790,
+              "dimensions": {
+                "userAgent": "Lightpanda/1.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 5620,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot",
+                "verifiedBotCategory": "Search Engine Crawler"
+              }
+            },
+            {
+              "count": 4020,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)",
+                "verifiedBotCategory": "AI Search"
+              }
+            },
+            {
+              "count": 3430,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36 Edg/119.0.0.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 3350,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/118.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 3340,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:121.0) Gecko/20100101 Firefox/121.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 3240,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:120.0) Gecko/20100101 Firefox/120.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 3170,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 3150,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 3130,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 3000,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 2890,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 2870,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Edg/120.0.0.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 2840,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 2320,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (compatible; QlyzeBot/1.0; +https://app.qlyze.io/bot)",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 1970,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ShapBot/0.1.0",
+                "verifiedBotCategory": "AI Search"
+              }
+            },
+            {
+              "count": 1450,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 1330,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Mobile Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 1270,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 1230,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot) Chrome/119.0.6045.214 Safari/537.36",
+                "verifiedBotCategory": "AI Crawler"
+              }
+            },
+            {
+              "count": 1220,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0.1 Mobile/15E148 Safari/604.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 1160,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 7.0;) AppleWebKit/537.36 (HTML, like Gecko) Mobile Safari/537.36 (compatible; PetalBot;+https://webmaster.petalsearch.com/site/petalbot)",
+                "verifiedBotCategory": "AI Crawler"
+              }
+            },
+            {
+              "count": 1110,
+              "dimensions": {
+                "userAgent": "TLM-Audit-Scanner/2.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 930,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 860,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)",
+                "verifiedBotCategory": "Search Engine Optimization"
+              }
+            },
+            {
+              "count": 830,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 730,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 690,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 680,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6.1 Mobile/15E148 Safari/604.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 680,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 650,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/106.0.5249.119 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 630,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 620,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 580,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/107.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 550,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 520,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 510,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/103.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 500,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 500,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 480,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (compatible; SemrushBot/7~bl; +http://www.semrush.com/bot.html)",
+                "verifiedBotCategory": "Search Engine Optimization"
+              }
+            },
+            {
+              "count": 480,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 460,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 440,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.5112.81 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 430,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 420,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/117.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 420,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 420,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 410,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 390,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 390,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.8010.52 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 350,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; Bytespider; https://zhanzhang.toutiao.com/)",
+                "verifiedBotCategory": "Search Engine Crawler"
+              }
+            },
+            {
+              "count": 350,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 350,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (compatible; DotBot/1.2; +https://opensiteexplorer.org/dotbot; help@moz.com)",
+                "verifiedBotCategory": "Search Engine Optimization"
+              }
+            },
+            {
+              "count": 330,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.8010.36 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 330,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/105.0.0.0 Safari/537.3",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 290,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 280,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 10; HD1900 Build/QKQ1.190716.003; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/75.0.3770.156 Mobile Safari/537.36  aweme_230400 JsSdk/1.0 NetType/WIFI  AppName/aweme app_version/23.4.0 ByteLocale/zh-CN Region/CN AppSkin/white AppTheme/light BytedanceWebview/d8a21c6 WebView/075113004008",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 260,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 250,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; Bytespider; spider-feedback@bytedance.com)",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 220,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (l9scan/2.0.6363e2538313e27363e2237313; +https://leakix.net)",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 220,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+                "verifiedBotCategory": "Security"
+              }
+            },
+            {
+              "count": 210,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 210,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 27_0_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/444.2.1001595231 Mobile/15E148 Safari/604.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 210,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 200,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 180,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 170,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 150,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 150,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 120,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 120,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 26_6_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/156.0.8078.54 Mobile/15E148 Safari/604.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 120,
+              "dimensions": {
+                "userAgent": "",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 120,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (l9scan/2.0.4353e29313e21323e2430313; +https://leakix.net)",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 120,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 110,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 110,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 100,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Mobile Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 100,
+              "dimensions": {
+                "userAgent": "curl/8.22.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 100,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 100,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0.0.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 90,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 80,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (compatible; ExaSearchBot/1.0; +https://crawler.exa.ai/)",
+                "verifiedBotCategory": "Search Engine Crawler"
+              }
+            },
+            {
+              "count": 80,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/133.0.6943.16 Safari/537.36",
+                "verifiedBotCategory": "AI Crawler"
+              }
+            },
+            {
+              "count": 80,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Googlebot/2.1; +http://www.google.com/bot.html) Chrome/153.0.8010.36 Safari/537.36",
+                "verifiedBotCategory": "Search Engine Crawler"
+              }
+            },
+            {
+              "count": 80,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (compatible; MJ12bot/v1.4.8; http://mj12bot.com/)",
+                "verifiedBotCategory": "Search Engine Optimization"
+              }
+            },
+            {
+              "count": 80,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 26_6_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/444.2.1001595231 Mobile/15E148 Safari/604.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 70,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6.2 Mobile/15E148 Safari/604.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 70,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Mobile Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 70,
+              "dimensions": {
+                "userAgent": "Go-http-client/2.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 70,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
+                "verifiedBotCategory": "Page Preview"
+              }
+            },
+            {
+              "count": 70,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 27_0_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/445.5.1006576801 Mobile/15E148 Safari/604.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 60,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/116.0.1938.76 Safari/537.36",
+                "verifiedBotCategory": "Search Engine Crawler"
+              }
+            },
+            {
+              "count": 50,
+              "dimensions": {
+                "userAgent": "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+                "verifiedBotCategory": "Page Preview"
+              }
+            },
+            {
+              "count": 50,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 50,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/30.0 Chrome/143.0.0.0 Mobile Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 50,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64; Storebot-Google/1.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+                "verifiedBotCategory": "Search Engine Optimization"
+              }
+            },
+            {
+              "count": 40,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 40,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (compatible; Barkrowler/0.9; +https://babbar.tech/crawler)",
+                "verifiedBotCategory": "Search Engine Optimization"
+              }
+            },
+            {
+              "count": 40,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.0 Safari/605.1.15",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 40,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 15; CPH2653) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Mobile Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 40,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 40,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 16; SM-S921U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 40,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 30,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot",
+                "verifiedBotCategory": "AI Assistant"
+              }
+            },
+            {
+              "count": 30,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/101.0.4951.64 Safari/537.36 Edg/101.0.1210.47",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 30,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/136.0.0.0 Safari/537.36 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/116.0.1938.76 Safari/537.36",
+                "verifiedBotCategory": "Search Engine Crawler"
+              }
+            },
+            {
+              "count": 30,
+              "dimensions": {
+                "userAgent": "Chrome Privacy Preserving Prefetch Proxy",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 30,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ShapBot/0.1.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 30,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 30,
+              "dimensions": {
+                "userAgent": "Mozlila/5.0 (Linux; Android 7.0; SM-G892A Bulid/NRD90M; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/60.0.3112.107 Moblie Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 30,
+              "dimensions": {
+                "userAgent": "LeakIX infection test",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 30,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 15; CPH2751 Build/AP3A.240617.008; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/156.0.8078.51 Mobile Safari/537.36 Instagram 452.1.0.53.64 Android (35/15; 320dpi; 720x1604; OPPO; CPH2751; OP5EF7L1; mt6835; en_GB; 1096920925; IABMV/1)",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 30,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 30,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 5.1; rv:11.0) Gecko Firefox/11.0 (via ggpht.com GoogleImageProxy)",
+                "verifiedBotCategory": "Page Preview"
+              }
+            },
+            {
+              "count": 30,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 30,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.8010.52 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+                "verifiedBotCategory": "Search Engine Crawler"
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; U; Android 14; en-np; RMX3710 Build/UKQ1.230924.001) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.5970.168 Mobile Safari/537.36 HeyTapBrowser/45.14.9.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.3 Safari/605.1.15",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "userAgent": "WhatsApp/2.23.20.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:125.0) Gecko/20100101 Firefox/125.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "userAgent": "TokenFoundryBot/1.0 (TFBot@service.alibaba.com)",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko; compatible; BuiltWith/1.4; rb.gy/xprgqj) Chrome/124.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 14; 23127PN0CC) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Mobile Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/89.0.4389.114 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "userAgent": "Bun/1.4.4",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 20,
+              "dimensions": {
+                "userAgent": "NetworkingExtension/8624.5.2.10.2 Network/5812.160.9 iOS/26.7.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (compatible; FokalsBot/1.0; +https://www.fokals.com/bot)",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (compatible; StormGTM-Radar/1.0; +https://stormgtm.com)",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Reflectionbot/1.0; +https://reflection.ai/bot) Chrome/151.0.0.0 Safari/537.36",
+                "verifiedBotCategory": "AI Crawler"
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (compatible; SemrushBot-BA; +http://www.semrush.com/bot.html)",
+                "verifiedBotCategory": "Search Engine Optimization"
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Python/3.10 aiohttp/3.11.11",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+                "verifiedBotCategory": "Search Engine Crawler"
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/95.0.4638.69 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (compatible;PetalBot;+https://webmaster.petalsearch.com/site/petalbot)",
+                "verifiedBotCategory": "AI Crawler"
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/150.0.0.0 Mobile/15E148 Safari/604.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:134.0) Gecko/20100101 Firefox/134.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/99.0.4844.84 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+                "verifiedBotCategory": "Search Engine Crawler"
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Gecko/20100101 Firefox/153.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 15; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Mobile Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 8.0.0; SM-J330G) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Mobile Safari/537.36 EdgA/114.0.1823.74",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "CorporateDomainExtractor/1.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.2 Safari/605.1.15",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 7_1_2 like Mac OS X) AppleWebKit/537.36 (KHTML, like Gecko) Version/7.0 Mobile Safari/537.36 (compatible; Bytespider; https://bytedance.sg.larkoffice.com/docx/K5bxdypulop3IIxrJb0lOjLVgFe)",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "NetworkingExtension/8625.2.8.10.7 Network/6681.42.3 iOS/27.2",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Python/3.10 aiohttp/3.14.5",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.1 Safari/605.6.25",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Go-http-client/1.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "DuckDuckBot/1.1; (+http://duckduckgo.com/duckduckbot.html)",
+                "verifiedBotCategory": "Search Engine Crawler"
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.8010.36 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+                "verifiedBotCategory": "Search Engine Crawler"
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0.3 Safari/605.1.15",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/39.0.2171.71 Safari/537.36 Edge/12.0",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_3_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) FxiOS/142.0.1 Mobile/15E148 Safari/605.1.15",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; KeenableBot/1.0; +https://keenable.ai/bot)",
+                "verifiedBotCategory": "Search Engine Crawler"
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)",
+                "verifiedBotCategory": "AI Crawler"
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (compatible; MJ12bot/v2.0.7; http://mj12bot.com/)",
+                "verifiedBotCategory": "Search Engine Optimization"
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (compatible; rust_sniffer/0.1; +https://github.com/)",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/149.0.0.0 Mobile/15E148 Safari/604.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 14_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1",
+                "verifiedBotCategory": ""
+              }
+            },
+            {
+              "count": 10,
+              "dimensions": {
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36",
+                "verifiedBotCategory": ""
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "errors": null
+}

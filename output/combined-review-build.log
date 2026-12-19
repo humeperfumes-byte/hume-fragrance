@@ -1,0 +1,281 @@
+▲ Next.js 16.2.6 (webpack)
+- Environments: .env.local, .env
+- Experiments (use with caution):
+  · cpus: 1
+  · optimizePackageImports
+  · staticGenerationMaxConcurrency: 1
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+✓ Compiled successfully in 5.6min
+  Running TypeScript ...
+  Finished TypeScript in 3.4min ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/1194) ...
+  Generating static pages using 1 worker (203/1194) 
+  Generating static pages using 1 worker (298/1194) 
+  Generating static pages using 1 worker (596/1194) 
+  Generating static pages using 1 worker (895/1194) 
+✓ Generating static pages using 1 worker (1194/1194) in 93s
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)                                                                         Revalidate  Expire
+┌ ○ /                                                                                       5m      1y
+├ ○ /_not-found
+├ ● /[festivalSlug]
+├ ƒ /accessory/[id]
+├ ○ /account                                                                                6h      1y
+├ ƒ /admin
+├ ƒ /admin/ai-visibility
+├ ƒ /admin/analytics
+├ ƒ /admin/blogs
+├ ƒ /admin/cart
+├ ○ /admin/cart-preview
+├ ƒ /admin/categories
+├ ƒ /admin/checkouts
+├ ƒ /admin/coupon-leads
+├ ƒ /admin/customers
+├ ƒ /admin/dashboard
+├ ƒ /admin/data-export
+├ ƒ /admin/diagnostics
+├ ƒ /admin/feedback
+├ ƒ /admin/flyer-campaigns
+├ ƒ /admin/growth
+├ ƒ /admin/homepage-specials
+├ ƒ /admin/images
+├ ƒ /admin/intelligence
+├ ƒ /admin/live-chat
+├ ƒ /admin/login
+├ ƒ /admin/login-activity
+├ ƒ /admin/motion
+├ ƒ /admin/orders
+├ ƒ /admin/partnerships
+├ ƒ /admin/products
+├ ƒ /admin/qr-generator
+├ ƒ /admin/reviews
+├ ƒ /admin/settings
+├ ƒ /admin/stock
+├ ƒ /admin/stock-notify
+├ ƒ /admin/templates
+├ ƒ /admin/tracking
+├ ● /alternatives-to/[slug]
+├ ● /alternatives/[slug]
+├ ƒ /api/account
+├ ƒ /api/account/checkout/resume
+├ ƒ /api/account/otp/request
+├ ƒ /api/account/otp/verify
+├ ƒ /api/admin/analytics
+├ ƒ /api/admin/backups/google
+├ ƒ /api/admin/backups/google/callback
+├ ƒ /api/admin/backups/google/connect
+├ ƒ /api/admin/backups/google/disconnect
+├ ƒ /api/admin/backups/google/run
+├ ƒ /api/admin/categories
+├ ƒ /api/admin/checkout-activity
+├ ƒ /api/admin/checkout-drafts
+├ ƒ /api/admin/convert-to-order
+├ ƒ /api/admin/coupons
+├ ƒ /api/admin/coupons/[id]
+├ ƒ /api/admin/customer-links
+├ ƒ /api/admin/customers/export
+├ ƒ /api/admin/customers/search
+├ ƒ /api/admin/dashboard
+├ ƒ /api/admin/debug-db
+├ ƒ /api/admin/diagnostics
+├ ƒ /api/admin/export
+├ ƒ /api/admin/finance-trends
+├ ƒ /api/admin/flyer-campaigns
+├ ƒ /api/admin/growth
+├ ƒ /api/admin/homepage-collections
+├ ƒ /api/admin/images
+├ ƒ /api/admin/images/[id]
+├ ƒ /api/admin/images/import
+├ ƒ /api/admin/images/upload
+├ ƒ /api/admin/intelligence
+├ ƒ /api/admin/invoices
+├ ƒ /api/admin/invoices/corrections
+├ ƒ /api/admin/invoices/corrections/[id]/pdf
+├ ƒ /api/admin/invoices/customers
+├ ƒ /api/admin/invoices/customers/[id]
+├ ƒ /api/admin/invoices/defaults
+├ ƒ /api/admin/invoices/item-suggestions
+├ ƒ /api/admin/invoices/pdf
+├ ƒ /api/admin/live-chat
+├ ƒ /api/admin/live-chat/ai-draft
+├ ƒ /api/admin/motion
+├ ƒ /api/admin/motion/auth
+├ ƒ /api/admin/motion/reorder
+├ ƒ /api/admin/motion/visibility
+├ ƒ /api/admin/occasions
+├ ƒ /api/admin/orders/[id]
+├ ƒ /api/admin/orders/[id]/activity
+├ ƒ /api/admin/orders/[id]/payment-link
+├ ƒ /api/admin/orders/[id]/reconcile-payment
+├ ƒ /api/admin/orders/[id]/record-payment
+├ ƒ /api/admin/orders/[id]/status
+├ ƒ /api/admin/orders/manual
+├ ƒ /api/admin/qr-campaigns
+├ ƒ /api/admin/retention
+├ ƒ /api/admin/reviews
+├ ƒ /api/admin/schema-health
+├ ƒ /api/admin/send-partnership
+├ ƒ /api/admin/send-preorder-email
+├ ƒ /api/admin/session
+├ ƒ /api/admin/settings
+├ ƒ /api/admin/tracking
+├ ƒ /api/analytics/behavior
+├ ƒ /api/analytics/cart-funnel
+├ ƒ /api/analytics/collection
+├ ƒ /api/analytics/flyers
+├ ƒ /api/blog
+├ ƒ /api/blog/[slug]
+├ ƒ /api/cart-events
+├ ƒ /api/checkout-drafts
+├ ƒ /api/checkout-override
+├ ƒ /api/checkout-session
+├ ƒ /api/checkout-session/active
+├ ƒ /api/checkout-session/activity
+├ ƒ /api/checkout-session/recover
+├ ƒ /api/consent-capture
+├ ƒ /api/consent-timeline
+├ ƒ /api/corporate-gifting
+├ ƒ /api/coupon-code-events
+├ ƒ /api/coupon-code/send
+├ ƒ /api/coupons
+├ ƒ /api/create-order
+├ ƒ /api/cron/ai-weekly
+├ ƒ /api/cron/google-backup
+├ ƒ /api/cron/growth
+├ ƒ /api/cron/payment-pending-reminders
+├ ƒ /api/cron/razorpay-reconciliation
+├ ƒ /api/cron/retention
+├ ƒ /api/customer-checkout/restore
+├ ƒ /api/diagnostics
+├ ƒ /api/feedback
+├ ƒ /api/growth/account
+├ ƒ /api/growth/quote
+├ ƒ /api/image-assets/[id]
+├ ƒ /api/images
+├ ƒ /api/images/batch
+├ ƒ /api/kit-availability
+├ ƒ /api/live-chat/messages
+├ ƒ /api/live-chat/session
+├ ƒ /api/motion
+├ ƒ /api/orders
+├ ƒ /api/products
+├ ƒ /api/products/[id]
+├ ƒ /api/products/[id]/reviews
+├ ƒ /api/products/availability
+├ ƒ /api/razorpay/webhook
+├ ƒ /api/reviews
+├ ƒ /api/reviews/upload
+├ ƒ /api/settings
+├ ƒ /api/spaces-consultation
+├ ƒ /api/stock-notify
+├ ƒ /api/tracking
+├ ƒ /api/tracking/speed-post
+├ ƒ /api/verify-payment
+├ ƒ /api/visit-reward
+├ ƒ /api/whatsapp/webhook
+├ ○ /apple-icon.png
+├ ● /best/[slug]
+├ ○ /bestseller                                                                             6h      1y
+├ ƒ /blog
+├ ƒ /blog/[slug]
+├ ƒ /buy-3-get-1
+├ ○ /cart-preview
+├ ƒ /celebrities-favorites
+├ ƒ /checkout
+├ ƒ /checkout/[token]
+├ ƒ /christmas-gifts
+├ ƒ /collections/[id]
+├ ● /coming-soon/[slug]                                                                     5m      1y
+│ ├ /coming-soon/pure-rose-water-gulab-jal                                                  5m      1y
+│ └ /coming-soon/kapoor-camphor-car-perfume                                                 5m      1y
+├ ƒ /contact
+├ ƒ /corporate-gifting
+├ ƒ /discovery-guides/[slug]
+├ ○ /discovery-set
+├ ● /discovery-set/[slug]
+│ ├ /discovery-set/best-perfume-trial-kit-india
+│ ├ /discovery-set/all-perfumes-discovery-set
+│ ├ /discovery-set/best-trial-kit
+│ └ [+24 more paths]
+├ ○ /discovery-set/build-your-own-perfume-trial-kit-choose-10-3ml-samples
+├ ƒ /discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples
+├ ƒ /diwali-gifts
+├ ƒ /email-preview/coupon-code
+├ ƒ /email-preview/order-confirmation
+├ ƒ /feedback
+├ ƒ /flyers/[city]/discovery-set
+├ ƒ /flyers/[city]/perfumes
+├ ƒ /fragrance-guides
+├ ƒ /guides
+├ ƒ /guides/[slug]
+├ ƒ /holi-gifts
+├ ○ /hume-special                                                                           6h      1y
+├ ○ /icon.png
+├ ● /inspired-by/[slug]
+├ ƒ /invoice
+├ ƒ /kit-pack
+├ ƒ /llms-full.txt
+├ ƒ /llms.txt
+├ ○ /naturals                                                                               6h      1y
+├ ƒ /naturals/[id]
+├ ƒ /new-years-gifts
+├ ƒ /occasions
+├ ƒ /occasions/[id]
+├ ƒ /order-success
+├ ƒ /order/[token]
+├ ○ /perfume
+├ ƒ /perfume-beginners
+├ ƒ /perfume-beginners/[slug]
+├ ○ /perfume-maturation
+├ ○ /preview/cart
+├ ○ /preview/reel
+├ ○ /preview/reward-banner
+├ ƒ /privacy-policy
+├ ƒ /product-feed.xml
+├ ● /product/[id]                                                                           6h      1y
+│ ├ /product/hume-hawas-ice-inspired-by-rasasi-hawas-ice                                    6h      1y
+│ ├ /product/hume-hume-discovery-set-inspired-by-hume-build-your-own-15-sample-box          6h      1y
+│ ├ /product/hume-omb-leather-inspired-by-tom-ford-ombre-leather                            6h      1y
+│ └ [+32 more paths]
+├ ƒ /q/[id]
+├ ƒ /r/[code]
+├ ƒ /raksha-bandhan-gifts
+├ ● /recommendations/[slug]
+├ ƒ /refill-subscription
+├ ƒ /return-refund-policy
+├ ƒ /robots.txt
+├ ○ /scent-quiz                                                                             5m      1y
+├ ƒ /search
+├ ƒ /shipping-policy
+├ ○ /shop                                                                                   6h      1y
+├ ƒ /sitemap.xml
+├ ○ /spaces                                                                                 6h      1y
+├ ● /spaces/[slug]                                                                          6h      1y
+│ ├ /spaces/home                                                                            6h      1y
+│ ├ /spaces/reed-diffusers                                                                  6h      1y
+│ ├ /spaces/room-fresheners                                                                 6h      1y
+│ └ [+59 more paths]
+├ ○ /spaces/gyms                                                                            6h      1y
+├ ● /spaces/products/[id]                                                                   6h      1y
+│ ├ /spaces/products/hume-mini-reed-diffuser-50ml                                           6h      1y
+│ ├ /spaces/products/hume-commercial-scent-machine-pro                                      6h      1y
+│ ├ /spaces/products/hume-pro-commercial-tower                                              6h      1y
+│ └ /spaces/products/hume-hvac-scenting-system                                              6h      1y
+├ ○ /spaces/selector                                                                        6h      1y
+├ ƒ /terms
+├ ƒ /track-order
+├ ƒ /track-order/[trackingNumber]
+└ ƒ /wedding-gifts
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

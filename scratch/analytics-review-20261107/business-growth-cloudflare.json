@@ -1,0 +1,5889 @@
+{
+  "since": "2026-10-30T23:15:00Z",
+  "until": "2026-11-06T23:15:00Z",
+  "timeZone": "UTC",
+  "notes": "All observations are sampled Cloudflare eyeball traffic. Successful HTML200-299 counts are pageviews, not users. Unidentified residual is not proven human. Routes redacted before persistence.",
+  "indiaPaths": {
+    "groups": 166,
+    "truncated": false,
+    "totals": {
+      "verifiedBots": 14,
+      "declaredAutomation": 44,
+      "unidentified": 308
+    },
+    "residualBrowsing": {
+      "total": 231,
+      "mobile": 118,
+      "desktop": 113,
+      "tablet": 0
+    },
+    "topResidualPaths": [
+      [
+        "/",
+        {
+          "total": 67,
+          "verifiedBots": 8,
+          "declaredAutomation": 5,
+          "unidentified": 54
+        }
+      ],
+      [
+        "/track-order/[private]",
+        {
+          "total": 50,
+          "verifiedBots": 0,
+          "declaredAutomation": 4,
+          "unidentified": 46
+        }
+      ],
+      [
+        "/admin/orders",
+        {
+          "total": 16,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/product/hume-strong-with-you-inspired-by-giorgio-armani-emporio-armani-stronger-with-you-intensely",
+        {
+          "total": 18,
+          "verifiedBots": 2,
+          "declaredAutomation": 1,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/checkout",
+        {
+          "total": 19,
+          "verifiedBots": 0,
+          "declaredAutomation": 6,
+          "unidentified": 13
+        }
+      ],
+      [
+        "/best-perfume-under-1000-india",
+        {
+          "total": 12,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 12
+        }
+      ],
+      [
+        "/checkout/[private]",
+        {
+          "total": 15,
+          "verifiedBots": 0,
+          "declaredAutomation": 7,
+          "unidentified": 8
+        }
+      ],
+      [
+        "/search",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/admin",
+        {
+          "total": 5,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 5
+        }
+      ],
+      [
+        "/product/hume-khamrah-qahwa-inspired-by-lattafa-khamrah-qahwa",
+        {
+          "total": 5,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 5
+        }
+      ],
+      [
+        "/perfume-beginners/everyday-fragrance-recommendations-for-teenagers",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/shop",
+        {
+          "total": 8,
+          "verifiedBots": 0,
+          "declaredAutomation": 4,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/product/hume-imagine-inspired-by-louis-vuitton-imagination",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/admin/dashboard",
+        {
+          "total": 5,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/perfume-under-1000",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/alternatives-to/armani-stronger-with-you-intensely",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/product/hume-althair-inspired-by-parfums-de-marly-althair",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/order/[private]",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/apple-touch-icon.png",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/apple-touch-icon-precomposed.png",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/spaces/hotel-fragrance-diffuser",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/perfume-for-festival",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/spaces/products/hume-signature-reed-diffuser-100ml",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/perfume-beginners/compare-prices-of-perfume-discovery-sets",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/recommendations/best-premium-inspired-perfumes-under-799",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/perfume-beginners/woody-perfume-for-holidays",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-hawas-ice-inspired-by-rasasi-hawas-ice",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/perfume-beginners/unisex-fragrance-under-1500-rupees",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/perfume-beginners/light-perfumes-for-dry-summer-heat",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/alternatives-to/tom-ford-ombre-leather",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/perfume-for-students",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/product/hume-good-girl-inspired-by-carolina-herrera-carolina-herrera-good-girl-eau-de-parfum",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/inspired-by/allure-homme-sport",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/product/hume-most-wanted-inspired-by-azzaro-the-most-wanted-parfum",
+        {
+          "total": 3,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ]
+    ],
+    "topBotPaths": [
+      [
+        "/",
+        {
+          "total": 67,
+          "verifiedBots": 8,
+          "declaredAutomation": 5,
+          "unidentified": 54
+        }
+      ],
+      [
+        "/admin/login",
+        {
+          "total": 7,
+          "verifiedBots": 0,
+          "declaredAutomation": 7,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/checkout/[private]",
+        {
+          "total": 15,
+          "verifiedBots": 0,
+          "declaredAutomation": 7,
+          "unidentified": 8
+        }
+      ],
+      [
+        "/checkout",
+        {
+          "total": 19,
+          "verifiedBots": 0,
+          "declaredAutomation": 6,
+          "unidentified": 13
+        }
+      ],
+      [
+        "/track-order/[private]",
+        {
+          "total": 50,
+          "verifiedBots": 0,
+          "declaredAutomation": 4,
+          "unidentified": 46
+        }
+      ],
+      [
+        "/shop",
+        {
+          "total": 8,
+          "verifiedBots": 0,
+          "declaredAutomation": 4,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/product/hume-strong-with-you-inspired-by-giorgio-armani-emporio-armani-stronger-with-you-intensely",
+        {
+          "total": 18,
+          "verifiedBots": 2,
+          "declaredAutomation": 1,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/perfume-beginners/everyday-fragrance-recommendations-for-women",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 3,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/admin/tracking",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 2,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-le-male-elixir-inspired-by-jean-paul-gaultier-le-male-elixir",
+        {
+          "total": 2,
+          "verifiedBots": 2,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/admin/orders",
+        {
+          "total": 16,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/admin/dashboard",
+        {
+          "total": 5,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/product/hume-most-wanted-inspired-by-azzaro-the-most-wanted-parfum",
+        {
+          "total": 3,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/spaces/products/hume-commercial-scent-machine-pro",
+        {
+          "total": 3,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/perfume-beginners/natural-vs-synthetic-perfume-ingredients",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/admin/growth",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/account",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 0
+        }
+      ]
+    ],
+    "businessCriticalPaths": [
+      [
+        "/checkout",
+        {
+          "total": 19,
+          "verifiedBots": 0,
+          "declaredAutomation": 6,
+          "unidentified": 13
+        }
+      ],
+      [
+        "/product/hume-strong-with-you-inspired-by-giorgio-armani-emporio-armani-stronger-with-you-intensely",
+        {
+          "total": 18,
+          "verifiedBots": 2,
+          "declaredAutomation": 1,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/checkout/[private]",
+        {
+          "total": 15,
+          "verifiedBots": 0,
+          "declaredAutomation": 7,
+          "unidentified": 8
+        }
+      ],
+      [
+        "/shop",
+        {
+          "total": 8,
+          "verifiedBots": 0,
+          "declaredAutomation": 4,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/product/hume-khamrah-qahwa-inspired-by-lattafa-khamrah-qahwa",
+        {
+          "total": 5,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 5
+        }
+      ],
+      [
+        "/product/hume-imagine-inspired-by-louis-vuitton-imagination",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/product/hume-althair-inspired-by-parfums-de-marly-althair",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/order/[private]",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/product/hume-most-wanted-inspired-by-azzaro-the-most-wanted-parfum",
+        {
+          "total": 3,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/product/hume-hawas-ice-inspired-by-rasasi-hawas-ice",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-good-girl-inspired-by-carolina-herrera-carolina-herrera-good-girl-eau-de-parfum",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/product/hume-le-male-elixir-inspired-by-jean-paul-gaultier-le-male-elixir",
+        {
+          "total": 2,
+          "verifiedBots": 2,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-acqua-di-gio-inspired-by-giorgio-armani-acqua-di-gio-profondo",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-invictus-inspired-by-rabanne-invictus-eau-de-toilette",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-hawas-inspired-by-rasasi-rasasi-hawas",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ]
+    ],
+    "aftersalesAndAdmin": {
+      "admin": 25,
+      "orderTracking": 48,
+      "ownedOrders": 4
+    },
+    "devices": {
+      "mobile": {
+        "total": 176,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 176
+      },
+      "desktop": {
+        "total": 190,
+        "verifiedBots": 14,
+        "declaredAutomation": 44,
+        "unidentified": 132
+      }
+    },
+    "statuses": {},
+    "errorsByHour": {}
+  },
+  "allVerifiedPaths": {
+    "groups": 4533,
+    "truncated": false,
+    "totals": {
+      "verifiedBots": 6465,
+      "declaredAutomation": 0,
+      "unidentified": 0
+    },
+    "topResidualPaths": [
+      [
+        "/shop",
+        {
+          "total": 145,
+          "verifiedBots": 145,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/meta.json",
+        {
+          "total": 22,
+          "verifiedBots": 22,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/perfume-maturation",
+        {
+          "total": 15,
+          "verifiedBots": 15,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/flyers/bengaluru/perfumes",
+        {
+          "total": 13,
+          "verifiedBots": 13,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/perfume-beginners/perfume-for-bengaluru-weather",
+        {
+          "total": 12,
+          "verifiedBots": 12,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/alternatives/best-dior-sauvage-alternative",
+        {
+          "total": 17,
+          "verifiedBots": 17,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/perfume-beginners/are-luxury-fragrance-samples-worth-buying",
+        {
+          "total": 13,
+          "verifiedBots": 13,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/creed-aventus-inspired-perfume",
+        {
+          "total": 13,
+          "verifiedBots": 13,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/dior-jadore-edp-alternatives-india",
+        {
+          "total": 14,
+          "verifiedBots": 14,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/",
+        {
+          "total": 47,
+          "verifiedBots": 47,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/perfume-under-299",
+        {
+          "total": 11,
+          "verifiedBots": 11,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/perfume-under-500",
+        {
+          "total": 10,
+          "verifiedBots": 10,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/hume-special",
+        {
+          "total": 9,
+          "verifiedBots": 9,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples",
+        {
+          "total": 13,
+          "verifiedBots": 13,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/spaces/what-fragrance-diffuser-is-best-for-a-hotel",
+        {
+          "total": 6,
+          "verifiedBots": 6,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/best/best-sauvage-alternative-india",
+        {
+          "total": 4,
+          "verifiedBots": 4,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/spaces/how-much-does-commercial-scenting-cost",
+        {
+          "total": 6,
+          "verifiedBots": 6,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/sandalwood-perfume-men",
+        {
+          "total": 7,
+          "verifiedBots": 7,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/best-perfume-under-500-india",
+        {
+          "total": 4,
+          "verifiedBots": 4,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/perfume-for-college",
+        {
+          "total": 7,
+          "verifiedBots": 7,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/best-budget-perfume-men-india",
+        {
+          "total": 6,
+          "verifiedBots": 6,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/dior-sauvage-inspired-perfume",
+        {
+          "total": 4,
+          "verifiedBots": 4,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/hume-1-million-who-should-wear-it",
+        {
+          "total": 5,
+          "verifiedBots": 5,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/best-perfume-under-2000-india",
+        {
+          "total": 5,
+          "verifiedBots": 5,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/perfume-under-699",
+        {
+          "total": 7,
+          "verifiedBots": 7,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/citrus-perfume-men",
+        {
+          "total": 6,
+          "verifiedBots": 6,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/perfume-under-2000",
+        {
+          "total": 6,
+          "verifiedBots": 6,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/perfume-beginners/how-to-use-perfume-oil",
+        {
+          "total": 6,
+          "verifiedBots": 6,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/spaces/what-is-hvac-scenting",
+        {
+          "total": 13,
+          "verifiedBots": 13,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/perfume-for-teenage-boys",
+        {
+          "total": 6,
+          "verifiedBots": 6,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/perfume-under-1500",
+        {
+          "total": 6,
+          "verifiedBots": 6,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/best/best-imagination-alternative",
+        {
+          "total": 4,
+          "verifiedBots": 4,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/track-order/[private]",
+        {
+          "total": 4,
+          "verifiedBots": 4,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/best/best-workwear-perfume-india",
+        {
+          "total": 6,
+          "verifiedBots": 6,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/fresh-perfume-men",
+        {
+          "total": 7,
+          "verifiedBots": 7,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ]
+    ],
+    "topBotPaths": [
+      [
+        "/shop",
+        {
+          "total": 145,
+          "verifiedBots": 145,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/",
+        {
+          "total": 47,
+          "verifiedBots": 47,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/meta.json",
+        {
+          "total": 22,
+          "verifiedBots": 22,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/alternatives/best-dior-sauvage-alternative",
+        {
+          "total": 17,
+          "verifiedBots": 17,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/perfume-maturation",
+        {
+          "total": 15,
+          "verifiedBots": 15,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/dior-jadore-edp-alternatives-india",
+        {
+          "total": 14,
+          "verifiedBots": 14,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/flyers/bengaluru/perfumes",
+        {
+          "total": 13,
+          "verifiedBots": 13,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/perfume-beginners/are-luxury-fragrance-samples-worth-buying",
+        {
+          "total": 13,
+          "verifiedBots": 13,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/creed-aventus-inspired-perfume",
+        {
+          "total": 13,
+          "verifiedBots": 13,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples",
+        {
+          "total": 13,
+          "verifiedBots": 13,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/spaces/what-is-hvac-scenting",
+        {
+          "total": 13,
+          "verifiedBots": 13,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/perfume-beginners/perfume-for-bengaluru-weather",
+        {
+          "total": 12,
+          "verifiedBots": 12,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/spaces/how-to-make-a-hotel-smell-luxurious",
+        {
+          "total": 12,
+          "verifiedBots": 12,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/perfume-under-299",
+        {
+          "total": 11,
+          "verifiedBots": 11,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/perfume-under-500",
+        {
+          "total": 10,
+          "verifiedBots": 10,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/perfume-under-199",
+        {
+          "total": 10,
+          "verifiedBots": 10,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/spaces",
+        {
+          "total": 10,
+          "verifiedBots": 10,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/hume-special",
+        {
+          "total": 9,
+          "verifiedBots": 9,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/occasions",
+        {
+          "total": 9,
+          "verifiedBots": 9,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/hume-vs-zudio-perfume",
+        {
+          "total": 9,
+          "verifiedBots": 9,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ]
+    ],
+    "businessCriticalPaths": [
+      [
+        "/shop",
+        {
+          "total": 145,
+          "verifiedBots": 145,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples",
+        {
+          "total": 13,
+          "verifiedBots": 13,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-imagine-inspired-by-louis-vuitton-imagination",
+        {
+          "total": 8,
+          "verifiedBots": 8,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-aventus-inspired-by-creed-creed-aventus",
+        {
+          "total": 7,
+          "verifiedBots": 7,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-y-edp-inspired-by-yves-saint-laurent-ysl-y-edp",
+        {
+          "total": 7,
+          "verifiedBots": 7,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-acqua-di-gio-inspired-by-giorgio-armani-acqua-di-gio-profondo",
+        {
+          "total": 7,
+          "verifiedBots": 7,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-le-male-elixir-inspired-by-jean-paul-gaultier-le-male-elixir",
+        {
+          "total": 6,
+          "verifiedBots": 6,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-khamrah-qahwa-inspired-by-lattafa-khamrah-qahwa",
+        {
+          "total": 6,
+          "verifiedBots": 6,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-ultra-male-inspired-by-jean-paul-gaultier-ultra-male-jean-paul-gaultier",
+        {
+          "total": 6,
+          "verifiedBots": 6,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-myrrh-and-tonka-inspired-by-jo-malone-jo-malone-myrrh-and-tonka",
+        {
+          "total": 5,
+          "verifiedBots": 5,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-myself-inspired-by-yves-saint-laurent-ysl-myself",
+        {
+          "total": 5,
+          "verifiedBots": 5,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-strong-with-you-inspired-by-giorgio-armani-emporio-armani-stronger-with-you-intensely",
+        {
+          "total": 5,
+          "verifiedBots": 5,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-most-wanted-inspired-by-azzaro-the-most-wanted-parfum",
+        {
+          "total": 5,
+          "verifiedBots": 5,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-roma-intense-inspired-by-valentino-valentino-born-in-roma-intense",
+        {
+          "total": 5,
+          "verifiedBots": 5,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-eros-inspired-by-versace-eros-eau-de-parfum",
+        {
+          "total": 4,
+          "verifiedBots": 4,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/kapoor-camphor-car-perfume",
+        {
+          "total": 4,
+          "verifiedBots": 4,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-sauvage-inspired-by-dior-dior-sauvage",
+        {
+          "total": 4,
+          "verifiedBots": 4,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-libre-intense-inspired-by-ysl-libre-intense",
+        {
+          "total": 4,
+          "verifiedBots": 4,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-bright-crystal-inspired-by-versace-bright-crystal",
+        {
+          "total": 4,
+          "verifiedBots": 4,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-hawas-inspired-by-rasasi-rasasi-hawas",
+        {
+          "total": 4,
+          "verifiedBots": 4,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-pacific-chill-inspired-by-louis-vuitton-pacific-chill",
+        {
+          "total": 4,
+          "verifiedBots": 4,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-srk-special-inspired-by-diptyque-dunhill-tam-dao-dunhill-icon",
+        {
+          "total": 3,
+          "verifiedBots": 3,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-ombre-nomade-inspired-by-louis-vuitton-ombre-nomade",
+        {
+          "total": 3,
+          "verifiedBots": 3,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/pure-rose-water-gulab-jal",
+        {
+          "total": 3,
+          "verifiedBots": 3,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-viking-spirit-inspired-by-creed-creed-viking",
+        {
+          "total": 3,
+          "verifiedBots": 3,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-la-nuit-inspired-by-yves-saint-laurent-la-nuit-de-l-homme-eau-de-toilette",
+        {
+          "total": 3,
+          "verifiedBots": 3,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-goddess-inspired-by-burberry-goddess-eau-de-parfum",
+        {
+          "total": 3,
+          "verifiedBots": 3,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-terre-de-hermes-inspired-by-hermes-terre-de-hermes",
+        {
+          "total": 3,
+          "verifiedBots": 3,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-tobacco-vanille-inspired-by-tom-ford-tobacco-vanille",
+        {
+          "total": 3,
+          "verifiedBots": 3,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-sauvage-elixir-inspired-by-dior-sauvage-elixir",
+        {
+          "total": 3,
+          "verifiedBots": 3,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-homme-intense-inspired-by-dior-dior-homme-intense",
+        {
+          "total": 3,
+          "verifiedBots": 3,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-br-540-inspired-by-maison-francis-kurkdjian-baccarat-rouge-540-pure-perfume",
+        {
+          "total": 3,
+          "verifiedBots": 3,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-the-blue-inspired-by-chanel-bleu-de-chanel",
+        {
+          "total": 3,
+          "verifiedBots": 3,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-guilty-pour-homme-inspired-by-gucci-gucci-guilty",
+        {
+          "total": 2,
+          "verifiedBots": 2,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-hawas-ice-inspired-by-rasasi-hawas-ice",
+        {
+          "total": 2,
+          "verifiedBots": 2,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-paradoxe-inspired-by-prada-paradoxe",
+        {
+          "total": 2,
+          "verifiedBots": 2,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-gypsy-water-bloom-inspired-by-byredo-byredo-gypsy-water",
+        {
+          "total": 2,
+          "verifiedBots": 2,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-good-girl-inspired-by-carolina-herrera-carolina-herrera-good-girl-eau-de-parfum",
+        {
+          "total": 2,
+          "verifiedBots": 2,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-j-adore-inspired-by-dior-j-adore-eau-de-parfum",
+        {
+          "total": 2,
+          "verifiedBots": 2,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-althair-inspired-by-parfums-de-marly-althair",
+        {
+          "total": 2,
+          "verifiedBots": 2,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-omb-leather-inspired-by-tom-ford-ombre-leather",
+        {
+          "total": 2,
+          "verifiedBots": 2,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-noir-extreme-inspired-by-tom-ford-noir-extreme",
+        {
+          "total": 2,
+          "verifiedBots": 2,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-night-out-inspired-by-afnan-9-pm-night-out",
+        {
+          "total": 2,
+          "verifiedBots": 2,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-flora-inspired-by-gucci-flora",
+        {
+          "total": 2,
+          "verifiedBots": 2,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-omb-nomade-inspired-by-louis-vuitton-ombre-nomade",
+        {
+          "total": 2,
+          "verifiedBots": 2,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-black-opium-inspired-by-ysl-black-opium",
+        {
+          "total": 2,
+          "verifiedBots": 2,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-aqua-inspired-by-giorgio-armani-acqua-di-gio-profondo",
+        {
+          "total": 1,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-hugo-boss-inspired-by-hugo-boss-hugo-man",
+        {
+          "total": 1,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-1-million-inspired-by-rabanne-1-million-eau-de-toilette",
+        {
+          "total": 1,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-oud-maracuja-inspired-by-maison-crivelli-oud-maracuja",
+        {
+          "total": 1,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-jazz-club-inspired-by-maison-martin-margiela-replica-jazz-club",
+        {
+          "total": 1,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-allure-sport-inspired-by-chanel-allure-homme-sport",
+        {
+          "total": 1,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-blue-edp-inspired-by-chanel-bleu-de-chanel",
+        {
+          "total": 1,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-gypsy-water-inspired-by-byredo-byredo-gypsy-water",
+        {
+          "total": 1,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-red-tobacco-inspired-by-mancera-red-tobacco",
+        {
+          "total": 1,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-y-edp-inspired-by-yves-",
+        {
+          "total": 1,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-angels-share-inspired-by-kilian-angels-share",
+        {
+          "total": 1,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-no-5-inspired-by-chanel-no-5",
+        {
+          "total": 1,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-your-intense-inspired-by-giorgio-armani-emporio-armani-stronger-with-you-intensely",
+        {
+          "total": 1,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-billie-eilish-edp-inspired-by-billie-eilish-billie-eilish",
+        {
+          "total": 1,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ]
+    ],
+    "aftersalesAndAdmin": {
+      "admin": 0,
+      "orderTracking": 0,
+      "ownedOrders": 0
+    },
+    "devices": {
+      "desktop": {
+        "total": 5234,
+        "verifiedBots": 5234,
+        "declaredAutomation": 0,
+        "unidentified": 0
+      },
+      "mobile": {
+        "total": 1231,
+        "verifiedBots": 1231,
+        "declaredAutomation": 0,
+        "unidentified": 0
+      }
+    },
+    "statuses": {},
+    "errorsByHour": {}
+  },
+  "allUnverifiedPaths": {
+    "groups": 6141,
+    "truncated": false,
+    "totals": {
+      "verifiedBots": 0,
+      "declaredAutomation": 2834,
+      "unidentified": 6394
+    },
+    "topResidualPaths": [
+      [
+        "/",
+        {
+          "total": 328,
+          "verifiedBots": 0,
+          "declaredAutomation": 31,
+          "unidentified": 297
+        }
+      ],
+      [
+        "/shop",
+        {
+          "total": 163,
+          "verifiedBots": 0,
+          "declaredAutomation": 24,
+          "unidentified": 139
+        }
+      ],
+      [
+        "/occasions",
+        {
+          "total": 93,
+          "verifiedBots": 0,
+          "declaredAutomation": 7,
+          "unidentified": 86
+        }
+      ],
+      [
+        "/track-order/[private]",
+        {
+          "total": 50,
+          "verifiedBots": 0,
+          "declaredAutomation": 4,
+          "unidentified": 46
+        }
+      ],
+      [
+        "/blog",
+        {
+          "total": 40,
+          "verifiedBots": 0,
+          "declaredAutomation": 3,
+          "unidentified": 37
+        }
+      ],
+      [
+        "/discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples",
+        {
+          "total": 33,
+          "verifiedBots": 0,
+          "declaredAutomation": 2,
+          "unidentified": 31
+        }
+      ],
+      [
+        "/.env",
+        {
+          "total": 25,
+          "verifiedBots": 0,
+          "declaredAutomation": 2,
+          "unidentified": 23
+        }
+      ],
+      [
+        "/product/hume-strong-with-you-inspired-by-giorgio-armani-emporio-armani-stronger-with-you-intensely",
+        {
+          "total": 24,
+          "verifiedBots": 0,
+          "declaredAutomation": 2,
+          "unidentified": 22
+        }
+      ],
+      [
+        "/new-years-gifts",
+        {
+          "total": 23,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 22
+        }
+      ],
+      [
+        "/best-perfume-under-1000-india",
+        {
+          "total": 24,
+          "verifiedBots": 0,
+          "declaredAutomation": 4,
+          "unidentified": 20
+        }
+      ],
+      [
+        "/alternatives-to/gucci-guilty-homme",
+        {
+          "total": 18,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 17
+        }
+      ],
+      [
+        "/strong-projection-perfume",
+        {
+          "total": 17,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 16
+        }
+      ],
+      [
+        "/api",
+        {
+          "total": 15,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/admin/orders",
+        {
+          "total": 16,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/perfume-beginners/light-perfumes-for-outdoor-summer-events",
+        {
+          "total": 16,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/inspired-by/amouage-interlude-man",
+        {
+          "total": 18,
+          "verifiedBots": 0,
+          "declaredAutomation": 3,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/buy-3-get-1",
+        {
+          "total": 16,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/perfume-beginners/fresh-perfume-for-outdoor-events",
+        {
+          "total": 16,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/checkout",
+        {
+          "total": 21,
+          "verifiedBots": 0,
+          "declaredAutomation": 6,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/perfume-beginners/fresh-fragrances-for-outdoor-summer-events",
+        {
+          "total": 18,
+          "verifiedBots": 0,
+          "declaredAutomation": 3,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/hume-special",
+        {
+          "total": 16,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/contact",
+        {
+          "total": 18,
+          "verifiedBots": 0,
+          "declaredAutomation": 3,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/perfume-under-1000",
+        {
+          "total": 16,
+          "verifiedBots": 0,
+          "declaredAutomation": 2,
+          "unidentified": 14
+        }
+      ],
+      [
+        "/raksha-bandhan-gifts",
+        {
+          "total": 15,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 14
+        }
+      ],
+      [
+        "/perfume-for-wedding",
+        {
+          "total": 15,
+          "verifiedBots": 0,
+          "declaredAutomation": 2,
+          "unidentified": 13
+        }
+      ],
+      [
+        "/inspired-by/creed-viking",
+        {
+          "total": 14,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 13
+        }
+      ],
+      [
+        "/perfume-for-meeting",
+        {
+          "total": 14,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 13
+        }
+      ],
+      [
+        "/fragrance-guides",
+        {
+          "total": 14,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 13
+        }
+      ],
+      [
+        "/guides",
+        {
+          "total": 16,
+          "verifiedBots": 0,
+          "declaredAutomation": 3,
+          "unidentified": 13
+        }
+      ],
+      [
+        "/leather-perfume-men",
+        {
+          "total": 14,
+          "verifiedBots": 0,
+          "declaredAutomation": 2,
+          "unidentified": 12
+        }
+      ],
+      [
+        "/best/best-aquatic-perfume-india",
+        {
+          "total": 15,
+          "verifiedBots": 0,
+          "declaredAutomation": 3,
+          "unidentified": 12
+        }
+      ],
+      [
+        "/alternatives-to/dior-homme-intense",
+        {
+          "total": 13,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 12
+        }
+      ],
+      [
+        "/inspired-by/afnan-supremacy-collectors-edition-pour-homme",
+        {
+          "total": 13,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 12
+        }
+      ],
+      [
+        "/perfume-beginners/woody-scents-for-summer-evenings",
+        {
+          "total": 13,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 12
+        }
+      ],
+      [
+        "/alternatives-to/afnan-supremacy-collectors-edition-pour-homme",
+        {
+          "total": 13,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 12
+        }
+      ]
+    ],
+    "topBotPaths": [
+      [
+        "/",
+        {
+          "total": 328,
+          "verifiedBots": 0,
+          "declaredAutomation": 31,
+          "unidentified": 297
+        }
+      ],
+      [
+        "/shop",
+        {
+          "total": 163,
+          "verifiedBots": 0,
+          "declaredAutomation": 24,
+          "unidentified": 139
+        }
+      ],
+      [
+        "/product/hume-omb-leather-inspired-by-tom-ford-ombre-leather.js",
+        {
+          "total": 11,
+          "verifiedBots": 0,
+          "declaredAutomation": 11,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/how-close-hume-the-blue-to-bleu-de-chanel",
+        {
+          "total": 11,
+          "verifiedBots": 0,
+          "declaredAutomation": 11,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/best/best-perfume-under-1500-men",
+        {
+          "total": 18,
+          "verifiedBots": 0,
+          "declaredAutomation": 11,
+          "unidentified": 7
+        }
+      ],
+      [
+        "/spaces/rooms",
+        {
+          "total": 13,
+          "verifiedBots": 0,
+          "declaredAutomation": 10,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/hume-oud-wood-day-vs-night",
+        {
+          "total": 12,
+          "verifiedBots": 0,
+          "declaredAutomation": 10,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/christmas-gifts",
+        {
+          "total": 18,
+          "verifiedBots": 0,
+          "declaredAutomation": 10,
+          "unidentified": 8
+        }
+      ],
+      [
+        "/best/best-luxury-smell-budget-perfume",
+        {
+          "total": 18,
+          "verifiedBots": 0,
+          "declaredAutomation": 8,
+          "unidentified": 10
+        }
+      ],
+      [
+        "/occasions",
+        {
+          "total": 93,
+          "verifiedBots": 0,
+          "declaredAutomation": 7,
+          "unidentified": 86
+        }
+      ],
+      [
+        "/admin/login",
+        {
+          "total": 7,
+          "verifiedBots": 0,
+          "declaredAutomation": 7,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/perfume-beginners/where-to-buy-perfume-samples-in-india",
+        {
+          "total": 16,
+          "verifiedBots": 0,
+          "declaredAutomation": 7,
+          "unidentified": 9
+        }
+      ],
+      [
+        "/checkout/[private]",
+        {
+          "total": 15,
+          "verifiedBots": 0,
+          "declaredAutomation": 7,
+          "unidentified": 8
+        }
+      ],
+      [
+        "/checkout",
+        {
+          "total": 21,
+          "verifiedBots": 0,
+          "declaredAutomation": 6,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/perfume-for-college",
+        {
+          "total": 12,
+          "verifiedBots": 0,
+          "declaredAutomation": 5,
+          "unidentified": 7
+        }
+      ],
+      [
+        "/high-sillage-perfume",
+        {
+          "total": 15,
+          "verifiedBots": 0,
+          "declaredAutomation": 4,
+          "unidentified": 11
+        }
+      ],
+      [
+        "/track-order/[private]",
+        {
+          "total": 50,
+          "verifiedBots": 0,
+          "declaredAutomation": 4,
+          "unidentified": 46
+        }
+      ],
+      [
+        "/perfume-under-3000",
+        {
+          "total": 13,
+          "verifiedBots": 0,
+          "declaredAutomation": 4,
+          "unidentified": 9
+        }
+      ],
+      [
+        "/best/best-perfume-under-1000-men",
+        {
+          "total": 15,
+          "verifiedBots": 0,
+          "declaredAutomation": 4,
+          "unidentified": 11
+        }
+      ],
+      [
+        "/perfume-beginners/everyday-fragrance-recommendations-for-women",
+        {
+          "total": 13,
+          "verifiedBots": 0,
+          "declaredAutomation": 4,
+          "unidentified": 9
+        }
+      ]
+    ],
+    "businessCriticalPaths": [
+      [
+        "/shop",
+        {
+          "total": 163,
+          "verifiedBots": 0,
+          "declaredAutomation": 24,
+          "unidentified": 139
+        }
+      ],
+      [
+        "/discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples",
+        {
+          "total": 33,
+          "verifiedBots": 0,
+          "declaredAutomation": 2,
+          "unidentified": 31
+        }
+      ],
+      [
+        "/product/hume-strong-with-you-inspired-by-giorgio-armani-emporio-armani-stronger-with-you-intensely",
+        {
+          "total": 24,
+          "verifiedBots": 0,
+          "declaredAutomation": 2,
+          "unidentified": 22
+        }
+      ],
+      [
+        "/checkout",
+        {
+          "total": 21,
+          "verifiedBots": 0,
+          "declaredAutomation": 6,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/checkout/[private]",
+        {
+          "total": 15,
+          "verifiedBots": 0,
+          "declaredAutomation": 7,
+          "unidentified": 8
+        }
+      ],
+      [
+        "/product/hume-omb-leather-inspired-by-tom-ford-ombre-leather.js",
+        {
+          "total": 11,
+          "verifiedBots": 0,
+          "declaredAutomation": 11,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-acqua-di-gio-inspired-by-giorgio-armani-acqua-di-gio-profondo",
+        {
+          "total": 9,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 8
+        }
+      ],
+      [
+        "/product/hume-hawas-ice-inspired-by-rasasi-hawas-ice",
+        {
+          "total": 8,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 7
+        }
+      ],
+      [
+        "/product/hume-khamrah-qahwa-inspired-by-lattafa-khamrah-qahwa",
+        {
+          "total": 8,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 7
+        }
+      ],
+      [
+        "/product/hume-omb-leather-inspired-by-tom-ford-ombre-leather",
+        {
+          "total": 8,
+          "verifiedBots": 0,
+          "declaredAutomation": 3,
+          "unidentified": 5
+        }
+      ],
+      [
+        "/product/hume-sauvage-inspired-by-dior-dior-sauvage",
+        {
+          "total": 8,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 7
+        }
+      ],
+      [
+        "/product/hume-althair-inspired-by-parfums-de-marly-althair",
+        {
+          "total": 8,
+          "verifiedBots": 0,
+          "declaredAutomation": 2,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/product/kapoor-camphor-car-perfume",
+        {
+          "total": 7,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/product/hume-the-blue-inspired-by-chanel-bleu-de-chanel",
+        {
+          "total": 7,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/product/hume-aventus-inspired-by-creed-creed-aventus",
+        {
+          "total": 7,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/product/hume-imagine-inspired-by-louis-vuitton-imagination",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 5
+        }
+      ],
+      [
+        "/product/hume-y-edp-inspired-by-yves-saint-laurent-ysl-y-edp",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 5
+        }
+      ],
+      [
+        "/product/pure-rose-water-gulab-jal",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 5
+        }
+      ],
+      [
+        "/product/hume-pacific-chill-inspired-by-louis-vuitton-pacific-chill",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 5
+        }
+      ],
+      [
+        "/product/hume-noir-extreme-inspired-by-tom-ford-noir-extreme",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 5
+        }
+      ],
+      [
+        "/product/hume-hawas-inspired-by-rasasi-rasasi-hawas",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 2,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/product/hume-most-wanted-inspired-by-azzaro-the-most-wanted-parfum",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 5
+        }
+      ],
+      [
+        "/product/hume-good-girl-inspired-by-carolina-herrera-carolina-herrera-good-girl-eau-de-parfum",
+        {
+          "total": 5,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/product/hume-night-out-inspired-by-afnan-9-pm-night-out",
+        {
+          "total": 5,
+          "verifiedBots": 0,
+          "declaredAutomation": 2,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-goddess-inspired-by-burberry-goddess-eau-de-parfum",
+        {
+          "total": 5,
+          "verifiedBots": 0,
+          "declaredAutomation": 2,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-oud-wood-inspired-by-tom-ford-tom-ford-oud-wood",
+        {
+          "total": 5,
+          "verifiedBots": 0,
+          "declaredAutomation": 2,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-srk-special-inspired-by-diptyque-dunhill-tam-dao-dunhill-icon",
+        {
+          "total": 5,
+          "verifiedBots": 0,
+          "declaredAutomation": 2,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-bright-crystal-inspired-by-versace-bright-crystal",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-spice-inferno-inspired-by-viktor-and-rolf-spicebomb",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/order/[private]",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/product/hume-le-male-elixir-inspired-by-jean-paul-gaultier-le-male-elixir",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-myrrh-and-tonka-inspired-by-jo-malone-jo-malone-myrrh-and-tonka",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/product/hume-viking-spirit-inspired-by-creed-creed-viking",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-black-opium-inspired-by-ysl-black-opium",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-sauvage-elixir-inspired-by-dior-sauvage-elixir",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-j-adore-inspired-by-dior-j-adore-eau-de-parfum",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 2,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/product/hume-myself-inspired-by-yves-saint-laurent-ysl-myself",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-guilty-pour-homme-inspired-by-gucci-gucci-guilty",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/product/hume-allure-sport-inspired-by-chanel-allure-homme-sport",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/product/hume-omb-nomade-inspired-by-louis-vuitton-ombre-nomade",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-1-million-inspired-by-rabanne-1-million-eau-de-toilette",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/product/hume-terre-de-hermes-inspired-by-hermes-terre-de-hermes",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 3,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-libre-intense-inspired-by-ysl-libre-intense",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 3,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-no-5-inspired-by-chanel-no-5",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 2,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-ultra-male-inspired-by-jean-paul-gaultier-ultra-male-jean-paul-gaultier",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/product/hume-flora-inspired-by-gucci-flora",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-oud-maracuja-inspired-by-maison-crivelli-oud-maracuja",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-hugo-boss-man-inspired-by-hugo-boss-hugo-man",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-ombre-nomade-inspired-by-louis-vuitton-ombre-nomade",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-paradoxe-inspired-by-prada-paradoxe",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-invictus-inspired-by-rabanne-invictus-eau-de-toilette",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-flame-desire-inspired-by-versace-eros-flame",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-red-tobacco-inspired-by-mancera-red-tobacco",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-aventus-inspired-by-creed-creed-aventus%5C",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-roma-intense-inspired-by-valentino-valentino-born-in-roma-intense",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/shop.php",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-jazz-club-inspired-by-maison-martin-margiela-replica-jazz-club",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-eros-inspired-by-versace-eros-eau-de-parfum",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-spice-bank-inspired-by-viktor-and-rolf-spicebomb",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-homme-intense-inspired-by-dior-dior-homme-intense",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 0
+        }
+      ]
+    ],
+    "aftersalesAndAdmin": {
+      "admin": 25,
+      "orderTracking": 55,
+      "ownedOrders": 4
+    },
+    "devices": {
+      "mobile": {
+        "total": 568,
+        "verifiedBots": 0,
+        "declaredAutomation": 134,
+        "unidentified": 434
+      },
+      "desktop": {
+        "total": 8659,
+        "verifiedBots": 0,
+        "declaredAutomation": 2700,
+        "unidentified": 5959
+      },
+      "tablet": {
+        "total": 1,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 1
+      }
+    },
+    "statuses": {},
+    "errorsByHour": {}
+  },
+  "failures": {
+    "groups": 762,
+    "truncated": false,
+    "totals": {
+      "verifiedBots": 277,
+      "declaredAutomation": 41,
+      "unidentified": 991
+    },
+    "topResidualPaths": [
+      [
+        "/",
+        {
+          "total": 139,
+          "verifiedBots": 8,
+          "declaredAutomation": 17,
+          "unidentified": 114
+        }
+      ],
+      [
+        "/api/live-chat/messages",
+        {
+          "total": 38,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 37
+        }
+      ],
+      [
+        "/hume-special",
+        {
+          "total": 30,
+          "verifiedBots": 4,
+          "declaredAutomation": 1,
+          "unidentified": 25
+        }
+      ],
+      [
+        "/bestseller",
+        {
+          "total": 30,
+          "verifiedBots": 4,
+          "declaredAutomation": 2,
+          "unidentified": 24
+        }
+      ],
+      [
+        "/spaces",
+        {
+          "total": 27,
+          "verifiedBots": 6,
+          "declaredAutomation": 1,
+          "unidentified": 20
+        }
+      ],
+      [
+        "/product/hume-acqua-di-gio-inspired-by-giorgio-armani-acqua-di-gio-profondo",
+        {
+          "total": 18,
+          "verifiedBots": 3,
+          "declaredAutomation": 0,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/api/cart-events",
+        {
+          "total": 11,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 11
+        }
+      ],
+      [
+        "/info.php",
+        {
+          "total": 11,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 11
+        }
+      ],
+      [
+        "/product/hume-omb-leather-inspired-by-tom-ford-ombre-leather",
+        {
+          "total": 12,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 11
+        }
+      ],
+      [
+        "/graphql",
+        {
+          "total": 10,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 10
+        }
+      ],
+      [
+        "/.env",
+        {
+          "total": 10,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 10
+        }
+      ],
+      [
+        "/api/coupons",
+        {
+          "total": 15,
+          "verifiedBots": 6,
+          "declaredAutomation": 0,
+          "unidentified": 9
+        }
+      ],
+      [
+        "/product/hume-sauvage-inspired-by-dior-dior-sauvage",
+        {
+          "total": 14,
+          "verifiedBots": 5,
+          "declaredAutomation": 0,
+          "unidentified": 9
+        }
+      ],
+      [
+        "/product/hume-myrrh-and-tonka-inspired-by-jo-malone-jo-malone-myrrh-and-tonka",
+        {
+          "total": 11,
+          "verifiedBots": 2,
+          "declaredAutomation": 0,
+          "unidentified": 9
+        }
+      ],
+      [
+        "/product/hume-althair-inspired-by-parfums-de-marly-althair",
+        {
+          "total": 9,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 9
+        }
+      ],
+      [
+        "/shop",
+        {
+          "total": 12,
+          "verifiedBots": 1,
+          "declaredAutomation": 2,
+          "unidentified": 9
+        }
+      ],
+      [
+        "/account",
+        {
+          "total": 12,
+          "verifiedBots": 4,
+          "declaredAutomation": 0,
+          "unidentified": 8
+        }
+      ],
+      [
+        "/about",
+        {
+          "total": 8,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 8
+        }
+      ],
+      [
+        "/product/hume-strong-with-you-inspired-by-giorgio-armani-emporio-armani-stronger-with-you-intensely",
+        {
+          "total": 9,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 8
+        }
+      ],
+      [
+        "/product/hume-the-blue-inspired-by-chanel-bleu-de-chanel",
+        {
+          "total": 9,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 8
+        }
+      ],
+      [
+        "/serverless.yaml",
+        {
+          "total": 7,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 7
+        }
+      ],
+      [
+        "/product/hume-aventus-inspired-by-creed-creed-aventus",
+        {
+          "total": 8,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 7
+        }
+      ],
+      [
+        "/checkout",
+        {
+          "total": 7,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 7
+        }
+      ],
+      [
+        "/product/hume-hawas-ice-inspired-by-rasasi-hawas-ice",
+        {
+          "total": 10,
+          "verifiedBots": 3,
+          "declaredAutomation": 0,
+          "unidentified": 7
+        }
+      ],
+      [
+        "/app.yml",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/docker-compose.yml",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/__nextjs_action",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/nodesync",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/trace.axd",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/login.action",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/.DS_Store",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/config.json",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/server",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/api",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/___proxy_subdomain_cpanel",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6
+        }
+      ]
+    ],
+    "topBotPaths": [
+      [
+        "/",
+        {
+          "total": 139,
+          "verifiedBots": 8,
+          "declaredAutomation": 17,
+          "unidentified": 114
+        }
+      ],
+      [
+        "/spaces/gym-air-freshener-commercial",
+        {
+          "total": 7,
+          "verifiedBots": 7,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/affordable-luxury-perfume-brands-for-women",
+        {
+          "total": 9,
+          "verifiedBots": 7,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/spaces",
+        {
+          "total": 27,
+          "verifiedBots": 6,
+          "declaredAutomation": 1,
+          "unidentified": 20
+        }
+      ],
+      [
+        "/api/coupons",
+        {
+          "total": 15,
+          "verifiedBots": 6,
+          "declaredAutomation": 0,
+          "unidentified": 9
+        }
+      ],
+      [
+        "/perfume-beginners/top-middle-and-base-notes-meaning",
+        {
+          "total": 6,
+          "verifiedBots": 6,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/bestseller",
+        {
+          "total": 30,
+          "verifiedBots": 4,
+          "declaredAutomation": 2,
+          "unidentified": 24
+        }
+      ],
+      [
+        "/product/hume-sauvage-inspired-by-dior-dior-sauvage",
+        {
+          "total": 14,
+          "verifiedBots": 5,
+          "declaredAutomation": 0,
+          "unidentified": 9
+        }
+      ],
+      [
+        "/hume-special",
+        {
+          "total": 30,
+          "verifiedBots": 4,
+          "declaredAutomation": 1,
+          "unidentified": 25
+        }
+      ],
+      [
+        "/inspired-by/louis-vuitton-imagination",
+        {
+          "total": 5,
+          "verifiedBots": 5,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/best-perfumes-for-men-available-online-in-india",
+        {
+          "total": 5,
+          "verifiedBots": 5,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/account",
+        {
+          "total": 12,
+          "verifiedBots": 4,
+          "declaredAutomation": 0,
+          "unidentified": 8
+        }
+      ],
+      [
+        "/spaces/luxury-fragrance-for-office",
+        {
+          "total": 4,
+          "verifiedBots": 4,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/spaces/office-fragrance-machine",
+        {
+          "total": 4,
+          "verifiedBots": 4,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/diwali-gifts",
+        {
+          "total": 4,
+          "verifiedBots": 3,
+          "declaredAutomation": 1,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/icon.png",
+        {
+          "total": 5,
+          "verifiedBots": 4,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-acqua-di-gio-inspired-by-giorgio-armani-acqua-di-gio-profondo",
+        {
+          "total": 18,
+          "verifiedBots": 3,
+          "declaredAutomation": 0,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/shop",
+        {
+          "total": 12,
+          "verifiedBots": 1,
+          "declaredAutomation": 2,
+          "unidentified": 9
+        }
+      ],
+      [
+        "/fragrance-families-explained",
+        {
+          "total": 4,
+          "verifiedBots": 3,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/how-to-choose-a-signature-scent-from-popular-perfume-brands",
+        {
+          "total": 3,
+          "verifiedBots": 3,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ]
+    ],
+    "businessCriticalPaths": [
+      [
+        "/product/hume-acqua-di-gio-inspired-by-giorgio-armani-acqua-di-gio-profondo",
+        {
+          "total": 18,
+          "verifiedBots": 3,
+          "declaredAutomation": 0,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/api/coupons",
+        {
+          "total": 15,
+          "verifiedBots": 6,
+          "declaredAutomation": 0,
+          "unidentified": 9
+        }
+      ],
+      [
+        "/product/hume-sauvage-inspired-by-dior-dior-sauvage",
+        {
+          "total": 14,
+          "verifiedBots": 5,
+          "declaredAutomation": 0,
+          "unidentified": 9
+        }
+      ],
+      [
+        "/product/hume-omb-leather-inspired-by-tom-ford-ombre-leather",
+        {
+          "total": 12,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 11
+        }
+      ],
+      [
+        "/shop",
+        {
+          "total": 12,
+          "verifiedBots": 1,
+          "declaredAutomation": 2,
+          "unidentified": 9
+        }
+      ],
+      [
+        "/api/cart-events",
+        {
+          "total": 11,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 11
+        }
+      ],
+      [
+        "/product/hume-myrrh-and-tonka-inspired-by-jo-malone-jo-malone-myrrh-and-tonka",
+        {
+          "total": 11,
+          "verifiedBots": 2,
+          "declaredAutomation": 0,
+          "unidentified": 9
+        }
+      ],
+      [
+        "/product/hume-hawas-ice-inspired-by-rasasi-hawas-ice",
+        {
+          "total": 10,
+          "verifiedBots": 3,
+          "declaredAutomation": 0,
+          "unidentified": 7
+        }
+      ],
+      [
+        "/product/hume-althair-inspired-by-parfums-de-marly-althair",
+        {
+          "total": 9,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 9
+        }
+      ],
+      [
+        "/product/hume-strong-with-you-inspired-by-giorgio-armani-emporio-armani-stronger-with-you-intensely",
+        {
+          "total": 9,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 8
+        }
+      ],
+      [
+        "/product/hume-the-blue-inspired-by-chanel-bleu-de-chanel",
+        {
+          "total": 9,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 8
+        }
+      ],
+      [
+        "/product/hume-aventus-inspired-by-creed-creed-aventus",
+        {
+          "total": 8,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 7
+        }
+      ],
+      [
+        "/checkout",
+        {
+          "total": 7,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 7
+        }
+      ],
+      [
+        "/discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples",
+        {
+          "total": 7,
+          "verifiedBots": 2,
+          "declaredAutomation": 1,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/product/hume-terre-de-hermes-inspired-by-hermes-terre-de-hermes",
+        {
+          "total": 5,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 5
+        }
+      ],
+      [
+        "/product/hume-hawas-inspired-by-rasasi-rasasi-hawas",
+        {
+          "total": 5,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/api/checkout-session/active",
+        {
+          "total": 5,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/cart",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-angels-share-inspired-by-kilian-angels-share",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-good-girl-inspired-by-carolina-herrera-carolina-herrera-good-girl-eau-de-parfum",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/api/checkout-session",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/product/.env",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/product/pure-rose-water-gulab-jal",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/api/products",
+        {
+          "total": 2,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-le-male-elixir-inspired-by-jean-paul-gaultier-le-male-elixir",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/api/checkout-drafts",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/product/hume-red-tobacco-inspired-by-mancera-red-tobacco",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/product/hume-imagine-inspired-by-louis-vuitton-imagination",
+        {
+          "total": 2,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-oud-wood-inspired-by-tom-ford-tom-ford-oud-wood",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/product/hume-khamrah-qahwa-inspired-by-lattafa-khamrah-qahwa",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/product/hume-myself-inspired-by-yves-saint-laurent-ysl-myself",
+        {
+          "total": 1,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-her-inspired-by-burberry-burberry-her",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-y-edp-inspired-by-yves-saint-laurent-ysl-y-edp",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-no-5-inspired-by-chanel-no-5",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/checkout/[private]",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-black-opium-inspired-by-ysl-black-opium",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-srk-special-inspired-by-diptyque-dunhill-tam-dao-dunhill-icon",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-blue-edp-inspired-by-chanel-bleu-de-chanel",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-hugo-boss-man-inspired-by-hugo-boss-hugo-man",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-most-wanted-inspired-by-azzaro-the-most-wanted-parfum",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-flora-inspired-by-gucci-flora",
+        {
+          "total": 1,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-bright-crystal-inspired-by-versace-bright-crystal",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-allure-sport-inspired-by-chanel-allure-homme-sport",
+        {
+          "total": 1,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-viking-spirit-inspired-by-creed-creed-viking",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-roma-intense-inspired-by-valentino-valentino-born-in-roma-intense",
+        {
+          "total": 1,
+          "verifiedBots": 1,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ]
+    ],
+    "aftersalesAndAdmin": {
+      "admin": 0,
+      "orderTracking": 4,
+      "ownedOrders": 0
+    },
+    "devices": {},
+    "statuses": {
+      "500": {
+        "total": 639,
+        "verifiedBots": 26,
+        "declaredAutomation": 18,
+        "unidentified": 595
+      },
+      "503": {
+        "total": 670,
+        "verifiedBots": 251,
+        "declaredAutomation": 23,
+        "unidentified": 396
+      }
+    },
+    "errorsByHour": {
+      "2026-11-04T23:00:00Z": {
+        "total": 522,
+        "verifiedBots": 10,
+        "declaredAutomation": 6,
+        "unidentified": 506
+      },
+      "2026-11-05T00:00:00Z": {
+        "total": 61,
+        "verifiedBots": 7,
+        "declaredAutomation": 11,
+        "unidentified": 43
+      },
+      "2026-11-05T01:00:00Z": {
+        "total": 102,
+        "verifiedBots": 7,
+        "declaredAutomation": 10,
+        "unidentified": 85
+      },
+      "2026-11-05T02:00:00Z": {
+        "total": 126,
+        "verifiedBots": 22,
+        "declaredAutomation": 13,
+        "unidentified": 91
+      },
+      "2026-11-05T03:00:00Z": {
+        "total": 189,
+        "verifiedBots": 157,
+        "declaredAutomation": 1,
+        "unidentified": 31
+      },
+      "2026-11-05T04:00:00Z": {
+        "total": 199,
+        "verifiedBots": 40,
+        "declaredAutomation": 0,
+        "unidentified": 159
+      },
+      "2026-11-05T05:00:00Z": {
+        "total": 71,
+        "verifiedBots": 25,
+        "declaredAutomation": 0,
+        "unidentified": 46
+      },
+      "2026-11-05T06:00:00Z": {
+        "total": 39,
+        "verifiedBots": 9,
+        "declaredAutomation": 0,
+        "unidentified": 30
+      }
+    }
+  },
+  "indiaFailures": {
+    "groups": 128,
+    "truncated": false,
+    "totals": {
+      "verifiedBots": 0,
+      "declaredAutomation": 11,
+      "unidentified": 261
+    },
+    "topResidualPaths": [
+      [
+        "/",
+        {
+          "total": 47,
+          "verifiedBots": 0,
+          "declaredAutomation": 10,
+          "unidentified": 37
+        }
+      ],
+      [
+        "/api/live-chat/messages",
+        {
+          "total": 30,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 30
+        }
+      ],
+      [
+        "/product/hume-acqua-di-gio-inspired-by-giorgio-armani-acqua-di-gio-profondo",
+        {
+          "total": 12,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 12
+        }
+      ],
+      [
+        "/api/cart-events",
+        {
+          "total": 11,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 11
+        }
+      ],
+      [
+        "/product/hume-omb-leather-inspired-by-tom-ford-ombre-leather",
+        {
+          "total": 10,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 10
+        }
+      ],
+      [
+        "/hume-special",
+        {
+          "total": 8,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 8
+        }
+      ],
+      [
+        "/product/hume-althair-inspired-by-parfums-de-marly-althair",
+        {
+          "total": 8,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 8
+        }
+      ],
+      [
+        "/product/hume-the-blue-inspired-by-chanel-bleu-de-chanel",
+        {
+          "total": 8,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 8
+        }
+      ],
+      [
+        "/account",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/api/coupons",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/product/hume-aventus-inspired-by-creed-creed-aventus",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/product/hume-myrrh-and-tonka-inspired-by-jo-malone-jo-malone-myrrh-and-tonka",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/product/hume-strong-with-you-inspired-by-giorgio-armani-emporio-armani-stronger-with-you-intensely",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/shop",
+        {
+          "total": 7,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/bestseller",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/api/consent-timeline",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/buy-3-get-1",
+        {
+          "total": 5,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 5
+        }
+      ],
+      [
+        "/product/hume-sauvage-inspired-by-dior-dior-sauvage",
+        {
+          "total": 5,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 5
+        }
+      ],
+      [
+        "/product/hume-hawas-inspired-by-rasasi-rasasi-hawas",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/product/hume-hawas-ice-inspired-by-rasasi-hawas-ice",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/api/checkout-session/active",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/api/live-chat/session",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/product/hume-terre-de-hermes-inspired-by-hermes-terre-de-hermes",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/occasions",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/api/account",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-good-girl-inspired-by-carolina-herrera-carolina-herrera-good-girl-eau-de-parfum",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-angels-share-inspired-by-kilian-angels-share",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/track-order",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/product/pure-rose-water-gulab-jal",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/api/checkout-session",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/product/hume-le-male-elixir-inspired-by-jean-paul-gaultier-le-male-elixir",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/checkout",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/difference-between-edp-and-edt",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/api/checkout-drafts",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ]
+    ],
+    "topBotPaths": [
+      [
+        "/",
+        {
+          "total": 47,
+          "verifiedBots": 0,
+          "declaredAutomation": 10,
+          "unidentified": 37
+        }
+      ],
+      [
+        "/shop",
+        {
+          "total": 7,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 6
+        }
+      ]
+    ],
+    "businessCriticalPaths": [
+      [
+        "/product/hume-acqua-di-gio-inspired-by-giorgio-armani-acqua-di-gio-profondo",
+        {
+          "total": 12,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 12
+        }
+      ],
+      [
+        "/api/cart-events",
+        {
+          "total": 11,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 11
+        }
+      ],
+      [
+        "/product/hume-omb-leather-inspired-by-tom-ford-ombre-leather",
+        {
+          "total": 10,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 10
+        }
+      ],
+      [
+        "/product/hume-althair-inspired-by-parfums-de-marly-althair",
+        {
+          "total": 8,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 8
+        }
+      ],
+      [
+        "/product/hume-the-blue-inspired-by-chanel-bleu-de-chanel",
+        {
+          "total": 8,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 8
+        }
+      ],
+      [
+        "/shop",
+        {
+          "total": 7,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/api/coupons",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/product/hume-aventus-inspired-by-creed-creed-aventus",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/product/hume-myrrh-and-tonka-inspired-by-jo-malone-jo-malone-myrrh-and-tonka",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/product/hume-strong-with-you-inspired-by-giorgio-armani-emporio-armani-stronger-with-you-intensely",
+        {
+          "total": 6,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/product/hume-sauvage-inspired-by-dior-dior-sauvage",
+        {
+          "total": 5,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 5
+        }
+      ],
+      [
+        "/product/hume-hawas-inspired-by-rasasi-rasasi-hawas",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/product/hume-hawas-ice-inspired-by-rasasi-hawas-ice",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/api/checkout-session/active",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/product/hume-terre-de-hermes-inspired-by-hermes-terre-de-hermes",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-good-girl-inspired-by-carolina-herrera-carolina-herrera-good-girl-eau-de-parfum",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-angels-share-inspired-by-kilian-angels-share",
+        {
+          "total": 3,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/pure-rose-water-gulab-jal",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/api/checkout-session",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/product/hume-le-male-elixir-inspired-by-jean-paul-gaultier-le-male-elixir",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/checkout",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/api/checkout-drafts",
+        {
+          "total": 2,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/product/hume-khamrah-qahwa-inspired-by-lattafa-khamrah-qahwa",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-oud-wood-inspired-by-tom-ford-tom-ford-oud-wood",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-most-wanted-inspired-by-azzaro-the-most-wanted-parfum",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-red-tobacco-inspired-by-mancera-red-tobacco",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/checkout/[private]",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-her-inspired-by-burberry-burberry-her",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-srk-special-inspired-by-diptyque-dunhill-tam-dao-dunhill-icon",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-blue-edp-inspired-by-chanel-bleu-de-chanel",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/api/products",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-hugo-boss-man-inspired-by-hugo-boss-hugo-man",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-no-5-inspired-by-chanel-no-5",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-bright-crystal-inspired-by-versace-bright-crystal",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-y-edp-inspired-by-yves-saint-laurent-ysl-y-edp",
+        {
+          "total": 1,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1
+        }
+      ]
+    ],
+    "aftersalesAndAdmin": {
+      "admin": 0,
+      "orderTracking": 2,
+      "ownedOrders": 0
+    },
+    "devices": {},
+    "statuses": {
+      "500": {
+        "total": 90,
+        "verifiedBots": 0,
+        "declaredAutomation": 11,
+        "unidentified": 79
+      },
+      "503": {
+        "total": 182,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 182
+      }
+    },
+    "errorsByHour": {
+      "2026-11-04T23:00:00Z": {
+        "total": 20,
+        "verifiedBots": 0,
+        "declaredAutomation": 1,
+        "unidentified": 19
+      },
+      "2026-11-05T00:00:00Z": {
+        "total": 30,
+        "verifiedBots": 0,
+        "declaredAutomation": 10,
+        "unidentified": 20
+      },
+      "2026-11-05T01:00:00Z": {
+        "total": 4,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 4
+      },
+      "2026-11-05T02:00:00Z": {
+        "total": 1,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 1
+      },
+      "2026-11-05T04:00:00Z": {
+        "total": 148,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 148
+      },
+      "2026-11-05T05:00:00Z": {
+        "total": 45,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 45
+      },
+      "2026-11-05T06:00:00Z": {
+        "total": 24,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 24
+      }
+    }
+  },
+  "criticalStatus": {
+    "groups": 23,
+    "truncated": false,
+    "totals": {
+      "verifiedBots": 0,
+      "declaredAutomation": 0,
+      "unidentified": 14730
+    },
+    "topResidualPaths": [
+      [
+        "/api/coupons",
+        {
+          "total": 6418,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6418
+        }
+      ],
+      [
+        "/",
+        {
+          "total": 3666,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 3666
+        }
+      ],
+      [
+        "/shop",
+        {
+          "total": 2762,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2762
+        }
+      ],
+      [
+        "/api/products",
+        {
+          "total": 1800,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1800
+        }
+      ],
+      [
+        "/checkout",
+        {
+          "total": 65,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 65
+        }
+      ],
+      [
+        "/api/checkout-session",
+        {
+          "total": 19,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 19
+        }
+      ]
+    ],
+    "topBotPaths": [],
+    "businessCriticalPaths": [
+      [
+        "/api/coupons",
+        {
+          "total": 6418,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 6418
+        }
+      ],
+      [
+        "/shop",
+        {
+          "total": 2762,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 2762
+        }
+      ],
+      [
+        "/api/products",
+        {
+          "total": 1800,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 1800
+        }
+      ],
+      [
+        "/checkout",
+        {
+          "total": 65,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 65
+        }
+      ],
+      [
+        "/api/checkout-session",
+        {
+          "total": 19,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 19
+        }
+      ]
+    ],
+    "aftersalesAndAdmin": {
+      "admin": 0,
+      "orderTracking": 0,
+      "ownedOrders": 0
+    },
+    "devices": {},
+    "statuses": {
+      "200": {
+        "total": 9984,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 9984
+      },
+      "400": {
+        "total": 1,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 1
+      },
+      "403": {
+        "total": 58,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 58
+      },
+      "404": {
+        "total": 16,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 16
+      },
+      "405": {
+        "total": 17,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 17
+      },
+      "499": {
+        "total": 4477,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 4477
+      },
+      "500": {
+        "total": 102,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 102
+      },
+      "503": {
+        "total": 75,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 75
+      }
+    },
+    "errorsByHour": {}
+  },
+  "allStatus": {
+    "groups": 14,
+    "truncated": false,
+    "totals": {
+      "verifiedBots": 0,
+      "declaredAutomation": 0,
+      "unidentified": 97296
+    },
+    "topResidualPaths": [],
+    "topBotPaths": [],
+    "businessCriticalPaths": [],
+    "aftersalesAndAdmin": {
+      "admin": 0,
+      "orderTracking": 0,
+      "ownedOrders": 0
+    },
+    "devices": {},
+    "statuses": {
+      "200": {
+        "total": 73773,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 73773
+      },
+      "201": {
+        "total": 470,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 470
+      },
+      "204": {
+        "total": 63,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 63
+      },
+      "304": {
+        "total": 6178,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 6178
+      },
+      "308": {
+        "total": 114,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 114
+      },
+      "400": {
+        "total": 5,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 5
+      },
+      "401": {
+        "total": 7,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 7
+      },
+      "403": {
+        "total": 166,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 166
+      },
+      "404": {
+        "total": 2564,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 2564
+      },
+      "405": {
+        "total": 17,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 17
+      },
+      "409": {
+        "total": 1,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 1
+      },
+      "499": {
+        "total": 12629,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 12629
+      },
+      "500": {
+        "total": 639,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 639
+      },
+      "503": {
+        "total": 670,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 670
+      }
+    },
+    "errorsByHour": {}
+  },
+  "referrers": {
+    "errors": [
+      {
+        "message": "zone '7d8b34f9619b2e0ff963a0e65f955709' does not have access to the field 'clientrefererhost' from the path",
+        "code": "authz"
+      }
+    ]
+  },
+  "allPaths": {
+    "groups": 10674,
+    "truncated": false,
+    "totals": {
+      "verifiedBots": 6465,
+      "declaredAutomation": 2834,
+      "unidentified": 6394
+    },
+    "topResidualPaths": [
+      [
+        "/",
+        {
+          "total": 375,
+          "verifiedBots": 47,
+          "declaredAutomation": 31,
+          "unidentified": 297
+        }
+      ],
+      [
+        "/shop",
+        {
+          "total": 308,
+          "verifiedBots": 145,
+          "declaredAutomation": 24,
+          "unidentified": 139
+        }
+      ],
+      [
+        "/occasions",
+        {
+          "total": 102,
+          "verifiedBots": 9,
+          "declaredAutomation": 7,
+          "unidentified": 86
+        }
+      ],
+      [
+        "/track-order/[private]",
+        {
+          "total": 54,
+          "verifiedBots": 4,
+          "declaredAutomation": 4,
+          "unidentified": 46
+        }
+      ],
+      [
+        "/blog",
+        {
+          "total": 42,
+          "verifiedBots": 2,
+          "declaredAutomation": 3,
+          "unidentified": 37
+        }
+      ],
+      [
+        "/discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples",
+        {
+          "total": 46,
+          "verifiedBots": 13,
+          "declaredAutomation": 2,
+          "unidentified": 31
+        }
+      ],
+      [
+        "/.env",
+        {
+          "total": 25,
+          "verifiedBots": 0,
+          "declaredAutomation": 2,
+          "unidentified": 23
+        }
+      ],
+      [
+        "/product/hume-strong-with-you-inspired-by-giorgio-armani-emporio-armani-stronger-with-you-intensely",
+        {
+          "total": 29,
+          "verifiedBots": 5,
+          "declaredAutomation": 2,
+          "unidentified": 22
+        }
+      ],
+      [
+        "/new-years-gifts",
+        {
+          "total": 27,
+          "verifiedBots": 4,
+          "declaredAutomation": 1,
+          "unidentified": 22
+        }
+      ],
+      [
+        "/best-perfume-under-1000-india",
+        {
+          "total": 28,
+          "verifiedBots": 4,
+          "declaredAutomation": 4,
+          "unidentified": 20
+        }
+      ],
+      [
+        "/alternatives-to/gucci-guilty-homme",
+        {
+          "total": 18,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 17
+        }
+      ],
+      [
+        "/strong-projection-perfume",
+        {
+          "total": 20,
+          "verifiedBots": 3,
+          "declaredAutomation": 1,
+          "unidentified": 16
+        }
+      ],
+      [
+        "/hume-special",
+        {
+          "total": 25,
+          "verifiedBots": 9,
+          "declaredAutomation": 1,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/buy-3-get-1",
+        {
+          "total": 19,
+          "verifiedBots": 3,
+          "declaredAutomation": 1,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/perfume-beginners/light-perfumes-for-outdoor-summer-events",
+        {
+          "total": 19,
+          "verifiedBots": 3,
+          "declaredAutomation": 1,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/perfume-beginners/fresh-perfume-for-outdoor-events",
+        {
+          "total": 18,
+          "verifiedBots": 2,
+          "declaredAutomation": 1,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/inspired-by/amouage-interlude-man",
+        {
+          "total": 19,
+          "verifiedBots": 1,
+          "declaredAutomation": 3,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/contact",
+        {
+          "total": 22,
+          "verifiedBots": 4,
+          "declaredAutomation": 3,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/perfume-beginners/fresh-fragrances-for-outdoor-summer-events",
+        {
+          "total": 19,
+          "verifiedBots": 1,
+          "declaredAutomation": 3,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/api",
+        {
+          "total": 15,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/admin/orders",
+        {
+          "total": 16,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/checkout",
+        {
+          "total": 21,
+          "verifiedBots": 0,
+          "declaredAutomation": 6,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/perfume-under-1000",
+        {
+          "total": 23,
+          "verifiedBots": 7,
+          "declaredAutomation": 2,
+          "unidentified": 14
+        }
+      ],
+      [
+        "/raksha-bandhan-gifts",
+        {
+          "total": 18,
+          "verifiedBots": 3,
+          "declaredAutomation": 1,
+          "unidentified": 14
+        }
+      ],
+      [
+        "/fragrance-guides",
+        {
+          "total": 22,
+          "verifiedBots": 8,
+          "declaredAutomation": 1,
+          "unidentified": 13
+        }
+      ],
+      [
+        "/guides",
+        {
+          "total": 23,
+          "verifiedBots": 7,
+          "declaredAutomation": 3,
+          "unidentified": 13
+        }
+      ],
+      [
+        "/inspired-by/creed-viking",
+        {
+          "total": 16,
+          "verifiedBots": 2,
+          "declaredAutomation": 1,
+          "unidentified": 13
+        }
+      ],
+      [
+        "/perfume-for-wedding",
+        {
+          "total": 17,
+          "verifiedBots": 2,
+          "declaredAutomation": 2,
+          "unidentified": 13
+        }
+      ],
+      [
+        "/perfume-for-meeting",
+        {
+          "total": 15,
+          "verifiedBots": 1,
+          "declaredAutomation": 1,
+          "unidentified": 13
+        }
+      ],
+      [
+        "/best-perfume-under-500-india",
+        {
+          "total": 17,
+          "verifiedBots": 4,
+          "declaredAutomation": 1,
+          "unidentified": 12
+        }
+      ],
+      [
+        "/bestseller",
+        {
+          "total": 19,
+          "verifiedBots": 6,
+          "declaredAutomation": 1,
+          "unidentified": 12
+        }
+      ],
+      [
+        "/leather-perfume-men",
+        {
+          "total": 18,
+          "verifiedBots": 4,
+          "declaredAutomation": 2,
+          "unidentified": 12
+        }
+      ],
+      [
+        "/best/best-aquatic-perfume-india",
+        {
+          "total": 17,
+          "verifiedBots": 2,
+          "declaredAutomation": 3,
+          "unidentified": 12
+        }
+      ],
+      [
+        "/inspired-by/afnan-supremacy-collectors-edition-pour-homme",
+        {
+          "total": 16,
+          "verifiedBots": 3,
+          "declaredAutomation": 1,
+          "unidentified": 12
+        }
+      ],
+      [
+        "/spicy-perfume-men",
+        {
+          "total": 14,
+          "verifiedBots": 1,
+          "declaredAutomation": 1,
+          "unidentified": 12
+        }
+      ]
+    ],
+    "topBotPaths": [
+      [
+        "/shop",
+        {
+          "total": 308,
+          "verifiedBots": 145,
+          "declaredAutomation": 24,
+          "unidentified": 139
+        }
+      ],
+      [
+        "/",
+        {
+          "total": 375,
+          "verifiedBots": 47,
+          "declaredAutomation": 31,
+          "unidentified": 297
+        }
+      ],
+      [
+        "/meta.json",
+        {
+          "total": 22,
+          "verifiedBots": 22,
+          "declaredAutomation": 0,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/alternatives/best-dior-sauvage-alternative",
+        {
+          "total": 18,
+          "verifiedBots": 17,
+          "declaredAutomation": 1,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/perfume-maturation",
+        {
+          "total": 19,
+          "verifiedBots": 15,
+          "declaredAutomation": 1,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/occasions",
+        {
+          "total": 102,
+          "verifiedBots": 9,
+          "declaredAutomation": 7,
+          "unidentified": 86
+        }
+      ],
+      [
+        "/dior-jadore-edp-alternatives-india",
+        {
+          "total": 19,
+          "verifiedBots": 14,
+          "declaredAutomation": 1,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples",
+        {
+          "total": 46,
+          "verifiedBots": 13,
+          "declaredAutomation": 2,
+          "unidentified": 31
+        }
+      ],
+      [
+        "/best/best-perfume-under-1500-men",
+        {
+          "total": 22,
+          "verifiedBots": 4,
+          "declaredAutomation": 11,
+          "unidentified": 7
+        }
+      ],
+      [
+        "/flyers/bengaluru/perfumes",
+        {
+          "total": 14,
+          "verifiedBots": 13,
+          "declaredAutomation": 1,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/perfume-beginners/are-luxury-fragrance-samples-worth-buying",
+        {
+          "total": 16,
+          "verifiedBots": 13,
+          "declaredAutomation": 1,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/creed-aventus-inspired-perfume",
+        {
+          "total": 14,
+          "verifiedBots": 13,
+          "declaredAutomation": 1,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/spaces/what-is-hvac-scenting",
+        {
+          "total": 16,
+          "verifiedBots": 13,
+          "declaredAutomation": 1,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/how-close-hume-the-blue-to-bleu-de-chanel",
+        {
+          "total": 14,
+          "verifiedBots": 3,
+          "declaredAutomation": 11,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/perfume-beginners/perfume-for-bengaluru-weather",
+        {
+          "total": 14,
+          "verifiedBots": 12,
+          "declaredAutomation": 1,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/spaces/how-to-make-a-hotel-smell-luxurious",
+        {
+          "total": 14,
+          "verifiedBots": 12,
+          "declaredAutomation": 1,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/spaces/rooms",
+        {
+          "total": 16,
+          "verifiedBots": 3,
+          "declaredAutomation": 10,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/perfume-under-299",
+        {
+          "total": 18,
+          "verifiedBots": 11,
+          "declaredAutomation": 1,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/perfume-for-college",
+        {
+          "total": 19,
+          "verifiedBots": 7,
+          "declaredAutomation": 5,
+          "unidentified": 7
+        }
+      ],
+      [
+        "/christmas-gifts",
+        {
+          "total": 20,
+          "verifiedBots": 2,
+          "declaredAutomation": 10,
+          "unidentified": 8
+        }
+      ]
+    ],
+    "businessCriticalPaths": [
+      [
+        "/shop",
+        {
+          "total": 308,
+          "verifiedBots": 145,
+          "declaredAutomation": 24,
+          "unidentified": 139
+        }
+      ],
+      [
+        "/discovery-set/build-your-own-perfume-trial-kit-choose-15-3ml-samples",
+        {
+          "total": 46,
+          "verifiedBots": 13,
+          "declaredAutomation": 2,
+          "unidentified": 31
+        }
+      ],
+      [
+        "/product/hume-strong-with-you-inspired-by-giorgio-armani-emporio-armani-stronger-with-you-intensely",
+        {
+          "total": 29,
+          "verifiedBots": 5,
+          "declaredAutomation": 2,
+          "unidentified": 22
+        }
+      ],
+      [
+        "/checkout",
+        {
+          "total": 21,
+          "verifiedBots": 0,
+          "declaredAutomation": 6,
+          "unidentified": 15
+        }
+      ],
+      [
+        "/product/hume-acqua-di-gio-inspired-by-giorgio-armani-acqua-di-gio-profondo",
+        {
+          "total": 16,
+          "verifiedBots": 7,
+          "declaredAutomation": 1,
+          "unidentified": 8
+        }
+      ],
+      [
+        "/checkout/[private]",
+        {
+          "total": 15,
+          "verifiedBots": 0,
+          "declaredAutomation": 7,
+          "unidentified": 8
+        }
+      ],
+      [
+        "/product/hume-aventus-inspired-by-creed-creed-aventus",
+        {
+          "total": 14,
+          "verifiedBots": 7,
+          "declaredAutomation": 1,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/product/hume-imagine-inspired-by-louis-vuitton-imagination",
+        {
+          "total": 14,
+          "verifiedBots": 8,
+          "declaredAutomation": 1,
+          "unidentified": 5
+        }
+      ],
+      [
+        "/product/hume-khamrah-qahwa-inspired-by-lattafa-khamrah-qahwa",
+        {
+          "total": 14,
+          "verifiedBots": 6,
+          "declaredAutomation": 1,
+          "unidentified": 7
+        }
+      ],
+      [
+        "/product/hume-y-edp-inspired-by-yves-saint-laurent-ysl-y-edp",
+        {
+          "total": 13,
+          "verifiedBots": 7,
+          "declaredAutomation": 1,
+          "unidentified": 5
+        }
+      ],
+      [
+        "/product/hume-sauvage-inspired-by-dior-dior-sauvage",
+        {
+          "total": 12,
+          "verifiedBots": 4,
+          "declaredAutomation": 1,
+          "unidentified": 7
+        }
+      ],
+      [
+        "/product/kapoor-camphor-car-perfume",
+        {
+          "total": 11,
+          "verifiedBots": 4,
+          "declaredAutomation": 1,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/product/hume-most-wanted-inspired-by-azzaro-the-most-wanted-parfum",
+        {
+          "total": 11,
+          "verifiedBots": 5,
+          "declaredAutomation": 1,
+          "unidentified": 5
+        }
+      ],
+      [
+        "/product/hume-omb-leather-inspired-by-tom-ford-ombre-leather.js",
+        {
+          "total": 11,
+          "verifiedBots": 0,
+          "declaredAutomation": 11,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-hawas-ice-inspired-by-rasasi-hawas-ice",
+        {
+          "total": 10,
+          "verifiedBots": 2,
+          "declaredAutomation": 1,
+          "unidentified": 7
+        }
+      ],
+      [
+        "/product/hume-le-male-elixir-inspired-by-jean-paul-gaultier-le-male-elixir",
+        {
+          "total": 10,
+          "verifiedBots": 6,
+          "declaredAutomation": 1,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-hawas-inspired-by-rasasi-rasasi-hawas",
+        {
+          "total": 10,
+          "verifiedBots": 4,
+          "declaredAutomation": 2,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/product/hume-pacific-chill-inspired-by-louis-vuitton-pacific-chill",
+        {
+          "total": 10,
+          "verifiedBots": 4,
+          "declaredAutomation": 1,
+          "unidentified": 5
+        }
+      ],
+      [
+        "/product/hume-althair-inspired-by-parfums-de-marly-althair",
+        {
+          "total": 10,
+          "verifiedBots": 2,
+          "declaredAutomation": 2,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/product/hume-omb-leather-inspired-by-tom-ford-ombre-leather",
+        {
+          "total": 10,
+          "verifiedBots": 2,
+          "declaredAutomation": 3,
+          "unidentified": 5
+        }
+      ],
+      [
+        "/product/hume-the-blue-inspired-by-chanel-bleu-de-chanel",
+        {
+          "total": 10,
+          "verifiedBots": 3,
+          "declaredAutomation": 1,
+          "unidentified": 6
+        }
+      ],
+      [
+        "/product/hume-myrrh-and-tonka-inspired-by-jo-malone-jo-malone-myrrh-and-tonka",
+        {
+          "total": 9,
+          "verifiedBots": 5,
+          "declaredAutomation": 0,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/product/hume-myself-inspired-by-yves-saint-laurent-ysl-myself",
+        {
+          "total": 9,
+          "verifiedBots": 5,
+          "declaredAutomation": 1,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/pure-rose-water-gulab-jal",
+        {
+          "total": 9,
+          "verifiedBots": 3,
+          "declaredAutomation": 1,
+          "unidentified": 5
+        }
+      ],
+      [
+        "/product/hume-ultra-male-inspired-by-jean-paul-gaultier-ultra-male-jean-paul-gaultier",
+        {
+          "total": 9,
+          "verifiedBots": 6,
+          "declaredAutomation": 1,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/product/hume-srk-special-inspired-by-diptyque-dunhill-tam-dao-dunhill-icon",
+        {
+          "total": 8,
+          "verifiedBots": 3,
+          "declaredAutomation": 2,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-bright-crystal-inspired-by-versace-bright-crystal",
+        {
+          "total": 8,
+          "verifiedBots": 4,
+          "declaredAutomation": 1,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-goddess-inspired-by-burberry-goddess-eau-de-parfum",
+        {
+          "total": 8,
+          "verifiedBots": 3,
+          "declaredAutomation": 2,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-noir-extreme-inspired-by-tom-ford-noir-extreme",
+        {
+          "total": 8,
+          "verifiedBots": 2,
+          "declaredAutomation": 1,
+          "unidentified": 5
+        }
+      ],
+      [
+        "/product/hume-libre-intense-inspired-by-ysl-libre-intense",
+        {
+          "total": 7,
+          "verifiedBots": 4,
+          "declaredAutomation": 3,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-viking-spirit-inspired-by-creed-creed-viking",
+        {
+          "total": 7,
+          "verifiedBots": 3,
+          "declaredAutomation": 1,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-good-girl-inspired-by-carolina-herrera-carolina-herrera-good-girl-eau-de-parfum",
+        {
+          "total": 7,
+          "verifiedBots": 2,
+          "declaredAutomation": 1,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/product/hume-sauvage-elixir-inspired-by-dior-sauvage-elixir",
+        {
+          "total": 7,
+          "verifiedBots": 3,
+          "declaredAutomation": 1,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-night-out-inspired-by-afnan-9-pm-night-out",
+        {
+          "total": 7,
+          "verifiedBots": 2,
+          "declaredAutomation": 2,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-roma-intense-inspired-by-valentino-valentino-born-in-roma-intense",
+        {
+          "total": 6,
+          "verifiedBots": 5,
+          "declaredAutomation": 1,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-terre-de-hermes-inspired-by-hermes-terre-de-hermes",
+        {
+          "total": 6,
+          "verifiedBots": 3,
+          "declaredAutomation": 3,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-j-adore-inspired-by-dior-j-adore-eau-de-parfum",
+        {
+          "total": 6,
+          "verifiedBots": 2,
+          "declaredAutomation": 2,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/product/hume-black-opium-inspired-by-ysl-black-opium",
+        {
+          "total": 6,
+          "verifiedBots": 2,
+          "declaredAutomation": 1,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-eros-inspired-by-versace-eros-eau-de-parfum",
+        {
+          "total": 5,
+          "verifiedBots": 4,
+          "declaredAutomation": 1,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-guilty-pour-homme-inspired-by-gucci-gucci-guilty",
+        {
+          "total": 5,
+          "verifiedBots": 2,
+          "declaredAutomation": 1,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/product/hume-ombre-nomade-inspired-by-louis-vuitton-ombre-nomade",
+        {
+          "total": 5,
+          "verifiedBots": 3,
+          "declaredAutomation": 1,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-omb-nomade-inspired-by-louis-vuitton-ombre-nomade",
+        {
+          "total": 5,
+          "verifiedBots": 2,
+          "declaredAutomation": 0,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-oud-wood-inspired-by-tom-ford-tom-ford-oud-wood",
+        {
+          "total": 5,
+          "verifiedBots": 0,
+          "declaredAutomation": 2,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/product/hume-paradoxe-inspired-by-prada-paradoxe",
+        {
+          "total": 4,
+          "verifiedBots": 2,
+          "declaredAutomation": 1,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-la-nuit-inspired-by-yves-saint-laurent-la-nuit-de-l-homme-eau-de-toilette",
+        {
+          "total": 4,
+          "verifiedBots": 3,
+          "declaredAutomation": 1,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-tobacco-vanille-inspired-by-tom-ford-tobacco-vanille",
+        {
+          "total": 4,
+          "verifiedBots": 3,
+          "declaredAutomation": 1,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-homme-intense-inspired-by-dior-dior-homme-intense",
+        {
+          "total": 4,
+          "verifiedBots": 3,
+          "declaredAutomation": 1,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-br-540-inspired-by-maison-francis-kurkdjian-baccarat-rouge-540-pure-perfume",
+        {
+          "total": 4,
+          "verifiedBots": 3,
+          "declaredAutomation": 1,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-1-million-inspired-by-rabanne-1-million-eau-de-toilette",
+        {
+          "total": 4,
+          "verifiedBots": 1,
+          "declaredAutomation": 1,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/product/hume-allure-sport-inspired-by-chanel-allure-homme-sport",
+        {
+          "total": 4,
+          "verifiedBots": 1,
+          "declaredAutomation": 1,
+          "unidentified": 2
+        }
+      ],
+      [
+        "/product/hume-flora-inspired-by-gucci-flora",
+        {
+          "total": 4,
+          "verifiedBots": 2,
+          "declaredAutomation": 1,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-no-5-inspired-by-chanel-no-5",
+        {
+          "total": 4,
+          "verifiedBots": 1,
+          "declaredAutomation": 2,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-spice-inferno-inspired-by-viktor-and-rolf-spicebomb",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 1,
+          "unidentified": 3
+        }
+      ],
+      [
+        "/order/[private]",
+        {
+          "total": 4,
+          "verifiedBots": 0,
+          "declaredAutomation": 0,
+          "unidentified": 4
+        }
+      ],
+      [
+        "/product/hume-gypsy-water-bloom-inspired-by-byredo-byredo-gypsy-water",
+        {
+          "total": 3,
+          "verifiedBots": 2,
+          "declaredAutomation": 1,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-oud-maracuja-inspired-by-maison-crivelli-oud-maracuja",
+        {
+          "total": 3,
+          "verifiedBots": 1,
+          "declaredAutomation": 1,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-red-tobacco-inspired-by-mancera-red-tobacco",
+        {
+          "total": 3,
+          "verifiedBots": 1,
+          "declaredAutomation": 1,
+          "unidentified": 1
+        }
+      ],
+      [
+        "/product/hume-jazz-club-inspired-by-maison-martin-margiela-replica-jazz-club",
+        {
+          "total": 2,
+          "verifiedBots": 1,
+          "declaredAutomation": 1,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-angels-share-inspired-by-kilian-angels-share",
+        {
+          "total": 2,
+          "verifiedBots": 1,
+          "declaredAutomation": 1,
+          "unidentified": 0
+        }
+      ],
+      [
+        "/product/hume-her-inspired-by-burberry-burberry-her",
+        {
+          "total": 2,
+          "verifiedBots": 1,
+          "declaredAutomation": 1,
+          "unidentified": 0
+        }
+      ]
+    ],
+    "aftersalesAndAdmin": {
+      "admin": 25,
+      "orderTracking": 55,
+      "ownedOrders": 4
+    },
+    "devices": {
+      "desktop": {
+        "total": 13893,
+        "verifiedBots": 5234,
+        "declaredAutomation": 2700,
+        "unidentified": 5959
+      },
+      "mobile": {
+        "total": 1799,
+        "verifiedBots": 1231,
+        "declaredAutomation": 134,
+        "unidentified": 434
+      },
+      "tablet": {
+        "total": 1,
+        "verifiedBots": 0,
+        "declaredAutomation": 0,
+        "unidentified": 1
+      }
+    },
+    "statuses": {},
+    "errorsByHour": {}
+  }
+}
