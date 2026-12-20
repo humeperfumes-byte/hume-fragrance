@@ -40,7 +40,7 @@ const propertyTypes = [
   { label: "Retail & Showroom", icon: Store, desc: "Fashion boutiques, galleries & vehicle showrooms" },
 ];
 
-const field = "w-full border border-black/20 bg-white/50 px-4 py-3 text-sm outline-none focus:border-black transition-colors";
+const field = "w-full border border-black/20 bg-white/50 px-3 py-2.5 text-base outline-none focus:border-black transition-colors sm:px-4 sm:py-3 sm:text-sm";
 
 export default function SpaceSelector() {
   const [step, setStep] = useState(0);
@@ -108,10 +108,10 @@ export default function SpaceSelector() {
 
   if (status === "sent") {
     return (
-      <div className="py-20 text-center">
-        <CheckCircle2 className="mx-auto text-emerald-800" size={48} />
-        <h2 className="mt-6 font-serif text-4xl text-[#171713]">Your Space Brief is On Our Desk.</h2>
-        <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-black/65">
+      <div className="py-12 text-center sm:py-20">
+        <CheckCircle2 className="mx-auto text-emerald-800" size={44} />
+        <h2 className="mt-5 font-serif text-2xl text-[#171713] sm:mt-6 sm:text-4xl">Your Space Brief is On Our Desk.</h2>
+        <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-black/65 sm:mt-4 sm:leading-7">
           HUME Spaces has received your property details. Our spatial scent specialists will review your volume & airflow brief and contact you within 24 hours.
         </p>
       </div>
@@ -119,9 +119,9 @@ export default function SpaceSelector() {
   }
 
   return (
-    <form onSubmit={submit} className="mx-auto max-w-4xl min-h-[580px] bg-white/60 border border-black/10 p-6 md:p-12 shadow-[0_18px_48px_rgba(0,0,0,0.04)]">
+    <form onSubmit={submit} className="mx-auto min-h-0 max-w-4xl border border-black/10 bg-white/60 p-4 shadow-[0_18px_48px_rgba(0,0,0,0.04)] sm:min-h-[520px] sm:p-6 md:p-12">
       {/* Progress Bar */}
-      <div className="mb-10 flex items-center justify-between gap-2">
+      <div className="mb-6 flex items-center justify-between gap-2 sm:mb-10">
         {[0, 1, 2, 3].map((i) => (
           <div key={i} className="flex flex-1 flex-col gap-1.5">
             <span className={`h-1.5 rounded-full transition-colors ${i <= step ? "bg-[#19231E]" : "bg-black/10"}`} />
@@ -135,9 +135,9 @@ export default function SpaceSelector() {
       {/* Step 1: Property Type */}
       {step === 0 && (
         <div>
-          <p className="text-[10px] uppercase tracking-[0.35em] text-black/45">Step 01 · Property Selection</p>
-          <h2 className="mt-3 font-serif text-4xl text-[#171713]">What space are we scenting?</h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          <p className="text-[10px] uppercase tracking-[0.28em] text-black/45 sm:tracking-[0.35em]">Step 01 · Property Selection</p>
+          <h2 className="mt-2 font-serif text-2xl leading-tight text-[#171713] sm:mt-3 sm:text-4xl">What space are we scenting?</h2>
+          <div className="mt-5 grid gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-4">
             {propertyTypes.map((pt) => {
               const Icon = pt.icon;
               const isSelected = form.propertyType === pt.label;
@@ -146,14 +146,14 @@ export default function SpaceSelector() {
                   type="button"
                   key={pt.label}
                   onClick={() => set("propertyType", pt.label)}
-                  className={`group relative flex flex-col p-6 text-left transition-all ${
+                  className={`group relative flex flex-col p-4 text-left transition-all sm:p-6 ${
                     isSelected
                       ? "border-2 border-[#19231E] bg-[#19231E] text-white shadow-md"
                       : "border border-black/15 bg-white hover:border-black/50 hover:bg-[#FAF8F5]"
                   }`}
                 >
-                  <Icon size={24} className={isSelected ? "text-amber-300" : "text-black/60"} />
-                  <span className="mt-4 font-serif text-xl font-medium">{pt.label}</span>
+                  <Icon size={20} className={isSelected ? "text-amber-300" : "text-black/60"} />
+                  <span className="mt-3 font-serif text-lg font-medium sm:mt-4 sm:text-xl">{pt.label}</span>
                   <span className={`mt-1 text-xs ${isSelected ? "text-white/80" : "text-black/55"}`}>
                     {pt.desc}
                   </span>
@@ -167,9 +167,9 @@ export default function SpaceSelector() {
       {/* Step 2: Volume & Airflow */}
       {step === 1 && (
         <div>
-          <p className="text-[10px] uppercase tracking-[0.35em] text-black/45">Step 02 · Volume & Airflow</p>
-          <h2 className="mt-3 font-serif text-4xl text-[#171713]">Tell us about the air & room dimensions.</h2>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          <p className="text-[10px] uppercase tracking-[0.28em] text-black/45 sm:tracking-[0.35em]">Step 02 · Volume & Airflow</p>
+          <h2 className="mt-2 font-serif text-2xl leading-tight text-[#171713] sm:mt-3 sm:text-4xl">Tell us about the air & room dimensions.</h2>
+          <div className="mt-5 grid gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-6">
             <label className="text-xs font-medium uppercase tracking-[0.12em] text-black/70">
               Approximate Area (sq ft)
               <input
@@ -228,15 +228,15 @@ export default function SpaceSelector() {
         <div>
           <p className="text-[10px] uppercase tracking-[0.35em] text-black/45">Step 03 · Automated Recommendation</p>
 
-          <div className="mt-4 border border-[#8C7654]/30 bg-[#FAF7F2] p-6">
-            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold text-[#8C7654]">
+          <div className="mt-4 border border-[#8C7654]/30 bg-[#FAF7F2] p-4 sm:p-6">
+            <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8C7654] sm:text-xs sm:tracking-[0.2em]">
               <Sparkles size={14} /> HUME Spaces System Match
             </div>
-            <h3 className="mt-3 font-serif text-3xl text-[#171713]">{result.title}</h3>
-            <p className="mt-3 text-sm leading-6 text-black/70">{result.detail}</p>
+            <h3 className="mt-2 font-serif text-xl leading-snug text-[#171713] sm:mt-3 sm:text-3xl">{result.title}</h3>
+            <p className="mt-2 text-xs leading-6 text-black/70 sm:mt-3 sm:text-sm">{result.detail}</p>
           </div>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+          <div className="mt-5 grid gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5">
             <label className="text-xs font-medium uppercase tracking-[0.12em] text-black/70">
               Preferred Format
               <select
@@ -284,10 +284,10 @@ export default function SpaceSelector() {
       {/* Step 4: Contact & Submission */}
       {step === 3 && (
         <div>
-          <p className="text-[10px] uppercase tracking-[0.35em] text-black/45">Step 04 · Consultation & Details</p>
-          <h2 className="mt-3 font-serif text-4xl text-[#171713]">Where should we send your spatial plan?</h2>
+          <p className="text-[10px] uppercase tracking-[0.28em] text-black/45 sm:tracking-[0.35em]">Step 04 · Consultation & Details</p>
+          <h2 className="mt-2 font-serif text-2xl leading-tight text-[#171713] sm:mt-3 sm:text-4xl">Where should we send your spatial plan?</h2>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+          <div className="mt-5 grid gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5">
             <label className="text-xs font-medium uppercase tracking-[0.12em] text-black/70">
               Full Name *
               <input
@@ -346,12 +346,12 @@ export default function SpaceSelector() {
       )}
 
       {/* Navigation Buttons */}
-      <div className="mt-12 flex items-center justify-between border-t border-black/15 pt-6">
+      <div className="mt-7 flex items-center justify-between gap-3 border-t border-black/15 pt-4 sm:mt-12 sm:pt-6">
         {step > 0 ? (
           <button
             type="button"
             onClick={() => setStep((s) => s - 1)}
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-medium hover:text-black"
+            className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] hover:text-black sm:tracking-[0.2em]"
           >
             <ArrowLeft size={14} /> Back
           </button>
@@ -364,7 +364,7 @@ export default function SpaceSelector() {
             disabled={!canContinue}
             type="button"
             onClick={() => setStep((s) => s + 1)}
-            className="inline-flex items-center gap-2 bg-[#19231E] px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-opacity hover:opacity-90 disabled:opacity-30"
+            className="inline-flex items-center gap-2 bg-[#19231E] px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-white transition-opacity hover:opacity-90 disabled:opacity-30 sm:px-8 sm:py-4 sm:text-xs sm:tracking-[0.2em]"
           >
             Continue <ArrowRight size={14} />
           </button>
@@ -372,7 +372,7 @@ export default function SpaceSelector() {
           <button
             disabled={status === "sending"}
             type="submit"
-            className="inline-flex items-center gap-2 bg-[#19231E] px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="inline-flex items-center gap-2 bg-[#19231E] px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-opacity hover:opacity-90 disabled:opacity-50 sm:px-8 sm:py-4 sm:text-xs sm:tracking-[0.2em]"
           >
             {status === "sending" ? "Sending Plan..." : "Request Consultation"}
           </button>

@@ -15,6 +15,20 @@ export type SpacePage = {
 
 export type SpacesProductCategory = "reed-diffuser" | "room-freshener" | "scent-machine" | "fragrance-oil";
 
+export type SpacesFeatureIcon =
+  | "coverage"
+  | "capacity"
+  | "refill"
+  | "app"
+  | "intensity"
+  | "schedule"
+  | "waterless"
+  | "mount"
+  | "hvac"
+  | "design"
+  | "oil"
+  | "maintenance";
+
 export type SpacesProduct = {
   id: string;
   name: string;
@@ -36,6 +50,14 @@ export type SpacesProduct = {
     featured?: boolean;
   };
   roomSuitability: string[];
+  metrics?: { label: string; value: string }[];
+  keyFeatures?: {
+    icon: SpacesFeatureIcon;
+    label: string;
+    value: string;
+    detail: string;
+  }[];
+  highlights?: { icon: SpacesFeatureIcon; label: string; detail: string }[];
   specifications?: { label: string; value: string }[];
 };
 
@@ -67,6 +89,25 @@ export const SPACES_PRODUCTS: SpacesProduct[] = [
     notes: "Waterless diffusion · Bluetooth app control · Daily and weekly scheduling",
     mood: "Commercial ambient scenting",
     roomSuitability: ["Hotels & Resorts", "Gyms & Fitness Studios", "Salons & Hair Studios", "Clinics & Aesthetic Centres", "Offices & Large Spaces"],
+    metrics: [
+      { label: "Coverage", value: "2,000 sq ft" },
+      { label: "Capacity", value: "800 ml" },
+      { label: "Refill Cycle", value: "~15 Days" },
+    ],
+    keyFeatures: [
+      { icon: "coverage", label: "Coverage Area", value: "Up to 2,000 sq ft", detail: "Built for large, high-footfall commercial floors." },
+      { icon: "capacity", label: "Oil Reservoir", value: "800 ml Tank", detail: "Extended run time between refills." },
+      { icon: "refill", label: "Refill Interval", value: "~15 Days", detail: "Varies by intensity level and operating hours." },
+      { icon: "app", label: "Bluetooth App", value: "Mobile Control", detail: "Manage and monitor settings from your phone." },
+      { icon: "intensity", label: "Scent Output", value: "Adjustable Intensity", detail: "Dial output precisely to room volume and airflow." },
+      { icon: "schedule", label: "Smart Timer", value: "Daily & Weekly", detail: "Automate diffusion around your business hours." },
+    ],
+    highlights: [
+      { icon: "hvac", label: "HVAC Compatible", detail: "Connects to AC ducts for wider, even distribution." },
+      { icon: "mount", label: "Dual Placement", detail: "Install wall-mounted or tabletop." },
+      { icon: "waterless", label: "Standalone Nozzle", detail: "Clean dry-mist output without water." },
+      { icon: "maintenance", label: "Low Maintenance", detail: "Quick refill and easy cleaning access." },
+    ],
     specifications: [
       { label: "Oil capacity", value: "800 ml" },
       { label: "Coverage", value: "Up to 2,000 sq ft" },
@@ -114,6 +155,36 @@ export const SPACES_PRODUCTS: SpacesProduct[] = [
     mood: "High-capacity commercial scenting",
     badges: { bestSeller: true, featured: true },
     roomSuitability: ["Gyms & Fitness Centers", "Hotel Lobbies", "Showrooms", "Spas & Wellness"],
+    metrics: [
+      { label: "Coverage", value: "1,000 sq ft" },
+      { label: "Capacity", value: "400 ml" },
+      { label: "Refill Cycle", value: "15–30 Days" },
+    ],
+    keyFeatures: [
+      { icon: "coverage", label: "Coverage Area", value: "Up to 1,000 sq ft", detail: "Consistent scenting for mid-size professional spaces." },
+      { icon: "capacity", label: "Oil Capacity", value: "400 ml Tank", detail: "Compact footprint with high-capacity reservoir." },
+      { icon: "refill", label: "Refill Frequency", value: "15–30 Days", detail: "Based on configured intensity and daily hours." },
+      { icon: "app", label: "Mobile App", value: "Phone Control", detail: "Adjust schedules and mist levels wirelessly." },
+      { icon: "intensity", label: "Scent Intensity", value: "Precision Control", detail: "Set subtle or pronounced fragrance levels." },
+      { icon: "schedule", label: "Auto Schedule", value: "Daily & Weekly", detail: "Program timer windows to match footfall." },
+    ],
+    highlights: [
+      { icon: "waterless", label: "Waterless Diffusion", detail: "Pure cold-air nebulization for long-lasting scent." },
+      { icon: "mount", label: "Flexible Install", detail: "Wall-mounted or compact tabletop setup." },
+      { icon: "oil", label: "HUME Oils Ready", detail: "Calibrated for concentrated spatial fragrance oils." },
+      { icon: "maintenance", label: "Low Maintenance", detail: "Quick refill access and simple upkeep." },
+    ],
+    specifications: [
+      { label: "Oil capacity", value: "400 ml" },
+      { label: "Coverage area", value: "Up to 1,000 sq ft" },
+      { label: "Refill frequency", value: "15–30 days (based on intensity & usage)" },
+      { label: "Technology", value: "Waterless cold-air nebulization" },
+      { label: "Control", value: "Mobile app control" },
+      { label: "Scheduling", value: "Daily and weekly timers" },
+      { label: "Dimensions", value: "H 20.5 × W 15 × D 8.5 cm" },
+      { label: "Weight", value: "≈ 0.9 kg" },
+      { label: "Installation", value: "Wall-mounted or tabletop" },
+    ],
   },
   {
     id: "hume-pro-commercial-tower",
@@ -122,7 +193,7 @@ export const SPACES_PRODUCTS: SpacesProduct[] = [
     categoryLabel: "Scent Machine",
     subtitle: "App-controlled cold-air micro-nebulizer",
     description: "Commercial-grade waterless nebulizing diffuser for hotel lobbies, showrooms & luxury boutiques.",
-    price: 8990,
+    price: 11950,
     originalPrice: 11990,
     size: "800ml Capacity",
     coverage: "Up to 2,000 sq ft",
@@ -135,6 +206,33 @@ export const SPACES_PRODUCTS: SpacesProduct[] = [
     mood: "Controlled professional coverage",
     badges: { bestSeller: true, featured: true },
     roomSuitability: ["Hotel Lobbies", "Showrooms", "Boutiques", "Spas"],
+    metrics: [
+      { label: "Coverage", value: "2,000 sq ft" },
+      { label: "Capacity", value: "800 ml" },
+      { label: "Format", value: "Floor Tower" },
+    ],
+    keyFeatures: [
+      { icon: "coverage", label: "Coverage Area", value: "Up to 2,000 sq ft", detail: "Wide throw designed for lobbies and open floors." },
+      { icon: "capacity", label: "Oil Capacity", value: "800 ml Tank", detail: "High-volume tank built for busy commercial days." },
+      { icon: "app", label: "Smart App", value: "Bluetooth Control", detail: "Configure intensity and timers from your phone." },
+      { icon: "intensity", label: "Output Control", value: "Adjustable Levels", detail: "Fine-tune diffusion for peak and quiet hours." },
+      { icon: "schedule", label: "Auto Timer", value: "Daily & Weekly", detail: "Hands-free scheduling across the whole week." },
+      { icon: "design", label: "Architecture", value: "Floor-Standing", detail: "Minimal brushed tower blends into luxury interiors." },
+    ],
+    highlights: [
+      { icon: "waterless", label: "Cold-Air Mist", detail: "Dry micro-nebulization with no water dilution." },
+      { icon: "design", label: "Statement Tower", detail: "Slim freestanding silhouette with zero wall drilling." },
+      { icon: "oil", label: "Concentrated Oils", detail: "Paired with HUME spatial fragrance library." },
+      { icon: "maintenance", label: "Built for Business", detail: "Reliable daily operation across hospitality & retail." },
+    ],
+    specifications: [
+      { label: "Oil capacity", value: "800 ml" },
+      { label: "Coverage area", value: "Up to 2,000 sq ft" },
+      { label: "Form factor", value: "Floor-standing minimal tower" },
+      { label: "Technology", value: "Cold-air micro-nebulization" },
+      { label: "Connectivity", value: "Bluetooth mobile app" },
+      { label: "Scheduling", value: "Daily and weekly multi-schedule" },
+    ],
   },
   {
     id: "hume-hvac-scenting-system",
@@ -152,6 +250,32 @@ export const SPACES_PRODUCTS: SpacesProduct[] = [
     mood: "Whole-building signature fragrance",
     badges: { featured: true },
     roomSuitability: ["Commercial Towers", "Multi-Floor Offices", "Resorts"],
+    metrics: [
+      { label: "Coverage", value: "5,000 sq ft" },
+      { label: "Capacity", value: "1,000 ml" },
+      { label: "Integration", value: "Central HVAC" },
+    ],
+    keyFeatures: [
+      { icon: "coverage", label: "Wide Coverage", value: "Up to 5,000 sq ft", detail: "Uniform scent across expansive multi-zone spaces." },
+      { icon: "capacity", label: "Oil Capacity", value: "1,000 ml Tank", detail: "Built for continuous commercial duty cycles." },
+      { icon: "hvac", label: "Duct Integration", value: "HVAC Direct", detail: "Connects cleanly into central AHU supply ducts." },
+      { icon: "waterless", label: "Dry Nebulization", value: "Duct Air Mist", detail: "Evenly dispersed with zero visible room hardware." },
+      { icon: "schedule", label: "Multi-Zone", value: "Scheduled Output", detail: "Calibrate intensity to occupancy and airflow." },
+      { icon: "maintenance", label: "Managed Option", value: "Refill Support", detail: "Compatible with HUME refill & maintenance plans." },
+    ],
+    highlights: [
+      { icon: "hvac", label: "Invisible Hardware", detail: "Distributed through existing central air ducts." },
+      { icon: "design", label: "Architectural Finish", detail: "Keeps lobbies and suites completely uncluttered." },
+      { icon: "oil", label: "Spatial Formulas", detail: "Engineered for balanced continuous duct diffusion." },
+      { icon: "maintenance", label: "Project Spec", detail: "Commissioned after airflow & zone assessment." },
+    ],
+    specifications: [
+      { label: "Oil capacity", value: "1,000 ml" },
+      { label: "Coverage area", value: "Up to 5,000 sq ft" },
+      { label: "Technology", value: "Duct air nebulization" },
+      { label: "Connection", value: "Direct central HVAC integration" },
+      { label: "Zoning", value: "Multi-zone support" },
+    ],
   },
 ];
 

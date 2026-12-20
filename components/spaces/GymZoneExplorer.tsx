@@ -75,16 +75,16 @@ export default function GymZoneExplorer() {
   return (
     <>
       {/* SECTION 1: DARK SPECIFICATION & ZONE SELECTOR TABS (Matching User Mockup) */}
-      <section className="bg-[#121A16] pt-28 pb-4 text-[#F4F0E6] border-b border-white/10">
-        <div className="mx-auto max-w-7xl px-5 md:px-10">
-          <div className="flex items-center gap-6 overflow-x-auto pb-2 scrollbar-none">
+      <section className="border-b border-white/10 bg-[#121A16] pb-3 pt-20 text-[#F4F0E6] sm:pb-4 sm:pt-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-5 md:px-10">
+          <div className="flex items-center gap-5 overflow-x-auto pb-1 scrollbar-none sm:gap-6 sm:pb-2">
             {gymZones.map((zone, idx) => {
               const isActive = activeZoneIndex === idx;
               return (
                 <button
                   key={zone.id}
                   onClick={() => setActiveZoneIndex(idx)}
-                  className={`inline-flex items-center gap-2 whitespace-nowrap text-[11px] sm:text-xs font-normal uppercase tracking-[0.2em] transition-all pb-3 border-b-2 ${
+                  className={`inline-flex items-center gap-2 whitespace-nowrap border-b-2 pb-2.5 text-[10px] font-normal uppercase tracking-[0.16em] transition-all sm:pb-3 sm:text-xs sm:tracking-[0.2em] ${
                     isActive
                       ? "text-white border-amber-400"
                       : "text-white/50 border-transparent hover:text-white/80"
@@ -100,9 +100,9 @@ export default function GymZoneExplorer() {
       </section>
 
       {/* SECTION 2: HERO IMAGE CARD WITH OVERLAY (Matching User Mockup Image) */}
-      <section className="bg-[#121A16] px-5 py-6 md:px-10 md:py-8 text-white">
+      <section className="bg-[#121A16] px-4 py-4 text-white sm:px-5 sm:py-6 md:px-10 md:py-8">
         <div className="mx-auto max-w-7xl">
-          <div className="relative aspect-[4/5] sm:aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/15 bg-black/40 shadow-2xl">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/15 bg-black/40 shadow-2xl sm:aspect-[16/9]">
             <Image
               src="/images/spaces/gyms-app.png"
               alt="HUME Spaces Gym & Fitness Scenting"
@@ -116,12 +116,12 @@ export default function GymZoneExplorer() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent pointer-events-none" />
 
             {/* Bottom-Left White Typography Overlay (Matching user reference image media_1789206431621) */}
-            <div className="absolute bottom-6 left-6 right-6 md:bottom-10 md:left-10 md:right-10 z-10 max-w-3xl">
-              <span className="inline-flex items-center gap-2 rounded-md backdrop-blur-md bg-white/10 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-amber-300 border border-white/20 mb-3">
+            <div className="absolute bottom-4 left-4 right-4 z-10 max-w-3xl sm:bottom-6 sm:left-6 sm:right-6 md:bottom-10 md:left-10 md:right-10">
+              <span className="mb-2 inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.18em] text-amber-300 backdrop-blur-md sm:mb-3 sm:gap-2 sm:px-3 sm:text-[10px] sm:tracking-[0.2em]">
                 <Dumbbell size={12} /> GYMS &amp; FITNESS STUDIOS
               </span>
 
-              <h1 className="text-sm sm:text-base md:text-lg font-light uppercase tracking-[0.22em] text-white/95 leading-relaxed">
+              <h1 className="text-xs font-light uppercase leading-relaxed tracking-[0.16em] text-white/95 sm:text-base sm:tracking-[0.22em] md:text-lg">
                 AN ENDURING GESTURE FOR HIGH-PERFORMANCE FITNESS SPACES
               </h1>
 
@@ -139,57 +139,57 @@ export default function GymZoneExplorer() {
       </section>
 
       {/* SECTION 3: INTERACTIVE ZONE EXPLORER */}
-      <section className="bg-[#FAF8F5] px-5 py-16 md:px-10 md:py-24 border-b border-black/10">
+      <section className="border-b border-black/10 bg-[#FAF8F5] px-4 py-12 sm:px-5 sm:py-16 md:px-10 md:py-24">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-10">
+          <div className="mb-6 sm:mb-10">
             <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#8C7654]">
               SPATIAL CALIBRATION
             </span>
-            <h2 className="mt-3 font-serif text-3xl sm:text-5xl font-light text-[#171713]">
+            <h2 className="mt-2 font-serif text-2xl font-light text-[#171713] sm:mt-3 sm:text-5xl">
               Tailored Scenting by Gym Zone
             </h2>
           </div>
 
-          <div className="grid gap-10 lg:grid-cols-12 items-center bg-white border border-black/10 p-6 sm:p-10 rounded-2xl shadow-sm">
+          <div className="grid items-center gap-6 rounded-2xl border border-black/10 bg-white p-4 shadow-sm sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10">
             <div className="lg:col-span-7">
-              <span className="inline-block text-[10px] font-mono text-[#8C7654] font-semibold uppercase tracking-[0.2em] mb-2">
+              <span className="mb-2 inline-block font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8C7654] sm:tracking-[0.2em]">
                 ZONE 0{activeZoneIndex + 1} · {activeZone.coverage}
               </span>
-              <h3 className="font-serif text-3xl sm:text-4xl font-light text-[#171713]">
+              <h3 className="font-serif text-2xl font-light text-[#171713] sm:text-4xl">
                 {activeZone.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-black/70">
+              <p className="mt-2.5 text-sm leading-relaxed text-black/70 sm:mt-3">
                 {activeZone.subtitle}
               </p>
 
-              <div className="mt-6 border-t border-black/10 pt-5">
+              <div className="mt-5 border-t border-black/10 pt-4 sm:mt-6 sm:pt-5">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-black/50">
                   Recommended Fragrance Profile
                 </p>
-                <p className="mt-1 font-serif text-lg text-[#171713]">
+                <p className="mt-1 font-serif text-base text-[#171713] sm:text-lg">
                   {activeZone.scentNotes}
                 </p>
               </div>
 
-              <div className="mt-6 space-y-3">
+              <div className="mt-5 space-y-2.5 sm:mt-6 sm:space-y-3">
                 {activeZone.benefits.map((b) => (
-                  <div key={b} className="flex items-start gap-3 text-xs font-medium text-black/80">
+                  <div key={b} className="flex items-start gap-2.5 text-xs font-medium text-black/80 sm:gap-3">
                     <Check size={16} className="text-emerald-700 shrink-0 mt-0.5" />
                     <span>{b}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-8 flex items-center gap-4">
+              <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center sm:gap-4">
                 <Link
                   href="#gym-products"
-                  className="inline-flex items-center gap-2 bg-[#19231E] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-white hover:bg-black transition-colors rounded-sm"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-[#19231E] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-black sm:w-auto"
                 >
                   View Equipment <ArrowDown size={14} />
                 </Link>
                 <Link
                   href="/spaces/selector"
-                  className="inline-flex items-center gap-2 border border-black/30 px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#171713] hover:bg-[#171713] hover:text-white transition-colors rounded-sm"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-sm border border-black/30 px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#171713] transition-colors hover:bg-[#171713] hover:text-white sm:w-auto"
                 >
                   Get Custom Recommendation <ArrowUpRight size={14} />
                 </Link>
@@ -197,15 +197,15 @@ export default function GymZoneExplorer() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#F2EFE8] border border-black/10">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-black/10 bg-[#F2EFE8] sm:aspect-square">
                 <Image
                   src={activeZone.recommendedImage}
                   alt={activeZone.recommendedMachine}
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover object-center p-6"
+                  className="object-cover object-center p-4 sm:p-6"
                 />
-                <div className="absolute bottom-4 left-4 right-4 bg-black/80 backdrop-blur-md p-3 rounded-lg text-white">
+                <div className="absolute bottom-3 left-3 right-3 rounded-lg bg-black/80 p-2.5 text-white backdrop-blur-md sm:bottom-4 sm:left-4 sm:right-4 sm:p-3">
                   <p className="text-[10px] uppercase tracking-[0.16em] text-amber-300 font-semibold">Recommended Hardware</p>
                   <p className="text-xs font-serif font-light text-white mt-0.5">{activeZone.recommendedMachine}</p>
                 </div>
