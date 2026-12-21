@@ -20,7 +20,7 @@ import { ManualPaymentPanel } from "@/components/admin/ManualOrderCreator";
 import {ExternalPaymentPanel} from '@/components/admin/ExternalPaymentPanel';
 import {isExternallySettled} from '@/lib/external-order-payment';
 import { MANUAL_LINK_CHANNEL, readManualPayment } from "@/lib/manual-order";
-import { CheckCircle2, Clock3, Copy, ExternalLink, History, MessageCircle, Package, RefreshCw, ShoppingCart, Trash2, Truck, Undo2, WalletCards } from "lucide-react";
+import { CheckCircle2, Clock3, Copy, ExternalLink, History, MessageCircle, Package, RefreshCw, ShoppingCart, Star, Trash2, Truck, Undo2, WalletCards } from "lucide-react";
 import { buildPublicTrackingUrl } from "@/lib/tracking-url";
 import { displayPhoneNumber } from "@/lib/phone";
 import { toast } from "@/hooks/use-toast";
@@ -287,6 +287,7 @@ export function OrdersTable({
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [isUpdating, setIsUpdating] = useState(false);
   const [isSavingTracking, setIsSavingTracking] = useState(false);
+  const [isSendingReview, setIsSendingReview] = useState(false);
   const [trackingSaveNotice, setTrackingSaveNotice] = useState<string | null>(null);
   const [isEditing, setIsEditing] = useState(false);
   const [editForm, setEditForm] = useState<OrderEditForm>({});
@@ -635,6 +636,28 @@ export function OrdersTable({
     } finally {
       setIsUpdating(false);
       setIsSavingTracking(false);
+    }
+  };
+
+  const handleSendReviewEmail = async () => {
+    if (!selectedOrder || isUpdating || isSendingReview) return;
+    setIsSendingReview(true);
+    try {
+      const whatsappTab = window.open("about:blank", "_blank");
+      const response = await fetch(`/api/admin/orders/${selectedOrder.id}/review-link`);
+      const data = await response.json();
+      if (!response.ok || !data.reviewUrl) throw new Error(data.error || "Could not prepare review link");
+      const digits = String(data.order?.phone || selectedOrder.phone || "").replace(/\D/g, "");
+      const whatsappPhone = digits.length === 10 ? `91${digits}` : digits;
+      const message = encodeURIComponent(`Hi ${data.order?.fullName || "there"}, we’d love to hear about your HUME order #${data.order?.orderNumber || selectedOrder.orderNumber}. Share your overall experience and review each fragrance here: ${data.reviewUrl}`);
+      const whatsappUrl = `https://wa.me/${whatsappPhone}?text=${message}`;
+      if (whatsappTab) whatsappTab.location.href = whatsappUrl;
+      else window.location.href = whatsappUrl;
+      toast({ title: "Review message prepared", description: "WhatsApp opened with the order-specific review link." });
+    } catch (error) {
+      toast({ title: "WhatsApp review message could not be prepared", description: error instanceof Error ? error.message : "Please try again.", variant: "destructive" });
+    } finally {
+      setIsSendingReview(false);
     }
   };
 
@@ -1417,6 +1440,10 @@ export function OrdersTable({
                       </div>
 
                       {trackingSaveNotice && <p role="status" className={`rounded-xl border p-3 text-sm md:p-2.5 md:text-xs ${trackingSaveNotice.includes("but") || trackingSaveNotice.includes("dry-run") ? "border-amber-400/20 bg-amber-400/10 text-amber-200" : "border-emerald-400/20 bg-emerald-400/10 text-emerald-200"}`}>{trackingSaveNotice}</p>}
+                      <Button type="button" variant="outline" onClick={handleSendReviewEmail} disabled={isSendingReview || isUpdating} className="w-full rounded-xl border-white/10 bg-white/[0.03] text-white hover:bg-white/[0.07] md:h-9 md:text-xs">
+                        {isSendingReview ? <RefreshCw className="mr-2 h-4 w-4 animate-spin" /> : <Star className="mr-2 h-4 w-4" />}
+                        {isSendingReview ? "Preparing WhatsApp…" : "Ask for review on WhatsApp"}
+                      </Button>
                       {selectedOrder.trackingNumber && (
                         <div className="grid gap-2 sm:grid-cols-2">
                           <Button

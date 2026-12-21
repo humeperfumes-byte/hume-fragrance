@@ -12,7 +12,13 @@ const worker = {
   async scheduled(event, env) {
     const client = postgres(env.HYPERDRIVE.connectionString, { max: 1, fetch_types: false, connect_timeout: 5 });
     try {
-      if (event.cron === "30 3 * * *") {
+      if (event.cron === "45 * * * *") {
+        const headers = new Headers({ "user-agent": "vercel-cron/order-reviews" });
+        if (env.CRON_SECRET) headers.set("authorization", `Bearer ${env.CRON_SECRET}`);
+        const response = await handler.fetch(new Request("https://www.humefragrance.com/api/cron/order-reviews", { headers }), env);
+        if (!response.ok) throw new Error(`Order review reminder cron returned HTTP ${response.status}`);
+        console.info("Order review reminders", await response.json());
+      } else if (event.cron === "30 3 * * *") {
         const report = await syncDeliveredOrders(deliverySyncStore(client), (carrier, awb) =>
           carrier === "delhivery" ? trackDelhiveryWaybill(awb) : trackShiprocketAwb(awb));
         console.info("Daily delivery sync", report);

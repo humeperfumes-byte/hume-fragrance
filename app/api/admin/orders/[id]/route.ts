@@ -116,7 +116,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     const patch = {
       ...orderInput, cartSnapshot: financialChange ? repricedItems : undefined, appliedCouponCode: itemsOrCouponChanged ? couponCode || null : undefined, subtotal: financialChange ? subtotal.toFixed(2) : undefined, shippingFee: financialChange ? shippingFee.toFixed(2) : undefined, manualAdjustment: financialChange ? manualAdjustment.toFixed(2) : undefined, grandTotal: financialChange ? grandTotal.toFixed(2) : undefined, updatedAt: new Date(),
       phone: input.phone === undefined ? undefined : (displayPhoneNumber(input.phone) || null), alternatePhone: input.alternatePhone === undefined ? undefined : (displayPhoneNumber(input.alternatePhone) || null), email: input.email === undefined ? undefined : (input.email || null),
-      expectedUpdatedAt: undefined, editReason: undefined, shippedAt: input.shippedAt ? new Date(input.shippedAt) : undefined, deliveredAt: input.deliveredAt ? new Date(input.deliveredAt) : undefined, trackingLastCheckedAt: input.trackingLastCheckedAt ? new Date(input.trackingLastCheckedAt) : undefined,
+      expectedUpdatedAt: undefined, editReason: undefined, shippedAt: input.shippedAt ? new Date(input.shippedAt) : undefined, deliveredAt: input.deliveredAt ? new Date(input.deliveredAt) : (input.status && ["delivered", "complete"].includes(input.status) && !["delivered", "complete"].includes(current.status) ? new Date() : undefined), trackingLastCheckedAt: input.trackingLastCheckedAt ? new Date(input.trackingLastCheckedAt) : undefined,
     };
     const updated = await db.transaction(async (tx) => {
       if (current.sessionId) await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${current.sessionId}))`);
@@ -133,7 +133,6 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
       await tx.insert(orderEditAudits).values({ id: `order-audit-${randomUUID()}`, orderId: id, changeType: financialChange ? "financial_and_operational" : "operational", reason: input.editReason || input.adjustmentReason || null, actor: "admin", beforeSnapshot: current, afterSnapshot: order });
       return order;
     });
-    const capturedAmount = await getCapturedAmount(id);
     const trackingEmailStatus = sendTrackingEmail
       ? updated.trackingNumber
         ? await sendShippingUpdateEmail({
@@ -145,7 +144,20 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
           })
         : "no_tracking"
       : undefined;
-    return NextResponse.json({ ok: true, order: updated, trackingEmailStatus, reconciliation: { capturedAmount, revisedTotal: grandTotal, difference: grandTotal - capturedAmount } });
+    let capturedAmount: number | null = null;
+    try {
+      capturedAmount = await getCapturedAmount(id);
+    } catch (error) {
+      console.error("Order saved, but payment reconciliation lookup failed:", error);
+    }
+    return NextResponse.json({
+      ok: true,
+      order: updated,
+      trackingEmailStatus,
+      reconciliation: capturedAmount === null
+        ? { capturedAmount: null, revisedTotal: grandTotal, difference: null }
+        : { capturedAmount, revisedTotal: grandTotal, difference: grandTotal - capturedAmount },
+    });
   } catch (error) {
     if (error instanceof z.ZodError) return NextResponse.json({ error: error.issues[0]?.message || "Invalid order details" }, { status: 400 });
     console.error("Failed to update order:", error); return NextResponse.json({ error: error instanceof Error ? error.message : "Internal server error" }, { status: 500 });

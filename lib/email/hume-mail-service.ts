@@ -11,6 +11,7 @@ export type HumeEmailMessageType =
   | "coupon_resend"
   | "order_confirmation"
   | "shipping_update"
+  | "order_review"
   | "account_otp"
   | "admin_message"
   | "partnership_pitch";
