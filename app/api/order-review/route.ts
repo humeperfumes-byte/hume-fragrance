@@ -18,9 +18,10 @@ export async function GET(request: NextRequest) {
     const [order] = await db.select().from(orders).where(eq(orders.id, orderId)).limit(1);
     if (!order) return NextResponse.json({ error: "Order not found." }, { status: 404 });
     const ids = [...new Set(order.cartSnapshot.filter(item => !item.isGift).map(item => item.id))];
-    const catalog = ids.length ? await db.select({ id: products.id, name: products.name }).from(products).where(inArray(products.id, ids)) : [];
+    const catalog = ids.length ? await db.select({ id: products.id, name: products.name, images: products.images }).from(products).where(inArray(products.id, ids)) : [];
     const catalogById = new Map(catalog.map(item => [item.id, item.name]));
-    const items = order.cartSnapshot.filter(item => !item.isGift).map(item => ({ id: item.id, name: catalogById.get(item.id) || item.name, quantity: item.quantity }));
+    const catalogDetails = new Map(catalog.map(item => [item.id, item]));
+    const items = order.cartSnapshot.filter(item => !item.isGift).map(item => ({ id: item.id, name: catalogById.get(item.id) || item.name, quantity: item.quantity, image: catalogDetails.get(item.id)?.images?.[0] || item.image || null }));
     const saved = await db.select({ id: reviews.id }).from(reviews).where(eq(reviews.id, `order-review-${order.id}`)).limit(1);
     return NextResponse.json({ orderNumber: order.orderNumber, customerName: order.fullName, items, submitted: saved.length > 0 });
   } catch (error) {
