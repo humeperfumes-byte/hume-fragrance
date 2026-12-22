@@ -60,6 +60,17 @@ interface CartContextType {
 const CartContext = createContext<CartContextType | undefined>(undefined);
 const CART_STORAGE_KEY = "hume_cart_v2";
 const GENERIC_GIFT_IMAGE = "/images/logo.png";
+function normalizePerfumeCartSize(item: CartItem): CartItem {
+  const category = item.category.trim().toLowerCase().replace(/[-_]/g, " ");
+  const hasSeparateSize =
+    item.isGift ||
+    isDiscoverySetCartItemId(item.id) ||
+    category === "rose water" ||
+    category === "car fragrance";
+  if (!hasSeparateSize) return { ...item, size: "50ml" };
+  return item;
+}
+
 export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [items, setItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -209,9 +220,12 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
               typeof item.price === "number" &&
               typeof item.quantity === "number" &&
               (item.isGift || item.price >= 100),
-          ).map(item => isDiscoverySetCartItemId(item.id)
-            ? { ...item, name: item.name.replace(/\s*[-–—]\s*pre[- ]?order(?=\s*\)|\s*$)/i, "") }
-            : item),
+        ).map(item => {
+            const normalized = normalizePerfumeCartSize(item);
+            return isDiscoverySetCartItemId(normalized.id)
+              ? { ...normalized, name: normalized.name.replace(/\s*[-–—]\s*pre[- ]?order(?=\s*\)|\s*$)/i, "") }
+              : normalized;
+          }),
         );
       }
     } catch (error) {
@@ -232,21 +246,24 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   }, [hydrated, appliedCouponCode]);
 
   const addItem = (item: Omit<CartItem, "quantity">, options: { openCart?: boolean } = {}) => {
+    const normalizedItem = normalizePerfumeCartSize({ ...item, quantity: 1 });
     setItems((prev) => {
-      const existing = prev.find((i) => i.id === item.id);
+      const existing = prev.find((i) => i.id === normalizedItem.id);
       emitTracking("add_to_cart", {
-        productId: item.id,
-        productName: item.name,
-        price: item.price,
-        isGift: Boolean(item.isGift),
+        productId: normalizedItem.id,
+        productName: normalizedItem.name,
+        price: normalizedItem.price,
+        isGift: Boolean(normalizedItem.isGift),
       });
       if (existing) {
-        if (item.isGift) return prev;
+        if (normalizedItem.isGift) return prev;
         return prev.map((i) =>
-          i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i,
+          i.id === normalizedItem.id
+            ? { ...i, size: normalizedItem.size, quantity: i.quantity + 1 }
+            : i,
         );
       }
-      return [...prev, { ...item, quantity: 1 }];
+      return [...prev, normalizedItem];
     });
     if (options.openCart !== false) setIsCartOpen(true);
   };
@@ -286,7 +303,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     sessionStorage.setItem("hume_coin_reservation", id);
   };
   const restoreItems = (nextItems: CartItem[]) => {
-    const restored = nextItems.map((item) => ({ ...item }));
+    const restored = nextItems.map(normalizePerfumeCartSize);
     window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(restored));
     setItems(restored);
   };
