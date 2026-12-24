@@ -15,6 +15,8 @@ export type ShippingUpdateEmailStatus =
   | "already_sent"
   | "pending"
   | "failed"
+  | "invalid_key"
+  | "missing_key"
   | "dry_run"
   | "no_email";
 
@@ -112,7 +114,7 @@ export async function sendShippingUpdateEmail(
     if (result.status === "dry_run") return "dry_run";
     if (result.status === "pending") return "pending";
     if (result.status === "sent") return result.deduped ? "already_sent" : "sent";
-    return "failed";
+    return result.credentialError ?? "failed";
   } catch (error) {
     console.error("Failed to send order shipping update email:", error);
     return "failed";

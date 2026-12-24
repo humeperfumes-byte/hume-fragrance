@@ -1,7 +1,7 @@
 import OrderProductFilter from "@/components/admin/OrderProductFilter";
 import { db } from "@/db";
 import { orders, products, razorpayWebhookEvents, type Order, type Product } from "@/db/schema";
-import { and, asc, desc, gte, inArray, lte, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray, lte, sql } from "drizzle-orm";
 import { OrdersTable } from "./OrdersTable";
 import { collectExcludedSessionIds, filterExcludedAdminRows } from "@/lib/admin-data-filters";
 import { parseAdminTimeWindow } from "@/lib/admin-time-window";
@@ -16,13 +16,14 @@ export const revalidate = 0;
 export const fetchCache = "force-no-store";
 
 type AdminPageProps = {
-  searchParams?: Promise<{ hours?: string; market?: string; from?: string; to?: string; product?: string }>;
+  searchParams?: Promise<{ hours?: string; market?: string; from?: string; to?: string; product?: string; orderId?: string }>;
 };
 
 export default async function OrdersPage({ searchParams }: AdminPageProps) {
   const params = await searchParams;
   const timeWindow = parseAdminTimeWindow(params?.hours, params?.from, params?.to);
   let allOrders: Order[] = [];
+  let requestedOrder: Order | undefined;
   let productOptions: Product[] = [];
   let tableExists = true;
   const capturedAmounts: Record<string, number> = {};
@@ -38,7 +39,12 @@ export default async function OrdersPage({ searchParams }: AdminPageProps) {
       .where(and(orderWindow, params?.product ? sql`exists (select 1 from jsonb_array_elements(${orders.cartSnapshot}) as item where coalesce(item->>'isGift','false') <> 'true' and (item->>'id' = ${params.product} or (${params.product} = 'hume-discovery-set' and (item->>'id' = 'hume-discovery-set' or item->>'id' like 'discovery-set-%'))))` : undefined))
       .orderBy(desc(orders.createdAt), desc(orders.id))
       .limit(200);
-    allOrders = filterExcludedAdminRows(allOrders, collectExcludedSessionIds(allOrders));
+    const excludedSessions = collectExcludedSessionIds(allOrders);
+    allOrders = filterExcludedAdminRows(allOrders, excludedSessions);
+    if (params?.orderId) {
+      const rows = await db.select().from(orders).where(eq(orders.id, params.orderId)).limit(1);
+      [requestedOrder] = filterExcludedAdminRows(rows, excludedSessions);
+    }
 
     const market = parseAdminMarket(params?.market);
     if (market === "india") {
@@ -57,10 +63,12 @@ export default async function OrdersPage({ searchParams }: AdminPageProps) {
     console.error("Unable to load product replacement options:", error);
   }
 
-  if (allOrders.length) {
+  const paymentOrderIds = allOrders.map(order => order.id);
+  if (requestedOrder && !paymentOrderIds.includes(requestedOrder.id)) paymentOrderIds.push(requestedOrder.id);
+  if (paymentOrderIds.length) {
     try {
       const captured = await db.select({ localOrderId: razorpayWebhookEvents.localOrderId, amount: sql<string>`max(${razorpayWebhookEvents.amount})` }).from(razorpayWebhookEvents)
-        .where(and(inArray(razorpayWebhookEvents.localOrderId, allOrders.map((order) => order.id)), sql`lower(coalesce(${razorpayWebhookEvents.status}, '')) in ('captured','authorized','paid')`))
+        .where(and(inArray(razorpayWebhookEvents.localOrderId, paymentOrderIds), sql`lower(coalesce(${razorpayWebhookEvents.status}, '')) in ('captured','authorized','paid')`))
         .groupBy(razorpayWebhookEvents.localOrderId);
       captured.forEach((row) => { if (row.localOrderId) capturedAmounts[row.localOrderId] = Number(row.amount || 0) / 100; });
     } catch (error) { console.error("Unable to load captured payment totals:", error); }
@@ -93,6 +101,7 @@ export default async function OrdersPage({ searchParams }: AdminPageProps) {
 
       {tableExists && <OrderProductFilter products={productOptions} />}
       {tableExists && <CustomerWorkspace products={productOptions} />}
+      {tableExists && params?.orderId && !requestedOrder && <p role="alert">Order unavailable.</p>}
       {tableExists && <ManualOrderCreator products={productOptions} />}
       {!tableExists ? (
         <div className="rounded-2xl border border-dashed border-border p-12 text-center bg-card shadow-sm">
@@ -105,7 +114,7 @@ export default async function OrdersPage({ searchParams }: AdminPageProps) {
           </div>
         </div>
       ) : (
-        <OrdersTable key={ordersVersion || "no-orders"} initialOrders={allOrders} productOptions={productOptions} capturedAmounts={capturedAmounts} />
+        <OrdersTable key={`${ordersVersion}:${requestedOrder?.id || ""}`} requestedOrder={requestedOrder} initialOrders={allOrders} productOptions={productOptions} capturedAmounts={capturedAmounts} />
       )}
     </div>
   );

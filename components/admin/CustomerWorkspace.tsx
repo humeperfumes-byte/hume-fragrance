@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { Download, Loader2, Search, UserRound } from 'lucide-react';
 import type { Product } from '@/db/schema';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
@@ -11,6 +13,13 @@ const inputClass = 'rounded-xl border border-white/15 bg-black/20 px-3 py-2 text
 const money = (value: unknown) => `₹${Number(value || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
 
 export function CustomerWorkspace({ products }: { products: Product[] }) {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  function orderHref(id: string) {
+    const params = new URLSearchParams(pathname === '/admin/orders' ? searchParams.toString() : '');
+    params.set('orderId', id);
+    return `/admin/orders?${params}`;
+  }
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(0);
   const [result, setResult] = useState<Result>({ rows: [], hasMore: false });
@@ -93,7 +102,21 @@ export function CustomerWorkspace({ products }: { products: Product[] }) {
     <div className="relative"><Search className="absolute left-3 top-3 h-4 w-4 text-white/40" /><input aria-label="Search all customers and orders" value={query} maxLength={120} onChange={event => { setQuery(event.target.value); setPage(0); }} placeholder="Mobile, name, email, order or tracking number…" className={`${inputClass} w-full pl-10 pr-10`} />{loading && <Loader2 aria-label="Searching" className="absolute right-3 top-3 h-4 w-4 animate-spin text-purple-200" />}</div>
     {query.trim().length >= 2 && <div aria-busy={loading} className="space-y-2">
       {loading ? <p role="status" className="text-sm text-purple-200">Searching customer and order history…</p> : !error && !matches.length ? <p className="text-sm text-white/50">No matches found.</p> : null}
-      {!loading && !error && matches.map(({ row, matched }) => <button key={customerIdentity(row) || `${row.source}:${row.id}`} type="button" onClick={() => { setSelected(row); setHistory({ rows: [], hasMore: false }); setHistoryPage(0); setCreating(null); }} disabled={!customerIdentity(row)} className="flex w-full flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-black/15 px-4 py-3 text-left hover:border-purple-300/40 disabled:opacity-50"><span><span className="block text-sm font-semibold text-white">{row.fullName || 'Name not provided'}</span><span className="text-xs text-white/55">{eligibleCustomerPhone(row.phone) || row.phone || row.email || 'No contact saved'}</span></span><span className="text-right text-xs text-white/55">{matched.slice(0, 3).map(item => item.orderNumber || 'Saved checkout').join(' · ')}<span className="mt-1 block text-purple-200">View full history →</span></span></button>)}
+      {!loading && !error && matches.map(({ row, matched }) => (
+        <div key={customerIdentity(row) || `${row.source}:${row.id}`} className="rounded-xl border border-white/10 bg-black/15">
+          {matched.filter(item => item.source === 'order').map(order => (
+            <Link key={order.id} href={orderHref(order.id)} scroll={false} prefetch={false} className="flex items-center justify-between gap-3 px-4 py-3 text-sm hover:bg-white/5">
+              <span>{order.fullName || 'Customer'}<span className="block text-xs text-white/55">{order.orderNumber}</span></span>
+              <span className="text-purple-200">Open order →</span>
+            </Link>
+          ))}
+          {customerIdentity(row) && <button type="button" onClick={() => {
+            setSelected(row); setHistory({ rows: [], hasMore: false }); setHistoryPage(0); setCreating(null);
+          }} className="px-4 py-2 text-xs text-white/60 hover:text-white">
+            Customer history · {eligibleCustomerPhone(row.phone) || row.email || row.fullName}
+          </button>}
+        </div>
+      ))}
       <div className="flex items-center gap-4 text-sm"><button type="button" disabled={loading || page === 0} onClick={() => setPage(value => value - 1)} className="disabled:opacity-30">Previous</button><span className="text-xs text-white/40">Results page {page + 1}</span><button type="button" disabled={loading || !result.hasMore} onClick={() => setPage(value => value + 1)} className="disabled:opacity-30">Next</button></div>
     </div>}
     <div className="flex flex-wrap items-center gap-3 border-t border-white/10 pt-4">
@@ -110,7 +133,9 @@ export function CustomerWorkspace({ products }: { products: Product[] }) {
         {historyLoading && <p role="status" className="flex items-center gap-2 text-sm text-purple-200"><Loader2 className="h-4 w-4 animate-spin" />Loading history…</p>}
         {historyError && <div role="alert" className="text-sm text-amber-200">{historyError}<button className="ml-2 underline" onClick={() => { setHistoryRetry(value => value + 1); }}>Retry</button></div>}
         {history.rows.map(row => <article key={`${row.source}:${row.id}`} className="space-y-3 rounded-xl border border-white/10 bg-white/[0.025] p-4">
-          <div className="flex flex-wrap justify-between gap-2"><div><h3 className="font-semibold">{row.orderNumber || 'Saved checkout'}</h3><p className="mt-1 text-xs text-white/45">{new Date(row.createdAt).toLocaleString('en-IN')} · {row.status}</p></div><span className="text-sm">{money(row.grandTotal)}</span></div>
+          <div className="flex flex-wrap justify-between gap-2"><div><h3 className="font-semibold">{row.source === 'order' && !creating
+            ? <Link href={orderHref(row.id)} prefetch={false} scroll={false} onClick={() => setSelected(null)} className="text-purple-200 underline">{row.orderNumber} →</Link>
+            : row.orderNumber || 'Saved checkout'}</h3><p className="mt-1 text-xs text-white/45">{new Date(row.createdAt).toLocaleString('en-IN')} · {row.status}</p></div><span className="text-sm">{money(row.grandTotal)}</span></div>
           <p className="text-xs leading-5 text-white/55">{[row.addressLine1, row.addressLine2, row.city, row.state, row.pincode].filter(Boolean).join(', ') || 'Delivery address not yet saved'}</p>
           <div className="space-y-2">{row.cartSnapshot?.map((item, index) => <div key={`${item.id}:${index}`} className="text-sm"><span>{item.name} × {item.quantity}</span>{!!item.sampleSelections?.length && <p className="mt-1 text-xs leading-5 text-white/45">{item.sampleSelections.map(sample => sample.name).sort((a, b) => a.localeCompare(b)).join(', ')}</p>}</div>)}</div>
           {!creating && <button type="button" disabled={!row.cartSnapshot?.length} onClick={() => { setCreating({ source: row, repeat: true }); }} className="rounded-lg border border-purple-300/30 px-3 py-2 text-xs font-semibold text-purple-100 disabled:opacity-40">{row.source === 'order' ? 'Repeat order' : 'Create order from saved cart'}</button>}

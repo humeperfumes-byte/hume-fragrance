@@ -5,7 +5,8 @@ import { CustomerLinkButton } from "@/components/admin/CustomerLinkButton";
 
 
 import { buildOrderSuccessMessage } from "@/lib/order-confirmation-message";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
 import { format } from "date-fns";
 import Image from "next/image";
@@ -223,6 +224,8 @@ function getTrackingSaveNotice(emailStatus?: string) {
     case "no_email": return "Tracking saved, but this order has no customer email address.";
     case "dry_run": return "Tracking saved. Email is in dry-run mode, so nothing was sent.";
     case "no_tracking": return "Tracking saved without an ID. No email was sent.";
+    case "invalid_key": return "Tracking saved. Resend rejected the API key. Replace RESEND_API_KEY, then save tracking again.";
+    case "missing_key": return "Tracking saved. Set RESEND_API_KEY, then save tracking again to send the email.";
     case "failed": return "Tracking saved, but the email failed. Save again to retry.";
     default: return "Tracking saved.";
   }
@@ -275,20 +278,23 @@ function buildPendingPaymentFollowupMessage(order: Order) {
 
 export function OrdersTable({
   initialOrders,
+  requestedOrder,
   productOptions = [],
   capturedAmounts = {},
 }: {
   initialOrders: Order[];
+  requestedOrder?: Order;
   productOptions?: Product[];
   capturedAmounts?: Record<string, number>;
 }) {
+  const router = useRouter();
   const [orderRows, setOrderRows] = useState(initialOrders);
   useEffect(() => { setOrderRows(initialOrders); }, [initialOrders]);
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [isUpdating, setIsUpdating] = useState(false);
   const [isSavingTracking, setIsSavingTracking] = useState(false);
   const [isSendingReview, setIsSendingReview] = useState(false);
-  const [trackingSaveNotice, setTrackingSaveNotice] = useState<string | null>(null);
+  const [trackingSaveNotice, setTrackingSaveNotice] = useState<{ text: string; warning: boolean } | null>(null);
   const [isEditing, setIsEditing] = useState(false);
   const [editForm, setEditForm] = useState<OrderEditForm>({});
 
@@ -451,7 +457,7 @@ export function OrdersTable({
     setSelectedOrderIds([]);
   };
 
-  const loadCustomerActivity = async (orderId: string) => {
+  const loadCustomerActivity = useCallback(async (orderId: string) => {
     const requestId = ++activityRequestRef.current;
     setCustomerActivity([]);
     setOrderAudits([]);
@@ -469,9 +475,9 @@ export function OrdersTable({
     } finally {
       if (requestId === activityRequestRef.current) setIsActivityLoading(false);
     }
-  };
+  }, []);
 
-  const openOrderDetails = (order: Order) => {
+  const openOrderDetails = useCallback((order: Order) => {
     setTrackingSaveNotice(null);
     setIsEditing(false);
 
@@ -481,7 +487,11 @@ export function OrdersTable({
       fulfillmentCarrier: order.fulfillmentCarrier || "shiprocket",
     });
     void loadCustomerActivity(order.id);
-  };
+  }, [loadCustomerActivity]);
+
+  useEffect(() => {
+    if (requestedOrder) openOrderDetails(requestedOrder);
+  }, [requestedOrder, openOrderDetails]);
 
   const handleOrderRowClick = (order: Order) => {
     if (longPressTriggeredRef.current) {
@@ -627,8 +637,11 @@ export function OrdersTable({
       setOrderRows(current => current.map(order => order.id === data.order.id ? data.order : order));
       setEditForm(current => ({ ...current, ...data.order, fulfillmentCarrier: data.order.fulfillmentCarrier || "shiprocket" }));
       const notice = getTrackingSaveNotice(data.trackingEmailStatus);
-      setTrackingSaveNotice(notice);
-      toast({ title: "Tracking saved", description: notice, ...(data.trackingEmailStatus === "failed" ? { variant: "destructive" as const } : {}) });
+      setTrackingSaveNotice({
+        text: notice,
+        warning: ["failed", "invalid_key", "missing_key", "no_email", "no_tracking", "dry_run"].includes(data.trackingEmailStatus),
+      });
+      toast({ title: "Tracking saved", description: notice, ...(["failed", "invalid_key", "missing_key"].includes(data.trackingEmailStatus) ? { variant: "destructive" as const } : {}) });
       void loadCustomerActivity(data.order.id);
     } catch (error) {
       console.error(error);
@@ -979,6 +992,11 @@ export function OrdersTable({
       <Sheet open={!!selectedOrder} onOpenChange={(open) => {
         if (!open && isSavingTracking) return;
         if (!open) {
+          if (requestedOrder) {
+            const url = new URL(window.location.href);
+            url.searchParams.delete("orderId");
+            router.replace(url.pathname + url.search, { scroll: false });
+          }
           activityRequestRef.current += 1;
           setSelectedOrder(null);
           setIsEditing(false);
@@ -1439,7 +1457,7 @@ export function OrdersTable({
                         </Button>
                       </div>
 
-                      {trackingSaveNotice && <p role="status" className={`rounded-xl border p-3 text-sm md:p-2.5 md:text-xs ${trackingSaveNotice.includes("but") || trackingSaveNotice.includes("dry-run") ? "border-amber-400/20 bg-amber-400/10 text-amber-200" : "border-emerald-400/20 bg-emerald-400/10 text-emerald-200"}`}>{trackingSaveNotice}</p>}
+                      {trackingSaveNotice && <p role="status" className={`rounded-xl border p-3 text-sm md:p-2.5 md:text-xs ${trackingSaveNotice.warning ? "border-amber-400/20 bg-amber-400/10 text-amber-200" : "border-emerald-400/20 bg-emerald-400/10 text-emerald-200"}`}>{trackingSaveNotice.text}</p>}
                       <Button type="button" variant="outline" onClick={handleSendReviewEmail} disabled={isSendingReview || isUpdating} className="w-full rounded-xl border-white/10 bg-white/[0.03] text-white hover:bg-white/[0.07] md:h-9 md:text-xs">
                         {isSendingReview ? <RefreshCw className="mr-2 h-4 w-4 animate-spin" /> : <Star className="mr-2 h-4 w-4" />}
                         {isSendingReview ? "Preparing WhatsApp…" : "Ask for review on WhatsApp"}

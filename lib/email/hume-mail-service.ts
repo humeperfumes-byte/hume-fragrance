@@ -38,6 +38,7 @@ export type HumeEmailResult = {
   eventId?: string;
   providerMessageId?: string;
   error?: string;
+  credentialError?: "missing_key" | "invalid_key";
   deduped?: boolean;
 };
 
@@ -222,11 +223,11 @@ export async function sendHumeEmail(input: HumeEmailInput): Promise<HumeEmailRes
     return { ok: true, sent: false, status: "dry_run", eventId };
   }
 
-  const resendApiKey = process.env.RESEND_API_KEY;
+  const resendApiKey = process.env.RESEND_API_KEY?.trim();
   if (!resendApiKey) {
     const error = "RESEND_API_KEY is not configured.";
     await markEmailEvent(eventId, { status: "failed", error });
-    return { ok: false, sent: false, status: "failed", eventId, error };
+    return { ok: false, sent: false, status: "failed", eventId, error, credentialError: "missing_key" };
   }
 
   try {
@@ -241,8 +242,9 @@ export async function sendHumeEmail(input: HumeEmailInput): Promise<HumeEmailRes
 
     if (result.error || !result.data?.id) {
       const error = normalizeError(result.error);
+      const invalidKey = /api key is invalid|invalid api key/i.test(result.error?.message ?? "");
       await markEmailEvent(eventId, { status: "failed", error });
-      return { ok: false, sent: false, status: "failed", eventId, error };
+      return { ok: false, sent: false, status: "failed", eventId, error, credentialError: invalidKey ? "invalid_key" : undefined };
     }
 
     await markEmailEvent(eventId, {
