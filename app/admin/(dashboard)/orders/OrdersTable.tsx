@@ -281,14 +281,27 @@ export function OrdersTable({
   requestedOrder,
   productOptions = [],
   capturedAmounts = {},
+  emailFailures,
 }: {
   initialOrders: Order[];
   requestedOrder?: Order;
   productOptions?: Product[];
   capturedAmounts?: Record<string, number>;
+  emailFailures: Record<string, string[]>;
 }) {
   const router = useRouter();
   const [orderRows, setOrderRows] = useState(initialOrders);
+  const [failedEmails, setFailedEmails] = useState(emailFailures);
+  useEffect(() => { setFailedEmails(emailFailures); }, [emailFailures]);
+  function emailWarning(order: Order) {
+    const failures = failedEmails[order.id] || [];
+    const labels = [
+      failures.includes("order_confirmation") && "Confirmation email failed",
+      failures.includes("shipping_update") && "Tracking email failed",
+      !order.email?.trim() && "No customer email",
+    ].filter(Boolean);
+    return labels.length ? <span className="block text-xs font-semibold text-amber-300">{labels.join(" · ")}</span> : null;
+  }
   useEffect(() => { setOrderRows(initialOrders); }, [initialOrders]);
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [isUpdating, setIsUpdating] = useState(false);
@@ -637,6 +650,14 @@ export function OrdersTable({
       setOrderRows(current => current.map(order => order.id === data.order.id ? data.order : order));
       setEditForm(current => ({ ...current, ...data.order, fulfillmentCarrier: data.order.fulfillmentCarrier || "shiprocket" }));
       const notice = getTrackingSaveNotice(data.trackingEmailStatus);
+      const emailStatus = data.trackingEmailStatus;
+      if (["failed", "invalid_key", "missing_key", "sent", "already_sent"].includes(emailStatus)) {
+        setFailedEmails(previous => {
+          const kinds = (previous[selectedOrder.id] || []).filter(kind => kind !== "shipping_update");
+          if (["failed", "invalid_key", "missing_key"].includes(emailStatus)) kinds.push("shipping_update");
+          return { ...previous, [selectedOrder.id]: kinds };
+        });
+      }
       setTrackingSaveNotice({
         text: notice,
         warning: ["failed", "invalid_key", "missing_key", "no_email", "no_tracking", "dry_run"].includes(data.trackingEmailStatus),
@@ -850,6 +871,7 @@ export function OrdersTable({
                     </span>
                   ) : null}
                   {getOrderStatusBadge(order)}
+                  {emailWarning(order)}
                 </div>
               </div>
 
@@ -980,6 +1002,7 @@ export function OrdersTable({
                     </TableCell>
                     <TableCell className="px-6 py-3 text-center md:px-2">
                       {getOrderStatusBadge(order)}
+                      {emailWarning(order)}
                     </TableCell>
                   </TableRow>
                 );
@@ -1030,6 +1053,7 @@ export function OrdersTable({
                         </button>
                       </SheetTitle>
                       {getOrderStatusBadge(selectedOrder)}
+                      {emailWarning(selectedOrder)}
                     </div>
                     <SheetDescription className="mt-1.5 text-[11px] font-medium text-white/35 md:mt-1 md:text-[10px]">
                       Placed {format(new Date(selectedOrder.createdAt), "MMMM d, yyyy 'at' h:mm a")}

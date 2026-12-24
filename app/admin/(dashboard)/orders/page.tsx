@@ -65,7 +65,25 @@ export default async function OrdersPage({ searchParams }: AdminPageProps) {
 
   const paymentOrderIds = allOrders.map(order => order.id);
   if (requestedOrder && !paymentOrderIds.includes(requestedOrder.id)) paymentOrderIds.push(requestedOrder.id);
+  const emailFailures: Record<string, string[]> = {};
+  let emailStatusUnavailable = false;
   if (paymentOrderIds.length) {
+    try {
+      const failures = await db.execute<{ id: string; kind: string }>(sql`
+        select o.id, e.message_type as kind
+        from orders o join email_events e
+          on e.related_type = 'order' and e.to_email = lower(trim(o.email))
+          and ((e.message_type = 'order_confirmation' and e.related_id = o.order_number)
+            or (e.message_type = 'shipping_update' and e.related_id = o.order_number || ':' || o.tracking_number))
+        where o.id in (${sql.join(paymentOrderIds.map(id => sql`${id}`), sql`, `)})
+        group by o.id, e.message_type
+        having bool_or(e.status = 'failed') and not bool_or(e.status = 'sent')
+      `);
+      for (const { id, kind } of failures) (emailFailures[id] ??= []).push(kind);
+    } catch (error) {
+      emailStatusUnavailable = true;
+      console.error("Unable to load order email failures:", error);
+    }
     try {
       const captured = await db.select({ localOrderId: razorpayWebhookEvents.localOrderId, amount: sql<string>`max(${razorpayWebhookEvents.amount})` }).from(razorpayWebhookEvents)
         .where(and(inArray(razorpayWebhookEvents.localOrderId, paymentOrderIds), sql`lower(coalesce(${razorpayWebhookEvents.status}, '')) in ('captured','authorized','paid')`))
@@ -101,6 +119,7 @@ export default async function OrdersPage({ searchParams }: AdminPageProps) {
 
       {tableExists && <OrderProductFilter products={productOptions} />}
       {tableExists && <CustomerWorkspace products={productOptions} />}
+      {emailStatusUnavailable && <p role="alert">Email status unavailable. Refresh to retry.</p>}
       {tableExists && params?.orderId && !requestedOrder && <p role="alert">Order unavailable.</p>}
       {tableExists && <ManualOrderCreator products={productOptions} />}
       {!tableExists ? (
@@ -114,7 +133,7 @@ export default async function OrdersPage({ searchParams }: AdminPageProps) {
           </div>
         </div>
       ) : (
-        <OrdersTable key={`${ordersVersion}:${requestedOrder?.id || ""}`} requestedOrder={requestedOrder} initialOrders={allOrders} productOptions={productOptions} capturedAmounts={capturedAmounts} />
+        <OrdersTable key={`${ordersVersion}:${requestedOrder?.id || ""}`} requestedOrder={requestedOrder} initialOrders={allOrders} productOptions={productOptions} capturedAmounts={capturedAmounts} emailFailures={emailFailures} />
       )}
     </div>
   );

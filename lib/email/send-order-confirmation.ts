@@ -3,6 +3,7 @@ import { sendHumeEmail } from "./hume-mail-service";
 
 export interface OrderEmailData {
   orderNumber: string;
+  createdAt?: Date;
   paymentMethod?: string | null;
   shippingMethod?: string | null;
   subtotal?: string | number | null;
@@ -69,7 +70,8 @@ export async function sendOrderConfirmationEmail(order: OrderEmailData) {
     }));
 
     // Date formatting (e.g., 01 May 2026)
-    const orderDate = new Date().toLocaleDateString('en-GB', {
+    const orderDate = (order.createdAt ?? new Date()).toLocaleDateString('en-GB', {
+      timeZone: 'Asia/Kolkata',
       day: '2-digit',
       month: 'short',
       year: 'numeric'
